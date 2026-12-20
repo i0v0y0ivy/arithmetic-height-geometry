@@ -1,0 +1,1002 @@
+% Arithmetic Height Geometry, English preprint. Compile twice with pdflatex.
+% Copyright (c) 2026 Michael Li. Article licensed under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,
+  headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor,fancyhdr}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{deep}{HTML}{0E494B}
+\definecolor{quiet}{HTML}{374C55}
+\hypersetup{colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep,
+  pdfauthor={Michael Li},
+  pdftitle={Arithmetic Height Geometry: Recovering Multiplication, Field Norms and Duality from Exact Observations},
+  pdfsubject={English research preprint. Draft for review.},
+  pdfkeywords={number fields, divisibility, heights, trace duality, rank}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Arithmetic Height Geometry}
+\fancyhead[R]{\small Michael Li}
+\fancyfoot[L]{\footnotesize\color{quiet}Research preprint \enspace$\cdot$\enspace 20 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=8000 \widowpenalty=8000
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.6ex \@plus -1ex \@minus -.2ex}{1.15ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\raggedright\color{deep}}}
+\makeatother
+\renewcommand{\thesection}{\ifnum\value{section}<10 0\fi\arabic{section}}
+\newcommand{\unit}[2]{\section{#2}\label{th:#1}}
+\newcommand{\heading}[1]{\par\addvspace{1.4ex}{\bfseries\large #1}\par\nobreak}
+\newcommand{\Claim}{\par\noindent\textbf{Theorem \thesection.}\enspace\ignorespaces}
+\newcommand{\Proof}{\par\addvspace{1.3ex}\noindent\textit{Proof.}\enspace\ignorespaces}
+\newcommand{\Scope}{\unskip\nobreak\hfill\(\square\)\par\addvspace{1.3ex}%
+  \small\color{quiet}\noindent\textbf{Computation and scope.}\enspace\ignorespaces}
+\newcommand{\guiderow}[2]{\par\textbf{#1.}\enspace #2\par}
+\newcommand{\entry}[2]{\noindent\hyperref[th:#1]{\makebox[2em][l]{#1}#2\dotfill\pageref*{th:#1}}\par}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Arithmetic Height Geometry\par}
+\vspace{.6em}
+{\Large\bfseries Recovering Multiplication, Field Norms and Duality\\[2pt]from Exact Observations\par}
+\vspace{1em}
+{\large Michael Li\par}
+\vspace{.3em}
+{\small 20 December 2026\quad $\cdot$\quad Research preprint\par}
+\end{center}
+\begin{abstract}
+\noindent
+We study how much of an arithmetic structure can be recovered from exact observations. For a symmetric integral height table with a marked origin and unit, we impose a square condition on the origin column and polynomial compatibility conditions on finite progressions. Under these assumptions, two ranks determine whether the table comes from a number field. If the interpolation degree is twice the first rank $d$, the second rank is either $d$ or at least $2d$. The first case is equivalent to a squared field norm, with the marked realization unique up to unique isomorphism. Two ternary cubics show why the inequality must be strict. We also relate a divisibility threshold to finite-field configurations and logarithmic derivatives, recover multiplication from a tagged spectral height, and study the information retained by mixed-difference zeros and finite tensor quotients. Further results concern the splitting of hyperbolic forms, growth of distinct integer sums, and the relation between diagonal layers, conductor defects and functional equations for invertible ideals. Each construction specifies its own input data and hypotheses.
+\end{abstract}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+Suppose we know the values of a height on pairs of points but have no addition or multiplication on those points. What would justify treating the entries as squared norms of differences in a number field? The question has two parts. One has to find coordinates, then show that the polynomial in those coordinates actually determines a field.
+
+For example, the forms
+\[
+ F_0=x^3+2y^3+4z^3,\qquad F_1=x^3+2y^3+4z^3-6xyz
+\]
+both vanish on rational triples only at zero. Their squares define tables on $\mathbb Z^3$ by evaluation on differences. The first rank of Theorem~03 is three for both tables. The second rank is six for $F_0$ and three for $F_1$. Only $F_1$ gives the norm of a cubic field. Appendix~A checks the conditions on the entire tables.
+
+The same distinction between information supplied and information recovered matters for algebras with nilpotents. Ordinary multiplication matrices can have identical spectra in two different algebras. A prescribed rank-one perturbation makes additional linear readings visible to a single height function. Theorem~01 gives the reconstruction, and Appendix~B compares two examples in dimension four.
+
+{\small\color{quiet}\textbf{Status.} This draft has not undergone independent peer review or formal verification. ChatGPT assisted with arguments, exposition and computations. The examples test finite inputs. The article makes no claim of priority.\par}
+\clearpage
+\section*{Organization and scope}
+\addcontentsline{toc}{section}{Organization and scope}
+The ten statements have independent hypotheses. Their numbers also identify the corresponding results in the Arithmetic Height Geometry project. Notation is local to each section.
+{\small\setlength{\parskip}{1.4pt}
+\entry{01}{Recovering readings and multiplication from one tagged height}
+\entry{02}{Divisibility, finite-field packings and logarithmic ranks}
+\entry{03}{A rank gap for squared heights and recovery of a number field}
+\entry{04}{The finest splitting from a fourth-order jet}
+\entry{05}{Seven nonnegative terms in a diagonal layer}
+\entry{06}{Global height from distinct integer sums}
+\entry{07}{Scalars and forms from mixed-difference zeros}
+\entry{08}{Two directions, even Hankel rank and ideal dimension}
+\entry{09}{Finite diagonal tensors and multiplicities in every dimension}
+\entry{10}{Metric minimum, conductor and reflection of invertible ideals}
+\entry{A}{Two cubic tables and the strict rank threshold}
+\entry{B}{Three heights and reproducible examples}
+}
+
+
+\guiderow{Readings and tags}{Theorem 01 recovers multiplication in a rational algebra from a tagged spectral height. Tags matter for nilpotent elements. Appendix B exhibits two four-dimensional algebras whose ordinary heights coincide on every input, yet one tagged value distinguishes them.}
+\guiderow{Divisibility and zeros}{Theorem 02 connects a divisibility threshold to finite-field packings and logarithmic derivative ranks. Theorem 07 retains only the vanishing of the highest mixed differences. Contraction kernels recover scalars, and relations in a symmetric power determine a normalized form.}
+\guiderow{Pairwise heights}{Theorem 03 extracts rational coordinates from a table of squared heights. Under its segment and cross conditions the strict inequality $r<2d$ on the second rank characterizes squared number field norms. Theorem 04 uses fourth derivatives at one point to recover independent variable blocks of a hyperbolic form.}
+
+\heading{Dimensions, heights and orders}
+\guiderow{Dimension and multiplicity}{Theorem 08 uses two directions to test finite dimensionality of a principal ideal. Theorem 09 separates support dimensions and uses finite tensor quotients to recover aggregate degrees for each multiplicity. Marked traces supply the extra data needed to distinguish components of equal multiplicity.}
+\guiderow{Heights and orders}{Theorem 06 expresses global height as the exponential growth rate of distinct integer sums. Theorem 05 separates the effects of ramification and the order in a diagonal layer. Theorem 10 links conductor defects at finite places to reflection of the series counting invertible ideals.}
+
+\heading{Computation and evidence}
+The proofs concern the stated models. The programs take finite, exact inputs. To explore the strict rank bound, run the two cubic examples in 03, compare $r=d$ with $r=2d$, then check the divisibility thresholds of the same forms using 02. Appendix A verifies the global conditions on both infinite tables, a step that finite samples alone cannot provide.
+
+\clearpage
+\section*{Connections between the results}
+\addcontentsline{toc}{section}{Connections between the results}
+\heading{Starting with zero tests}
+\guiderow{07 and 01}{The top mixed-difference zero set in 07 recovers a scalar field and a normalized form. Comparisons of readings on integer word sums instead give the minimal quotient in the first step of 01. The former input generally lacks the multiplication by arbitrary contexts used in the latter.}
+\guiderow{08 and 09}{Given a single separating reading, 08 tests finite dimensionality of $Aa$ with two independent directions. Over a finite type rational algebra these elements form precisely $F_0$ of 09. Indeed, the support of a cyclic module is the zero set of its annihilator. A zero-dimensional finite type quotient is finite dimensional over the ground field, and conversely a finite-dimensional algebra is Artinian. Higher layers require a generic projection.}
+\heading{Starting with an integer height table}
+The segment argument in 03 recovers a form $Q$. Under all the hypotheses there, 02 gives a second test for existence of a number field, as shown in Appendix A. Can we then read off all independent blocks from a real point using 04?
+
+Suppose 03 recovers the field $K$ and write $\varepsilon$ for its unit. For every $v\in K$,
+\[
+ Q(t\varepsilon-v)=\prod_{\sigma:K\hookrightarrow\mathbb C}(t-\sigma(v))^2 .
+\]
+Thus $Q$ is hyperbolic with respect to $\varepsilon$ exactly when $K$ is totally real. A nonreal embedding sends some field element to a nonreal value. Conversely, for a totally real field the embeddings are real coordinates. In these coordinates $Q$ is the product of the squared coordinates and $B$ at the unit is $2I$. Hence 04 gives $d$ one-dimensional blocks and $\mathcal D=0$. Its $L_u$ is the multiplication operator in 03, since both are $-\tfrac12 B^{-1}D_u B$.
+
+Take $Q=(x^2-2y^2)^2$ with unit $(1,0)$. In the original coordinates,
+\[
+ B=\begin{pmatrix}4&0\\0&8\end{pmatrix},\qquad
+ L_{(0,1)}=\begin{pmatrix}0&2\\1&0\end{pmatrix},\qquad L_{(0,1)}^2=2I.
+\]
+Module 03 uses five samples and module 04 uses derivatives. They recover the same matrix. In Appendix A, $T^3-2$ has nonreal roots, so the hyperbolic route does not apply there.
+\heading{From algebra to arithmetic}
+A lattice and multiplication give an ordinary height by counting distinct sums in 06. Appendix B shows why an inverse for nilpotents needs extra data such as the tags in 01. Given a full order in a number field, 05 supplies the conductor defects $G_p$ used in 10. Their product contribution gives a metric ratio. Self-reflection holds precisely when every defect vanishes. The field alone does not specify an order.
+\heading{Relation to other work}
+For a single multiplier, the denominator and expanding eigenvalues in 06 give the logarithmic Mahler measure of the primitive integral characteristic polynomial. Giordano Bruno and Virili~\cite{GBV} identify this measure with the algebraic entropy of a rational endomorphism. Section~06 counts distinct sums with one budget on all coefficients, and it also treats several commuting multipliers.
+
+For orders, Yun~\cite{Yun} counts submodules of the dual and proves a functional equation pairing individual local ideal classes under duality. Section~10 restricts the counts to invertible ideals in two ambient lattices. Its local calculation uses finite Fourier sums on the conductor quotient. The global argument invokes Hecke's functional equation~\cite{MIT}. 
+
+
+\clearpage\begingroup
+\unit{01}{Recovering readings and multiplication from one tagged height}
+\Claim
+Let $A$ be a commutative unital $\mathbb Q$-algebra of dimension $n\ge1$ with unit $e$. Let $\lambda_1,\ldots,\lambda_g$ be independent rational linear forms with $\lambda_i(e)=1$. Assume joint separation, meaning that $\lambda_i(az)=0$ for every $i,z$ implies $a=0$. Put $m_xz=xz$ and $P_i z=\lambda_i(z)e$. Use the positive integer $i$ as the tag of channel $i$. Define
+\[
+ T_x=\bigoplus_{i=1}^{g}(m_x+iP_i),\quad D=ng,\qquad
+ H_*(x)=\frac1D\sum_v\sum_{j=1}^D\log\max(1,|\alpha_{v,j}(T_x)|_v).
+\]
+Here $v$ runs over the places of $\mathbb Q$, $|p|_p=p^{-1}$, and the eigenvalues in each local algebraic closure include multiplicities. A rational coordinate basis, $e$, and the single exact function $H_*$ uniquely determine $g$, all ordered readings, and the multiplication table, including its nilpotent part. Individual pairings may be degenerate. Marked generator coordinates then recover every equality between readings of integer sums of words.
+
+\Proof
+\textbf{Constructing the model from relations.}
+Take $R=\mathbb Q[X_1,\ldots,X_h]$ on ordered commuting labels. Suppose comparisons of repeated sums depend only on the formal difference. Assume the zero differences form an additive subgroup $Z_0$ of the integral polynomials with $1\notin Z_0$, saturated in the sense that $kf\in Z_0$ for a nonzero integer $k$ implies $f\in Z_0$. Set
+\[
+ Z=\mathbb Q Z_0,\quad I=\{a\in R:aR\subseteq Z\},\quad
+ A=R/I,\qquad \pi:A\longrightarrow R/Z .
+\]
+Clearing denominators shows that the integral part of $Z$ is $Z_0$. The largest ideal in $Z$ is $I$, so $\pi(aA)=0$ implies $a=0$. In any jointly separating realization generated by the labels, the kernel of evaluation is exactly $I$, since vanishing after multiplication against every background detects zero. This proves uniqueness of the minimal model. When $A$ is finite dimensional, start a basis of $R/Z$ with $[1]$ and append independent monomial classes in degree-lexicographic order. Replace its dual basis $\ell_i$ by $\ell_1,\ell_1+\ell_2,\ldots,\ell_1+\ell_g$, then compose with $\pi$. This gives the required normalized readings. The same monomial ordering fixes coordinates on $A$. With these conventions the relations determine $H_*$.
+
+\textbf{Extracting traces from heights.}
+Each $P_i$ is a rank-one idempotent. Hence
+\[
+ n\bigl(H_*(2e)-\log 2\bigr)=
+ \frac1g\sum_{i=1}^g\log(1+i/2).
+\]
+The initial averages of a strictly increasing sequence increase strictly, determining $g$ among $1,\ldots,n$. For fixed $x$ read $Y_m=\exp(2D H_*(x+me))$ at $m=0,2,\ldots,8D$. Translation adds $m$ to each root. At finite places the ultrametric inequality leaves all truncated factors unchanged. Denote their product by $c$. Each complex root has $|m+\alpha|<1$ at at most one node. Consequently
+\[
+ P(z)=c^2\det(zI+T_x)^2
+\]
+agrees with at least $3D+1$ readings. The factor $c$ is a positive integer. At each finite place the root factors multiply to the maximum coefficient norm of the monic characteristic polynomial. Indeed, normalize each linear factor by a coefficient of largest modulus and reduce modulo the maximal ideal. The product stays nonzero over the residue field, proving multiplicativity. Thus each local contribution is a nonnegative power of a prime and almost all are one. Nonrational readings can occur only at exceptional nodes. Two such fits of degree at most $2D$ agree at $2D+1$ or more nodes and coincide. Interpolation over subsets therefore recovers $P$. Normalize it to be monic and reverse its coefficients. The result $Q(u)=\det(I+uT_x)^2$ satisfies
+\[
+ \frac{Q'(u)}{2Q(u)}=
+ \sum_{r\ge1}(-1)^{r-1}p_r(x)u^{r-1},\qquad
+ p_r(x)=\operatorname{Tr}(T_x^r).
+\]
+Indeed, sum the logarithmic derivatives of its linear factors. This recovers every trace.
+
+\textbf{Separating the readings.}
+Set $a_{i,k}=\lambda_i(x^k)$ and $F_i(w)=\sum_{k\ge0}a_{i,k}w^k$, with constant term one. The rank-one determinant formula in formal power series gives
+\[
+ \det(I-zT_{tx})=\det(I-ztm_x)^g
+ \prod_{i=1}^g(1-izF_i(zt)),
+\]
+since $(I-ztm_x)^{-1}e=\sum_{k\ge0}(zt)^kx^k$. Take negative formal logarithms and compare coefficients of $z^{k+s}t^k$. The first factor contributes only equal powers of the two variables. Thus for $k,s\ge1$,
+\[
+ \frac{[t^k]p_{k+s}(tx)}{k+s}
+   =\sum_{i=1}^g\frac{i^s}{s}[w^k]F_i(w)^s .
+\]
+Each $[w^k]F_i^s/s$ equals $a_{i,k}$ plus a polynomial in lower moments. Subtract these known terms in increasing order of $k$. Using $s=1,\ldots,g$ gives the matrix $(i^s)_{s,i}$ with determinant $g!\prod_{i<j}(j-i)\ne0$. This separates all channels through degree three. Since $p_r(tx)$ has degree at most $r$ in $t$, the nodes $t=0,\ldots,g+3$ suffice.
+
+\textbf{Recovering multiplication.}
+Write $\Delta_b f(y)=f(y+b)-f(y)$. Expanding powers, differences cancel every term missing one of the variables. Viewing $a_{i,k}$ as a function of $x$ gives
+\[
+ \frac{\Delta_{b_1}\cdots\Delta_{b_k}a_{i,k}(0)}{k!}
+       =\lambda_i(b_1\cdots b_k),\qquad k=1,2,3 .
+\]
+Only sums of at most three basis vectors with repetitions are needed. Order one recovers each $\lambda_i$. Write $B_i,C_i$ for the second and third polarizations. For each pair $b,b'$ from the given basis $b_1,\ldots,b_n$, solve
+\[
+ B_i(w,z)=C_i(b,b',z)\qquad(1\le i\le g,\ z\in\{b_1,\ldots,b_n\}).
+\]
+The product $bb'$ is a solution. Joint separation kills the difference of two solutions. Bilinearity gives every product. Evaluating all readings on differences of marked word sums now recovers every zero test. In the presence of additional invisible ideals only the minimal quotient is identifiable.
+\Scope
+The call \texttt{t01.demo()} recovers $\mathbb Q[u,v]/(u,v)^2$ from two channels. The general routine takes exact rational exponentiated samples. Known clipped nodes can be erased if at most $D$ nodes in total are erased or exceptional. Replacing erasures by zero preserves the interpolation argument. Realizability is assumed. No stability under floating-point error is asserted.
+\par\endgroup
+
+\begingroup
+\unit{02}{Divisibility, finite-field packings and logarithmic ranks}
+\Claim
+Let $0\ne Q\in\mathbb Z[X_1,\ldots,X_d]$ be homogeneous of degree $m\ge1$. Let $b(Q)$ be the least positive integer $b$ such that every $b+1$ distinct integer vectors $x_i$ with $Q(x_i)\ne0$ satisfy
+\[
+ \gcd_i |Q(x_i)|\ \bigm|\ \prod_{i<k}Q(x_i-x_k).
+\]
+Set $b(Q)=+\infty$ if none exists. Let $\alpha_p$ be the maximum size of a subset of zeros in $\mathbb F_p^d$ satisfying $Q(x_i-x_k)\ne0$ for distinct points. Let $r_j$ be the dimension over $\mathbb Q$ of the span of the order-$j$ partial derivatives of $\log|Q|$ as rational functions, $j\ge1$. Put $\rho=r_1$ and $s=\max(2,m-\rho+1)$. Then
+\[
+ b(Q)=\sup_p\alpha_p=\limsup_{p\to\infty}\alpha_p
+ =\sup_{j\ge1}r_j
+ =\begin{cases}r_s,&r_s\le m,\\+\infty,&r_s>m.\end{cases}
+\]
+The common value is finite exactly when $Q$ splits into linear factors over $K=\overline{\mathbb Q}$. It then counts the $h$ distinct factors up to scale, without multiplicity.
+
+\Proof
+\textbf{Packings and divisibility.}
+A packing of size $b+1$ modulo $p$ lifts to integer points with nonzero $Q$ values. Each residue class is Zariski dense by the univariate root bound applied successively in each variable. The gcd is divisible by $p$ while the product is a unit modulo $p$. Hence $\sup_p\alpha_p\le b(Q)$.
+
+Suppose $Q=c\prod_{k=1}^h L_k^{m_k}$ splits. For each prime $p$ take an extended valuation $v$ on a number field containing the coefficients, with $v(p)=1$. Rescale each $L_k$ to have minimum coefficient valuation zero and adjust $c$. The reduced product of the forms is nonzero, so $v(c)$ equals the minimum coefficient valuation of $Q$ and is nonnegative. Among $h+1$ rows, for each $k$ choose a row $i_k$ maximizing $v(L_k(x_i))$. Some row $u$ is unchosen. Then
+\[
+ v(L_k(x_u-x_{i_k}))\ge v(L_k(x_u)).
+\]
+A zero factor on the right of the divisibility statement settles the claim. Otherwise assign each displayed contribution with its multiplicity to edge $\{u,i_k\}$. An edge may take contributions from different factors. All remaining contributions are nonnegative, and $v(c)$ occurs at least once. The product valuation thus dominates $v(Q(x_u))$ and hence the gcd valuation. This proves $b(Q)\le h$.
+
+\textbf{Attainment at infinitely many primes.}
+First work over $K$. In the split case choose a point on each hyperplane. The difference of two distinct hyperplanes is the whole space, so each pairwise condition defines a nonempty open set in the irreducible product. Their intersection is nonempty. If an irreducible factor $F$ over $K$ is nonlinear, put $Z=V(F)$. Were $Q(x-y)$ identically zero on $Z^2$, irreducibility would force one irreducible factor $G(x-y)$ to vanish there. Taking $y=0$ gives $F\mid G$ by the Nullstellensatz. Thus the cone $Z$ would be closed under subtraction and would be a linear subspace. As a hypersurface it would be a hyperplane, contradicting $\deg F>1$. Hence on any $Z^N$ all pairwise conditions can be met at once. For the product irreducibility used here, take two nonempty principal opens in a product. For each, fixing a suitable second coordinate gives a nonempty open in the first factor. Intersect these opens, fix a common first coordinate, then intersect the two nonempty opens in the second factor.
+
+For a fixed configuration, its coordinates and the inverses of the nonzero $Q(x_i-x_k)$ belong to some $\mathbb Z[\theta,1/M]$ by the primitive element theorem and clearing denominators. Take $\theta$ integral with monic minimal polynomial $f$. If only finitely many primes divided the nonzero integer values of $f$, let $P$ be their product and choose $a=f(c_0)\ne0$. The nonconstant integral polynomial $f(c_0+aPt)/a$ is identically $1\bmod P$. A value of absolute size greater than one gives a contradiction. Thus $f$ has a root modulo infinitely many primes $p\nmid M$. Sending $\theta$ to the root preserves all required nonvanishings by the included inverses. The limsup is at least $h$ in the split case and infinite otherwise, proving the first two equalities.
+
+\textbf{A finite differential test.}
+Clearing denominators shows that scalar extension preserves the ranks. Equivalently, $r_j$ is the dimension spanned by values of $D^j\log Q$ on $Q\ne0$, since their annihilator consists of the constant linear relations. Only formal logarithmic derivatives are used. On each irreducible component $V(F)$ take the smooth points $a$ outside the other components. They form a dense open by characteristic zero and the degree bound on partials. With $u$ the multiplicity of $F$ and $\ell=dF(a)$, the leading pole gives
+\[
+ \left.F^jD^j\log Q\right|_a
+ =u(-1)^{j-1}(j-1)!\,\ell^{\otimes j}.
+\]
+Indeed, successive differentiations give this term by differentiating the denominator every time. Every relation survives this evaluation, so the value span contains these powers. The normals together span dimension $\rho$. A direction annihilating them satisfies $D_vF=0$ on each $V(F)$, hence identically by the Nullstellensatz and degree. Thus $D_v\log Q=0$, with the converse given by the first-order pole formula.
+
+In the split case the value span is exactly the span of $L_k^{\otimes j}$ by logarithmic differentiation. Extend any target $L_k$ to a basis of the normal span using these forms. One functional kills the other $\rho-1$ basis members while remaining nonzero on the target. Add one such separating factor per remaining point. Their product has degree $h-\rho+1\le s$. Pad to degree $s$ with a form nonzero on the target. Thus $r_s=h$ and all $r_j\le h$.
+
+For a nonlinear $F$, let $t$ be the dimension spanned by its normals. Directions annihilating this span kill $F$ by differentiation, so $F$ depends on only $t$ linear coordinates. Binary forms split over $K$, giving $t\ge3$. For any $j\ge2$, choose $t+j$ normals with every $t$ independent, successively avoiding spans of at most $t-1$ previous vectors. This is possible since the set of normals is irreducible and spans dimension $t$. For any target, partition the other $t+j-1\le j(t-1)$ vectors into $j$ groups of size at most $t-1$. Multiply functionals killing each group but nonzero on the target. This separates every target and proves independence of the $j$th powers. Adjoin $\rho-t$ further normals independent modulo this span of dimension $t$. Their powers remain independent in the symmetric power of the quotient. Hence $r_j\ge\rho+j$, proving unboundedness and $r_s>m$.
+\Scope
+This proof uses interpolation on normals for the finite test. The background results used here appear in \cite[Tags 00FS, 030N, 09E8]{Stacks}. In \texttt{ahg.t02}, for SymPy symbols $x,y$, \texttt{threshold(x*y*(x+y))} gives $3$ and \texttt{packing(x*y*(x+y),2)} gives $1$. The threshold uses exact coefficient ranks. Exhaustive packing is for small grids.
+\par\endgroup
+
+\begingroup
+\unit{03}{A rank gap for squared heights and recovery of a number field}
+\Claim
+Let $H:X\times X\to\mathbb Z_{\ge0}$ be symmetric and vanish exactly on the diagonal. Mark $o,e$ with $H(o,e)=1$ and assume every $H(x,o)$ is an integer square. Fix a positive even integer $m$. Call a sequence $A=(a_0,\ldots,a_{2m})$ of distinct points admissible if, for all $i,j$ and each $z\in X$,
+\[
+\begin{aligned}
+H(a_i,a_j)&=(i-j)^m H(a_0,a_1),\\
+H(a_j,z)&=p_{A,z}(j),\qquad [T^m]p_{A,z}=H(a_0,a_1)
+\end{aligned}
+\]
+for some $p_{A,z}\in\mathbb Q[T]$ of degree at most $m$. Assume every ordered pair of distinct points starts an admissible sequence. Set
+\[
+L(A,z)=[T^{m-1}](p_{A,z}-p_{A,o}),\qquad d=\operatorname{rank}_{\mathbb Q} L.
+\]
+Require $m=2d$ and vanishing second differences of $L(A,b_j)$ in $j$ for all admissible $A,B$. Infinite ranks are suprema over finite submatrices.
+
+Let $R(x,y)$ be the third point of a sequence starting with $x,y$, proved unique below, with $R(x,x)=x$. Put $U_{a,b}x=R(R(x,a),b)$. Interpolate $H(U_{a,b}^{t}x,o)$ at $t=0,\ldots,m$ by $\sum c_it^i$ of degree at most $m$. Set
+\[
+J(x,a,b)=c_1^2-2c_0c_2,\qquad r=\operatorname{rank}_{\mathbb Q}(J(x,a,b))_{x,(a,b)}.
+\]
+Then $r<2d$, $r=d$, and the existence of the following realization are equivalent. A number field $K$ admits an injection $j:X\to K$ with $j(o)=0,\ j(e)=1$ and
+\[
+ H(x,y)=N_{K/\mathbb Q}\big(j(x)-j(y)\big)^2 .
+\]
+Every such field has degree $d$. Any two realizations admit a unique field isomorphism preserving all marked points.
+
+\Proof
+\textbf{1. Coordinates from the table.}
+Choose $d$ independent rows of $L$ as coordinates $s:X\to V=\mathbb Q^d$. The image $S$ spans $V$ and $s(o)=0$. A sequence starting with $x,y$ gives $L(A,y)-L(A,x)=-mH(x,y)$ by interpolating $(T-1)^mH(x,y)$ and $T^mH(x,y)$. Thus the coordinate rows separate points. The second differences give $s(a_j)=s(a_0)+j(s(a_1)-s(a_0))$, proving uniqueness. Hence $R$ acts by $2s(y)-s(x)$ and $U_{a,b}$ translates by $2(s(b)-s(a))$. The Lagrange basis at $0,\ldots,m$ has denominators dividing $m!$. Thus $\Lambda=\mathbb Z S$ is a full lattice, $S+2\Lambda=S$ and $2\Lambda\subset S$.
+
+Every integral line through two points belongs to $S$ by translating either endpoint for the two parities. Consecutive sequences overlap at $2m$ nodes, so the height to each fixed point is a single polynomial of degree at most $m$ along the line. In a basis of $2\Lambda$, interpolate on $0,\ldots,m$ in each coordinate. Successive univariate uniqueness gives a rational polynomial $Q$ representing the origin column on the full lattice. Lines through zero satisfy $Q(nu)=n^mQ(u)$ from their initial sequences. A polynomial vanishing on the lattice is zero by successive univariate specialization, so $Q$ is homogeneous of degree $m$. Doubling extends the origin formula to $S$. Comparing leading coefficients along a sequence now gives
+\[
+ H(x,y)=Q(s(x)-s(y)),\qquad Q(\varepsilon)=1,\qquad \varepsilon=s(e).
+\]
+Each nonzero rational vector has a positive integral multiple in $2\Lambda$, hence has positive $Q$.
+
+Write $M_P=\nabla P\,\nabla P^{\mathsf T}-P\nabla^2P$ and let $\mathcal S_P$ be the complex span of its coefficient matrices. With $u=s(x),\,v=2(s(b)-s(a))$, one gets $J=v^{\mathsf T}M_Q(u)v$. The ranges contain $2\Lambda$ and $4\Lambda$ respectively. Thus the values of $M_Q$ span its coefficient space, and evaluation on $v$ separates quadratic forms. Extension of scalars preserves rank, so $r=\dim\mathcal S_Q$.
+
+\textbf{2. A polynomial square root.}
+Expand $\sqrt{Q(\varepsilon+Tv)}=\sum C_i(v)T^i$ with constant term one. Squaring recursively gives rational forms $C_i$ of degree $i$. For fixed $v\in2\Lambda$ and positive even $n\to\infty$, Taylor expansion gives
+\[
+ \sqrt{Q(n\varepsilon+v)}
+ =\sum_{i=0}^d C_i(v)n^{d-i}+O_v(n^{-1}).
+\]
+The left side is integral and the main term has bounded denominator. The error must eventually vanish. Square and set $n=0$ in the resulting polynomial identity. Lattice density yields $Q=F^2$ for $F=C_d$. Taking $v=\varepsilon$ gives $F(\varepsilon)=1$ by expanding $(1+T)^d$.
+
+\textbf{3. A nonlinear absolute factor.}
+For an irreducible nonlinear complex form $P$, let $U$ be the annihilator of its constant directional derivative kernel. In adapted coordinates $P$ uses just $t=\dim U$ variables and $\mathcal S_P\subseteq\operatorname{Sym}^2 U$. Binary forms split over $\mathbb C$, so $t\ge3$. We prove $\dim\mathcal S_P\ge3t-3$.
+
+For nonzero finite-dimensional spaces of holomorphic germs $E,D$, the products span at least $\dim E+\dim D-1$ dimensions. Eliminate initial Taylor monomials in graded lexicographic order to obtain bases with strictly increasing initial exponents. Multiply the first basis by the initial member of the second, then the last member of the first by the remaining members of the second. The initial exponents strictly increase. If $1\in E,\ \dim E=t$ and two differentials are independent at a point, the exponent set there contains zero and two distinct degree-one vectors. A generic linear projection to the plane preserves distinctness and a noncollinear triple. Triangulate the points with straight edges, splitting adjacent triangles at any points on their edges. With $h$ boundary points, Euler's formula and edge counting give $3t-3-h\ge2t-3$ edges. Vertices and edge midpoints are all distinct, giving at least $3t-3$ pair sums. Projection cannot increase their number, so distinct initial exponents give $\dim E^2\ge3t-3$.
+
+In essential coordinates put $g=\nabla P$. On a smooth patch of $P=0$ with $g_1\ne0$, use parameters $z=(x_2,\ldots,x_t)$ and set $y=g/g_1$. Such a patch exists by separability in $x_1$ and the implicit function theorem. The components of $y$ are independent on every small patch. Otherwise a nonzero directional derivative of lower degree would vanish there. It is coprime to $P$, so clearing denominators in a B\'ezout identity over $\mathbb C(z)[x_1]$ makes a nonzero polynomial in $z$ vanish on an open set, a contradiction.
+
+On the patch $yy^{\mathsf T}\in\mathcal S_P$ since $M_P=gg^{\mathsf T}$. The dimension spanned by these matrices equals that spanned by the coordinate products, by the common linear relations on their entries. If $Dy$ ever has rank at least two, the second product estimate suffices. Otherwise put $A=\nabla^2P,\ w=e_1/g_1$ and hold $w$ fixed when differentiating. Direct expansion at the point gives
+\[
+ B=-D_wM_P+(w^{\mathsf T}Aw)M_P
+ =(I-wg^{\mathsf T})^{\mathsf T}A(I-wg^{\mathsf T})\in\mathcal S_P.
+\]
+Since $Bw=0$ and $Bv=g_1D_v y$ for tangent $v$, this symmetric matrix has rank at most one. Hence $(Bv)(Bv)^{\mathsf T}=(v^{\mathsf T}Bv)B$. For arbitrary parameter direction $h$ write $f=D_z y\,h$. Then $ff^{\mathsf T}\in\mathcal S_P$ with zero first column. As functions of $(z,h)$, the last $t-1$ entries of $f$ are independent, else the corresponding combination of the $y_i$ is constant. The first product bound gives at least $2t-3$ dimensions with zero first column. The first columns of $yy^{\mathsf T}$ span $t$ dimensions. Addition proves the bound.
+
+\textbf{4. Overlapping conjugate factors.}
+Write $Q=\prod P_i^{a_i}$ with distinct absolutely irreducible factors normalized at $\varepsilon$. The coefficients may be taken algebraic, since a factor irreducible over $\overline{\mathbb Q}$ that split over $\mathbb C$ would give polynomial coefficient equations with a complex solution, hence an algebraic one by the weak Nullstellensatz. The identity
+\[
+ M_Q/Q^2=\sum_i a_iM_{P_i}/P_i^2
+\]
+implies $\mathcal S_{P_i}\subseteq\mathcal S_Q$. Apply a linear functional annihilating $\mathcal S_Q$, clear denominators and reduce modulo $P_i^2$. Coprimality forces the corresponding numerator to be divisible by $P_i^2$, so it vanishes by degree.
+
+The essential spaces of any conjugate orbit span $V_{\mathbb C}^*$. Otherwise their common derivative kernel is nonzero. It is the derivative kernel of the rational orbit product, by differentiating and reducing modulo each factor, hence contains a nonzero rational vector. The product is constant along that direction and vanishes there by homogeneity, contradicting anisotropy of $Q$.
+
+For a nonlinear orbit, add its factors successively. Write $W$ for the sum of previous essential spaces, $U$ for the next, $b=\dim(U\cap W)$. Old matrices lie in $\operatorname{Sym}^2 W$. If $b=0$, the two symmetric squares intersect trivially, so the gain is at least $3t-3\ge2t$. If $0<b<t$, take all linear functions on $U$ and the subspace vanishing on $U\cap W$. Extend the latter to vanish on $W$. Restricted to $y$ these spaces have dimensions $t,t-b$. Their products vanish on old matrices as quadratic functionals and give at least $2t-b-1\ge2(t-b)$ independent evaluations on $yy^{\mathsf T}$. When $b=t$ no gain is required. As $\sum(t-b)=d$, a nonlinear orbit implies $r\ge2d$.
+
+\textbf{5. Recovering multiplication.}
+If $r<2d$, all factors of $F$ are linear. Each orbit spans $d$ dimensions and $\deg F=d$. Thus exactly one orbit of $d$ independent forms $\ell_i$ occurs, each once. The field $K$ generated by the coefficients of $\ell_1$ has degree $d$, since its embeddings correspond to the distinct conjugates. The rational linear map $\ell_1:V\to K$ is injective by anisotropy, hence an isomorphism. The conjugate product gives $F=N_{K/\mathbb Q}\circ\ell_1$. Take $j=\ell_1\circ s$.
+
+Let $L_0$ have rows $\ell_i$ and put $B=M_Q/Q^2$. In split coordinates,
+\[
+\begin{aligned}
+ B(x)&=2L_0^{\mathsf T}\operatorname{diag}(\ell_i(x)^{-2})L_0,\\
+ u\star v&=-\tfrac12 B(\varepsilon)^{-1}(D_u B)(\varepsilon)v
+ =L_0^{-1}\operatorname{diag}(L_0u)L_0v .
+\end{aligned}
+\]
+Independence of the diagonal functions gives $r=d$. The second line gives field multiplication in embedding coordinates.
+
+\textbf{6. Converse and uniqueness.}
+Take any realization of degree $n$ with complex embedding coordinates $Y_i$. Each $s_k$ is a linear combination of height columns and thus belongs to the algebra of functions $A=\mathbb C[Y_1,\ldots,Y_n]$ on $X$. The $s_k$ are algebraically independent by lattice density. Localize at all nonzero polynomials in $s$ and take a maximal ideal quotient. The resulting field $E$ is generated as a field by the images of the $Y_i$, while the $s_k$ remain independent. Thus $n\ge d$. Extend the $s_k$ to a transcendence basis, set $Ds=\varepsilon$ and kill the remaining basis elements. In characteristic zero this derivation extends uniquely through algebraic extensions by $Da=-(Dp)(a)/p'(a)$ for the minimal polynomial $p$ of $a$. The Leibniz rule gives a ring homomorphism $\sigma=\sum_{k\ge0}T^kD^k/k!$.
+
+The two-point identity holds in $A\otimes_{\mathbb C}A$. Indeed, for a sum of pure tensors vanishing on all point pairs, take independent first factors and fix the second point to see that every coefficient vanishes. Map both copies to $E$ and apply $\sigma$ to the first. This gives
+\[
+ T^{2d}=Q(T\varepsilon)=\prod_{i=1}^n(\sigma(Y_i)-Y_i)^2 .
+\]
+Each difference has zero constant term, hence $n\le d$. Thus $n=d$ and the $Y_i$ are algebraically independent. Write $s=G(Y)$ with $G(0)=0$. Then $Q(G(z))=\prod z_i^2$ is a polynomial identity in free variables. Its lowest possible degree gives $Q(Cz)=\prod z_i^2$ for $C=DG(0)$. The product has no nonzero constant direction of vanishing derivative, so $C$ is invertible. Set $W=C^{-1}G$. Then $\prod W_i^2=\prod z_i^2$ and $DW(0)=I$. Total degree forces every component to be linear, hence $W(z)=z$. Thus $Y=C^{-1}s$. A rational basis chosen in $S$ maps to a field basis by independence in embedding coordinates, giving a rational isomorphism respecting all points. The unit mark normalizes the embedding forms at $\varepsilon$. The same multiplication formula therefore applies and $r=d$. The spanning points uniquely specify this field isomorphism. Finally $d\ge1$ gives $r=d\Rightarrow r<2d$.
+\Scope
+Import both functions from \texttt{ahg.t03}. Given a rational basis with the unit first and all other vectors in $\Lambda$, call \texttt{recover(3, cubic)}. On $(1,2\alpha)$ with $\alpha$ nonnegative integral and $|\alpha|\le2d$, the multivariate binomial basis gives a unit lower triangular evaluation matrix in total degree order. Homogenizing recovers $Q$ from $\binom{3d-1}{d-1}$ readings. The cubic example uses 28 points and gives $r=3$ and $A_\theta^3=2I$. The code checks the interpolated model only. The table axioms are global. Its point set need not be the full ring of integers.
+\par\endgroup
+
+\begingroup
+\unit{04}{The finest splitting from a fourth-order jet}
+\Claim
+Let $H$ be a real homogeneous polynomial of degree $d\ge1$ on an $n$-dimensional real space $V$, with $H(e)\ne0$. Assume hyperbolicity at $e$, meaning that $H(te-v)$ has only real roots for every $v\in V$. Write
+\[
+ f=\log|H|,\quad B_x=-D^2f_x,\quad B=B_e,\quad
+ L_u=-\tfrac12 B^{-1}(D_u B)_e .
+\]
+Suppose $B$ is nonsingular. Derivatives through order four at $e$ determine
+\[
+ G=\tfrac12 D^2\log|\det B_x|\big|_{x=e},\qquad
+ \mathcal D(u,v)=G(u,v)-\operatorname{tr}_V(L_u L_v).
+\]
+An independent splitting consists of $V=\bigoplus_j V_j$, $x=\sum_j x_j$, $e=\sum_j e_j$, and $H(x)/H(e)=\prod_j h_j(x_j)$ with each $h_j$ nonconstant, homogeneous and normalized by $h_j(e_j)=1$. The finest splitting is unique up to permutation. For its $b$ blocks one has
+\[
+ \mathcal D\succeq0,\qquad
+ \ker\mathcal D=\bigoplus_{j=1}^b \mathbb R e_j,\qquad
+ b=n-\operatorname{rank}\mathcal D .
+\]
+For $u=\sum c_j e_j$ one has $L_u|_{V_j}=c_j I$. Thus distinct $c_j$ recover all the subspaces. For rational $H,e$, the rational kernel with product $a\cdot b'=L_a b'$ is a finite product of totally real number fields.
+
+\Proof
+\textbf{1. Positivity and equality.}
+Set $C=\tfrac12D^3 f_e$ and $Q=-\tfrac16D^4 f_e$. Since $B(L_uv,w)=C(u,v,w)$, symmetry gives self-adjointness of $L_u$ and $L_uv=L_vu$. The identity $B_{te}=t^{-2}B$ yields $L_e=I$. If $\lambda_i$ are the roots of $H(te-v)$ counted with multiplicity, then $H(e+tv)/H(e)=\prod_i(1+t\lambda_i)$, so $B(v,v)=\sum_i\lambda_i^2$. Nonsingularity gives $B>0$.
+
+Fix $u$ and take a $B$-orthonormal basis $b_j$ with $L_u b_j=c_j b_j$. Differentiate the first derivative $\operatorname{tr}(B_x^{-1}D_u B_x)$ of $\log|\det B_x|$ once more. Using $(D_u B)_e=-2BL_u$ and $(D_u^2 B)_e=6Q(u,u,\cdot,\cdot)$ gives
+\[
+ \mathcal D(u,u)=3\sum_{j=1}^n \bigl(Q(u,u,b_j,b_j)-c_j^2\bigr).
+\]
+We invoke the ternary Lax representation theorem of Lewis, Parrilo and Ramana~\cite{LPR}, based on Helton and Vinnikov. Every real ternary form of degree $d$ hyperbolic at $(1,0,0)$ and normalized to $1$ there has a real symmetric determinantal representation. Applied for each $v$, it gives
+\[
+ H(te+su+rv)/H(e)=\det(tI_d+sU+rW).
+\]
+Putting $r=0$ fixes the spectrum of $U$. By orthogonal conjugation on each slice take $U=\operatorname{diag}(\lambda_1,\ldots,\lambda_d)$, now using the roots of $H(te-u)$. We need no linear dependence of $W$ on $v$.
+
+For $v=b_j$ denote $W$ by $W_j$. Expanding $\log\det(I+Z)=\sum_{k\ge1}(-1)^{k+1}\operatorname{tr}(Z^k)/k$ through degree four and grouping cyclic words gives
+\[
+ \begin{aligned}
+ \operatorname{tr}(W_j^2)&=1,\qquad \operatorname{tr}(UW_j^2)=c_j,\\
+ 3Q(u,u,b_j,b_j)&=2\operatorname{tr}(U^2W_j^2)+\operatorname{tr}(UW_jUW_j).
+ \end{aligned}
+\]
+Replacing $U$ on the right by $U-c_jI$ subtracts $3c_j^2$. Expanding in entries and averaging over the interchange of indices gives
+\[
+ \mathcal D(u,u)=\sum_{j,\alpha,\beta}
+ \left[3\left(\frac{\lambda_\alpha+\lambda_\beta}{2}-c_j\right)^2
+       +\frac{(\lambda_\alpha-\lambda_\beta)^2}{4}\right]
+ |(W_j)_{\alpha\beta}|^2 .
+\]
+Hence $\mathcal D$ is positive semidefinite. For $u$ in its kernel every nonzero entry satisfies $\lambda_\alpha=\lambda_\beta=c_j$. Since $\operatorname{tr}(W_j^2)=1$, each $c_j$ is an eigenvalue of $U$.
+
+\textbf{2. From equality to a global splitting.}
+Fix such a $u$. For each distinct eigenvalue $a$ of $U$ let $m_a$ be its multiplicity and $P_a$ the $B$-orthogonal projection onto the $a$-eigenspace of $L_u$, provisionally allowing zero. The previous step gives $\sum_aP_a=I$. Define
+\[
+ h_a(v)=
+ \frac{[t^{m_a}]H(u-ae+tv)}
+      {[t^{m_a}]H(u-ae+te)} .
+\]
+The denominator is $H(e)\prod_{c\ne a}(c-a)^{m_c}\ne0$. In $\det(U-aI+tW)$ the lowest possible degree requires a term from $tW$ in every row of the $a$ block, and diagonal constants elsewhere. Thus $h_a(se+rv)=\det(sI_{m_a}+rW_{aa})$ in the spectral blocks of $U$. Consequently $h_a$ is homogeneous and hyperbolic, with $h_a(e)=1$. For $B^a=-D^2\log|h_a|_e$ this gives $B^a(v,v)=\lVert W_{aa}\rVert_F^2$ in Frobenius norm.
+
+The following are positive semidefinite quadratic forms in $v$,
+\[
+ \begin{aligned}
+ A(v)&=B(v,v)-\sum_a B^a(v,v)=\sum_{a\ne c}\lVert W_{ac}\rVert_F^2,\\
+ S(v)&=\sum_a B^a((I-P_a)v,(I-P_a)v).
+ \end{aligned}
+\]
+The support condition gives $A(b_j)=S(b_j)=0$. Null vectors of a positive semidefinite form lie in its kernel, so both forms vanish identically. Every $W$ is therefore block diagonal, and $(I-P_a)v$ lies in the kernel of $B^a$. If $B^a(z,z)=0$, apply the same ternary theorem to $h_a$ on $(e,z,w)$. The symmetric matrix representing $z$ has zero trace of its square, hence vanishes. Thus $h_a(w+z)=h_a(w)$, and
+\[
+ H(v)/H(e)=\prod_a\det W_{aa}=\prod_a h_a(P_a v).
+\]
+Since $h_a(P_a e)=1$ and $m_a>0$, no $P_a$ vanishes.
+
+\textbf{3. Uniqueness and rational structure.}
+Each proper refinement increases the block count, bounded by $n$. Logarithms add on independent products, so $B,L,\mathcal D$ split by blocks. Each block remains hyperbolic with positive definite metric. Homogeneity gives $L_{e_j}=I$ on that block and $G(e_j,e_j)=\dim V_j$, since its metric determinant scales radially by $t^{-2\dim V_j}$. Hence $e_j$ belongs to the kernel. If an indecomposable block had a nonradial kernel vector $u$, then $L_u e_j=u$ would make $L_u$ nonscalar, giving a proper splitting by step 2. This proves both kernel and block scalar formulas. For two finest splittings choose $u$ in the common kernel avoiding the finitely many hyperplanes of coincident scalars for either splitting. Both are the eigenspace decomposition of the same operator.
+
+For rational data all matrices are rational. On the real kernel the product is coordinatewise in $\mathbb R^b$. Hence the rational kernel is closed under it and is commutative and associative with unit $e$. Density gives a rational separating $u$. The coordinate matrix of $e,u,\ldots,u^{b-1}$ is invertible by Vandermonde. Thus the algebra is $\mathbb Q[T]/(m_u)$ with minimal polynomial having $b$ distinct real roots. The Chinese remainder theorem applied to its distinct rational irreducible factors gives totally real fields. Finally, for kernel elements $a,a'$ with block coordinates $c_j,c'_j$, radial homogeneity gives $B(a,a')=\sum_j(\deg h_j)c_j c'_j$, while vanishing of $\mathcal D$ gives $G(a,a')=\sum_j(\dim V_j)c_j c'_j$.
+\Scope
+For symbols $x,y$, \texttt{split4(x*y*(x+y),(x,y),(1,1)).blocks} returns $1$, compared with $2$ for $xy$. Computations are exact over the rationals. Hyperbolicity requires separate justification. For instance $(x^2-y^2)^3$ and its perturbation by $+y^6$ agree through order five at $(1,0)$. The latter has nonreal roots at $y=1$, so it fails hyperbolicity. The jet determines subspaces. Recovering the full block polynomials still requires slices of $H$.
+\par\endgroup
+
+\begingroup
+\unit{05}{Seven nonnegative terms in a diagonal layer}
+\Claim
+Let $R$ be a discrete valuation ring with fraction field $K$, residue field $k$ and $v(\pi)=1$.
+Let $A$ be a commutative unital finite free $R$-algebra of rank $d\ge2$ with $A_K$ a product of finite separable fields over $K$.
+Let $I$ be the multiplication kernel in $A\otimes_R A$, $\ell$ base-ring length, $\Delta=v(\operatorname{disc} A)$ and $m=\binom d2$.
+For $n\ge\max(1,m-1)$,
+\[
+\begin{aligned}
+ \ell(I^n/I^{n+1})&=T+W_{\rm ram}+C+G+E_H+E_J+E_{>1},\\
+ \Delta&=T+W_{\rm ram}+C+G .
+\end{aligned}
+\]
+All seven terms are nonnegative. The last three are even.
+
+\textbf{Ramification and order.}
+Write $O$ for the normalization, $X^\#=\{z\in A_K:\operatorname{Tr}(zX)\subset R\}$ and $\mathfrak f=\{z:zO\subset A\}$.
+At each maximal ideal $\mathfrak p_i$ of $O$, use the normalized valuation $v_i$ and set
+$e_i=v_i(\pi)$, $f_i=[O/\mathfrak p_i:k]$, $D_i=-v_i(O^\#)$. Put
+\[
+\begin{aligned}
+ T&=\sum_i f_i(e_i-1), & W_{\rm ram}&=\sum_i f_i(D_i-e_i+1),\\
+ C&=\ell(O/\mathfrak f), &G&=2\ell(O/A)-C .
+\end{aligned}
+\]
+$W_{\rm ram}=0$ exactly when all residue extensions are separable and all $e_i$ are nonzero in $k$.
+
+\textbf{Geometric fibre.}
+For a basis $u_l$ of $A$ and indeterminates $Y_l$, take
+$R'=R[Y]_{(\pi)}$, $\theta=\sum_lY_l u_l$.
+This flat extension of discrete valuation rings preserves the uniformizer and finite lengths.
+Over an algebraic closure of $k(Y)$ decompose the special fibre into local blocks $B_x$ with maximal ideals $\mathfrak m_x$.
+Let $N_x$ denote multiplication by $\bar\theta-\bar\theta(x)$. In each block set
+\[
+ h_i=\dim(\mathfrak m_x^i/\mathfrak m_x^{i+1}),\quad
+ b_j=\operatorname{rank}N_x^{j-1}-\operatorname{rank}N_x^j.
+\]
+Sort $h_0,h_1,\ldots$ in decreasing order as $a_1,a_2,\ldots$ and pad with zeros. Define
+\[
+ E_H=\sum_{x,i}h_i(h_i-1),\qquad E_J=\sum_{x,j}(b_j^2-a_j^2).
+\]
+
+\textbf{Higher lifts.}
+Work temporarily over $R'$. In $M=\operatorname{End}(A)$ let $L$ consist of multiplication matrices $m_a$.
+Let $P=M/L$ and $U=L^\perp$ for the matrix pairing $\operatorname{tr}(XY)$.
+For the Smith exponents $\alpha_l$ of $\psi:P\to U,\ [X]\mapsto[m_\theta,X]$, put
+\[
+ w_j=\#\{l:\alpha_l\ge j\},\qquad E_{>1}=\sum_{j\ge2}w_j.
+\]
+
+\Proof
+\textbf{1. Stabilization.}
+Over a splitting field write $\sigma_i$ for the $d$ coordinates of the generic fibre.
+Put $\partial a=a\otimes1-1\otimes a$ and $u=\partial\theta$.
+Extend the valuation to the splitting field of $A_K$ and use the Gauss valuation in the variables. Independence gives
+\[
+ \beta_{ij}=v(\sigma_i\theta-\sigma_j\theta)
+ =\min_l v(\sigma_i u_l-\sigma_j u_l)<\infty\qquad(i\ne j).
+\]
+On the off-diagonal part $u$ is invertible and all coordinates of $\partial u_l/u$ have nonnegative valuation.
+This part descends to the fraction field of $R'$ since its support is Galois invariant.
+The characteristic polynomial for multiplication by each ratio there has coefficients in that field of nonnegative valuation, proving integrality.
+The $R'$-algebra $E$ they generate is finite free, of rank at most $m$ by symmetry under exchange of factors.
+Their span $V$ contains $1$. The images of $V^j$ in $E/\pi E$ grow from the constants. Equality of consecutive images implies closure under multiplication by $V$, hence fullness. Dimension counting and Nakayama's lemma give $V^{m-1}=E$.
+
+Let $B_*$ be the projected tensor ring off the diagonal.
+The $\partial u_l$ generate $I$, and positive powers vanish on the diagonal, so $I^n=u^nV^nB_*$ for $n\ge1$.
+Thus $I^{n+1}=uI^n$ in the stated range.
+As $I^n$ is a full lattice off the diagonal, the length is the determinant valuation of multiplication by $u$, namely $\gamma=\sum_{i\ne j}\beta_{ij}$.
+
+\textbf{2. Commutator.}
+The map $X\mapsto m_{X(1)}$ splits $L\subset M$. The perfect matrix pairing identifies $U=P^\vee$.
+Cyclicity of trace makes $\psi$ well-defined and alternating.
+The natural $i:U\to P$ is injective by generic trace nondegeneracy.
+Its cokernel is $M/(U+L)\simeq L^\vee/L$ with the trace embedding, of length $\Delta$.
+After splitting, $i\psi$ acts on off-diagonal matrix units by $\sigma_i\theta-\sigma_j\theta$.
+Thus $\psi$ is generically invertible and
+\[
+ \gamma=\Delta+\sum_l\alpha_l=\Delta+w_1+E_{>1}.
+\]
+There is also a direct evaluation. Generic coordinates are distinct. The power basis of $R'[\theta]$ has trace matrix a Vandermonde matrix times its transpose, giving discriminant valuation $\gamma$.
+Change of basis yields $\gamma-\Delta=2\ell(A/R'[\theta])$ after scalar extension.
+Splitting off a two-dimensional alternating block using a pairing of least valuation requires only integral elimination. Iteration pairs all Smith exponents.
+
+\textbf{3. First layer.}
+As $U$ is a direct summand, $w_1$ equals the centralizer dimension modulo $\pi$ less $d$.
+The generic element separates distinct geometric points. Within each block, two Jordan blocks admit an intertwining space of dimension the shorter length, by viewing them as truncated polynomial modules.
+Summing over ordered pairs gives $w_1=\sum_{x,j}b_j^2-d=E_H+E_J$.
+
+In one block put $F_i=\mathfrak m_x^i$. For $i_1<\cdots<i_s$, bound the rank of $N_x^s$ by first counting $\dim F_0/F_{i_1}$ in full. The rest maps after one step into $F_{i_1+1}$. Count the quotient by $F_{i_2}$ there, continue and add $\dim F_{i_s+1}$ at the end.
+This bounds the rank by $\dim B_x-\sum_t h_{i_t}$.
+Choosing the largest $s$ layers gives $q_s=\sum_{j\le s}(b_j-a_j)\ge0$.
+Summation by parts gives
+\[
+ \sum_j(b_j^2-a_j^2)=\sum_j\big((b_j-a_j)^2+2(a_j-a_{j+1})q_j\big)\ge0 .
+\]
+Parity follows from $r^2\equiv r\pmod2$ and $\sum b_j=\sum a_j$.
+
+\textbf{4. Conductor.}
+Traces of integral elements are integral, so $A\subset O\subset A^\#$ and $O$ is finite.
+Each normalized field factor is a one-dimensional normal Noetherian domain, hence locally a discrete valuation ring at maximal ideals.
+Changing the trace basis gives $\Delta=v(\operatorname{disc}O)+2\ell(O/A)$.
+Put $\omega=A^\#$. Biduality gives $(O\omega)^\#=\mathfrak f$, so $O\omega=\mathfrak f^{-1}O^\#$ and $\ell(O\omega/O^\#)=C$.
+After the flat extension above, take a generic combination $w$ of a basis of $\omega$.
+At each branch the extended local ring is $O_{\mathfrak p_i}[Y]$ localized at the extended maximal ideal, so $w$ simultaneously attains all minimal valuations.
+Thus $wO=O\omega$ and $wA\subset\omega\subset wO$.
+Since $\ell(\omega/O^\#)=\ell(O/A)=\ell(wO/wA)$, we get $G=\ell(\omega/wA)\ge0$.
+
+\textbf{5. Ramification.}
+We have $v(\operatorname{disc}O)=\ell(O^\#/O)=\sum_i f_iD_i$.
+The radical of the trace pairing modulo $\pi$ is $(O\cap\pi O^\#)/\pi O$, of dimension $f_i\min(e_i,D_i)$ on branch $i$.
+The Chinese remainder theorem separates these branches in $O/\pi O$.
+The maximal-ideal filtration has $e_i$ residue field layers there, so the pairing pulls back from $e_i$ times the residue field trace pairing.
+A finite extension of fields has nondegenerate trace pairing when separable and zero trace otherwise~\cite[Tag 0BIL]{Stacks}.
+Thus the radical contributes $f_i(e_i-1)$ in the tame case and $f_i e_i$ otherwise. Comparison proves $D_i\ge e_i-1$ and the equality criterion, completing the decomposition.
+\Scope
+The branchwise trace comparison works without completeness or a perfect residue field.\par
+\texttt{split(2,[0,1,1,2,1,1],3)} gives $(5,6,10,2,12,2,4)$ with sum $41$.
+An independent lattice computation gives $28,39,41$ in the first three layers.
+The routine treats multiplicatively closed orders with basis $p^{a_j}\varpi^j$, $\varpi^d=p$, $a_0=0$ and $0\le a_1\le a_j$ for $j>0$.
+Distinct valuations modulo $d$ give the basis $\varpi^j$ of $O$, so $\ell(O/A)=\sum_j a_j$.
+Counting each residue class separately gives conductor exponent $C=1-d+\max_j(da_j+j)$.
+The discriminant of $x^d-p$ gives $v(\operatorname{disc}O)=d-1+d\,v_p(d)$.
+Since $a_1$ is minimal among the positive-index levels, $p^{a_1}\varpi$ attains the least valuation for each pair of embedding differences.
+Thus the power-basis index length above is $\sum_j(ja_1-a_j)$. The program uses this total and computes generic ranks on the special fibre separately.
+\par\endgroup
+
+\begingroup
+\unit{06}{Global height from distinct integer sums}
+\Claim
+Let $B$ be a commutative unital rational algebra of dimension $n>0$ with rational basis $b_1,\ldots,b_n$ and lattice $L=\sum_j\mathbb Z b_j$. Fix $a_1,\ldots,a_s\in B$ with $s\ge1$, put $a_0=1$, and let $A_i$ represent multiplication by $a_i$. Write
+\[
+ P(X)=\det\Big(\sum_{i=0}^s X_i A_i\Big)
+ =\prod_\sigma\Big(\sum_{i=0}^s X_i\sigma(a_i)\Big)^{\ell_\sigma}.
+\]
+Here $\sigma$ runs through unital homomorphisms $B\to\mathbb C$, with conjugates counted separately. The multiplicity $\ell_\sigma$ is the dimension of the joint generalized eigenspace for all multiplication operators. Let $D$ be the least positive common denominator of the coefficients of $P$. Define
+\[
+ n h_B(1:\mathbf a)=\log D+S,\qquad
+ S=\sum_\sigma\ell_\sigma\log\max_{0\le i\le s}|\sigma(a_i)|.
+\]
+For $\alpha\in\mathbb Z_{\ge0}^s$ use the usual multi-index notation. Set $M_q=\sum_{|\alpha|\le q}\mathbf a^\alpha L$. For a positive integer $H$ count each distinct value once,
+\[
+ N_q(H)=\#\left\{\sum_{|\alpha|\le q,j}d_{\alpha j}\mathbf a^\alpha b_j
+ \ \middle|\ d_{\alpha j}\in\mathbb Z,\ \sum_{\alpha,j}|d_{\alpha j}|\le H\right\}.
+\]
+Then
+\[
+ [M_q:M_{q-1}]=D\quad(q\ge n),\qquad
+ \lim_{q\to\infty}\frac{\log N_q((q+1)^{s+1})}{nq}=h_B(1:\mathbf a).
+\]
+A sufficiently large linear budget also suffices. For some constant $C$ depending only on the fixed data, uniformly for $H\ge C(q+1)$,
+\[
+ \log N_q(H)=nq h_B(1:\mathbf a)+n\log H+O(\log(q+1)).
+\]
+For reduced $B$ the error is $O(1)$. Under this lower bound the same limit holds whenever $\log H=o(q)$.
+
+\Proof
+\textbf{Finite places.}
+Over a splitting field successively take generalized eigenspaces for multiplication by the basis elements. Commutativity preserves the previously obtained blocks. On each block all multiplication matrices are simultaneously triangular with a single diagonal value for each matrix. Taking diagonal entries preserves addition, multiplication and the unit, giving the characters and determinant factorization above. Conversely, each character is a nonzero common left eigenvector. It vanishes on every block with a mismatched eigenvalue, so it must occur in the decomposition.
+
+Fix a prime $p$ and choose a finite extension $F/\mathbb Q_p$ that splits these matrices, enlarged by an unramified extension so the residue field has more than $n$ elements. Write $O$ for its ring of integers, $\varpi$ for a uniformizer, and normalize $v_p(p)=1$. Denote the resulting characters by $\chi$ and put $r_\chi=\max_i|\chi(a_i)|_p$. Divide each linear factor by a coefficient of maximal absolute value. Their reductions modulo $\varpi$ have nonzero product. Since the coefficient of $X_0^n$ is one,
+\[
+ p^{v_p(D)}=\prod_\chi r_\chi^{\ell_\chi}.
+\]
+For a number field this gives the absolute logarithmic Weil height, counting local embeddings with their degrees.
+
+Choose $c=\sum_i t_i a_i$ with $t_i\in O$ and $|\chi(c)|_p=r_\chi$ for every $\chi$. Indeed, the reduced linear forms exclude at most $n$ hyperplanes, which cannot cover the residue space by counting. Thus $c$ is invertible and each $y_i=c^{-1}a_i$ has integral multiplication eigenvalues. Cayley--Hamilton expresses all powers of each $y_i$ as $O$-linear combinations of its first $n$ powers starting at exponent zero. Hence $U=O[y_0,\ldots,y_s](OL)$ is a rank-$n$ lattice.
+
+Put $U_q=c^{-q}OM_q$. Since $\sum t_i y_i=1$, this is generated by products of at most $q$ of the $y_i$ acting on $OL$. The images in $U/\varpi U$ increase and exhaust that space. The first image is nonzero, since otherwise every image would vanish. Equality of consecutive images implies stability under every $y_i$ and hence stabilization. The image thus fills the space by step $n-1$. Lifting a basis modulo $\varpi$ gives a unit determinant, so $U_q=U$ for $q\ge n-1$. For $q\ge n$ we obtain
+\[
+ v_p([M_q:M_{q-1}])=-v_p(\det m_c)=v_p(D),
+\]
+where $m_c$ is multiplication by $c$. The first equality compares consecutive basis determinants using $OM_q=c^qU$. Scalar extension retains the normalized valuation. This proves the index formula at every prime.
+
+\textbf{Pure powers suffice for the lower bound.}
+Let $M'_q=\sum_{i=0}^s\sum_{j=0}^q a_i^j L$. For each $p\mid D$, choose a full lattice $V_\chi$ inside each block, scaled so their direct sum lies in $OL$. Choose $i(\chi)$ attaining $r_\chi$. Then $OM'_q$ contains the direct sum of $a_{i(\chi)}^q V_\chi$. The determinant on each block yields
+$v_p([M'_q:L])\ge qv_p(D)-O_p(1)$. Since $M'_q\subseteq M_q$, the index formula gives
+\[
+ [M'_q:L]\asymp [M_q:L]\asymp D^q.
+\]
+Here the ratios are bounded above and below by positive constants independent of $q,H$.
+
+\textbf{Archimedean volume.}
+In $B\otimes\mathbb R$, let $K_q$ be the convex hull of all columns $\pm\mathbf a^\alpha b_j$ of degree at most $q$. For $K'_q$ use only $\pm a_i^k b_j$ with $k\le q$. Pair conjugate blocks into real blocks $W$ and put $\rho_W=\max_i|\sigma(a_i)|$. Each block has a fixed small ball contained in $K_0$. Applying $A_i^q$ for an index attaining $\rho_W$ multiplies its volume by $\rho_W^{q\dim_{\mathbb R}W}$. The convex hull of these images contains their Cartesian product scaled by the reciprocal of the block count. Conversely, on $W$ each $A_i/\rho_W$ has spectral radius at most one. Jordan form bounds its first $q$ powers polynomially in $q+1$. Only $s$ such powers are multiplied. For reduced $B$, the complexification is a product of fields, so simultaneous diagonalization gives a constant bound. For some $k\ge0$,
+\[
+ e^{qS}\ll\operatorname{vol} K'_q\le\operatorname{vol}K_q
+ \ll (q+1)^k e^{qS},
+\]
+with $k=0$ in the reduced case.
+
+\textbf{Rounding and counting.}
+A point in $M'_q\cap T K'_q$ has an integral representation and a real one of coefficient $\ell^1$ norm at most $T$. Give each pure-power column $a_i^k b_j$ a formal coordinate $u_{ikj}$, sharing $u_{0j}$ at degree zero. Choose a positive integer $d$ clearing the denominators of the $A_i$. The integral relations
+\[
+ d u_{ikj}-\sum_l d(A_i)_{lj}u_{i,k-1,l},
+ \quad 1\le i\le s,\quad 1\le k\le q,\quad u_{i,0,l}=u_{0l}
+\]
+are triangular in degree. There is one per positive-degree column, so they form a basis of the real kernel. Expand the integral representation minus the real one in that basis, round each coefficient to the nearest integer and subtract the resulting integral relation from the integral representation. The basis vectors have uniformly bounded $\ell^1$ norm, so the cost is at most $T+C_1 q$. Hence
+\[
+ \#(M'_q\cap (H-C_1q)K'_q)\le N_q(H)\le\#(M_q\cap HK_q).
+\]
+Both lattices contain $L$, so their Voronoi cells about zero lie in a fixed $c_0K_0$. For either lattice $\Lambda$ and corresponding body $K$, the cells centered in $\Lambda\cap TK$ cover $(T-c_0)K$ and lie in $(T+c_0)K$. When $T\ge 2c_0$, the count is therefore comparable to $T^n\operatorname{vol}K/\operatorname{covol}\Lambda$. Choose $C$ so both scales are at least $H/2$ and at least $2c_0$. Substitution of the volume and index bounds followed by logarithms proves all assertions.
+\Scope
+In \texttt{ahg.t06}, \texttt{count\_sums([[["3/2"]]], 2)} returns $155$ with $D=2$ and $h_B=\log3$. Enumeration is exact for small rational matrix inputs and raises an exception above its state limit. One finite count generally does not give the limit exactly.
+\par\endgroup
+
+\begingroup
+\unit{07}{Scalars and forms from mixed-difference zeros}
+\Claim
+Suppose we know an abelian group $A$, a marked element $e$, an integer $d\ge2$ and a complete $d$-ary predicate $Z$. We seek a realization on the effective quotient by a homogeneous form $P$ of degree $d$ over an unknown field of characteristic zero, with $P(e)\ne0$ and finite effective dimension at least two, such that
+\[
+ Z(v_1,\ldots,v_d)\iff\Delta_{v_1}\cdots\Delta_{v_d}P(0)=0,
+ \qquad \Delta_vP(x)=P(x+v)-P(x).
+\]
+The following three conditions, taken in order, are necessary and sufficient.
+
+\textbf{1.} The table is symmetric. The first-slot directions marked zero for all other arguments form a subgroup $N$, and the table descends in all slots to $V=A/N$. Retain the symbols for the induced predicate and mark.
+
+\textbf{2.} For $\mathbf v=(v_2,\ldots,v_d)$ put $L_{\mathbf v}=\{u:Z(u,\mathbf v)\}$. Under pointwise addition and composition,
+\[
+ K_0=\{T\in\operatorname{End}_{\rm add}(V):
+           T(L_{\mathbf v})\subseteq L_{\mathbf v}\text{ for every }\mathbf v\}
+\]
+is a field of characteristic zero with $2\le\dim_{K_0}V<\infty$ under evaluation. In any such model $K_0$ consists exactly of its scalar multiplications.
+
+\textbf{3.} In $\operatorname{Sym}^d_{K_0}V$ the span $L$ of all products $v_1\cdots v_d$ marked zero has codimension one. Neither $e^d$ nor any product marked nonzero belongs to $L$. The unique solution normalized by $P(e)=1$ satisfies
+\[
+ P(x)=c\quad\Longleftrightarrow\quad x^d-ce^d\in L.
+\]
+
+\Proof
+\textbf{Polarization and the quotient.}
+Assume a model over $K$ exists. For each degree-$d$ monomial, distribute its $d$ linear factors among the slots and average over permutations. Summing with the original coefficients gives a symmetric multilinear form $B$ with $P(x)=B(x,\ldots,x)$. The alternating subset sum for the mixed difference kills precisely the terms missing some $v_i$, leaving $d!B(v_1,\ldots,v_d)$. Hence $N$ is the common radical and condition 1 holds. On the quotient, nonzero contractions $\ell=B(-,\mathbf v)$ span $V^*$ because their common kernel is zero.
+
+\textbf{Changing one slot at a time.}
+Any two tuples giving nonzero contractions can be joined by single-slot changes through nonzero contractions. Introduce a variable intermediate tuple. Require that replacing successive slots from either endpoint toward this tuple never gives a zero contraction. Each individual condition holds at its own endpoint, so a suitable coordinate is a nonzero polynomial in the variables. The product of these finitely many polynomials cannot vanish everywhere over the infinite field $K$. This proves the assertion, and the same argument applies to tuples with nonzero $B$ values.
+
+\textbf{Recovery of scalars.}
+Take $T\in K_0$. For each nonzero contraction $\ell$, surjectivity and kernel preservation yield an additive map $\sigma_\ell:K\to K$ satisfying $\ell T=\sigma_\ell\ell$. For adjacent independent contractions $\ell,m$, the sum $\ell+cm$ is a contraction for every $c\in K$ by multilinearity in the changed slot. Given $t\in K$, choose $u$ with $(\ell(u),m(u))=(-ct,t)$ by independence. Kernel preservation gives
+\[
+ \sigma_\ell(ct)=c\,\sigma_m(t).
+\]
+Taking $c=1$ and then $t=1$ shows both maps multiply by the same scalar. Since the contractions span a space of dimension at least two and are joined by single-slot paths, an independent adjacent pair exists. If $m=a\ell$ and $\ell T=b\ell$, then $mT=bm$. Propagation along paths gives one scalar $b$ for all contractions. Their common kernel is zero, hence $T=b\,\mathrm{id}_V$. Every scalar preserves every kernel, proving condition 2.
+
+\textbf{Recovery of the form.}
+View $B$ as a functional on the symmetric power. Then $L\subseteq\ker B$. Let $B'$ be any functional annihilating $L$, also viewed as a multilinear form. Fix all slots but one. Wherever the contraction of $B$ is nonzero, the corresponding contraction of $B'$ kills its kernel and hence is proportional to it. On tuples with $B\ne0$, the ratio $B'/B$ is thus unchanged by each single-slot move. The path argument makes the ratio constant. Elsewhere both vanish. Pure products span the symmetric power, so $B'$ is a multiple of $B$. This proves $L=\ker B$ and the necessity of condition 3.
+
+Conversely, under the three conditions, $[e^d]$ is a basis of the one-dimensional quotient $\operatorname{Sym}^d V/L$. Taking the coordinate in this basis gives a symmetric multilinear form. Its diagonal defines $P$. Polarization and condition 3 recover every table entry. The quotient in condition 1 has removed the common radical. The normalization fixes the coordinate uniquely.
+
+\textbf{The one-dimensional boundary.}
+In effective dimension one the only kernels are $0$ and $V$, so $K_0=\operatorname{End}_{\rm add}(K)$. For example, identify the additive groups of $\mathbb Q(\sqrt{2})$ and $\mathbb Q(\sqrt{3})$ by their standard bases, preserving $1$. For $P(x)=x^d$ both predicates merely test for a zero argument. The fields are nonisomorphic since $(a+b\sqrt{3})^2=2$ over the rationals forces $ab=0$ and neither case works. If equality of two top differences is also observable, require that applying $T$ to the first slot preserve all these equalities. Then $B(Tu,\mathbf v)=\sigma(B(u,\mathbf v))$ for a well-defined function $\sigma$. In a tuple of value $1$, multiply the second slot by $c$ to obtain $\sigma(c)=c\sigma(1)$. This again singles out precisely the scalars.
+\Scope
+Top differences discard all lower-degree terms. Module \texttt{ahg.t07} assumes rational coordinates. Put $u=(1,0)$, $v=(0,1)$, $w=(1,1)$ and $q=(1,-1)$. Then \texttt{preservers([[u],[v],[w]])} returns a basis consisting of the identity.\par\noindent The call \texttt{recover\_form(u,[(u,v),(w,q)])} gives $x_0^2+x_1^2$. Finite witnesses test only the supplied subspaces and observations. They cannot certify a complete table on an arbitrary infinite group.
+\par\endgroup
+
+\begingroup
+\unit{08}{Two directions, even Hankel rank and ideal dimension}
+\Claim
+Let $K$ be a field of characteristic zero and $A=K[W]$ a commutative unital algebra, with $1\in W$ and finite basis $w_1,\ldots,w_b$ of $W$. Let $\lambda:A\to K$ be linear and separating in the sense that $\lambda(az)=0$ for all $z$ implies $a=0$. Form $X=\sum_iX_iw_i$ and $Y=\sum_iY_iw_i$ with two independent sets of indeterminates. For $a\in A$ put
+\[
+ c_n=\sum_{j=0}^n\lambda(aX^jY^{n-j}),\qquad
+ \mathcal H_a=(c_{i+j})_{i,j\ge0},\qquad F_a(x,y)=\lambda(ax^{-1}y^{-1}).
+\]
+Here $x,y$ range over $W$, and inverses are geometric series about $(1,1)$. Then
+\[
+ \dim_K Aa<\infty
+ \iff \operatorname{rank}_{K(X,Y)}\mathcal H_a<\infty
+ \iff F_a\text{ is rational}.
+\]
+The elements satisfying these conditions form a finite-dimensional ideal. For a nonzero such $a$, split $B=A/\operatorname{Ann}(a)$ into local blocks $B_\gamma$ over an algebraic closure. Write $\mathfrak m_\gamma$ for the maximal ideals, $h_\gamma=\min\{h\ge1:\mathfrak m_\gamma^h=0\}$, $r=\sum_\gamma h_\gamma$, and $w^\alpha=\prod_iw_i^{\alpha_i}$. Then
+\[
+ \operatorname{rank}\mathcal H_a=2r,\qquad
+ \dim_K Aa=\operatorname{rank}_K
+ \bigl(\lambda(a w^\alpha w^\beta)\bigr)_{|\alpha|,|\beta|\le r-1}.
+\]
+
+\Proof
+\textbf{From the sequence to two variable groups.}
+If the Hankel rank is finite, shifting the first column dependence down gives a recurrence. Multiplication by its recurrence polynomial turns the generating series into a polynomial. Conversely, the coefficients of a rational series eventually satisfy a fixed recurrence, so finitely many columns span every late column. Now
+\[
+ C(t)=\sum_{n\ge0}c_nt^n=F_a(1-tX,1-tY).
+\]
+If $C(t)$ is rational in $t$, clear denominators to get $DC=N$ for polynomials $D,N\in K[t,X,Y]$, $D\ne0$. Every coefficient in $X,Y$ is polynomial in $t$ since $c_n$ is homogeneous of degree $n$. Specialize to a nonzero $t_0$ keeping $D$ nonzero, then rescale variables. This proves rationality of $F_a$.
+
+\textbf{Why the denominator separates.}
+Write $F_a=N/D$ in lowest terms. Then $D(1,1)\ne0$. Otherwise translate the base point to zero and choose an irreducible denominator factor $p$ vanishing there. Choose linear coordinates $(u,z)$ with $p(0,z)$ nonzero by restricting to a general line. In $K(u)[z]$ the polynomials $p,N$ are coprime. Clearing denominators in a B\'ezout identity puts some nonzero $R(u)$ in the polynomial ideal $(p,N)$. In formal series $p$ divides $N$ and hence $R$. At the lowest total $u$-degree, each coefficient of $R$ would thus be divisible in $K[[z]]$ by the nonunit $p(0,z)$, impossible for a nonzero constant coefficient. Regularity also permits direct substitution in the displayed identity to obtain rationality of $C$.
+
+Suppose an irreducible denominator factor $p$ depends on both $x$ and $y$. Differentiation of the inverses gives
+\[
+ (y\cdot\partial_y)F_a=-F_a,\qquad
+ (x\cdot\partial_y)F_a=-F_a(y,y).
+\]
+If $p\nmid\delta p$, applying a derivation $\delta$ to $p^{-m}$ times a local unit raises pole order $m$ to $m+1$. Neither right side permits such an increase, as the second is independent of $x$. Both derivatives of $p$ must therefore be divisible by $p$. The first, by degree, is a constant multiple of $p$. Thus $p$ is homogeneous of positive degree in $y$. The second lowers the $y$-degree, so $x\cdot\partial_y p=0$. This gives $p(x,y+tx)=p(x,y)$ and $p(x,x)=p(x,0)=0$, contradicting regularity at the base point.
+
+Consequently $F_a=N/(Q(x)R(y))$ is a finite sum of products $f_i(x)g_i(y)$. Its coefficient matrix at $(1-X,1-Y)$ has finite rank. Removing the nonzero row and column factors $|\alpha|!/\prod_i\alpha_i!$ and their $\beta$ counterparts gives the full moment matrix. Monomials span $A$, and the kernel of $b\mapsto(z\mapsto\lambda(abz))$ is $\operatorname{Ann}(a)$. Hence this rank is $\dim_K Aa$. Conversely, when $Aa$ is finite dimensional, represent multiplication there by $L_x,L_y$. Then $F_a=\lambda(L_x^{-1}L_y^{-1}a)$ is rational. The zero case is immediate. The generators of finite-dimensional principal ideals are closed under addition and arbitrary multiplication. By the Hilbert basis theorem $A$ is Noetherian, so this ideal is the sum of finitely many finite-dimensional principal ideals.
+
+\textbf{Exact rank.}
+Scalar extension preserves ranks. Successively split $B$ into generalized eigenspaces of the commuting multiplication operators of the generators. The simultaneous summands are ideals, products between them vanish, and the projected unit serves as the unit of each. Within each summand the generators minus their eigenvalues are nilpotent. They generate a nilpotent ideal with scalar quotient, giving the asserted local blocks. Write $\chi_\gamma$ for the residue map. In a block set $N_X=X-\chi_\gamma(X)1_\gamma$. Then
+\[
+ (1-tX)^{-1}=\sum_{j=0}^{h_\gamma-1}
+       \frac{t^jN_X^j}{(1-t\chi_\gamma(X))^{j+1}} .
+\]
+The nilpotent parts of the generators generate the maximal ideal, whose $(h_\gamma-1)$st power is nonzero. The corresponding power of their generic linear combination is nonzero by the multinomial expansion in characteristic zero. This highest power is killed by the maximal ideal, with the block unit used when $h_\gamma=1$. The reading $\lambda_a(b)=\lambda(ab)$ separates multiplication on $B$, so its value there is nonzero. Otherwise every multiple would read zero. The other inverse acts on that power by the scalar $(1-t\chi_\gamma(Y))^{-1}$. Distinct characters differ on $W$, each character form is nonzero because $1\in W$, and the two variable groups are independent. Thus both sets of poles have exact orders $h_\gamma$ with no cancellation. Each inverse is $O(t^{-1})$ at infinity. Hence $C$ is proper with reduced denominator degree $2r$. That denominator yields a recurrence of order $2r$ starting at the first possible index. A shorter column dependence would give a smaller denominator, proving the rank formula. The same nonvanishing power gives minimal polynomial $(z-\chi_\gamma(X))^{h_\gamma}$ on each block. These polynomials are coprime, so their least common multiple has degree $r$. Under $B\simeq Aa$ this is the generic rank of $a,Xa,X^2a,\ldots$, as used in the program.
+
+\textbf{Finite cutoff.}
+Set $Q(X)=\prod_\gamma(1-\chi_\gamma(X))^{h_\gamma}$. The block expansion shows that $Q(X)Q(Y)F_a(1-X,1-Y)$ has total degree at most $r-1$ in each variable group. Multiplication by each constant-term-one factor is an invertible triangular operation on every total-degree truncation of its side. Thus both word lengths $r-1$ suffice. In $A=K[z]/(z^r)$ take $a=1$, $W=\langle1,z\rangle$ and read the coefficient of $z^{r-1}$. The pairing on powers is the reverse identity and shorter words cannot span the space. The bound is sharp for $r\ge2$.
+\Scope
+The call \texttt{t08.demo()} returns $(6,4,2)$ for the generic Hankel rank, ideal dimension and sufficient word length in $\mathbb Q[u,v]/(u^2,v^2)$ with $a=1$, reading the constant plus the $uv$ coefficient. Input consists of finite rational multiplication matrices. A finite prefix cannot decide finiteness for arbitrary infinite models.
+\par\endgroup
+
+\begingroup
+\unit{09}{Finite diagonal tensors and multiplicities in every dimension}
+\Claim
+Let $A$ be a commutative unital algebra of finite type over $\mathbb Q$. Fix the affine embedding given by generators $x_1,\ldots,x_s$. For $0\le d\le\dim A$ put
+\[
+ F_d=\{a\in A:\dim\operatorname{Supp}(Aa)\le d\},\qquad F_{-1}=0 .
+\]
+Support consists of the primes at which the cyclic module has nonzero localization. Set $\dim\varnothing=-\infty$. All sums below range over $\mathcal P_d=\{\mathfrak p\in\operatorname{Ass} A:\dim A/\mathfrak p=d\}$. Write
+\[
+ \begin{aligned}
+ K_{\mathfrak p}&=\operatorname{Frac}(A/\mathfrak p),&
+ \Delta_{\mathfrak p}&=\deg(A/\mathfrak p),\\
+ \mu_{\mathfrak p}&=\operatorname{length}_{A_{\mathfrak p}}
+ \{v\in A_{\mathfrak p}:\exists r\ge1,\ \mathfrak p^r v=0\}.
+ \end{aligned}
+\]
+Degree refers to the projective closure. At an embedded prime the multiplicity here is the length of the zeroth local cohomology module.
+
+Use $d$ general rational linear combinations of the generators as projection coordinates, giving the action of $C=\mathbb Q[t_1,\ldots,t_d]$. Put $L=\operatorname{Frac}C$, $B=A\otimes_C L$ and $M=F_d\otimes_C L$. For $d=0$ take $C=L=\mathbb Q$. Then $h=\dim_L M$ is finite. Replacing $F_d$ by $F_d/F_{d-1}$ gives the same $M$.
+
+For $j\ge1$, let $J_j$ in $B^{\otimes_L j}$ be generated by the differences $x_i^{(k)}-x_i^{(1)}$ for $1\le i\le s$ and $2\le k\le j$, with superscripts indicating tensor slots. Set
+\[
+ V_j=M^{\otimes_L j}/J_j^{1+j(h-1)}M^{\otimes_L j}
+\]
+when $h>0$, and $V_j=0$ otherwise. For $a\in B$,
+\[
+ \begin{aligned}
+ T_j(a)&=\operatorname{Tr}_L(a^{(1)}\mid V_j)
+ =\sum_{\mathfrak p\in\mathcal P_d}\mu_{\mathfrak p}^j
+       \operatorname{Tr}_{K_{\mathfrak p}/L}(\bar a),\\
+ N_j&=\dim_L V_j=\sum_{\mathfrak p\in\mathcal P_d}
+                      \Delta_{\mathfrak p}\mu_{\mathfrak p}^{j}.
+ \end{aligned}
+\]
+The first $h=N_1$ dimensions determine the sum of degrees for each multiplicity. Retaining the marked traces $T_1(a)$ for all multipliers and the operations of $B$ recovers individual primes, degrees, multiplicities and every $T_j$.
+
+\Proof
+\textbf{1. Localization by dimension.}
+The support of a sum is contained in the union of supports, and multiplication cannot increase support. Thus $F_d$ is an ideal. It is finitely generated, so its support has dimension at most $d$. If $\dim A/\mathfrak p=d$, every prime strictly smaller than $\mathfrak p$ has larger quotient dimension. Therefore $(F_d)_{\mathfrak p}$ is supported at most at the closed point. Finite generation implies that a power of the maximal ideal kills it. Conversely, if $\mathfrak p^r$ kills $v/s\in A_{\mathfrak p}$, clearing denominators for a finite generating set of $\mathfrak p^r$ gives $b\notin\mathfrak p$ with $\mathfrak p^r b v=0$. Hence $bv\in F_d$. The localized module is exactly the indicated torsion submodule of length $\mu_{\mathfrak p}$. It is nonzero precisely for an associated prime. Indeed a nonzero element in the last surviving maximal-ideal power of this module has annihilator the local maximal ideal. Clearing denominators gives an element with global annihilator $\mathfrak p$. The converse follows from the definition of associated primes.
+
+\textbf{2. Generic projection.}
+On every component of dimension below $d$ the projection coordinates are algebraically dependent, so that component disappears upon localization to $L$. On each $d$-dimensional component the projective closure meets infinity in dimension at most $d-1$. Successive hyperplanes avoiding containment of any remaining irreducible component give $d$ linear forms with no common zero on that intersection. These choices form a nonempty open set and work simultaneously on finitely many components over the infinite field $\mathbb Q$.
+
+Let $R$ be the homogeneous coordinate ring of such a closure, $X_0$ the homogenizing variable and $\ell_i$ the projection forms. Since there is no common projective zero, $R/(X_0,\ell_1,\ldots,\ell_d)$ is finite dimensional. Induction on degree gives module finiteness over the subring generated by those forms and $X_0$. This subring has dimension $d+1$, so is polynomial. A homogeneous basis at the generic point generates a free submodule with lower-dimensional torsion quotient. Comparing leading Hilbert coefficients gives rank $\Delta_{\mathfrak p}$. Dehomogenization exhibits the fraction fields as $K_{\mathfrak p}(X_0)$ and $L(X_0)$, so $[K_{\mathfrak p}:L]=\Delta_{\mathfrak p}$.
+
+Thus $M$ has support only at these finitely many closed points with residue fields $K_{\mathfrak p}$ and unchanged local lengths. The radical of its annihilator is the intersection of their maximal ideals and some power of this intersection annihilates $M$. The Chinese remainder theorem and local composition series yield $h=\sum\Delta_{\mathfrak p}\mu_{\mathfrak p}<\infty$. The algebra $B$ itself may be infinite dimensional.
+
+\textbf{3. Truncation on the diagonal.}
+Extend scalars to an algebraic closure of $L$. Separability splits each composition factor $K_{\mathfrak p}$ into $\Delta_{\mathfrak p}$ lines indexed by the embeddings. Each geometric point therefore has a simultaneous generalized eigenspace of dimension $\mu_{\mathfrak p}$, killed by the $h$-th power of its maximal ideal. If some tensor slots come from different points, a generator difference acts on that block as a nonzero scalar plus a nilpotent and hence is invertible. This block vanishes in the quotient. For slots at one point write each difference as the difference of two operators centered at their common eigenvalue. In each term of an expanded product of $1+j(h-1)$ differences, some slot receives at least $h$ maximal-ideal factors, so the product vanishes. Thus precisely the equal-point blocks survive. Each has dimension $\mu_{\mathfrak p}^j$ and first-slot trace equal to this dimension times the corresponding eigenvalue. Summing over embeddings proves both identities since scalar extension preserves traces and dimensions.
+
+\textbf{4. Inversion and its limits.}
+Formal logarithms give
+\[
+ \prod_{\mathfrak p\in\mathcal P_d}
+   (1-\mu_{\mathfrak p}z)^{\Delta_{\mathfrak p}}
+   =\exp\left(-\sum_{j\ge1}N_j z^j/j\right).
+\]
+The left side has degree at most $h$, so $h$ terms suffice. Equal multiplicities contribute in aggregate. Two simple rational points and one simple point of degree two both give the constant sequence $2$.
+
+With marked multipliers, form $E=B/\{a:T_1(ab)=0\ \forall b\in B\}$. The Chinese remainder theorem and nondegeneracy of the separable field trace pairings give $E=\prod K_{\mathfrak p}$ since the weights $\mu_{\mathfrak p}$ are nonzero. Write $m_c$ for multiplication by $c$ on $E$. The same nondegeneracy gives a unique $u$ satisfying
+\[
+ \operatorname{Tr}_L(m_{ua})=T_1(a)\quad(a\in E).
+\]
+Componentwise comparison gives $u=(\mu_{\mathfrak p})$, hence $T_j(a)=T_1(u^{j-1}a)$. Primitive idempotents select the fields. Their dimensions are the degrees and the kernels of the maps from $A$ are the primes. Given generator matrices on $M$, one may work in their image algebra because the action kernel lies in the trace radical. For $h>0$ this algebra has dimension at most $h^2$. The word filtration starts with the identity and is stable under the generators as soon as it stops growing. Words through length $h^2-1$ therefore span.
+\Scope
+\texttt{recover\_degrees([5,9,17,33,65])} returns total degrees $1,2$ for multiplicities $1,2$.
+The routine \texttt{layer\_from\_matrices} computes higher traces from the first trace given the matrices after filtration and generic projection. For instance, the dimension-zero layer of $\mathbb Q[x,y]/(x^3,xy)$ has basis $x,x^2$. Multiplication by $x$ is a nilpotent Jordan block of size two and $y$ acts by zero. The embedded point contributes $N_j=2^j$.
+\par\endgroup
+
+\begingroup
+\unit{10}{Metric minimum, conductor and reflection of invertible ideals}
+\Claim
+Let $K$ be a number field of degree $d$, $O=\mathcal O_K$ and $R\subset O$ an order of full rank.
+Write $\mathfrak f=\{a\in K:aO\subseteq R\}$, $\omega=R^\#=\{y:\operatorname{Tr}(yR)\subseteq\mathbb Z\}$ and $\Delta_R=|\operatorname{disc}R|$.
+Among positive definite quadratic forms on $K\otimes_{\mathbb Q}\mathbb R$ satisfying $g[x]\ge d|N_{K/\mathbb Q}(x)|^{2/d}$ for all $x\in R$, let $D_{\min}$ be the minimum determinant in an integral basis of $R$. Put
+\[
+ \delta_p=v_p[O:R],\qquad c_p=v_p[O:\mathfrak f],\qquad G_p=2\delta_p-c_p .
+\]
+For $M=R,\omega$, count only the full-rank invertible fractional $R$-ideals $I$ contained in $M$. Define
+\[
+\begin{aligned}
+ Z_M(s)&=\sum_{I\subseteq M,\ I\ {\rm invertible}} [M:I]^{-s},
+ &\Lambda_M(s)&=\Delta_R^{s/2}\Gamma_\infty(s)Z_M(s),\\
+ \Gamma_\infty(s)&=\big[\pi^{-s/2}\Gamma(s/2)\big]^{r_1}
+ \big[2(2\pi)^{-s}\Gamma(s)\big]^{r_2}.
+\end{aligned}
+\]
+Here $r_1,r_2$ count real and complex places. Both series converge absolutely in $\operatorname{Re}s>1$ and their completions extend meromorphically to the plane. We have
+\[
+ \Lambda_R(s)=\Lambda_\omega(1-s),\qquad
+ \frac{D_{\min}}{\Delta_O[O:\mathfrak f]}
+ =\frac{\Delta_R}{\Delta_O[O:\mathfrak f]}=\prod_p p^{G_p},\quad G_p\ge0 .
+\]
+Moreover,
+\[
+ \frac{D_{\min}}{\Delta_O[O:\mathfrak f]}=1
+ \iff \omega\ \text{is invertible}
+ \iff \Lambda_R(s)=\Lambda_R(1-s).
+\]
+
+\Proof
+\textbf{1. Metric minimum.}
+Homogeneity extends the inequality to $K$ and density extends it to the real tensor space.
+Use $y=x_v$ at real places and the coordinate pair $\sqrt2(\operatorname{Re}x_v,\operatorname{Im}x_v)$ at complex places.
+Then $g_0=\sum y_i^2$ has identity matrix and the trace form has diagonal entries $\pm1$ with all other entries zero, so $\det_R g_0=\Delta_R$.
+With weights $d_v=1,2$ at real and complex places, weighted arithmetic-geometric mean gives $g_0=\sum_v d_v|x_v|^2\ge d|N(x)|^{2/d}$.
+For the coordinate matrix $H$ of any admissible form, write $H^{-1}=LL^\top$ with $L$ lower triangular and positive on the diagonal.
+Choose signs $\varepsilon_i=\pm1$ successively so $y=L\varepsilon$ has $|y_i|\ge L_{ii}$, aligning the diagonal term with the preceding sum.
+Then $g[x]=d$ and $|x_v|^2\ge |y_i y_{i+1}|$ for each complex pair. Hence
+\[
+ 1\ge |N(x)|^2\ge\prod_i y_i^2\ge(\det L)^2=1/\det H .
+\]
+Thus $\det_R g=\Delta_R\det H\ge\Delta_R$, attained at $g_0$.
+
+\textbf{2. Conductor.}
+Changing the trace basis gives $\Delta_R=\Delta_O[O:R]^2$.
+Fix $p$ and temporarily write $R,O,\omega$ for the lattices tensored with $\mathbb Z_p$, omitting the subscript on $\delta,c,G$.
+By Step 4 in Theorem 05, after the flat extension $\mathbb Z_p\to\mathbb Z_p[Y]_{(p)}$, we can take $w\in\omega$ with $wO=\omega O$ and have $G=\ell(\omega/wR)\ge0$.
+If $\omega$ is invertible, it already has one generator over the semilocal ring $R$. Indeed, choose generators modulo its maximal ideals, combine them by the Chinese remainder theorem and use Nakayama's lemma. Taking this generator for $w$ gives $G=0$.
+Conversely $G=0$ gives one generator after extension. Each original residue field $k$ becomes $k(Y)$, so the original fibre dimension is one as well. The same argument gives a generator over $R$. Full rank forces all field components to be nonzero, giving invertibility.
+Globally one checks $\omega(R:\omega)=R$ prime by prime, since the colon is defined by finitely many lattice conditions.
+
+\textbf{3. Pairing on the conductor quotient.}
+Write $O=\prod_iO_i$ with uniformizers $\pi_i$ and residue cardinalities $q_i=p^{f_i}$.
+Write $\mathfrak f=aO$ with $a_i=\pi_i^{k_i}$, so $c=\sum_i f_i k_i$. Choose $O^\#=b^{-1}O$.
+On $F=O/aO$ pair $x,y$ by applying the standard additive character of $\mathbb Q_p$ with kernel $\mathbb Z_p$ to $\operatorname{Tr}(xy/(ab))$, writing the result as $\psi(xy)$.
+This is perfect since $abO^\#=aO$. Put $A=R/aO$ and $R^!=ab\omega$. Trace duality and character orthogonality give
+\[
+ A^\perp=R^!/aO,\quad |A|=p^{c-\delta},\quad
+ |A^\perp|=p^\delta,\quad [O:R^!]=p^{c-\delta}.
+\]
+Scaling both lattices and ideals by $ab$ identifies the counts for $\omega$ and $R^!$.
+
+\textbf{4. Finite Fourier calculation.}
+In one branch abbreviate $q_i,k_i$ by $q,k$. For $x\in O_i/\pi_i^kO_i$ put
+\[
+ g_i(x,T)=
+ \begin{cases}
+ T^k & x=0,\\
+ (1-T)T^j/((q-1)q^{k-j-1}) & j=v_i(x)<k .
+ \end{cases}
+\]
+Let $\psi_i$ denote the branch character. For $y\ne0$ of valuation $l$, the sum of $\psi_i(xy)$ on $\pi_i^jO_i/\pi_i^kO_i$ is $q^{k-j}\mathbf1_{j+l\ge k}$ by perfection.
+Taking consecutive differences, weighting each shell by $g_i$ and including zero gives
+$T^{k-l}-(1-T)T^{k-l-1}/(q-1)$. For $y=0$ the sum is one. Thus
+\[
+ \sum_x g_i(x,T)\psi_i(xy)=(qT)^k g_i(y,1/(qT)).
+\]
+This includes $k=0$. Put $P_B(\mathbf T)=\sum_{x\in B}\prod_i g_i(x_i,T_i)$.
+Using $|A^\perp|^{-1}\sum_{y\in A^\perp}\psi(xy)=\mathbf1_A(x)$ yields
+\[
+ P_A(\mathbf T)=p^{c-\delta}\Big(\prod_i T_i^{k_i}\Big)
+ P_{A^\perp}\big(((q_iT_i)^{-1})_i\big).
+\]
+
+\textbf{5. Recovering ideal counts.}
+Put $t=p^{-s}$. Let $Z_{M,p}(t)$ count local invertible ideals by $t^{\log_p[M:I]}$ and put $Q_M(t)=Z_{M,p}(t)\prod_i(1-t^{f_i})$.
+Semilocal invertible ideals are $xR$ with all components of $x$ nonzero. For $M=R,R^!$, containment means $x\in M$.
+Normalize multiplicative volume by $\operatorname{vol}(O^\times)=1$. Each generator orbit $xR^\times$ has volume $1/u$, where $u=[O^\times:R^\times]$.
+In a branch, classes of valuation $j<k$ divide their shell into $(q-1)q^{k-j-1}$ equal parts, and the zero class comprises all shells from $k$ onwards.
+Thus $g_i$ is the valuation series of class volumes multiplied by $1-T$.
+Using $[O:xR]=p^{\delta+\sum_i f_i v_i(x)}$ gives
+\[
+ Q_R(t)=uP_A((t^{f_i})_i),\qquad
+ Q_\omega(t)=u t^{2\delta-c}P_{A^\perp}((t^{f_i})_i).
+\]
+Both are polynomials. Substitution into Step 4 gives
+\[
+ Q_R(t)=p^\delta t^{2\delta}Q_\omega(1/(pt)).
+\]
+
+\textbf{6. Global reflection.}
+Finite-index lattices glue uniquely from their local data by the Chinese remainder theorem modulo a common multiple.
+Invertibility is local and indices multiply. Away from finitely many primes $R_p=O_p$ and both corrections are one. Hence
+$Z_M(s)=\zeta_K(s)\prod_p Q_{M,p}(p^{-s})$, giving absolute convergence in the stated half-plane.
+By Hecke's classical functional equation (\cite[Remark 18.14]{MIT}, up to a constant factor per complex place), $\Delta_O^{s/2}\Gamma_\infty(s)\zeta_K(s)$ continues meromorphically and is invariant under $s\mapsto1-s$.
+Step 5 gives $p^{\delta s}Q_R(p^{-s})=p^{\delta(1-s)}Q_\omega(p^{-(1-s)})$.
+Multiplication yields paired reflection.
+If $\omega$ is invertible, multiplication by $\omega$ bijects the ideals counted on the two sides and preserves indices by local principality.
+Conversely, self-reflection and paired reflection give $Z_R=Z_\omega$. Letting real $s\to+\infty$ leaves only index one. Its coefficient on the left is one, while on the right it requires $\omega$ itself to be invertible.
+\Scope
+For triples in $\mathbb Z_2^3$ congruent modulo two, \texttt{ahg.t10.split\_order(2,3,1)} yields $G=1$, $Q_R=1-3t+3t^2$ and $Q_\omega=3t^2-6t^3+4t^4$.
+The code treats split local examples. The least degree on the dual side is two here and differs from $G$. Reflection does not locate the zeros.
+\par\endgroup
+
+\appendix
+\section{Two cubic tables and the strict rank threshold}\label{th:A}
+\heading{Combining 02 and 03}
+Under the assumptions of 03, $Q=F^2$ for a rational degree-$d$ form with no nonzero rational zero. Clear denominators to obtain $\widetilde Q$. By 02 and Steps 4 and 5 of 03,
+\[
+ b(\widetilde Q)<\infty\iff b(\widetilde Q)=d\iff r<2d\iff r=d .
+\]
+Indeed, a finite threshold means $F$ splits into linear factors. Each Galois orbit has zero common kernel, so the degree forces one orbit of $d$ independent factors. The converse follows from the norm factorization. Divisibility is tested on all integer inputs to the recovered form. The original set of points may not supply all those inputs.
+\heading{Why equality at the boundary fails}
+On $\mathbb Z^3$ mark the origin and $(1,0,0)$. Consider $H(a,b)=F(a-b)^2$ for
+\[
+ F_0=x^3+2y^3+4z^3,\qquad F_1=F_0-6xyz.
+\]
+The determinant of multiplication on $1,\theta,\theta^2$ for $\theta^3=2$ is $F_1$, and $T^3-2$ is irreducible since it has no rational root. The nonzero terms of $F_0$ have distinct 2-adic valuations modulo three. The minimum is unique, so $F_0$ also has no nonzero rational zero.
+
+Ordinary progressions qualify for both tables. For any admissible 13-term sequence $a_j$, each coefficient in $w$ of $H(a_j,w)$ is interpolated by a polynomial in $j$ of degree at most six. Interpolate at the first seven nodes, then compare polynomials on the full lattice of $w$ at each other node.
+
+For $F_0$, put $c=(1,2,4)$ and $a=a_j$. The coefficients of $w_i^5,w_i^4,w_i^3$ are
+\[
+ -6c_i^2a_i,\qquad 15c_i^2 a_i^2,\qquad -18c_i^2a_i^3-2c_iF_0(a).
+\]
+The last group is obtained from the cubes by the invertible matrix
+$-\operatorname{diag}(c)(18I+2\mathbf1\mathbf1^\top)\operatorname{diag}(c)$. Coordinates, squares and cubes therefore have interpolants of degree at most six. Comparing squares on thirteen nodes cuts the coordinate degrees to three, then cubes cut them to two. Now $F_0(a(T))^2$ has degree at most twelve, so comparison cuts it to six. Its degree is six times the largest coordinate degree since the rational leading vector cannot be a zero of $F_0$. Thus the sequence is affine.
+
+For $F_1$, change to the three embedding coordinates $z_i$. Coefficients of $\prod_i(z_i(a)-z_i(w))^2$ give degree-six interpolants for $z_i(a)$, $z_i(a)^2$ and $z_i(a)^2z_j(a)^2$ for distinct $i,j$. Comparing squares cuts the degree to three. The three coordinate polynomials are conjugates of one another and have the same degree $h$. The last products have degree $4h\le12$, hence at most six, so $h\le1$. Both tables pass the cross condition. Axis progressions yield three independent coordinate multiples as rows of $L$, so both first ranks are three.
+
+By 03, $F_1$ gives $r=3$. In $M_{F_0}$ the monomials $x_i^4$ isolate the diagonal entries, and $x_i^2x_j^2$ isolate the off-diagonal entries. Since $M_{F^2}=2F^2M_F$, here $r=6=2d$. This excludes a squared norm realization in any degree.
+
+\section{Three heights and reproducible examples}\label{th:B}
+\heading{Formal logarithms and mixed moments}
+Let a commutative unital algebra over a field of characteristic zero be generated by a subspace $W$ containing the unit. Suppose $\lambda(1)=1$ and $\lambda(ab)$ separates multiplication. Then
+\[
+ f(1+h)=\sum_{k\ge1}\frac{(-1)^{k-1}}k\lambda(h^k),\qquad
+ \lambda(v_1\cdots v_k)=\frac{(-1)^{k-1}}{(k-1)!}D^kf_1[v_1,\ldots,v_k].
+\]
+Substitute $h=\sum t_iv_i$. Only the term of order $k$ contributes to $t_1\cdots t_k$, with $k!$ permutations. Extend the moments linearly to a functional $L$ on the symmetric algebra. The kernel of evaluation $\operatorname{Sym}W\to A$ equals $\{P:L(PQ)=0\ \forall Q\}$ by surjectivity and separation. Thus both the quotient and the functional are determined. No analytic convergence is required.
+
+\heading{Ordinary and tagged spectral heights}
+For one element in 06, the denominator term gives the finite-place contribution for the ordinary multiplication matrix in 01 by the Gauss valuation argument of 06. Ordinary height can lose nilpotent multiplication. Consider
+\[
+ A_1=\mathbb Q[t]/(t^4),\qquad A_2=\mathbb Q[u,v]/(u^2,v^2).
+\]
+Identify coordinates using $(1,t,t^2,t^3)$ and $(1,u,v,uv)$. Every eigenvalue of a multiplication matrix is its constant coordinate because the remaining part is nilpotent. Let $\lambda$ add the first and fourth coordinates and let $Pz=\lambda(z)1$. Each pairing matrix has ones on the antidiagonal and at the top left, and zeros elsewhere, so it is nonsingular. For the second basis vector $x$, direct expansion gives, respectively,
+\[
+ \det(TI-m_x-P)=T^4-T^3-1\quad\text{and}\quad T^3(T-1).
+\]
+The first has a root in $(1,2)$ while the second has only zero and one as roots. Tagged height therefore distinguishes them.
+
+\heading{Reproducing the finite examples}
+The accompanying \href{https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-10-Research.zip}{Python research package} is separate from this article. In its root directory, install the dependencies from \texttt{requirements.txt}. Run \texttt{python run\_all.py} for all ten examples or \texttt{python run\_all.py 03} for the two cubic examples. In 01 the program uses exact $Y=\exp(2ngH_*)$ samples with normalization supplied by the data provider. In 03 it needs a known coordinate basis. The computations cannot verify assumptions quantified over all points or establish the general results.
+
+\heading{Research status and assistance}
+This is a research draft. ChatGPT assisted with the mathematical arguments, the bilingual exposition, the example code and the tests. The proofs and computations require independent scrutiny. The statements rely on the hypotheses in each section and on established results, including the ternary Lax theorem in 04 and the functional equation of the Dedekind zeta function in 10.
+
+\textbf{Project.} \url{https://arithmetic-height-geometry.tendersundae16.chatgpt.site}
+
+\textbf{Licensing.} \copyright\ 2026 Michael Li. This article is licensed under the
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International license (CC BY 4.0)}. The accompanying code is licensed separately under the MIT License.
+
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{References}
+\small
+\bibitem{GBV}
+A. Giordano Bruno and S. Virili,
+\href{https://doi.org/10.1016/j.jalgebra.2014.10.007}{Algebraic Yuzvinski Formula},
+\emph{J. Algebra} \textbf{423} (2015), 114--147.
+
+\bibitem{LPR}
+A. S. Lewis, P. A. Parrilo and M. V. Ramana,
+\href{https://people.orie.cornell.edu/aslewis/publications/05-lax.pdf}{The Lax conjecture is true},
+\emph{Proc. Amer. Math. Soc.} \textbf{133} (2005), no.~9, 2495--2499.
+
+\bibitem{MIT}
+MIT 18.785, Number Theory I, Fall 2015,
+\href{https://math.mit.edu/classes/18.785/2015fa/LectureNotes18.pdf}{Lecture 18, The analytic class number formula}, Remark~18.14.
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project}.
+\href{https://stacks.math.columbia.edu/tag/00FS}{Tag 00FS} (Hilbert Nullstellensatz),
+\href{https://stacks.math.columbia.edu/tag/030N}{Tag 030N} (primitive element),
+\href{https://stacks.math.columbia.edu/tag/09E8}{Tag 09E8} (extensions of discrete valuation rings),
+\href{https://stacks.math.columbia.edu/tag/0BIL}{Tag 0BIL} (trace pairing).
+
+\bibitem{Yun}
+Z. Yun, \emph{Orbital integrals and Dedekind zeta functions},
+\href{https://arxiv.org/abs/1303.2420}{arXiv:1303.2420}, especially Sections 2.2--2.3 and Lemma~2.13.
+\end{thebibliography}
+\end{document}
