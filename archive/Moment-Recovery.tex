@@ -1,0 +1,482 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=25pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,unicode-math,fontspec,xcolor,booktabs,fancyhdr}
+\usepackage[unicode,pdfdisplaydoctitle,colorlinks=true,urlcolor=teal]{hyperref}
+\hypersetup{pdfauthor={Michael Li},pdfkeywords={Arithmetic Height Geometry, AHG-R08, research draft, CC BY 4.0},pdftitle={低阶幂和的恢复界与配对中的整数结构},pdfsubject={有序矩、局部对偶与算术反演}}
+\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142F48}\definecolor{jade}{HTML}{006E65}
+\definecolor{grey}{HTML}{4B6377}\definecolor{pale}{HTML}{ECF6F4}
+\definecolor{bar}{HTML}{A7C5C3}
+\linespread{1.34}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{jade}Michael Li\quad / \quad AHG-R08\quad / \quad 研究稿}
+\fancyhead[R]{\sffamily\small\color{grey}有序矩与算术反演\quad / \quad 算术高度几何}
+\fancyfoot[L]{\sffamily\small\color{grey}© 2026 Michael Li · CC BY 4.0\qquad 低阶幂和的恢复界与配对中的整数结构}
+\fancyfoot[R]{\sffamily\small\color{jade}\thepage\quad /\quad 21}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{bar}\leaders\hrule height .6pt\hfill}}
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{proof#1}{\sffamily\bfseries\color{jade}#1\quad}{\sffamily\bfseries\fontsize{19pt}{27pt}\selectfont\color{ink}#2}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{jade}#1}\par\nobreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\color{ink}$\displaystyle #1$}}\par\endgroup\smallskip}
+\newcommand{\aside}[1]{\par\vfill{\color{bar}\hrule height .6pt}\smallskip{\small\color{grey}#1\par}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\hf}{{}_2F_1}
+\newcommand{\hg}{{}_3F_2}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\begin{document}
+\color{ink}\fontsize{12}{15}\selectfont
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{7pt}\setlength{\belowdisplayshortskip}{8pt}
+
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}\newcommand{\HH}{\mathbb H}
+
+\newcommand{\R}{\mathbb R}\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sig}{\operatorname{sig}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\coker}{\operatorname{coker}}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\disc}{\operatorname{disc}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\Spec}{\operatorname{Spec}}
+\titleline{01}{低阶幂和的恢复界与配对中的整数结构}
+\textbf{问题}\quad 给定重复次数、有限个低阶读数和允许的局部配对，什么时候能确定所有高阶读数？恢复不同层的特征多项式后，哪些条件保证它们之间的关系就是整数乘法和整除？
+\sub{先区分三种信息}
+\textbf{只有幂和。} 已知 $n$ 个实数都在同一闭区间 $[a,b]$ 内，观测 $p_j=\sum_i x_i^j$。第 2 至 5 页证明，给定可行的前 $d$ 阶，下面三件事等价。
+\key{\begin{gathered}
+ p_{d+1}\text{ 只有一个可能值}\\
+ \Updownarrow\\[-2pt]
+ \text{全部高阶幂和、特征多项式和各重数唯一}\\
+ \Updownarrow\\[-2pt]
+ d\ge e+2r+s-o .
+\end{gathered}}
+$e$ 是被占用的端点数，$r,s$ 分别是不同的内部重根、单根个数，$o$ 统计特定的奇数间隔。公式也适用于固定的有序正权重，以及第 6 页的对数高度。第 7、8 页给出仅从读数出发的有限判定。
+\par\textbf{另有两点配对。} 第 10 至 12 页从一张未标序的实矩阵出发，用秩、判零和局部配对检验推出周期与等分。通过检验且层数给定时，一个幂和就能确定未知参数。高阶递推与复合成为这一结构的推论。
+\par\textbf{另有跨层关系。} 第 13 至 16 页用反射恢复整数乘法与整除，并精确计算压缩成多项式时的损失。第 17、18 页识别有理圆中的整体结构。第 19 页给出一条独立的纯序关系路线，只用局部删除的相容性判定哪些层能够组成整数格。第 20 页用整系数多项式把重数、局部判零与判别式相连。
+\sub{一个必须排除的误解}
+取 $X=(0,1/2,1/2,1)$ 与 $Y=(1/10,1/5,4/5,9/10)$。两者的前三阶幂和都是 $(2,3/2,5/4)$，且都在 $x\mapsto1-x$ 下不变。但第四阶分别为 $9/8$ 与 $5337/5000$。因此普通互补性仍允许信息丢失。
+\sub{统一三项结论的地方}
+第 16 页给出跨层的精确恢复界。先对每一阶读数作整除反演，再在每一组分别计算阈值。所有层共同所需的最高阶，恰是这些阈值的最大值。
+\aside{本文给出可检验的充分条件与在明确模型内的充要条件。任意真假关系若没有数值读数、可比较的重复次数或可靠的状态判零，就不能自动带出这些结构。本文为研究稿，未经独立同行评审。}
+\clearpage
+
+\titleline{02}{最少需要几阶读数}
+设 $a<b$，$a\le x_1\le\cdots\le x_n\le b$。给定 $\omega_i>0$，顺序固定，允许相邻位置取相同的值。普通幂和取 $\omega_i=1$。更一般地，令
+\[
+ M_j(X)=\sum_{i=1}^n\omega_i f_j(x_i),\qquad \psi_j=f_j',\qquad 1\le j\le n .
+\]
+假设 $f_j$ 在闭区间上二次连续可微。对每个 $k\le n$ 和任意 $k$ 个递增节点，矩阵 $(\psi_j(x_i))_{1\le j,i\le k}$ 的行列式为正。允许相邻节点两两重合，此时同一点的第二列改为导数列，仍要求为正。普通幂函数 $f_j(x)=x^j$ 由合流 Vandermonde 行列式满足这一条件。
+\sub{局部允许的移动方向}
+同值位置按一组处理。由左向右读下面的符号，可跳过任意位置。每组的选择只与端点及是否重复有关。
+\begin{center}
+\begin{tabular}{ll}\toprule
+位置类型 & 非空选择\\\midrule
+左端点 $a$ & $+$\\
+右端点 $b$ & $-$\\
+内部单位置 & $-$ 或 $+$\\
+内部重复位置 & $-$、$+$ 或顺序为 $-,+$ 的一对\\\bottomrule
+\end{tabular}
+\end{center}
+记正负交替的最长可选序列长度为 $\tau(X)$。把占用的端点及内部重复位置标记。相邻标记之间恰有奇数个内部单位置的间隔数记为 $o$，两侧未封闭的区段不计入。设 $e,r,s$ 如第 1 页。
+\key{\tau(X)=e+2r+s-o.}
+先把每个内部重复位置展开成 $-,+$。每个奇数间隔连同其左标记的末符号 $+$ 和右标记的首符号 $-$，至少要删一个符号。这些约束使用的符号段彼此不交。反之，每个奇数间隔删一个自由单位置，余下单位置都能填成严格交替，故等号成立。
+\sub{精确阈值定理}
+在给定的样本数、顺序权重和区间中，前 $d$ 项读数唯一确定 $X$ 当且仅当 $d\ge\tau(X)$。若 $d<\tau(X)$，可在任意小邻域内保持前 $d$ 项而改变第 $d+1$ 项。若 $d=n$，前 $n$ 项总能唯一确定 $X$。
+\aside{公式中的重根只按不同位置计数。已知权重按排名固定，不能在比较两个实现时自行重排。未知正实质量的情形见第 9 页。}
+\clearpage
+
+\titleline{03}{一个全局差异必然给出交替移动}
+\sub{方向判据的必要性}
+取两个有序实现 $X,Y$，定义阶梯函数
+\[
+ D(z)=\sum_i\omega_i\big(\mathbf1_{x_i\le z}-\mathbf1_{y_i\le z}\big).
+\]
+若 $x_i<y_i$，对应区间给出正项，反向则为负项。对 $i<j$，若两次移动异号，这两个区间内部不交且前者在左。这由 $x_i\le x_j$ 与 $y_i\le y_j$ 直接推出。因此非零符号依次出现的顺序可由第 2 页的规则读出。同一起点内只能先向左再向右。同号区间相交也不会影响变号次序。
+\par $X\ne Y$ 时 $D$ 不会恒为零，因为有序权重的前缀和严格递增。对每一阶都有
+\key{M_j(Y)-M_j(X)=\int_a^b\psi_j(z)D(z)\,\dd z.}
+将零区段略去，设有 $h$ 次变号。在相邻异号部分之间分别选一个分界点 $z_1<\cdots<z_h$。只要 $h+1\le n$，令
+\[
+ P(z)=\det\big(\psi(z_1),\ldots,\psi(z_h),\psi(z)\big),
+ \quad \psi(z)=(\psi_1(z),\ldots,\psi_{h+1}(z))^{\mathsf T}.
+\]
+矩阵列的顺序给出每个区间的符号。$P$ 在最右端为正，跨越任一分界点就改变符号。因此 $\int PD$ 非零，符号等于 $D$ 最后一段的符号。展开最后一列，$\psi_{h+1}$ 的系数为正。$h=0$ 时按 $P=\psi_1$ 理解。
+\sub{两个直接后果}
+若前 $d$ 阶相同，$h<d$ 会与积分非零矛盾。所以 $D$ 至少有 $d+1$ 个交替的非零段，$\tau(X)\ge d+1$。这已证明 $d\ge\tau(X)$ 时的唯一性。
+\par 若前 $k-1$ 阶相同，第 $k$ 阶增大，则 $h\ge k-1$。当 $h=k-1$ 时，展开式说明最后一个符号为正。当 $h\ge k$ 时，至少有 $k+1$ 个交替段，总能截取以正号结束的 $k$ 段。减小时同理。
+\key{M_k\text{ 可以向指定方向改变 }\ \Longrightarrow\
+ \text{存在长度 }k\text{ 且末符号为该方向的交替序列}.}
+\aside{这是对全部可行实现的比较。下一页用局部扰动证明逆向，因而排除只能通过大幅度跳跃实现的变化。}
+\clearpage
+
+\titleline{04}{局部扰动证明阈值不能再降}
+给定一个长度 $k$ 的交替序列，末符号为 $\epsilon\in\{+1,-1\}$。下文构造可行样本，严格保持前 $k-1$ 项，使第 $k$ 项恰好改变 $\epsilon\delta$，其中 $\delta>0$ 充分小。
+\sub{将一个重根分成两个可微参数}
+若某组只选一个符号，将整组从 $\xi$ 平移到 $\xi+h$。若某组选择 $-,+$，按原顺序把该组分成两个非空段，总权重分别为 $\alpha,\beta$。写 $W=\alpha+\beta$，移动后两组的位置为
+\[
+ \xi+h-\sqrt{\frac{2\beta}{\alpha W}}\sqrt v,\qquad
+ \xi+h+\sqrt{\frac{2\alpha}{\beta W}}\sqrt v,\qquad v\ge0.
+\]
+对任一 $f_j$，加权和中 $\sqrt v$ 的一次项抵消，$v$ 的一次项系数为 $f_j''(\xi+h)$。由一阶导数的差商可知其关于 $(h,v)$ 的偏导数连续延伸到 $v=0$。若记该和为 $B(h,v)$，在负侧可用 $2B(h,0)-B(h,-v)$ 作 $C^1$ 延拓。
+\sub{逆矩阵最后一列决定所有可行方向}
+按符号顺序排列变量。单选给出 $h$ 一列，双选给出 $h,v$ 两列。由参数总数为 $k$，前 $k$ 阶读数的雅可比 $J$ 为方阵。在原点，每个组的列分别为
+\[
+ W\psi(\xi)\quad\text{或}\quad W\psi(\xi),\ \psi'(\xi),
+ \qquad \psi=(\psi_1,\ldots,\psi_k)^{\mathsf T}.
+\]
+合流行列式假设给出 $\det J>0$。对单选列或双选的第二列 $i$，删去第 $k$ 行和第 $i$ 列仍是正的合流行列式乘正权重。因此
+\key{\sgn (J^{-1})_{ik}=(-1)^{k+i}.}
+若单选位于端点，先用二阶 Taylor 多项式向区间外作局部 $C^2$ 延拓。令目标读数向量沿 $\epsilon\delta\,e_k$ 变化。逆函数定理给出精确的局部解。每个单选的位移方向均与给定符号相同，端点向内。每个双选的第二符号为正，故 $v'(0)>0$。两段的分离量为 $\sqrt\delta$ 量级，超过共同位移 $O(\delta)$。不同组原本严格分开，所以次序仍成立。
+\par 由此得到了含至少 $k$ 个不同内部节点的实现。取 $k=d+1$ 即得阈值定理的逆向。第 3 页的全局方向判据也因此成为充要条件。
+\aside{这里要求固定的正权重，允许每个位置的权重不同。双选时两侧不必等重，平方根前的两个系数正是为消去一阶偏移而定。}
+\clearpage
+
+\titleline{05}{所有前缀读数同时化为闭球投影}
+记 $\mathcal A_k$ 为前 $k$ 项读数的像，$\mathcal A_0$ 为一点。固定前 $k-1$ 项，紧致性给出下一项的最小值 $L_k$ 与最大值 $U_k$。若可行值中有缺口，从缺口左端点的实现与右端点比较，第 3 页给出末符号为正的 $k$ 项选择，第 4 页立刻产生落入缺口的值，矛盾。故截面是整个 $[L_k,U_k]$。
+\sub{边界判据及端点连续性}
+当 $d<n$ 时，若 $\tau>d$，第 4 页用 $k=d+1$ 得到同一前缀且有至少 $d+1$ 个内部不同节点。前 $d$ 项对其中 $d$ 整组位置的雅可比满秩，故该前缀属于内部。
+\par 若 $\tau<d$，第 $d$ 项两侧均不能动。若 $\tau=d<n$，展开的符号序列至少有一个固定符号。任一最长交替选择的末符号相同。事实上，截到最后一个固定符号时，最长选择必以它的符号结束，否则可以补上它。后面的所有自由位置都能依次选入。故第 $d$ 项至少有一侧不能动，前缀在边界。综上
+\key{d<n:\quad M_{\le d}(X)\in\partial\mathcal A_d
+ \ \Longleftrightarrow\ \tau(X)\le d
+ \ \Longleftrightarrow\ X\text{ 唯一}.}
+任何在极限样本可行的符号选择在充分靠近的有序样本仍可行。分裂的同值组可取最左和最右两个位置，端点向内的方向也保留。因此禁止某一末符号的实现集合闭。极大、极小实现集合遂为紧集，投影后得到 $U_k,L_k$ 的闭图，故二者连续。
+\sub{可同时使用的球坐标}
+从空向量开始，令 $R_{k-1}=\sqrt{1-\sum_{i<k}z_i^2}$。在 $U_k>L_k$ 时取
+\key{z_k=R_{k-1}\,\frac{2M_k-U_k-L_k}{U_k-L_k}.}
+区间退化时取 $z_k=0$。由边界判据，退化恰在上一层的边界。归纳得连续双射 $\mathcal A_k\to\overline B^k$，因紧致而为同胚。退化处的连续性来自 $|z_k|\le R_{k-1}$。内部前缀上的有序实现空间因此同胚于 $\overline B^{n-d}$，边界上缩为一点。
+\aside{取 $f_j(t)=t^j$、区间 $[-1,1]$、等权时，闭区间与边界唯一性给出文献 [1] 第 7 节两项猜想的证明。边界至多有 $d-1$ 个不同内部节点，否则满秩。$d=n$ 时所有样本唯一，内部恰为互异内部节点。}
+\clearpage
+
+\titleline{06}{幂和与对数高度具有相同的恢复界}
+\sub{从幂和换成区间外的多项式取值}
+取 $0\le x_i\le1$，$0<c_1<\cdots<c_n$，令
+\[
+ H_j(X)=\sum_{i=1}^n\omega_i\log(c_j+x_i).
+\]
+导数核 $\psi_j(x)=1/(c_j+x)$ 满足 Cauchy 行列式恒等式
+\[
+ \det\left(\frac1{c_j+x_i}\right)_{j,i=1}^k=
+ \frac{\prod_{p<q}(c_q-c_p)(x_q-x_p)}
+ {\prod_{j,i}(c_j+x_i)} .
+\]
+若相邻节点重合，先减列再除以节点差，取极限后其余因子严格为正。因此第 2 页定理适用。对正整数权重，置 $P(Z)=\prod_i(Z-x_i)^{\omega_i}$，有 $H_j=\log|P(-c_j)|$。相同的最小读数同时适用于两条观测路线
+\key{\min d_{\rm powers}=\min d_{\rm values}=\tau(X).}
+这里固定区间、排名权重和取值点。对普通含重数的多项式，取每个槽的权重为一。固定的任意 $d$ 个不同负点都可以从小到大重排其正参数。该结论是可辨识性，未给出含噪时的稳定常数。
+\sub{若只保留倒数对偶，能节省多少阶}
+设多重集在 $x\mapsto\kappa/x$ 下不变，$0<\kappa<1$，所有值在 $[\kappa,1]$。取 $h=\lfloor n/2\rfloor$，去掉 $n\bmod 2$ 个固定点 $\sqrt\kappa$，把余下的样本配成 $h$ 对。令 $u_i=x_i+\kappa/x_i\in[2\sqrt\kappa,1+\kappa]$。有
+\[
+ D_0=2,\quad D_1=u,\quad D_{j+1}=uD_j-\kappa D_{j-1},
+ \qquad p_j-(n\bmod 2)\kappa^{j/2}=\sum_{i=1}^hD_j(u_i).
+\]
+因 $D_j$ 在 $j\ge1$ 时分别为首一 $j$ 次式，上式是可逆三角变换。故精确阈值降为配对后样本的 $\tau(u)$，最坏情形为 $h$。$h=0$ 时无须读数。仅有倒数对偶，前三阶可统一覆盖 $n\le7$，当 $n\ge8$ 时可取互异内部的 $u_i$ 构成反例。
+\aside{第 1 页的反例涉及加法互补。这里处理的是倒数互补。两种对偶都可以减少自由度，但单独的对偶并不保证一个与样本数无关的统一低阶上界。}
+\clearpage
+
+\titleline{07}{只从给定读数判定能否唯一恢复}
+\sub{不知道重数时也能检验}
+假设给定 $n=p_0$ 和可行的普通幂和 $p_1,\ldots,p_d$，支持在 $[a,b]$。若 $d\ge n$，直接用 Newton 恒等式。若 $d<n$，枚举端点重数 $m_a,m_b\ge0$ 与内部重数 $w_i\ge1$，满足 $m_a+m_b+\sum_i w_i=n$。内部位置严格递增，个数记为 $h$。只保留第 2 页中 $\tau\le d$ 的模式。
+\par 这些模式都有 $h\le d$，因为每个内部位置都至少能贡献一个可自由选方向的符号。对每种模式做有限检验
+\[
+ a<y_1<\cdots<y_h<b,\qquad
+ \sum_{i=1}^h w_i y_i^j=p_j-m_a a^j-m_b b^j,\quad 1\le j\le d.
+\]
+前 $h$ 个方程由第 2 页定理至多有一个有序解，余下方程负责核验。无内部位置时只比对端点。第 8 页给出仅用符号判定的办法。
+\key{\begin{aligned}
+ \text{至少一个保留模式可行}&\iff\text{唯一恢复},\\
+ \text{全部保留模式不可行且输入可行}&\iff\text{第 }d+1\text{ 阶有非退化区间}.
+\end{aligned}}
+若输入可行性未知，另枚举所有 $h\le d$ 的模式，不筛 $\tau$。可行时取 $p_{d+1}$ 最大的实现，它不可能有 $d+1$ 个不同内部位置，否则雅可比满秩，可以增大。故该检验也充分。
+\sub{特征多项式与全部线性递推}
+得到 $P(Z)=\prod_{i=1}^n(Z-x_i)$ 后，
+\[
+ \frac{P'(Z)}{P(Z)}=\sum_{j\ge0}p_j Z^{-j-1}.
+\]
+因此每个不同根处的留数就是其重数。令 $D=P/\gcd(P,P')$，$r=\deg D$。写 $H=(p_{i+j})$、$J=(p_{i+j+1})$，$0\le i,j<r$。Vandermonde 分解给出
+\key{D(Z)=\det(ZH-J)/\det H,\qquad p_k=e_0^{\mathsf T}H(H^{-1}J)^k e_0.}
+该矩阵式在已有足够读数或已恢复 $P$ 时使用。它给出的 $D$ 每个根只出现一次。带重数的 $P$ 还要用各点留数或重数模式。若只知迹，不能区分相同特征值的不同 Jordan 分块。
+\aside{例：$n=3$，区间 $[0,1]$，$p_1=3/2,\ p_2=5/4$。模式 $(0,1/2,1)$ 有 $e=2,r=0,s=1,o=1$，故只需两阶。第 1 页另一组样本 $X$ 的阈值为四。}
+\clearpage
+
+\titleline{08}{三点四阶问题的有限符号公式}
+文献 [1] 的问题 7.3 给定三个固定正整数权重及 $p_1,\ldots,p_4$，问是否有 $-1\le u_1\le u_2\le u_3\le1$ 的实现。若允许零权重，先删除这些位置，求解后可按顺序补回。
+\sub{只需六维商代数}
+令 $F_j=\sum_{i=1}^3 w_i u_i^j-p_j$，$A=\R[u_1,u_2,u_3]/(F_1,F_2,F_3)$。前三个最高齐次部分在复数域没有非零公共解。事实上，将非零节点合并为不同值 $v_i$ 后，对应权重之和均为正，前若干式给出可逆 Vandermonde 矩阵乘以 $(v_i\sum w)$ 为零，矛盾。
+\par 因此没有无穷远交点，完全交的长度为 $1\cdot2\cdot3=6$，包括退化情形。可选固定的次数分层基。具体做法是对最高齐次理想每个次数选单项式补空间，维数依次为 $1,2,2,1$。以 $F_j$ 降次，所得六个单项式张成，因维数相同即为基。所有乘法矩阵的条目是读数的多项式，分母至多为依赖于固定权重的常数。
+\sub{区间、次序及第四阶等式}
+取 $g=(1+u_1,u_2-u_1,u_3-u_2,1-u_3)$，$f=F_4$。对商代数基 $(b_i)$ 定义
+\[
+ \mathcal H(h)_{ij}=\Tr_A(M_{h b_i b_j}),\qquad
+ (\alpha_0,\alpha_1,\alpha_2)=(1,1/2,-1/2).
+\]
+$M_v$ 表示乘以 $v$。以 $\sig$ 表示正惯性数减负惯性数，则实现数为
+\key{\sum_{\nu\in\{0,1,2\}^4}\left(\prod_{i=1}^4\alpha_{\nu_i}\right)
+ \left[\sig\mathcal H(g^\nu)-\sig\mathcal H(f^2g^\nu)\right].}
+这是至多 162 个六阶实对称矩阵的判定，结果为 $0$ 或 $1$。理由是 Hermite 迹型的符号差等于各不同实解处的符号和 [5]。局部幂零部分对迹型无贡献，非实共轭对正负抵消。每个不等式的指标为 $1+(\sgn g-\sgn g^2)/2$，等式的指标为 $1-\sgn f^2$。展开乘积即得公式。特征多项式全实根，忽略零项后，用正负变量下的系数变号数即可计算惯性。
+\aside{这给出不含未知节点的半代数判定，未声称矩阵个数最小。严格不等式用 $(\sgn g+\sgn g^2)/2$。一般 $h$ 个正权重同理使用 $h!$ 维代数，多项剩余等式可合并为平方和。}
+\clearpage
+
+\titleline{09}{质量也未知时，判零多项式决定阈值}
+去掉固定槽位。设 $\mu$ 是 $[a,b]$ 上非零有限正测度，$p_j=\int x^j\,\dd\mu$，现在将总质量 $p_0$ 也作为输入。令 $h$ 为支持中不同内部点数，$e$ 为支持中的端点数，允许 $h=\infty$。在所有正测度中有
+\key{\begin{gathered}
+p_0,\ldots,p_d\text{ 唯一决定 }\mu\quad\Longleftrightarrow\quad d\ge 2h+e\\
+\Longleftrightarrow\quad \exists\, 0\ne A\in\R[x]_{\le d},\
+ A|_{[a,b]}\ge0,\quad \int A\,\dd\mu=0 .
+\end{gathered}}
+\sub{证明与直接检验}
+可行矩向量构成闭凸锥。质量有界时归一化矩位于紧曲线 $(1,x,\ldots,x^d)$ 的凸包，故闭性成立。互异节点的 Vandermonde 行列式给出满维。锥的非零边界点有支撑超平面，正好对应上式的 $A$。它在支持上恒零，内部零点至少二重，端点至少一重。反之取
+\[
+ A(x)=(x-a)^{\mathbf1_{a\in\mathrm{supp}\,\mu}}
+ (b-x)^{\mathbf1_{b\in\mathrm{supp}\,\mu}}
+ \prod_{\xi\in\mathrm{supp}\,\mu\cap(a,b)}(x-\xi)^2
+\]
+即可。任何同矩测度都支撑在证书的有限零点上，用 Vandermonde 反解质量，故唯一。若前缀在锥内部，任选 $d+2$ 个不同点，可先减去它们各自足够小的正质量而仍有可行测度。将减出的质量按前 $d+1$ 行矩阵的核向量正反扰动再加回。加上第 $d+1$ 次幂行后矩阵可逆，故下一阶必变。
+\par 记 $H_k(g)=(\int x^{i+j}g(x)\,\dd\mu)_{0\le i,j\le k}$。$d=2k$ 时检验
+\[
+ H_k(1),\quad H_{k-1}((x-a)(b-x)).
+\]
+$d=2k+1$ 时检验 $H_k(x-a),H_k(b-x)$。忽略负阶矩阵。对可行输入，至少一块奇异当且仅当唯一。因为核向量给出 $gq^2$，反向按上述 $A$ 的端点因子数选择相应的块即可。
+\aside{同一支持，事先固定槽位与允许任意正质量可能给出不同的恢复阶数。比如两个不同内部单根，在固定两槽时需要两阶，放开质量和槽数后需要四阶。这里不要求样本来自周期。}
+\clearpage
+\titleline{10}{一张无序配对表何时强制周期等分}
+设 $G$ 是 $m\ge3$ 阶实对称表，对角为一，非对角在 $(0,1)$。目标是判定它是否能重新排列成 $D_t(2K(t)(j-k)/m)$。参数、次序、周期均不给定。以下三个条件合在一起是充要条件。
+\par ① 取最大非对角值 $h$，有且仅有 $m$ 个无序对取该值。
+\par ② 取关联至少两个最大值对的 $i$，相应另两点为 $j,k$，置 $b=G_{jk}$。要求下式分母为正且 $0<t<1$。记 $g=G_{\cdot i}$，$E=\diag(1-g_j^2)$。
+\key{t=\frac{(1+b)(1-h^2)^2}{1+b-2h^2},\qquad B=t(G-gg^{\mathsf T})-EGE.}
+③ $B$ 对角非负，全部二阶子式为零，亦即 $B=vv^{\mathsf T}$。
+\sub{从配对矩构造可比较的函数}
+原始二元配对给出 $4^{-n}\binom{2n}n=\frac2\pi\int_0^{\pi/2}\sin^{2n}\theta\,\dd\theta$。用这些系数的生成函数 $(1-u)^{-1/2}$ 加权，令
+\[
+ z(\theta)=\int_0^\theta\frac{\dd\varphi}{\sqrt{1-t\sin^2\varphi}},
+\quad K=z(\pi/2),\quad D_t(z)=\sqrt{1-t\sin^2\theta}.
+\]
+反射延拓，记 $D=D_t,\ c=\sqrt{1-t}$，则 $D$ 为 $2K$ 周期偶函数，在半周期从 $1$ 严降至 $c$。求导得 $D'^2=(1-D^2)(D^2-c^2)$，$D''=(2-t)D-2D^3$。由此
+\[
+ D(u-v)=\frac{tD(u)D(v)+D'(u)D'(v)}{t-(1-D(u)^2)(1-D(v)^2)} .
+\]
+将右侧求导两次，代入上述两式即验二阶方程，$u=0$ 的初值为 $D(v),-D'(v)$，分母至少为 $t(1-t)$。
+\sub{证明识别判据}
+若表来自相位差，取 $i$ 为原点，差公式给出 $B_{jk}=D'(u_j)D'(u_k)$。最大值的两邻点必在相反方向，代入 $D(2u_j)=b$ 就得 ②。反之，$B_{jj}=(1-g_j^2)(g_j^2-c^2)$，故每对 $(g_j,v_j)$ 唯一给出模 $2K$ 的相位。差公式还原全表，且各点不同。最大值对恰是最短圆弧的端点，必相邻。共有 $m$ 条间隙，① 迫使全部相等。
+\aside{当 $m=2$ 时取 $t=1-G_{12}^2$，两点对径。单点表无法决定参数。实数表须来自准确读数或可恢复的频率，任意有限次真假观测本身并不提供任意实值。}
+\clearpage
+\titleline{11}{已通过配对检验时，一阶幂和就够}
+取 $m\ge2$。现在可以使用已经推出的相位 $z_j=2jK/m$，记 $a_j=D_t(z_j)$，$U=\sum a_j,\ V=\sum a_j^2,\ W=\sum a_j^3$，下标 $0\le j<m$。
+\key{U_m:(0,1)\longrightarrow(1,m)\ \text{严格递减且为双射}.}
+证明时只需比较半周期上的固定分位数。若 $t_2>t_1$，归一化密度 $1/(K(t)\sqrt{1-t\sin^2\theta})$ 的新旧之比随 $\theta$ 严格递增。两密度积分相等，故新累积分布在内部严格较小。非零内部分位数对应的 $\theta$ 增大，$D_t$ 严格减小，端点 $c$ 也严格减小。$t\to0$ 时各项趋于一。$t\to1$ 时 $K(t)\to\infty$，而任一固定 $\theta<\pi/2$ 前的积分有界，所以每个非零折叠分位数趋向 $\pi/2$，相应项趋零。连续性给出结论。
+\par 因此已知该类结构与 $m$ 时，一个 $U$ 即可唯一恢复 $t$、无序样本和全部幂和。若放开结构，在区间 $[c,1]$ 上把同一样本当成普通槽位，内部值全为二重，端点各至多一次，第 2 页的阈值恰为 $m$。
+\sub{从相位和推到模变换}
+按正负配对，差公式给出 $\sum_j D_t(z+z_j)=H(D_t(z))$，其中
+\[
+ H(d)=d+\mathbf1_{2\mid m}\frac{c}{d}
+ +\sum_{1\le j<m/2}\frac{2ta_jd}{(1-a_j^2)d^2+a_j^2-c^2}.
+\]
+令 $d_j=D_t(jK/m)$，$J=H(d_1)$。平移和的周期与偶性使 $H(d_j)$ 在 $U,J$ 之间交替，$H'(d_j)=0$ 对 $0<j<m$ 成立。各分母极点互异且不消去，$H$ 的首一分子、分母次数为 $m,m-1$。因 $H$ 为奇，导数的 $2m-2$ 次分子全部根即 $\pm d_j$，$0<j<m$。故 $H$ 在 $(d_1,\infty)$ 递增，$0<J<U$。清除分母后比较 $\pm1,\pm c$ 的单根与内部各双根，两侧同为首一 $4m$ 次式，得到
+\key{(d^2-1)(d^2-c^2)H'(d)^2=(H(d)^2-U^2)(H(d)^2-J^2).}
+\aside{单个读数在给定结构类中足够，并不说明仅凭这一个数即可验证结构类。第 10 页的配对检验使用更丰富的原始数据。这里的函数是经典 Jacobi dn，相关求和变换见 [6]。}
+\clearpage
+\titleline{12}{高阶递推、特征多项式及复合}
+令 $x=T_m(t)=1-J^2/U^2$。在上页末式中分别于 $[d_1,1]$ 与 $[1,\infty)$ 作换元 $H(d)/U$，后一段用 $d=1/\sin\theta$，得
+\[
+ UK(t)=mK(x),\qquad UK(1-t)=K(1-x).
+\]
+所以 $R(x)=mR(t)$，其中 $R(t)=K(1-t)/K(t)$ 严格递减，正实分支唯一。第一段保留可变上限并作反射，得到 $\sum D_t(z+z_j)=UD_x(Uz)$。在 $z=0$ 求二阶导数即得
+\key{x=\frac{2W-(2-t)U}{U^3}.}
+\sub{二次幂和决定第二个初值}
+从差公式与微分方程直接有，对非整周期 $w$，
+\[
+ \frac{\dd}{\dd z}\big[D(z)D(z+w)\big]=
+ \frac{D'(w)}{1-D(w)^2}\big(D(z)^2-D(z+w)^2\big).
+\]
+取 $w=z_i,\ i\ne0$，把 $z$ 换成 $z+z_j$ 对 $j$ 求和，右侧相消，故全部交叉项之和为常数。令 $s=D_x(Uz)$，$P_\ell(s)=\sum_jD_t(z+z_j)^\ell$，便有
+\[
+ P_0=m,\qquad P_1=Us,\qquad P_2=U^2s^2+V-U^2.
+\]
+设 $\mathcal L_x=(1-s^2)(s^2-1+x)\partial_s^2+((2-x)s-2s^3)\partial_s$。逐项对 $z$ 求二阶导数，利用第 10 页的微分方程，得 $\ell\ge1$ 时
+\key{P_{\ell+2}=\frac{\ell^2(2-t)P_\ell-\ell(\ell-1)(1-t)P_{\ell-2}-U^2\mathcal L_xP_\ell}{\ell(\ell+1)}.}
+略去负下标项。取 $s=1$ 并用 Newton 恒等式即恢复 $Q_m(Z)=\prod_j(Z-a_j)$。
+\sub{复合产生乘法}
+记 $\mathcal T_{m,t}:w^\ell\mapsto P_\ell$ 并线性延伸。把 $mn$ 项按 $j=ni+k$ 分组。先对 $i$ 用 $m$ 层变换，再由 $UK(t)/m=K(x)$ 对 $k$ 用 $n$ 层变换，得
+\[
+ \mathcal T_{mn,t}=\mathcal T_{n,x}\circ\mathcal T_{m,t},\quad
+ U_{mn}=U_mU_n(x),\quad V_{mn}=nV_m+U_m^2(V_n(x)-n).
+\]
+\aside{两种恢复方式的用途不同。第 11 页只用一阶读数作单调反演。这里给定 $t,m,U,V,W$ 后，每一步只需多项式运算，可直接算出全部高阶读数。}
+\clearpage
+\titleline{13}{只用反射和重复就能定义整数倍}
+现在去掉实值表、圆、距离、参数和幂和。给定一个有基点 $0$ 的集合 $X$，在每个 $x$ 处能把 $y$ 换成局部对偶点 $r_x(y)$。只检验
+\key{r_xx=x,\qquad r_x^2=1,\qquad r_xr_yr_x=r_{r_xy}.}
+第三条说，先把两点一起反射再取对偶，与反射原有对偶的结果相同。这里的 $1$ 表示恒等置换。这些关系在代数中称为对合型 quandle 的关系 [8]。无需假设加法、乘法、线性结构或每个点有有限阶。
+\sub{重复两次反射}
+令 $\delta_x=r_xr_0$。对所有整数 $j$ 定义
+\[
+ a_{2j}(x)=\delta_x^j0,\qquad a_{2j+1}(x)=\delta_x^jx,
+ \qquad [n]x=a_n(x).
+\]
+这只是两个初始点上的置换重复。在任意反射的乘积 $g$ 下，$r_{gy}=g r_y g^{-1}$。又 $r_0\delta_xr_0=\delta_x^{-1}$，$r_0x=\delta_x^{-1}x$，所以
+\[
+ r_{a_i(x)}=\delta_x^i r_0,\qquad r_{a_i(x)}a_j(x)=a_{2i-j}(x).
+\]
+确实，偶数项用 $\delta_x^kr_0\delta_x^{-k}$，奇数项用 $\delta_x^kr_x\delta_x^{-k}$。第二式由 $r_0a_j=a_{-j}$ 与 $\delta_xa_j=a_{j+2}$ 得出。于是
+\key{\delta_{[n]x}=\delta_x^n,\qquad [m]([n]x)=[mn]x.}
+若 $m=2k$，左边是 $\delta_x^{nk}0$。若 $m=2k+1$，它是 $\delta_x^{nk}a_n(x)$。两式都等于 $a_{mn}(x)$。特别地，整倍算子自动交换。
+\sub{为什么还要研究判零}
+若把一个集合上所有 $r_x$ 都取恒等，三条相容性依然成立，但任何偶数倍都归零，任何奇数倍都不变。等式 $[m][n]=[mn]$ 可以成立而映射 $n\mapsto[n]$ 不单射。若还要从判零认出不同的整数，需要足够多互相区分的阶。
+\aside{这个证明没有把周期写入定义，也没有把全体点预先当成群。单条由 $0,x$ 生成的序列已经具有整倍复合律。第 17 页讨论不同序列何时能在同一个群中比较。}
+\clearpage
+\titleline{14}{零点的交自动给出最大公约数}
+只沿用第 13 页三个反射关系。无需任何有限性、正定性、度量、交换性或周期假设。对 $x\in X$ 考察所有使它回到原点的整数
+\[
+ I_x=\{j\in\Z:[j]x=0\},\qquad X[m]=\{x\in X:[m]x=0\}.
+\]
+\sub{零点集合必为整数理想}
+由第 13 页知 $0\in I_x$，且 $i,j\in I_x$ 时 $2i-j\in I_x$。于是它对取负封闭。若有最小正元素 $d$，则对平移 $\pm2d$ 封闭。任一元素化到 $[0,2d)$ 后，再按 $d$ 反射，可化到 $[0,d]$。由最小性，余项只能是 $0$ 或 $d$，反过来这两个点平移已生成全部 $d\Z$。没有正元素时就是 $\{0\}$。故有唯一 $d_x\ge0$ 满足
+\key{I_x=d_x\Z,\qquad [m]x=0\iff d_x\mid m.}
+称 $d_x>0$ 为该方向的阶，$d_x=0$ 表示没有非零回返。以下 $m,n$ 为正整数。由整倍复合律与整数整除直接得
+\key{\begin{aligned}
+ d_{[n]x}&=\frac{d_x}{\gcd(d_x,n)},\\
+ X[m]\cap X[n]&=X[\gcd(m,n)],\\
+ [n]^{-1}(X[m])&=X[mn].
+\end{aligned}}
+最后一式为集合原像，完全不需要 $[n]$ 可逆。即使单点的首次回返不等于整条序列的最小周期，以上关系也都成立。
+\sub{整倍算子和判零集合的分辨能力不同}
+若 $[m]=[n]$ 作为映射相等，由 $r_{[m]x}=r_{[n]x}$ 得 $\delta_x^{m-n}=1$，从而 $[2(m-n)]x=0$ 对全部 $x$ 成立。反之若某 $N>0$ 使 $[N]x=0$ 恒成立，则 $\delta_x^N=\delta_{[N]x}=1$，故 $[2N]=[0]$。因此整数乘子作用忠实当且仅当不存在共同非零回返。对所有阶有限的集合，这恰好是可见阶无界。
+\aside{此处使用正整数下标讨论整除，算子本身对零和负整数也已定义。三个反射关系只是得到这些定律的一组充分条件，未声称任意满足复合律的系统都源自反射。}
+\clearpage
+\titleline{15}{从判零集合压到多项式会丢掉多少}
+假设各 $X[m]$ 有限，读数 $F(x)$ 取自同一域，跨层不变，可同值。多项式最大公因式取首一。定义
+\[
+ Q_m(Z)=\prod_{x\in X[m]}(Z-F(x)),\qquad C_a=\{x:F(x)=a\}.
+\]
+对 $g=\gcd(m,n)$，写 $u_a=|C_a\cap(X[m]\setminus X[g])|$，$v_a=|C_a\cap(X[n]\setminus X[g])|$。公共点以外也可能有相同读数。因此
+\key{\frac{\gcd(Q_m,Q_n)}{Q_g}=\prod_a(Z-a)^{\min(u_a,v_a)}.}
+\sub{所有层同时无损的充要条件}
+右侧恒为一，当且仅当每个读数内部出现的所有正阶按整除关系排成一条链。
+\par 若存在同值的两点，阶 $m,n$ 互不整除，则这两个点分别位于两侧差集，相应指数至少为一。反之若两侧差集都有该值，则各取一点，它们的阶不可能互相整除，否则阶较小者也在交集中。故
+\key{\begin{aligned}
+ &\forall m,n,\quad \gcd(Q_m,Q_n)=Q_{\gcd(m,n)}\\
+ &\quad\Longleftrightarrow\
+ \forall x,y,\ \big[F(x)=F(y),\ d_xd_y>0\ \Longrightarrow\ d_x\mid d_y\ \text{或}\ d_y\mid d_x\big].
+\end{aligned}}
+若不同点间的同值只来自对偶 $y=[-1]x$，两点阶相同，因而必然无损。条件还允许不同阶之间的合并，例如阶为二与四的点。
+\sub{从多项式整除反向认出整数整除}
+记 $b(m)=\operatorname{lcm}\{d_x:d_x>0,\ d_x\mid m\}$。在无损条件下，
+\[
+ Q_m\mid Q_n\iff X[m]\subseteq X[n]\iff b(m)\mid n.
+\]
+第一步用最大公因式公式再比较次数，第二步用逐点回返。因此在上述无损条件下，对所有 $m,n$ 都有 $Q_m\mid Q_n\iff m\mid n$，当且仅当每个素数幂 $p^j$ 都有阶恰为它的点。充分性由最小公倍数得到。必要性取 $m=p^j$，若该阶缺失，便有 $b(m)\mid p^{j-1}$。
+\aside{这一区分很重要。阶无界足以区分两个不同的整倍算子，却不足以让全部整数整除关系在各层零点或多项式中显现。以上条件针对全体正整数层。}
+\clearpage
+\titleline{16}{统一公式，先分离精确阶，再恢复幂和}
+在第 15 页的设定下，无需同值阶构成整除链。令 $E_d=\{x:d_x=d\}$，$d\ge1$。记 $R_d(Z)=\prod_{x\in E_d}(Z-F(x))$，$M_j(m)=\sum_{x\in X[m]}F(x)^j$，$A_j(d)$ 为 $E_d$ 上的同类和，零阶均指点数。由 $X[m]=\bigsqcup_{d\mid m}E_d$ 及 Möbius 反演，
+\key{\begin{aligned}
+ M_j(m)&=\sum_{d\mid m} A_j(d),&
+ A_j(d)&=\sum_{c\mid d}\mu(d/c)M_j(c),\\
+ Q_m&=\prod_{d\mid m}R_d,&
+ R_d&=\prod_{c\mid d}Q_c^{\mu(d/c)} .
+\end{aligned}}
+第二行在有理函数域中先除后消，结果必为首一多项式。它也直接检验一组层数据能否抽象地按整除分层。对给定首一层多项式，若所有 $R_d$ 都是多项式且在允许的取值范围内完全分裂，则逐根按重数建点即可。要得到局部反射，还需另外检验相容性。
+\sub{有限个层共同观测的精确恢复阶}
+取有限非空、对因子封闭的层集 $\Lambda$，已知各 $M_0(m)$，每层读到同一阶 $k$。设 $F$ 取值在 $[a,b]$，允许各点独立赋值，只要求同一点跨层一致。对 $E_d$ 上的读数多重集记第 2 页的阈值为 $\tau_d$，空集取零。则
+\key{\begin{gathered}
+ \text{所有层的全部高阶幂和与 }Q_m\text{ 均唯一}\\
+ \Longleftrightarrow\quad
+ \text{所有层的下一阶均唯一}
+ \quad\Longleftrightarrow\quad k\ge \max_{d\in\Lambda}\tau_d .
+\end{gathered}}
+证明只需将每阶观测作上面的可逆变换。达到阈值后，逐个精确阶使用第 2 页定理，再相乘。否则选一个 $\tau_d>k$ 的精确阶，只扰动该组，其他组不动。各层低阶不变，第 $d$ 层下一阶必变。若每个精确阶内另有固定的有序正权重，结论同样适用于相应加权和。正整数权重可按重数写回多项式。
+\sub{进一步使用互补对偶}
+回到等权情形，令 $0<\kappa<1$，读数在 $[\kappa,1]$ 内。若每个精确阶组都在 $x\mapsto\kappa/x$ 的数值对偶下不变，且只增加这一个约束，则用第 6 页的 $\tau(u_d)$ 替换 $\tau_d$，证明完全相同。若进一步规定点与点之间必须如何对应，独立扰动可能不再合法，此时原来的最大值仍是上界。
+\aside{例取阶为六的循环群。只看第六层任意六个互异内部读数，需要六阶。若同时观测第 1、2、3、6 层，精确阶组大小为 $1,1,2,2$，任意赋值最多只要两阶。这里恢复的是各组多重集，点的标签通常无法恢复。}
+\clearpage
+\titleline{17}{何时全部局部反射来自同一有理圆}
+在第 13 页的关系下令 $A=\langle\delta_x:x\in X\rangle$，它是实际置换组成的群。以下条件合在一起，等价于 $X$ 可识别为 $\Q/\Z$ 的某个子群，保基点，且 $r_xy=2x-y$。
+\par ① 各 $\delta_x$ 两两交换，且各有有限阶。$A$ 的非恒等元不固定任何点。
+\par ② 每个 $r_x$ 至多固定两个点。对每个奇素数 $p$，满足 $[p]y=0$ 的点至多 $p$ 个。
+\sub{必要性与局部化}
+在有理圆的子群中，$\delta_x$ 是平移 $2x$，条件立即成立。反向，$r_0gr_0=g^{-1}$ 对 $g\in A$ 成立，故 $\delta_{gy}=g^2\delta_y$。于是 $[j](g0)=g^j0$。由作用自由，$A[p]=\{g:g^p=1\}$ 通过 $g\mapsto g0$ 单射进入 $[p]$ 的零点。对 $p=2$，这些点都被 $r_0$ 固定。故每个素数方向都至多有 $p$ 个这样的元素。有限生成子群皆有限，按有限阿贝尔群分解，每个素数部分至多一条循环因子，故该子群循环。
+\sub{把任意有限批点放入同一循环群}
+取有限批点的 $\delta_x$ 生成的群 $H=\langle u\rangle$，阶 $h$。只考察 $\delta_y\in H$ 的点。对轨道 $Hy$，映射 $z\mapsto\delta_z$ 的像为 $H^2\delta_y$，每个值在此轨道上出现 $\gcd(2,h)$ 次。全空间中同值至多两次，因为 $\delta_z=\delta_y$ 蕴含 $r_yz=z$。
+\par 若 $h$ 偶，至少有一个生成点 $y$ 的 $\delta_y=u^b$ 指数为奇数。轨道 $H0,Hy$ 各自占满一类奇偶性，足以容纳所有选定点。若 $h$ 奇，$H0$ 已遍历全部值，最多另有一个轨道 $Hy$。仅一轨时标 $u^i0\mapsto i/h$。有两轨时，选奇数 $b$ 使 $\delta_y=u^b$，标
+\[
+ u^i0\longmapsto\frac{i}{h},\qquad u^iy\longmapsto\frac{2i+b}{2h}\pmod1 .
+\]
+由 $r_0 y=\delta_y^{-1}y$，$r_0$ 对应取负，$u$ 对应平移 $1/h$，从而 $r_vw=2v-w$。所得一轨或两轨集合对所有内部反射封闭。
+\aside{一个保零的反射映射若定义在有限循环群上，由第 13 页必保整倍，故保加法。任意两个上述有限模型可放入共同的更大模型，局部加法因此一致。并集为局部循环挠群，各素数部分是循环群或 Prüfer 群，故可嵌入 $\Q/\Z$。}
+\clearpage
+\titleline{18}{判零恢复整除，剩余的自由度是什么}
+\sub{由实配对进入纯反射模型}
+若一张任意大小的表在同一基点、同一 $0<t<1$ 下满足第 10 页的秩检验，差公式把它嵌入 $\R/\Z$。无限表也只需检查有限子式，固定一个非零对角元即可因子化。若每行每个非自身值除 $c=\sqrt{1-t}$ 外均有另一个同值点，则此同值点唯一，恰为 $r_x y=2x-y$。自身和对径点固定。若参数未知，至少三点时任取一对同值邻点按第 10 页 ② 定参。两点反射闭合时取 $1-G_{01}^2$，单点无从定参。
+\par 只取存在 $j>0$ 使 $\delta_x^j0=0$ 的方向，恰得其中的有理相位。这部分对反射封闭，并满足第 17 页条件。也可直接验证它是子群。对任意两点 $x,y$，设 $H=\langle x,y\rangle$，已知点集包含 $2H$ 以及它经过 $x,y$ 的陪集。因 $H$ 有限循环，这些陪集合起来就是 $H$。
+\sub{所有可能的可见层}
+对第 17 页恢复的群 $T$，令 $e_p=\sup_{y\in T}v_p(\ord y)$，记形式乘积 $\mathcal N=\prod_p p^{e_p}$。阶集合对取因子、最小公倍数封闭，所以恰为所有有限的 $m\mid\mathcal N$。记 $T[m]=\{y:[m]y=0\}$。对可见的 $m,n$，
+\key{\begin{aligned}
+ |T[m]|&=m,\qquad T[m]\cap T[n]=T[\gcd(m,n)],\\
+ T[m]\subseteq T[n]&\iff m\mid n .
+\end{aligned}}
+若有同一实参数的配对，令 $Q_m(Z)=\prod_{y\in T[m]}(Z-G_{0y})$。相同读数只合并 $y,-y$。自反点一次，其余两次。故 $\gcd(Q_m,Q_n)=Q_{\gcd(m,n)}$，且 $Q_m\mid Q_n$ 当且仅当 $m\mid n$。
+\sub{局部到全局的精确结果}
+每个自同态在 $T[m]$ 上都是乘一个剩余类，限制就是取模。反向，一致的剩余类逐点定义自同态，故
+\key{\operatorname{End}(T)\cong\varprojlim_{m\mid\mathcal N}\Z/m\Z
+ \cong\prod_{e_p>0} R_p,\quad R_p=\begin{cases}\Z/p^{e_p}\Z&e_p<\infty,\\\Z_p&e_p=\infty.\end{cases}}
+\aside{阶无界当且仅当整数乘子作用忠实。每个 $e_p=\infty$ 才恢复完整的 $\Q/\Z$ 及 $\widehat{\Z}$。只有二幂分母的子群同样满足局部反射条件，却只给出 $\Z_2$。可见层若只有有限上限，两个可见阶的乘积也可能不可见。}
+\clearpage
+\titleline{19}{只剩各层多项式时的局部判据}
+若原始反射已经丢失，只保留同一坐标下的一族不同首一多项式，可把层 $x$ 记成集合 $S_x=\{(\alpha,j):1\le j\le m_x(\alpha)\}$，按包含排序。这里 $m_x(\alpha)$ 为根的重数。假设有最小层 $o$，每两层有公共上界，每个主下集 $\downarrow x$ 有限。称直接覆盖 $o$ 的层为原子。
+\sub{局部删除与指数坐标}
+要求能给每层通往直接下层的边标号，恰好与这层以下或等于此层的原子一一对应。写 $\partial_p x$ 为删除标号 $p$ 的一步。满足
+\key{\partial_p\partial_q x=\partial_q\partial_p x\quad(p\ne q),}
+其中两种删除起初均可行时，要求后续两步都存在。这正是该偏序同构于具有各方向上限的有限支撑非负整数向量偏序的充要条件。
+\par 证明时沿任一路径降至 $o$，数标号 $p$ 出现次数 $v_p(x)$。按下集大小归纳。首步相同时用归纳假设，首步不同时分别补成同一个菱形，故计数无关路径。可删的标号恰是计数正的标号，因为任何途中出现的原子起初已在下方。因此不超过各计数的任意删除序列都可行，相邻不同标号可交换，相同计数必到同一点。
+\par 把两层放入公共上界，立即得 $x\le y\iff v(x)\le v(y)$。给定有限个未超上限的指标，先取各自达到它的层再取公共上界，删去多余次数即可实现。逆向在向量偏序中逐坐标减一即可。
+\sub{从偏序到真正的最大公因式和次数乘法}
+若每个菱形满足 $S_{\partial_p x}\cap S_{\partial_q x}=S_{\partial_p\partial_q x}$，则任意两层的交都等于其下确界的集合。对每个标记，只允许保留它的删除。菱形使所有下降路径汇到同一终点，证明仍按下集大小归纳。公共上界使该标记在全族中有唯一最小出现层，结论随之成立。逆向显然。
+\par 设 $n(x)=\deg Q_x>0,\ n(o)=1$，$k$ 为可删方向数。则
+\[
+ n(x)^k=\prod_{p\le x,\ p\text{ 原子}}\big[n(p)n(\partial_p x)\big]
+ \quad\Longleftrightarrow\quad n(x)=\prod_p n(p)^{v_p(x)}
+\]
+作为全族条件等价。用较低各层的乘积式代入左侧，取正 $k$ 次根即可归纳。
+\aside{全部上限无穷时，坐标相加定义总乘法。可数无穷个原子给出正整数乘法到素数重命名。要得到实际的整数标号，还须次数规则成立且原子次数与普通素数一一对应。}
+\clearpage
+\titleline{20}{整系数模型中的局部判零与重数}
+设 $P,Q\in\Z[Z]$ 首一，$C_P,C_Q$ 为在相应商环上乘 $Z$ 的矩阵。取 $G=\gcd(P,Q)$ 首一，令 $\Delta=C_P\otimes I-I\otimes C_Q$。对素数 $p$ 和 $k\ge1$，只数模 $p^k$ 的零解，记 $L_p(k)=\log_p\#\ker(\Delta\bmod p^k)$，$L_p(0)=0$。
+\key{\begin{aligned}
+ L_p(k)&=k\deg G+\sum_j\min(k,e_{p,j}),\\
+ L_p(k)-L_p(k-1)&=\deg G+\#\{j:e_{p,j}\ge k\}.
+\end{aligned}}
+这里 $e_{p,j}$ 是非零 Smith 因子的 $p$ 进指数。两式按对角线逐项计数即可。一次差的最终值给出精确公共次数，连续两次一阶差之差给出指数恰为 $k$ 的个数。
+\sub{有限缺陷的总量}
+在双变量商环上再除以两变量之差，得到
+\[
+ \coker\Delta\cong\Z[Z]/(P,Q)
+ \cong\Z^{\deg G}\oplus\Z[Z]/(P/G,Q/G).
+\]
+按加法群理解。向 $\Z[Z]/(G)$ 投影的核由乘 $G$ 识别，商自由故可分裂。余下两式互素，有限群的阶等于乘 $Q/G$ 在 $\Z[Z]/(P/G)$ 上的行列式绝对值，故为 $|\operatorname{Res}(P/G,Q/G)|=\prod_p p^{\sum_j e_{p,j}}$。
+\sub{幂和与导数具有相同的有限部分}
+令 $D=P/\gcd(P,P')$，$r=\deg D$，$n=\deg P$，$B=P'/(P/D)$。记 $p_j$ 为 $P$ 的含重数根幂和，$H=(p_{i+j})_{0\le i,j<r}$。取 $J_{ij}=[Z^{r-1}](Z^{i+j}\bmod D)$。反对角为一，之前为零，故 $J$ 整可逆。因 $B(\alpha)=m_\alpha D'(\alpha)$，Lagrange 插值给出
+\[
+ [Z^{r-1}](fB\bmod D)=\sum_{D(\alpha)=0}m_\alpha f(\alpha),\qquad H=JB(C_D).
+\]
+对 $(P,P')$ 作上面的投影分裂，不要求第二式首一。由此及 Vandermonde 分解，
+\key{\coker P'(C_P)\cong\Z^{n-r}\oplus\coker H,\qquad
+ \det H=\disc(D)\prod_{D(\alpha)=0}m_\alpha.}
+\aside{这里需有确定的整系数模型，不能直接把实参数的 $Q_m$ 当成整系数式。单一行列式给出总量，各素数各阶的零解数进一步保留全部有限初等因子。伴随矩阵相关分解见 [7]。}
+\clearpage
+\titleline{21}{复核记录与现有工作的关系}
+\sub{可重复的符号检验}
+\begingroup\fontsize{11.5}{14}\selectfont 在装有 SymPy 和 mpmath 的环境运行 \texttt{python3 Moment-Checks.py}。所有计数均针对脚本中指定的样本，不替代证明。
+\par ① 取六点网格，长度一至八。3002 个有序重复模式中，交替符号的递推和闭式阈值逐一吻合。在等权和递增权下扫描 9492 个样本与阶数组合，核对 7177 个可行方向。
+\par ② 三点四阶的对称矩阵检验覆盖重复、端点、越界、次序不合法及第四阶冲突等情况。四点配对表的全部 24 种重标号都恢复 $t=15/16$。三点等值表恢复 $27/32$，另检验两种不合法输入。
+\par ③ $P=Z^3(Z-2)^2(Z-5)$ 的 $H$ 的 Smith 对角是 $(3,3,600)$。导数矩阵的对角再添三个零。$\det H=5400=900\cdot3\cdot2$。另检验四个多项式。
+\par ④ 层数一至六十的 3600 对折叠有理相位通过含重数的最大公因式检验。在 $t=2/5$、$m=3,5,8$ 上，以 85 位十进制精度二分反演，参数误差小于 $10^{-58}$，与三层复合的二次和误差小于 $10^{-65}$。此项是数值实验。\par ⑤ 在六阶循环群与非交换群 $S_3$ 上取反射 $r_xy=xy^{-1}x$。穷举两组共 1458 种三值赋值，检验同值阶判据、损失公式与精确阶反演。
+\sub{文献定位}
+关于等权幂和的区间像、已知权重的唯一性、实根逃逸及有序纤维连通性，已有多条研究路线。本文给出同一交替选择证明及向其他观测核的延伸。第 5、8 页分别对应 [1] 的猜想 7.1、7.2 和问题 7.3。未据此断言这些问题在本文之前仍未解决，也不主张各组成结论的首创性。\par
+\small
+[1] A. Bik, A. Czapliński, M. Wageringel. \href{https://doi.org/10.1007/s13348-020-00281-7}{Semi-algebraic properties of Minkowski sums of a twisted cubic segment}. Collect. Math. 72 (2021), §7.\par
+[2] V. P. Kostov. On the geometric properties of Vandermonde’s mapping and on the problem of moments. Proc. Roy. Soc. Edinburgh A 112 (1989).\par
+[3] J. Acevedo, G. Blekherman, S. Debus, C. Riener. \href{https://doi.org/10.1007/s10208-025-09718-6}{The Wonderful Geometry of the Vandermonde Map}, Lemma 2.12.\par
+[4] A. Rainer. \href{https://www.mat.univie.ac.at/~armin/publ/roots-lifts.pdf}{Perturbation of hyperbolic polynomials and related lifting problems}, §3.3.\par
+[5] MIT 6.972 (2006). \href{https://ocw.mit.edu/courses/6-972-algebraic-techniques-and-semidefinite-optimization-spring-2006/798da340610c6ce1ccb902bb918666f8_lecture_16.pdf}{Lecture 16}, Hermite 迹型与实根计数。\par
+[6] A. Khare, U. Sukhatme. \href{https://arxiv.org/abs/math-ph/0312074}{Generalized Landen Transformation Formulas for Jacobi Elliptic Functions}, (13)–(15).\par
+[7] V. Noferini, G. Williams. \href{https://doi.org/10.1016/j.jalgebra.2021.07.018}{Matrices in companion rings, Smith forms, and the homology of 3-dimensional Brieskorn manifolds}.\par
+[8] A. Saki, D. Kiani. \href{https://doi.org/10.1080/00927872.2020.1797065}{On the lattice of subquandles of a Takasaki quandle}.\par
+\endgroup
+\end{document}

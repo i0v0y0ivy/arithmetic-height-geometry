@@ -1,0 +1,340 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=25pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,unicode-math,fontspec,xcolor,booktabs,fancyhdr}
+\usepackage[unicode,pdfdisplaydoctitle,colorlinks=true,urlcolor=teal]{hyperref}
+\hypersetup{pdfauthor={Michael Li},pdfkeywords={Arithmetic Height Geometry, PI-06, research draft, CC BY 4.0},pdftitle={从原始配对到任意整数层的模方程},pdfsubject={三个幂和、整数乘法与圆周率权重}}
+\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142F48}\definecolor{jade}{HTML}{006E65}
+\definecolor{grey}{HTML}{4B6377}\definecolor{pale}{HTML}{ECF6F4}
+\definecolor{bar}{HTML}{A7C5C3}
+\linespread{1.13}\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{jade}Michael Li\quad / \quad PI-06\quad / \quad 研究稿}
+\fancyhead[R]{\sffamily\small\color{grey}整数乘法\quad / \quad 局部重复与互补}
+\fancyfoot[L]{\sffamily\small\color{grey}© 2026 Michael Li · CC BY 4.0\qquad 从原始配对到任意整数层的模方程}
+\fancyfoot[R]{\sffamily\small\color{jade}\thepage\quad /\quad 11}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{bar}\leaders\hrule height .6pt\hfill}}
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{proof#1}{\sffamily\bfseries\color{jade}#1\quad}{\sffamily\bfseries\fontsize{19pt}{27pt}\selectfont\color{ink}#2}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{jade}#1}\par\nobreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\color{ink}$\displaystyle #1$}}\par\endgroup\smallskip}
+\newcommand{\aside}[1]{\par\vfill{\color{bar}\hrule height .6pt}\smallskip{\small\color{grey}#1\par}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\hf}{{}_2F_1}
+\newcommand{\hg}{{}_3F_2}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\begin{document}
+\color{ink}\fontsize{12}{15}\selectfont
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{7pt}\setlength{\belowdisplayshortskip}{8pt}
+
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}\newcommand{\HH}{\mathbb H}
+\newcommand{\SL}{\mathrm{SL}_2}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\pp}[1]{\left(#1\right)}
+\newcommand{\prf}{\textcolor{jade}{\sffamily\bfseries 证明}\quad}
+\titleline{01}{从原始配对到任意整数层的模方程}
+\textbf{主要结论}\quad 给定独立公平配对的计数，把整数 $m$ 解释为同一事件独立重复 $m$ 次并要求全部成功。将这项操作放在二次变换的细尺度上，再还原尺度，就能构造任意正整数层。整个构造不预先输入五次模方程、其他层的模多项式、$j$ 函数或复乘特殊值。
+\sub{一个极限固定乘法的含义}
+设 $S(t)=((1-\sqrt{1-t})/(1+\sqrt{1-t}))^2$。上标 $\circ k$ 表示复合，$S^{\circ(-k)}$ 表示逆变换迭代。第 2 页证明
+\key{T_m(t)=\lim_{k\to\infty}S^{\circ(-k)}\big((S^{\circ k}(t))^m\big),
+\qquad T_m\circ T_n=T_{mn}.}
+$S$ 从配对自身的常数项恒等式导出。这里指数 $m$ 由独立重复固定。单有抽象复合与互补律仍有坐标自由度，第 2 页给出反例。
+\sub{用三个幂和一起计算特殊值与权重}
+从同一配对分布得到一个周期为 $2K$ 的函数 $D_t$，其定义见第 3 页。取 $a_j=D_t(2jK/m)$，在 $j=0,\ldots,m-1$ 上记
+\[
+ U=\sum a_j,\qquad V=\sum a_j^2,\qquad W=\sum a_j^3 .
+\]
+\key{x=T_m(t)=\frac{2W-(2-t)U}{U^3},\qquad
+ -2mt(1-t)\frac{U'}U=V-m(1-t)-U^2 x .}
+以下在 $t=1/2$ 取值，置 $y=(x/(2-x))^2,\ w=4y(1-y)$。则
+\[
+ A=m\left(\frac{2V-m}{U^2(2-x)}-\frac{2x}{(2-x)^2}\right),
+ \qquad B=2m(1-2y).
+\]
+\key{\frac1\pi=\sum_{n\ge0}(A+Bn)\frac{(4n)!}{(n!)^4}\left(\frac w{256}\right)^n .}
+第 3 至 6 页只用实变量证明这些式子及所有高阶幂和的递推。第 7 至 9 页独立给出有限整系数算法和反演。第 10 页由算法重新生成第五层。第 11 页报告验证结果和文献边界。
+\aside{第一、三次幂和给出 $x$ 的公式已有广义 Landen 变换先例 [1]。本文重建它所需的推导，进一步将幂和、权重、复合和反演放进同一计算过程。本文未作优先权认定。}
+\clearpage
+
+\titleline{02}{从独立重复确定乘法坐标}
+两批各 $n$ 次独立公平判定的成功次数相同，概率为 $b_n=4^{-n}\sum_j\binom nj^2=4^{-n}\binom{2n}n$。再取两份独立配对，令
+\[
+ F(t)=\sum_{n\ge0}b_n^2 t^n,\qquad R(t)=F(1-t)/F(t),\qquad 0<t<1.
+\]
+系数比给出 $(t(1-t)F')'=F/4$。互补解的朗斯基行列式乘以 $t(1-t)$ 为常数。由 Wallis 极限 $nb_n^2\to1/\pi$ 有 $tF'(1-t)\to1/\pi$ 及 $F(1-t)\sim\log(1/t)/\pi$，故
+\[
+ R'(t)=-\frac1{\pi t(1-t)F(t)^2},\qquad
+ \frac14(F^2)'(1/2)=\frac1\pi.
+\]
+$R$ 严格递减到 $0$，在左端趋于 $\infty$。取 $0<u<1$，在 $z$ 中取常数项。分别展开和先合并后展开得到
+\[
+ F(u^2)=\operatorname{CT}_z[(1+uz)(1+u/z)]^{-1/2}
+ =\frac1{1+u}F\left(\frac{4u}{(1+u)^2}\right).
+\]
+这里 $\operatorname{CT}_z((2-z-z^{-1})/4)^n=b_n$。再以 $(1-u)/(1+u)$ 替换 $u$，两式相除，得 $R(S(t))=2R(t)$。令 $z_k=S^{\circ k}(t)$，则 $z_k\downarrow0$。因为 $R(z^m)/R(z)\to m$，所以
+\[
+ R\big(S^{\circ(-k)}(z_k^m)\big)=2^{-k}R(z_k^m)\longrightarrow mR(t).
+\]
+\key{T_m=R^{-1}\circ(mR),\quad T_m T_n=T_{mn},\quad I T_m I=T_m^{-1},\quad I(t)=1-t.}
+甚至可将 $z_k^m$ 换成任意 $u_k\in(0,1)$，极限仍为 $T_m(t)$ 的充要条件为 $\log u_k/\log z_k\to m$。必要性由极限推出 $R(u_k)\to\infty$，再用同一渐近式。
+\sub{为什么仍须固定重复的含义}
+在 $s=R(t)$ 坐标中，取 $h(s)=s\exp(\epsilon\sin(2\pi\log_2s))$，$0<|\epsilon|<\log2/(2\pi)$。它严格递增，且 $h(2s)=2h(s),\ h(1/s)=1/h(s)$。于是 $h^{-1}(m h(s))$ 满足全部复合、互补、顺序及二次律，却在 $m=3$ 不等于 $3s$。独立重复的细尺度极限排除了这类歧义。
+\aside{公平标签可由独立重复任一成功概率严格介于 $0$ 和 $1$ 的判定两次，只保留两次结果不同的次序得到。本稿使用无穷序列的数学规律，不从有限个含噪样本推断精确恒等式。}
+\clearpage
+
+\titleline{03}{把配对分布分成等概率的区间}
+\sub{从矩到一个实周期函数}
+由分部积分，$b_n=\frac2\pi\int_0^{\pi/2}\sin^{2n}\theta\,\dd\theta$。这是 $[0,1]$ 上的概率矩，由多项式稠密性唯一确定分布。将另一份配对的级数 $\sum b_n u^n=(1-u)^{-1/2}$ 代入，得到
+\[
+ K(t)=\frac{\pi}{2}F(t)=\int_0^{\pi/2}\frac{\dd\theta}{\sqrt{1-t\sin^2\theta}}.
+\]
+置 $k=\sqrt{1-t}$。把积分上限换成 $\theta$，所得累积积分记为 $z$，令 $D_t(z)=\sqrt{1-t\sin^2\theta}$。除以 $K(t)$ 后，$z/K(t)$ 就是加权分布的累积概率。关于两端反射，延拓为偶的 $2K(t)$ 周期函数。以下简记为 $D$ 与 $K$。直接求导给出
+\[
+ D(0)=1,\quad D(K)=k,\quad D'^2=\phi(D),\quad
+ \phi(d)=(1-d^2)(d^2-k^2),\quad D''=(2-t)D-2D^3 .
+\]
+\sub{加法从微分方程推出}
+固定 $w$，设 $d=D(z),\ a=D(w)$。则
+\key{D(z+w)=\frac{t d a-D'(z)D'(w)}{t-(1-d^2)(1-a^2)}.}
+核验时记分子、分母为 $N,Q$。用 $D''=\phi'(D)/2$ 和两份一阶平方关系展开，就有
+\[
+ (N'Q-NQ')^2=(Q^2-N^2)(N^2-k^2Q^2).
+\]
+分母至少为 $t(1-t)>0$。当 $D'(w)\ne0$ 时，右侧商在 $z=0$ 的值与导数是 $a,D'(w)$。平方关系再求导即得同一二阶方程，初值唯一性及连续性给出所有 $w$ 的结论。特别地，$D(z+K)=k/D(z)$。
+\sub{把平移和写成有理函数}
+取 $z_j=2jK/m,\ a_j=D(z_j)$。将 $j$ 与 $m-j$ 两项配对，得 $\sum_{j=0}^{m-1}D(z+z_j)=H(D(z))$，其中
+\[
+ H(d)=d+\mathbf1_{2\mid m}\frac{k}{d}+
+ \sum_{1\le j<m/2}\frac{2t a_j d}{(1-a_j^2)d^2+a_j^2-k^2}.
+\]
+\aside{这里的 $D_t$ 就是经典的 $\operatorname{dn}(z\mid t)$。构造用到积分换元与反射延拓，无须预设椭圆函数的周期格、加法定理或模方程。}
+\clearpage
+
+\titleline{04}{用零点计数证明任意整数层的变换}
+设 $d_j=D(jK/m)$，$0\le j\le m$。它们从 $1$ 严格递减到 $k$。令 $U=H(1)$，$J=H(d_1)$。平移和为偶函数，周期为 $2K/m$，故
+\[
+ H(d_j)=\begin{cases}U & j\text{ 为偶数},\\J & j\text{ 为奇数},\end{cases}
+ \qquad H'(d_j)=0\quad(0<j<m).
+\]
+后一式用到 $D'(jK/m)\ne0$。写 $H=N/Q$ 为互素首一多项式之比。第 3 页各二次分母的根互异，因 $(a_j^2-k^2)/(1-a_j^2)$ 严格单调，且各项极点均不消去。于是 $\deg N=m,\ \deg Q=m-1$。
+\sub{所有临界点已被数完}
+$H$ 为奇函数，$N'Q-NQ'$ 为 $2m-2$ 次首一式，已有全部 $2m-2$ 个根 $\pm d_j$，$0<j<m$。因此 $H$ 在 $(d_1,\infty)$ 严格递增，$0<J<U$。考察
+\[
+ (N^2-U^2 Q^2)(N^2-J^2 Q^2).
+\]
+这是 $4m$ 次首一式。在 $\pm1,\pm k$ 各至少有一个零点，在每个内部的 $\pm d_j$ 各至少有二重零点。总数已达 $4m$。与导数分子平方比较即得
+\key{(d^2-1)(d^2-k^2)H'(d)^2=(H(d)^2-U^2)(H(d)^2-J^2).}
+\sub{两段积分同时确定正向与互补方向}
+令 $x=1-J^2/U^2$。在上式中作换元 $h=H(d)/U$。在 $[d_1,1]$ 与 $[1,\infty)$ 上分别积分，得
+\[
+ \frac{K(t)}m=\frac{K(x)}U,\qquad
+ K(1-t)=\frac{K(1-x)}U .
+\]
+第二式用到 $\int_1^\infty[(d^2-1)(d^2-k^2)]^{-1/2}\dd d=K(1-t)$，令 $d=1/\sin\theta$ 即可。两式相除给出 $R(x)=mR(t)$。第一段不定上限的换元和反射给出
+\[
+ \sum_jD_t(z+z_j)=U D_x(Uz),\qquad U=m F(x)/F(t).
+\]
+在 $z=0$ 求二阶导数，得到 $(2-t)U-2W=-U^3 x$，这就证明了第 1 页关于 $x$ 的公式。整个证明也适用于 $m=1$，此时没有内部临界点。
+\aside{此处的关键是分别计算两段积分。第一段确定周期倍数，第二段固定互补周期的比例，因而唯一确定所选正实分支。}
+\clearpage
+
+\titleline{05}{用二次幂和消去变换乘子的导数}
+\sub{一个相消恒等式}
+对非整周期 $w$，第 3 页的加法公式与微分方程直接给出
+\[
+ \frac{\dd}{\dd z}[D(z)D(z+w)]
+ =\frac{D'(w)}{1-D(w)^2}\big(D(z)^2-D(z+w)^2\big).
+\]
+取 $w=z_i$，$1\le i<m$，再以 $z+z_j$ 代替 $z$ 并对 $j$ 求和。右端因循环置换而为零。把所有非对角项相加，再用 $z=0$ 定常数，得到
+\key{\sum_{j=0}^{m-1}D_t(z+z_j)^2=U^2 D_x(Uz)^2+V-U^2.}
+令 $E(t)=\int_0^K D_t(z)^2\dd z$。在 $[0,2K/m]$ 积分并除以区间长度，得
+\[
+ U^2\frac{E(x)}{K(x)}=m\frac{E(t)}{K(t)}+U^2-V.
+\]
+由积分式分部积分得 $2t(1-t)K'=E-(1-t)K$。再由 $R(x)=mR(t)$ 及 $U=mK(x)/K(t)$ 求导，得
+\[
+ x'=\frac{U^2}{m}\frac{x(1-x)}{t(1-t)},\qquad
+ 2t(1-t)\frac{U'}{U}=\frac{U^2}{m}\left(\frac{E(x)}{K(x)}-1+x\right)
+ -\frac{E(t)}{K(t)}+1-t .
+\]
+消去两项积分比，即得 $-2mt(1-t)U'/U=V-m(1-t)-U^2 x$。
+\sub{任意可微换元的统一权重}
+只要在所需点附近有 $F(x)^2=C(x)G(w(x))$ 且 $w\ne0$，对 $F(t)^2=m^2 C(x)G(w)/U^2$ 在 $t=1/2$ 求导并除以 $4$，即有
+\[
+ \frac1\pi=A G(w)+B wG'(w),
+\]
+\key{\begin{aligned}
+ A&=mC\left[\frac{V-m/2}{U^2}-x+x(1-x)\frac{C_x}{C}\right],\\
+ B&=mC x(1-x)\frac{w_x}{w}.
+\end{aligned}}
+这里 $C_x,w_x$ 只涉及选定的外层换元。取 $C=2/(2-x)$，$y=(x/(2-x))^2$，$w=4y(1-y)$，并用第 9 页的级数恒等式，即得第 1 页两个不含导数的权重。
+\aside{在参数 $t$ 处对原始轨道采样一次，就得到 $U,V,W$。公式无须对轨道点作数值差分，有限代数计算见第 6 页。}
+\clearpage
+
+\titleline{06}{三个幂和决定所有高阶幂和}
+设 $s=D_x(Uz)$，定义作用在多项式上的线性算子 $\tr_{m,t}$，由
+\[
+ P_\ell(s)=(\tr_{m,t} w^\ell)(s)=\sum_{j=0}^{m-1}D_t(z+z_j)^\ell
+\]
+指定。上两页已给出 $P_0=m,\ P_1=Us,\ P_2=U^2s^2+V-U^2$。令
+\[
+ \mathcal L_x=(1-s^2)(s^2-1+x)\partial_s^2+
+ ((2-x)s-2s^3)\partial_s .
+\]
+对等式两侧关于 $z$ 求两次导数。右侧逐项用 $D'^2=\phi(D)$ 及 $D''=\phi'(D)/2$ 展开，左侧为 $U^2\mathcal L_xP_\ell$。于是对 $\ell\ge1$，
+\key{P_{\ell+2}=\frac{\ell^2(2-t)P_\ell-\ell(\ell-1)(1-t)P_{\ell-2}-U^2\mathcal L_xP_\ell}{\ell(\ell+1)}.}
+$\ell=1$ 时略去负下标项。由归纳法，所有 $P_\ell$ 确为多项式。取 $s=1$ 即得每阶幂和。前 $m$ 个幂和经 Newton 恒等式给出 $\prod_j(Z-a_j)$，恢复带重数的无序样本。一般的次序标签不由幂和决定。
+\par 写 $Q_m(Z)=\prod_{j=0}^{m-1}(Z-a_j)$。同一 $t$ 下有精确的整除关系
+\[
+ \gcd(Q_m,Q_n)=Q_{\gcd(m,n)},\qquad Q_m\mid Q_n\ \Longleftrightarrow\ m\mid n .
+\]
+事实上 $D$ 在半周期严格单调，两点同值恰好相差一个符号和整周期。模 $1$ 的两组等分点交集为最大公约数的等分点。自反点重数一，其他点按正负成对，故重数也吻合。
+\sub{整数乘法成为算子的复合}
+把 $mn$ 个平移按下标 $j=n i+k$ 分组，先在每组使用 $m$ 层公式。因 $U K(t)/m=K(x)$，余下的 $n$ 个平移恰好在参数 $x$ 上等分，故
+\[
+ \tr_{mn,t}=\tr_{n,x}\circ\tr_{m,t},\qquad x=T_m(t).
+\]
+\key{U_{mn}(t)=U_m(t)U_n(x),\quad V_{mn}(t)=nV_m(t)+U_m(t)^2(V_n(x)-n).}
+\sub{不先求周期积分，也能得到这些样本}
+由加法公式，$D(jz)=B_j(D(z))$。从 $B_1(d)=d$ 出发，依次计算
+\[
+ B_{j+1}(d)=
+ \frac{td B_j(d)-\phi(d)B_j'(d)/j}{t-(1-d^2)(1-B_j(d)^2)} .
+\]
+对 $m>1$，$B_m(d)=k$ 在 $[k,1]$ 的最大根为 $d_1=D(K/m)$，因 $D$ 在 $[0,K]$ 上严格递减，首次达到 $D(mz)=k$ 的时刻为 $K/m$。取 $a_0=1$，其余 $a_j=B_{2j}(d_1)$。分母均为正。这给出纯实代数的选根算法。
+\aside{此法已经证明 $T_m(t)$ 关于 $t$ 代数。消元时可能带入其他分支。下面给出直接生成不可约方程及排除错误分支的另一种算法。}
+\clearpage
+
+\titleline{07}{由配对和互补推出模方程的次数}
+\sub{从零端构造解析坐标}
+令 $q(t)=e^{-\pi R(t)}$。第 2 页给出 $(\log q)'=1/[t(1-t)F(t)^2]=1/t+O(1)$，余项在零点解析，所以 $q(t)=ct+O(t^2)$。由 $q(S(t))=q(t)^2$ 和 $S(t)\sim t^2/16$，得 $c=1/16$。取局部反函数 $L$，则
+\[
+ L(q)=16q+O(q^2),\quad L(q)=\frac{4u}{(1+u)^2},\quad u^2=L(q^2),\quad u\sim4q.
+\]
+从小圆盘逐次扩展到半径的平方根。若 $L$ 仅在原点有一个单零点并避开 $1$，则 $L(q^2)/q^2$ 有解析平方根，$u$ 为奇函数且不取 $\pm1$，新 $L$ 仍只在原点有一个单零点且避开 $1$。故 $L$ 在单位圆盘解析。令 $\lambda(\tau)=L(e^{\pi i\tau})$。奇性与实轴互补经解析延拓给出
+\[
+ \lambda(\tau+1)=\lambda(\tau)/(\lambda(\tau)-1),\qquad
+ \lambda(-1/\tau)=1-\lambda(\tau).
+\]
+\sub{为什么这个函数分离轨道}
+两生成元在 $0,1,\infty$ 上的置换与模 $2$ 的矩阵作用相同（按尖点 $\infty,0,1$ 对应函数值 $0,1,\infty$）。故核为 $\Gamma=\Gamma(2)$。用标准的有限指数子群紧化 [4]，六个基本域胶合成商曲面。三个尖点由模 $2$ 的非零列向量分类，每个宽度为 $2$，因为平移的最小正幂是二次，且 $\Gamma$ 正规。展开式和两个变换给出唯一一个一阶极点。故紧化曲面到球面的这一映射次数为一，$\lambda$ 分离 $\Gamma$ 轨道，且不变亚纯函数均为其有理函数。
+\sub{整数层的精确双次数}
+令 $D_m=\operatorname{diag}(m,1)$，$G_m=\Gamma\cap D_m^{-1}\Gamma D_m$。它由 $\Gamma$ 中左下元是 $2m$ 倍数的矩阵组成。故 $\lambda(D_m\gamma\tau)$ 的不同函数由 $G_m\backslash\Gamma$ 枚举，个数为
+\key{d_m=[\Gamma:G_m]=m\prod_{\substack{p\mid m\\p>2}}(1+1/p).}
+事实上，看模 $2m$ 的本原底行，模去单位倍，且模 $2$ 固定为 $(0,1)$。模 $2^{e+1}$ 有 $2^e$ 种，模奇 $p^e$ 有 $p^e+p^{e-1}$ 种。每种均可提升，因局部环上行变换生成行列式一的群，再用中国剩余定理。顶行可加底行以调节奇偶。
+\aside{底行计数用陪集 $G_m\gamma$。两函数恒等时，轨道分离和可数性保证存在同一个 $\delta\in\Gamma$ 使两个分式线性变换恒等，否则上半平面是可数多个有限集的并。}
+\clearpage
+
+\titleline{08}{只用有限个系数生成整系数方程}
+因为 $L(q(t)^m)=T_m(t)$，当 $\tau=iR(t)$ 时有 $\lambda(m\tau)=T_m(t)$。取 $X=\lambda(\tau)$，将 $\prod_{\gamma\in G_m\backslash\Gamma}(Y-\lambda(D_m\gamma\tau))$ 的系数写为 $X$ 的有理函数，清分母并去公因子，得 $\Phi_m(X,Y)$。系数在尖点亚纯，因为整矩阵经左乘行列式一的整矩阵可化成上三角，所余为 $L$ 的分数幂级数及其分式线性变换。对称系数的不变性使局部幂次为整数。
+\par 主分支上消失的多项式必在其全部 $d_m$ 个分支上消失，故方程不可约。把 $\tau$ 换成 $-1/(m\tau)$，得到 $(X,Y)\mapsto(1-Y,1-X)$，所以双次数为 $(d_m,d_m)$。
+\sub{奇数层的有限算法}
+对奇数 $m$，代表可取 $(a\tau+2b)/c$，其中 $ac=m$，$0\le b<c$，$\gcd(a,b,c)=1$。这是整数矩阵的上三角标准形。原矩阵模 $2$ 是单位阵，上三角化后可把右上元调成偶数，左变换便属于 $\Gamma$。所得候选总数 $\sum_{ac=m}\sum_{s\mid(a,c)}\mu(s)c/s=d_m$，逐素数计数即可核对，因此恰好取全。
+\par 奇数行列式且模 $2$ 为单位阵，故三个尖点类别各自保持。上述首一乘积的系数只能在 $X=\infty$ 有极点，所以是至多 $d_m$ 次的多项式。令 $d=d_m,\ l_{j,h}=[q^h]L(q)^j$。对 $b$ 求和并作 Möbius 反演，第 $j$ 次幂和为
+\key{S_j(q)=\sum_{ac=m}\sum_{s\mid(a,c)}\mu(s)\frac cs
+ \sum_{r\ge1} l_{j,rc/s}\,q^{ra/s}\quad(1\le j\le d).}
+截断到 $q^d$ 只需 $L$ 到 $q^{md}$。令 $C_0=1$，$jC_j=-\sum_{i=1}^jC_{j-i}S_i$，将各 $C_j$ 依次在 $1,L,\ldots,L^d$ 中展开。对角系数是 $16^i$，所以所求系数唯一且有理。清分母取本原式即得整系数方程。
+\sub{偶数层只做一次二次合成，再递归}
+\[
+ \Phi_2(X,Y)=X^2(1+Y)^2-4(2-X)^2Y,\quad \Phi_1=Y-X.
+\]
+$\Res_Z(\Phi_m(X,Z),\Phi_2(Z,Y))$ 含主分支因子 $\Phi_{2m}$，双次数至多 $(2d_m,2d_m)$。因 $d_{2m}=2d_m$，只差常数。一般当 $\gcd(m,n)$ 是 $2$ 的幂时同理成立。
+\aside{生成 $L$ 也不用预存系数。令 $L(q)=16qV(q)$，$W(q)^2=V(q^2)$，则 $V(q)(1+4qW(q))^2=W(q)$，两常数项均为 $1$。若要看出整性，令 $A=\sum_{j\in\Z}q^{j^2}, B=\sum_{j\in\Z}q^{(j+1/2)^2}$。按两指标的和差奇偶分组得 $A^2=A(q^2)^2+B(q^2)^2,\ B^2=2A(q^2)B(q^2)$。故 $(B/A)^4$ 满足同一递推及首项，必等于 $L$。由于 $B/(2q^{1/4})$ 与 $1/A$ 都是整系数，$V,W$ 均为整系数。}
+\clearpage
+
+\titleline{09}{主根、权重与约数层的反演}
+\sub{主根总是单根}
+写 $\tau=iT,\ T=R(t)>0$。每个实根 $Y\in(0,1)$ 可写为 $\lambda(iT')$。由轨道分离，某个 $M=\delta D_m\gamma$ 把 $iT$ 送到 $iT'$，其中 $\delta,\gamma\in\Gamma$。若底行为 $(c,d)$，则 $c$ 偶、$d$ 奇，故
+\[
+ T'=\frac{mT}{c^2 T^2+d^2}\le mT.
+\]
+取等强制 $c=0,d=\pm1$，再由实部为零得 $M=\pm D_m$，只对应一个陪集。由于 $\lambda(iT)$ 严格递减，$x=T_m(t)$ 是 $(0,1)$ 中最小根，且 $\Phi_Y(t,x)\ne0$。这里有限的 $X\notin\{0,1\}$ 处各分支全纯，清分母去公因子不会增加垂直分量。
+\sub{完全有理的权重算法}
+在 $(t,x)=(1/2,x_m)$ 处取 $\Phi=\Phi_m$ 的偏导，令
+\[
+ v=-\Phi_X/\Phi_Y,\quad u=-(\Phi_{XX}+2v\Phi_{XY}+v^2\Phi_{YY})/\Phi_Y.
+\]
+两量即 $x'$ 和 $x''$。由 $F(t)^2=m x(1-x)F(x)^2/[t(1-t)x']$ 及第 5 页的换元，得
+\key{A=mC\left[1-2x+x(1-x)\left(\frac1{2-x}-\frac u{v^2}\right)\right],
+ \qquad B=2m(1-2y).}
+两次二次变换与 Clausen 公式 [3] 给出 $F(x)^2=C\,\hg(1/4,1/2,3/4;1,1;w)$。\par 由 $(1/4)_n(1/2)_n(3/4)_n\,n!=(4n)!/256^n$，得到首页的阶乘比。
+\sub{固定 $m$ 后，收敛因子无损地决定主根}
+令 $\iota z=z/(z-1)$。映射 $x\mapsto w$ 的四个原像为 $x,\iota x,x_*,\iota x_*$，其中 $x_*=1-S(x)$。这是分别解 $y$ 与 $1-y$ 的平方方程所得。$\iota x=\lambda(mi+1)$ 不可能是另一个根，因为底行必须为 $(0,\pm1)$，而右上元必须为奇数，与模 $2$ 条件矛盾。后两个若是根，经左乘整数平移和反演可把 $i$ 送到 $2mi$，与行列式 $m$ 的虚部上界 $m$ 矛盾。故两方程最大公因式为一次，给出
+\[
+ \Q(w)=\Q(x)=\Q(y)=\Q(B)=\Q(A,B,w)=\Q(U,V,W).
+\]
+\sub{如何消去 $U$ 的平方根歧义}
+由 $U^2=mv/(4x(1-x))$ 及第 1 页两式，$U^2,V,W/U$ 已在 $K_0=\Q(x)$。第 6 页递推除以 $U^{\ell+2}$，得到 $P_\ell/U^\ell$ 全部系数都在 $K_0$。所以 $N(Z)=\prod_j(Z-a_j/U)$ 在 $K_0[Z]$。令 $G=\gcd(N,N')$，则 $N/G^2$ 只保留单根。奇数层只有 $1/U$，偶数层另有 $k/U$。偶数时根的积乘 $U^2$ 给出 $k$，再由根之和求得 $U$。故 $U,V,W$ 全在 $K_0$，反向由首页公式成立。
+\aside{若 $n\mid m$，则 $x_n$ 是 $\Phi_n(1/2,Z)$ 与 $\Phi_{m/n}(Z,x_m)$ 的唯一公共根。证明见第 10 页。}
+\clearpage
+
+\titleline{10}{从生成的方程读回第五层}
+\sub{先补证所有约数层的反演}
+若 $Z$ 为上页两个方程的公共根，则 $Z=\lambda(Mi)$，$x_m=\lambda(NMi)$，其中 $M\in\Gamma D_n\Gamma$，$N\in\Gamma D_{m/n}\Gamma$。由虚部取等条件，可左调 $N$ 使 $NM=D_m$。若 $M$ 的两行为 $(a,b),(c,d)$，则 $N=D_m M^{-1}$ 的底行为 $(-c/n,a/n)$，前者偶而后者奇。又 $b$ 偶、$d$ 奇，故 $M D_n^{-1}\in\Gamma$。所以 $Z=x_n$，线性最大公因式给出 $x_n\in\Q(x_m)$。
+\sub{从二次递推生成第五层}
+$m=5$ 时 $d=6$。按第 8 页计算 $L$ 到 $q^{30}$，得
+$\Phi_5=X^6+Y^6+\sum_{i,j=1}^5 M_{ij}X^iY^j$，其中
+\[
+ {M=\begin{pmatrix}
+ -65536&163840&-138240&43520&-3590\\
+ 163840&-133120&-207360&133135&43520\\
+ -138240&-207360&691180&-207360&-138240\\
+ 43520&133135&-207360&-133120&163840\\
+ -3590&43520&-138240&163840&-65536
+ \end{pmatrix}.}
+\]
+写 $a=\sqrt{XY}$，$b=\sqrt{(1-X)(1-Y)}$。展开核对得
+\[
+ \Phi_5=\prod_{\epsilon,\eta=\pm1}\big[(1-\epsilon a-\eta b)^3-32\epsilon\eta ab\big].
+\]
+在 $0<Y<X<1$ 上有 $a+b<1$，异号两因子为正，双负号因子也为正，因为 $(1+s)^3>8s^2$ 对 $0<s<1$ 成立。故只剩 $(1-a-b)^3=32ab$，正是原用的拉马努金五次模方程。
+\sub{从最小根得到特殊值}
+\[
+ 64\Phi_5(1/2,Y)=(2Y-1)^2(16Y^4-32Y^3+414744Y^2-414728Y+1).
+\]
+令 $Y=1/(1+h^4)$，取 $h>1$。四次因子乘以 $(1+h^4)^4$ 后为
+\[
+ g(h)g(-h)(h^8+644h^6+6h^4+644h^2+1),\
+ g(h)=h^4-24h^3-34h^2-24h+1.
+\]
+$g(-h)/h^2=(h+h^{-1})^2+24(h+h^{-1})-36>0$，故 $g(h)=0$。解得 $(h+h^{-1})/2=6+3\sqrt5$。记 $D=(1+2h^4)^2$，第 9 页权重按 $g$ 取余，得
+\[
+ A=\frac{5h(2h+1)}D(3h^5+4h^4+7h^3+3h^2-3),\qquad B=10(1-2/D).
+\]
+\aside{程序先生成 $\Phi_5$，最后才核验四因子分解。$Y=1/2$ 虽是二重根，却不是第五层主根。}
+\clearpage
+
+\titleline{11}{代数性的分界与复算结果}
+\sub{从整数层推广到所有正实尺度}
+对 $c>0$ 定义 $T_c(t)=R^{-1}(cR(t))$。第 7 页的 $q$ 坐标给出 $T_c(t)=L(q(t)^c)\sim16^{1-c}t^c$，故
+\key{T_c\text{ 关于 }t\text{ 代数}\ \Longleftrightarrow\ c\in\Q_{>0},\qquad
+ T_c\text{ 在零点全纯}\ \Longleftrightarrow\ c\in\Z_{>0}.}
+若 $c=a/b$，用 $T_c=T_b^{-1}\circ T_a$ 及第 6 页的代数性即可。若 $c$ 无理，多项式中 $t^i T_c^j$ 的最低阶 $i+cj$ 两两不同，首项无法抵消。第二个等价由零点阶及 $L$ 的解析性得到。进一步，设正实代数分支 $H$ 在左端趋于零并与 $S$ 交换。由 Puiseux 展开其首阶为某个正有理数 $c$。对 $z_k=S^{\circ k}(t)$ 有 $R(H(t))/R(t)=R(H(z_k))/R(z_k)\to c$，故 $H=T_c$。只在局部交换时，结论也按局部函数理解。
+\sub{使用随附程序复算}
+用 Python 3.10 以上版本并安装 SymPy、mpmath。运行 \texttt{python3 Pi-Pairing.py}。另传入参数 \texttt{12} 复算第 12 层。以下为输出节选。$d_m$ 为方程单侧次数，$e_m$ 为特化主根的有理次数。
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$m$ & $d_m$ & $e_m$ & $x_m$ 近似值 & $-\log_{10}w_m$\\ \midrule
+1&1&1&$0.5$&0.40334\\
+3&4&4&$1.2903590622\,10^{-3}$&5.77802\\
+5&6&4&$2.4112247336\,10^{-6}$&11.23552\\
+6&8&8&$1.0419858875\,10^{-7}$&13.96428\\
+7&8&8&$4.5028295218\,10^{-9}$&16.69303\\
+9&12&12&$8.4087762816\,10^{-12}$&22.15053\\
+10&12&8&$3.6337617093\,10^{-13}$&24.87929\\
+12&16&16&$6.7858418928\,10^{-16}$&30.33679\\\bottomrule
+\end{tabular}
+\end{center}
+对第 1 至 10 层及第 12 层，程序精确生成方程、隔离主根、在数域中求权重并检查 $w$ 的次数。另以高精度数值独立核验轨道、前十次幂和、级数和五组复合。第五层根式与三组合成结式均作精确校验。另在第 $6,10,12$ 层各自的数域中，反演每个约数层的 $U$ 与 $Q_m$，精确检查各对约数的样本多项式最大公因式。每项位数不代表总位复杂度，任意层也不保证可用平方根表达。
+\aside{[1] A. Khare, U. Sukhatme，\href{https://arxiv.org/abs/math-ph/0312074}{Generalized Landen Transformation Formulas for Jacobi Elliptic Functions}，式 (13) 至 (15)。[2] 同作者，\href{https://arxiv.org/abs/math-ph/0201004}{Cyclic Identities Involving Jacobi Elliptic Functions}。\\{}
+[3] NIST DLMF，\href{https://dlmf.nist.gov/15.8.E13}{15.8.13}、\href{https://dlmf.nist.gov/15.8.E18}{15.8.18}、\href{https://dlmf.nist.gov/16.12.E2}{16.12.2}。
+[4] A. Snowden，\href{https://websites.umich.edu/asnowden/teaching/2013/679/L13.html}{Lecture 13: Modular forms}，有限指数子群的尖点与紧化背景。}
+\end{document}
+

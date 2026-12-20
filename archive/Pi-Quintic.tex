@@ -1,0 +1,200 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=25pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,unicode-math,fontspec,xcolor,booktabs,fancyhdr}
+\usepackage[unicode,pdfdisplaydoctitle,colorlinks=true,urlcolor=teal]{hyperref}
+\hypersetup{pdfauthor={Michael Li},pdfkeywords={Arithmetic Height Geometry, PI-05, research draft, CC BY 4.0},pdftitle={五次模方程与一个圆周率级数},pdfsubject={从互补点求导到四阶阶乘比}}
+\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142F48}\definecolor{jade}{HTML}{006E65}
+\definecolor{grey}{HTML}{4B6377}\definecolor{pale}{HTML}{ECF6F4}
+\definecolor{bar}{HTML}{A7C5C3}
+\linespread{1.19}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{jade}Michael Li\quad / \quad PI-05\quad / \quad 研究稿}
+\fancyhead[R]{\sffamily\small\color{grey}五次变换\quad / \quad 四分之一参数}
+\fancyfoot[L]{\sffamily\small\color{grey}© 2026 Michael Li · CC BY 4.0\qquad 五次模方程与一个圆周率级数}
+\fancyfoot[R]{\sffamily\small\color{jade}\thepage\quad /\quad 5}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{bar}\leaders\hrule height .6pt\hfill}}
+\newcommand{\titleline}[2]{\pdfbookmark[1]{#2}{proof#1}{\sffamily\bfseries\color{jade}#1\quad}{\sffamily\bfseries\fontsize{19pt}{27pt}\selectfont\color{ink}#2}\par\smallskip}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{jade}#1}\par\nobreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\color{ink}$\displaystyle #1$}}\par\endgroup\smallskip}
+\newcommand{\aside}[1]{\par\vfill{\color{bar}\hrule height .6pt}\smallskip{\small\color{grey}#1\par}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\hf}{{}_2F_1}
+\newcommand{\hg}{{}_3F_2}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\begin{document}
+\color{ink}\fontsize{13}{16}\selectfont
+\setlength{\abovedisplayskip}{10pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{10pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{7pt}\setlength{\belowdisplayshortskip}{8pt}
+\titleline{01}{五次模方程与一个圆周率级数}
+取正平方根，定义
+\[
+ a=6+3\sqrt5,\qquad h=a+\sqrt{a^2-1},\qquad D=(1+2h^4)^2,
+\]
+\[
+ P=h(2h+1)(3h^5+4h^4+7h^3+3h^2-3).
+\]
+\key{\frac1\pi=\frac5D\sum_{n=0}^\infty \big[P+2(D-2)n\big]
+ \frac{(4n)!}{(n!)^4}\left(\frac{D-1}{64D^2}\right)^n.}
+推导的关键是先保留一个可变参数。五次变换在互补点的值决定 $h,D$，变换前因子的导数决定 $P$，对幂级数求导则产生 $n$。如果过早代入特殊值，就会丢掉求导所需的信息。
+\sub{从中心二项式系数出发}
+两批各 $n$ 次独立公平试验，成功次数相同的概率为
+\[
+ b_n=4^{-n}\sum_{j=0}^n\binom nj^2=4^{-n}\binom{2n}n.
+\]
+取两份独立配对，得到生成函数和互补比
+\[
+ F(t)=\sum_{n\ge0}b_n^2 t^n=\hf\left(\tfrac12,\tfrac12;1;t\right),
+ \qquad R(t)=\frac{F(1-t)}{F(t)},\qquad 0<t<1 .
+\]
+由 $b_{n+1}/b_n=(2n+1)/(2n+2)$，可逐项验证 $(t(1-t)F')'=F/4$。互补函数 $F(1-t)$ 也满足这一方程。两式交叉相减可知
+\[
+ t(1-t)F(t)^2R'(t)=-t(1-t)\big[F(t)F'(1-t)+F(1-t)F'(t)\big]
+\]
+是常数。由 Wallis 极限 $n b_n^2\to1/\pi$，当 $t\downarrow0$ 时，
+$t F'(1-t)\to1/\pi$，且 $F(1-t)=O(\log(1/t))$。前者是几何权重 $t(1-t)^{n-1}$ 下的加权平均极限，后者由调和级数的生成函数给出。故常数为 $-1/\pi$。
+\key{R'(t)=-\frac1{\pi t(1-t)F(t)^2},\qquad
+ \left.\frac14\frac{\dd}{\dd t}F(t)^2\right|_{t=1/2}=\frac1\pi .}
+第二式来自第一式在 $t=1/2$ 的取值。下一步把这里的导数移到级数收敛更快的点。
+\aside{本稿独立展开第五层特例，任意整数层的构造见 PI-06 第 7 至 10 页。第 2 至 4 页由经典五次模方程推导。第 5 页另用微分方程直接验证所需的五次变换。}
+\clearpage
+\titleline{02}{从五次方程解出两层根式}
+\sub{把五倍关系写成代数方程}
+$R$ 严格递减，值域为 $(0,\infty)$。在 $t=1/2$ 附近，由 $R(x)=5R(t)$ 唯一确定 $x<t$。拉马努金的五次模方程给出
+\[
+ \sqrt{tx}+\sqrt{(1-t)(1-x)}+2\big[16tx(1-t)(1-x)\big]^{1/6}=1. \tag{1}
+\]
+令 $T(u)=1/(1+e^{2u})$，写成 $t=T(u),\ x=T(v)$。这样 $v>u$，而 $t=1/2$ 对应 $u=0$。为使式中两组根式都化简，置
+\[
+ p=\frac{v-u}{4},\quad q=\frac{u+v}{2},\quad
+ r=(\cosh u\cosh v)^{1/6}.
+\]
+因 $T(u)=e^{-u}/(2\cosh u)$，式 (1) 的前两项之和为 $\cosh q/r^3$，第三项为 $2/r^2$。所以
+\[
+ \cosh q=r^3-2r,\qquad
+ \sinh^2(2p)=\cosh u\cosh v-\cosh^2 q=4r^2(r^2-1).
+\]
+由于 $p>0$ 且 $r\ge1$，比较 $\sinh(2\arcosh r)$ 得 $r=\cosh p$。于是
+\key{r=\cosh p,\quad \cosh q=r^3-2r,\quad u=q-2p,\quad v=q+2p.}
+\sub{在互补点求出根式}
+用下标 $0$ 表示 $u=0$ 处的值，记 $b=r_0$。此时 $q_0=2p_0$ 且 $v_0=4p_0$，因此
+\[
+ 2b^2-1=b^3-2b,\qquad (b+1)(b^2-3b+1)=0.
+\]
+由 $b>1$ 选出 $b=(3+\sqrt5)/2$。令 $h=e^{v_0/2}=e^{2p_0}$，即得
+\[
+ \frac{h+h^{-1}}2=\cosh(2p_0)=2b^2-1=6+3\sqrt5=a.
+\]
+\key{h=a+\sqrt{a^2-1},\qquad x_0=\frac1{1+h^4},\qquad
+ \left(\frac{x_0}{2-x_0}\right)^2=\frac1{(1+2h^4)^2}=\frac1D.}
+$h>1$ 固定了第二次开方的符号。最后一个平方来自下一页的二次变换。
+\[
+ h=25.3770021071484715\ldots,\qquad
+ D=687992279073.0004533031\ldots
+\]
+虽然 $D$ 很接近整数，后续运算仍须保留精确根式。
+\aside{式 (1) 及五倍关系的定义见 R. Guadalupe，\href{https://math.colgate.edu/~integers/aa41/aa41.pdf}{New Proofs of Certain Theta Function Identities via Ramanujan’s Function}，Integers 26 (2026)，A41，第 2 页。}
+\clearpage
+\titleline{03}{五次变换的导数与阶乘比}
+\sub{求出变换乘子的对数导数}
+记 $f(u)=F(T(u))$。因 $T'=-2T(1-T)$，由第 1 页可得
+\[
+ \frac{\dd}{\dd u}R(T(u))=\frac{2}{\pi f(u)^2},
+ \qquad -\frac12\left.\frac{\dd}{\dd u} f(u)^2\right|_{u=0}=\frac1\pi .
+\]
+对 $R(T(v))=5R(T(u))$ 关于 $v$ 求导，设 $\rho=\dd u/\dd v$，得到
+\[
+ f(u)^2=5\rho f(v)^2. \tag{2}
+\]
+为计算 $\rho$，沿第 2 页的参数 $p$ 令 $L=3r^2-2,\ d=\sqrt{r^4-3r^2+1}$。在所选正分支上，$\sinh q=d\sinh p$，因为 $(r^3-2r)^2-1=(r^2-1)d^2$。于是
+\[
+ \frac{\dd q}{\dd p}=\frac{L}{d},\qquad
+ \rho=\frac{L-2d}{L+2d},\qquad
+ \frac{\dd}{\dd r}\log\rho
+ =\frac{4(d L_r-L d_r)}{L^2-4d^2}=-\frac4{rd}.
+\]
+最后一步用 $L_r=6r$，$d_r=r(2r^2-3)/d$ 及 $L^2-4d^2=5r^4$。再对 $r^6=\cosh u\cosh v$ 取对数导数，得 $6r^{-1}\dd r/\dd v=\rho\tanh u+\tanh v$。因 $d_0=2b$，故
+\key{-\left.\frac{\dd}{\dd v}\log\rho\right|_0=\frac{\tanh v_0}{3b}
+ =\frac{3-\sqrt5}{6}\cdot\frac{h^4-1}{h^4+1}.}
+\sub{把函数的平方写成一个幂级数}
+置 $x=T(v),\ C=2/(2-x),\ y=(x/(2-x))^2,\ w=4y(1-y)$。所需点附近有 $0<y<1/2$。连续应用两次高斯二次变换与 Clausen 平方恒等式，得
+\[
+ \begin{aligned}
+ f(v)&=\sqrt C\,\hf(\tfrac14,\tfrac34;1;y)
+       =\sqrt C\,\hf(\tfrac18,\tfrac38;1;w),\\
+ f(v)^2&=C\,\hg(\tfrac14,\tfrac12,\tfrac34;1,1;w)=C\,G(w),\\
+ G(w)&=\sum_{n\ge0}\frac{(4n)!}{(n!)^4}\left(\frac{w}{256}\right)^n .
+ \end{aligned}
+\]
+最后一行把 $1$ 到 $4n$ 的整数按模 $4$ 分类，得到
+$(1/4)_n(1/2)_n(3/4)_n\,n!=(4n)!/256^n$，其中 $(a)_n$ 为上升阶乘。
+\aside{二次变换见 NIST DLMF \href{https://dlmf.nist.gov/15.8.E13}{15.8.13} 与 \href{https://dlmf.nist.gov/15.8.E18}{15.8.18}，平方恒等式见 \href{https://dlmf.nist.gov/16.12.E2}{16.12.2}。前两式分别取参数 $(1/2,1/2)$ 与 $(1/4,3/4)$，平方公式取 $(1/8,3/8)$。}
+\clearpage
+\titleline{04}{分别求出常数项与一次项}
+合并前页的两个变换得到 $f(u)^2=5\rho C G(w)$。在 $u=0$ 处用 $\dd/\dd u=\rho^{-1}\dd/\dd v$ 求导。以下撇号均表示对 $v$ 求导，记 $\theta=w\,\dd/\dd w$。乘积法则给出
+\[
+ \frac1\pi=A\,G(w_0)+B\,\theta G(w_0),\qquad
+ A=-\frac52\left[C'+C\frac{\rho'}{\rho}\right]_0,\quad
+ B=-\frac52\left[C\,\frac{w'}{w}\right]_0 .
+\]
+\sub{一次项来自对幂求导}
+由 $x'=-2x(1-x)$ 和 $y=(x/(2-x))^2$ 得 $Cy'=-4y(1-y)$。于是
+\[
+ C\frac{w'}w=C\frac{(1-2y)y'}{y(1-y)}=-4(1-2y),\qquad
+ B=10\left(1-\frac2D\right)=\frac{5}{D}\,2(D-2).
+\]
+$\theta w^n=nw^n$，所以 $B$ 正好乘在 $n$ 前面。同时 $w_0/256=(D-1)/(64D^2)$。
+\sub{常数项来自两个前因子}
+记 $H=h^4$。由 $C=2(1+e^{2v})/(1+2e^{2v})$，得到 $C_0=2(1+H)/(1+2H)$ 和 $C'_0=-4H/D$。代入第 3 页的对数导数即得
+\key{A=\frac5D\,N,\qquad
+ N=2h^4+\frac{3-\sqrt5}{6}(h^4-1)(1+2h^4).}
+这个短式已经可以直接用于求和。为得到题设的因式分解，用 $(3-\sqrt5)/6=(15-a)/18$ 与 $a=(h+h^{-1})/2$。又因 $(h+h^{-1}-12)^2=180$，有
+\[
+ g(h)=h^4-24h^3-34h^2-24h+1=0 .
+\]
+将 $N$ 中的 $a$ 换成上述表达式，展开后按 $g(h)$ 作多项式除法，恰有
+\[
+ 36h(P-N)=g(h)\big(2h^6-12h^5-2h^4-12h^3+h^2+6h-1\big).
+\]
+因此 $N=P$。把 $A,B$ 和 $w_0/256$ 代回首行，就得到第 1 页的级数。因 $0<w_0<1$，幂级数在该点附近绝对收敛，可逐项求导。
+\sub{前三项与余项}
+记 $z=(D-1)/(64D^2)$，前三项之和为
+\[
+ S_2=\frac5D\big[P+24(P+2D-4)z+2520(P+4D-8)z^2\big].
+\]
+从第 $n=3$ 项起，后一项与前一项之比小于 $(1+1/n)w_0\le4w_0/3$。故
+\[
+ 0<1/\pi-S_2\le \frac{369600(A+3B)z^3}{1-4w_0/3}<1.32\times 10^{-34}.
+\]
+\aside{数值复核\quad $w_0\approx5.814018734896\times10^{-12}$，每多一项渐近增加约 $11.24$ 位十进制精度。\\前三项之和为 $0.3183098861837906715377675267450285928\ldots$。}
+\clearpage
+\titleline{05}{附证：直接验证五次变换}
+本页说明怎样从第 1 页的微分方程直接得到式 (2)。可把下面的参数化当作出发点，再用第 2 页的互补点求值和第 3 至 4 页的求导完成证明，因而不必预先引用式 (1)。
+\sub{两组参数满足同一个微分方程}
+取 $r=\cosh p,\ q=\arcosh(r^3-2r),\ u=q-2p,\ v=q+2p$。考虑 $p\ge p_0=\arcosh b$ 及 $p_0$ 的一个小邻域，使用第 3 页的 $L,d$。以下撇号对 $p$ 求导。因 $q'=L/d$ 且 $L^2-4d^2=5r^4$，有 $u',v'>0$。设
+\[
+ M=\sqrt{5u'/v'}=\frac{L-2d}{r^2},\qquad J=\frac{M'}M=-\frac{2\sinh p}{rd},
+ \qquad S=\sqrt{u'v'}=\frac{\sqrt5\,r^2}{d}.
+\]
+由 $T'(z)=-2T(z)(1-T(z))$ 和第 1 页方程可得 $f''(z)=f(z)/(4\cosh^2 z)$，这里 $f''$ 指对自身变量求导。所以 $Y_1(p)=f(u(p))$ 满足
+\[
+ Y''-\frac{u''}{u'}Y'=\frac{u'^2}{4\cosh^2 u}Y . \tag{3}
+\]
+将 $Y_2(p)=M f(v(p))$ 代入。含 $f'(v)$ 的项因 $2J=u''/u'-v''/v'$ 抵消。余项等价于
+\[
+ S\left(\frac JS\right)'=\frac{u'^2}{4\cosh^2 u}-\frac{v'^2}{4\cosh^2 v}. \tag{4}
+\]
+左边由 $J/S=-2\sinh p/(\sqrt5\,r^3)$ 得 $2(2r^2-3)/(r^2d)$。为算右边，令 $X=r(r^2-2)(2r^2-1),\ Z=2r(r^2-1)d$。加法公式给出 $\cosh u=X-Z,\ \cosh v=X+Z$，且 $X^2-Z^2=r^6$。展开便有
+\[
+ \frac{u'}{\cosh u}-\frac{v'}{\cosh v}=\frac4r,\qquad
+ \frac{u'}{\cosh u}+\frac{v'}{\cosh v}=\frac{2(2r^2-3)}{rd}.
+\]
+两式相乘再除以 $4$ 即得式 (4)。所以 $Y_1,Y_2$ 都满足式 (3)。
+\sub{在无穷远处确定比例}
+当 $p\to\infty$，有 $q=3p-\log4+o(1)$，$u'\to1,\ v'\to5,\ M\to1,\ J\to0$。又 $f(z)\to1,\ f'(z)\to0$，故 $Y_1,Y_2$ 都趋于 $1$，各自的导数都趋于 $0$。由式 (3)，$(Y_1Y_2'-Y_1'Y_2)/u'$ 是常数，其极限为 $0$。两解之比恒定且极限为 $1$，故 $f(u)=M f(v)$。平方即得式 (2)。
+\aside{这条验证还解释了系数 $5$。在 $p\to\infty$ 时，$u'/v'\to1/5$，而两个函数都趋于 $1$，所以式 (2) 中的归一化系数必须取 $5$。}
+\end{document}
