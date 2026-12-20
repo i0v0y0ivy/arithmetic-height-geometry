@@ -1,0 +1,36 @@
+[audit.py]
+n=4 centered chains=4096 full tables and 24 orders per chain
+n=5 centered chains=32768 full tables and 120 orders per chain
+Total centered chains checked: 36,864.
+n=6 signed cases=400 full tables, all cuts, all orders
+n=7 signed cases=100 full tables, all cuts, all orders
+n=8 signed cases=100 full tables, all cuts, subset count
+20 rational six-label cases verified.
+[normalized.py]
+L,D,U,R: ordinary 8, identity-off 2
+Rank one, nonunit scale: ordinary 24, identity-off 24
+Four labels: 4096 chains, 84 tables, 98304 chain-order pairs
+Both counts include 76736 pairs, ordinary only 10816 pairs, neither 10752 pairs
+All identity-off checks passed.
+[hundred.py]
+100 labels | queries | width | ordinary | identity-off | squared error
+old | 17673 | 2 | 8 | 8 | 0
+two | 8541 | 2 | 2*(50!)^2 | 2*(49!)^2 | 0
+passive | 14655 | 2 | 100! | 2*100!/51 | 0
+many | 9821 | 2 | 5760 | 288 | 0
+[lower.py]
+4 ordered placements 24 optimal for fixed output 8 maximum hits per query 8
+5 ordered placements 120 optimal for fixed output 40 maximum hits per query 24
+6 ordered placements 360 optimal for fixed output 120 maximum hits per query 48
+7 ordered placements 840 optimal for fixed output 280 maximum hits per query 80
+8 ordered placements 1680 optimal for fixed output 560 maximum hits per query 120
+Identical pair data, disjoint sets of optima. Counts (8,2), (8,2), (24,16).
+[identities.py]
+Symbolic determinants and the squared-difference specialization verified.
+All three determinants vanish, with exact cut ranks 2, 3, 3.
+n 4 exact proper nonempty low sets reached 10
+n 6 exact proper nonempty low sets reached 26
+n 8 exact proper nonempty low sets reached 58
+n 10 exact proper nonempty low sets reached 122
+n 12 exact proper nonempty low sets reached 250
+All two-state checks passed.
