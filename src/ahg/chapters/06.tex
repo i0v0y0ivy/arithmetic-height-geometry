@@ -1,0 +1,159 @@
+% Michael Li, Arithmetic Height Geometry, AHG-06 (2026)
+% Copyright (c) 2026 Michael Li. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+% Source https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-10-Research.zip
+\ZH{由不同整数和的计数恢复全局高度}
+
+\Claim
+设 $B$ 为 $n>0$ 维交换含幺有理代数，$b_1,\ldots,b_n$ 为有理基，$L=\sum_j\mathbb Z b_j$。取 $a_1,\ldots,a_s\in B$，$s\ge1$，补入 $a_0=1$。令 $A_i$ 为乘以 $a_i$ 的矩阵。写
+\[
+ P(X)=\det\Big(\sum_{i=0}^s X_i A_i\Big)
+ =\prod_\sigma\Big(\sum_{i=0}^s X_i\sigma(a_i)\Big)^{\ell_\sigma}.
+\]
+乘积遍历含幺同态 $\sigma:B\to\mathbb C$，$\ell_\sigma$ 是对应广义特征空间的维数。这里对全部乘法算子同时分解，复共轭分别计数。记 $D$ 为 $P$ 各系数的最小正公分母。定义
+\[
+ n h_B(1:\mathbf a)=\log D+S,\qquad
+ S=\sum_\sigma\ell_\sigma\log\max_{0\le i\le s}|\sigma(a_i)|.
+\]
+记 $M_q=\sum_{|\alpha|\le q}\mathbf a^\alpha L$，其中 $\alpha\in\mathbb Z_{\ge0}^s$。对正整数 $H$，记
+\[
+ N_q(H)=\#\left\{\sum_{|\alpha|\le q,j}d_{\alpha j}\mathbf a^\alpha b_j
+ \ \middle|\ d_{\alpha j}\in\mathbb Z,\ \sum_{\alpha,j}|d_{\alpha j}|\le H\right\}.
+\]
+同一元素只计一次。则
+\[
+ [M_q:M_{q-1}]=D\quad(q\ge n),\qquad
+ \lim_{q\to\infty}\frac{\log N_q((q+1)^{s+1})}{nq}=h_B(1:\mathbf a).
+\]
+重复预算还可降至充分大的线性量级。存在只依赖固定数据的常数 $C$，当 $H\ge C(q+1)$ 时，一致地有
+\[
+ \log N_q(H)=nq h_B(1:\mathbf a)+n\log H+O(\log(q+1)).
+\]
+若 $B$ 约化，误差为 $O(1)$。因此在上述下界内，只要 $\log H=o(q)$，极限不变。
+
+\Proof
+\textbf{有限处。}
+在分裂域中逐次分解一组基的乘法矩阵的广义特征空间。交换性保证已得各块均保持不变。每块上所有乘法矩阵同时上三角化且各自对角元恒定。取对角元保持和、积及单位，因而给出上述同态与行列式分解。反之，任一同态作为非零行向量都是公共左特征向量，在特征值不匹配的块上必为零，所以必在分解中出现。
+
+固定素数 $p$，取足够大的有限扩张 $F/\mathbb Q_p$ 使此分解成立，必要时作无分歧扩张使剩余域大小超过 $n$。记整数环为 $O$，一致化元为 $\varpi$，取 $v_p(p)=1$。用 $\chi$ 表示这里的同态，记 $r_\chi=\max_i|\chi(a_i)|_p$。各线性因子除以绝对值最大的系数后，模 $\varpi$ 的乘积仍非零。因 $X_0^n$ 的系数为一，
+\[
+ p^{v_p(D)}=\prod_\chi r_\chi^{\ell_\chi}.
+\]
+这也说明在数域情形，所定义的高度就是绝对对数 Weil 高度，局部嵌入按次数计重。
+
+可取 $c=\sum_i t_i a_i$，$t_i\in O$，使 $|\chi(c)|_p=r_\chi$ 同时成立。只需模 $\varpi$ 避开上述至多 $n$ 个超平面，其并集按点数小于全空间。于是 $c$ 可逆，$y_i=c^{-1}a_i$ 的乘法特征值均整。由 Cayley--Hamilton 定理，每个 $y_i$ 的幂可用次数低于 $n$ 的幂作 $O$ 线性表示，故
+$U=O[y_0,\ldots,y_s](OL)$ 为秩 $n$ 的格。
+
+令 $U_q=c^{-q}OM_q$。因 $\sum t_i y_i=1$，它由至多 $q$ 个 $y_i$ 的乘积作用于 $OL$ 生成。其在 $U/\varpi U$ 中的像递增且并集为全空间。初始像非零，否则所有像皆零。若相邻两像相等，该像对每个 $y_i$ 稳定，以后不再增加。故第 $n-1$ 步已经充满。模 $\varpi$ 取一组基并提升，行列式为单位，得到 $U_q=U$ 对 $q\ge n-1$ 成立。于是对 $q\ge n$，
+\[
+ v_p([M_q:M_{q-1}])=-v_p(\det m_c)=v_p(D),
+\]
+其中 $m_c$ 表示乘以 $c$。第一步用 $OM_q=c^qU$ 比较相邻格基行列式，扩标量不改变归一化赋值。遍历 $p$ 即证指数公式。
+
+\textbf{只用单个元素的幂。}
+令 $M'_q=\sum_{i=0}^s\sum_{k=0}^q a_i^k L$。对每个 $p\mid D$，在各个 $\chi$ 块内取满格 $V_\chi$，缩小使其直和包含于 $OL$。选取达到 $r_\chi$ 的指标 $i(\chi)$。则 $OM'_q$ 包含各 $a_{i(\chi)}^q V_\chi$ 的直和。比较行列式得到
+$v_p([M'_q:L])\ge qv_p(D)-O_p(1)$。结合 $M'_q\subseteq M_q$ 和指数公式，
+\[
+ [M'_q:L]\asymp [M_q:L]\asymp D^q.
+\]
+这里 $\asymp$ 表示比值有与 $q,H$ 无关的正上下界。
+
+\textbf{无穷处。}
+在 $B\otimes\mathbb R$ 内，令 $K_q$ 是所有列 $\pm\mathbf a^\alpha b_j$ 的凸包，$K'_q$ 仅使用 $\pm a_i^k b_j$，次数均不超过 $q$。合并共轭块得到实块 $W$，记 $\rho_W=\max_i|\sigma(a_i)|$。$K_0$ 在各块中含有固定小球。选达到 $\rho_W$ 的 $a_i$，把该球乘以 $a_i^q$，其体积乘数为 $\rho_W^{q\dim_{\mathbb R}W}$。所有这些像的凸包包含它们的直积除以块数。另一方面，各块上 $A_i/\rho_W$ 的谱半径至多为一，Jordan 公式给出其前 $q$ 次幂的多项式界。只需相乘固定的 $s$ 个这样的幂。若 $B$ 约化，复化后是域的直积，矩阵可同时对角化，界可取常数。因此存在 $k\ge0$ 使
+\[
+ e^{qS}\ll\operatorname{vol} K'_q\le\operatorname{vol}K_q
+ \ll (q+1)^k e^{qS},
+\]
+约化时取 $k=0$。
+
+\textbf{取整与计数。}
+任取 $M'_q\cap T K'_q$ 中的点。它有整数表示及系数绝对值之和至多 $T$ 的实表示。给单幂列编号，以 $u_{ikj}$ 表示 $a_i^k b_j$ 对应的形式基向量，零次幂共用 $u_{0j}$。取 $d$ 清除全部 $A_i$ 的分母。下列整数关系按次数呈三角形，每个正次列恰贡献一条，
+\[
+ d u_{ikj}-\sum_l d(A_i)_{lj}u_{i,k-1,l},
+ \quad 1\le i\le s,\quad 1\le k\le q,\quad u_{i,0,l}=u_{0l}.
+\]
+它们独立且数目等于列数减 $n$，故张成实核。把整数表示减实表示按此基展开，将展开系数取最近整数，再从整数表示中减去所得整数关系。每条关系的系数绝对值之和一致有界，所得代价至多 $T+C_1 q$。所以
+\[
+ \#(M'_q\cap (H-C_1q)K'_q)\le N_q(H)\le\#(M_q\cap HK_q).
+\]
+两格都包含 $L$，故其 Voronoi 基本域均落在固定的 $c_0K_0$ 内。对上述任一格 $\Lambda$ 与相应凸体 $K$，以 $\Lambda\cap TK$ 为中心的基本域之并覆盖 $(T-c_0)K$ 且包含于 $(T+c_0)K$。当 $T\ge 2c_0$ 时，点数因而与 $T^n\operatorname{vol}K/\operatorname{covol}\Lambda$ 同阶。取 $C$ 足够大使两尺度均至少为 $H/2$ 且至少为 $2c_0$。代入体积和指数估计，取对数即得全部结论。
+
+\Scope
+模块 \texttt{ahg.t06} 中，\texttt{count\_sums([[["3/2"]]], 2)} 返回 $155$，此时 $D=2$，$h_B=\log3$。程序按有理矩阵精确枚举小规模计数，超限报错。单个有限计数通常不能精确给出极限。
+
+\EN{Global height from distinct integer sums}
+
+\Claim
+Let $B$ be a commutative unital rational algebra of dimension $n>0$ with rational basis $b_1,\ldots,b_n$ and lattice $L=\sum_j\mathbb Z b_j$. Fix $a_1,\ldots,a_s\in B$ with $s\ge1$, put $a_0=1$, and let $A_i$ represent multiplication by $a_i$. Write
+\[
+ P(X)=\det\Big(\sum_{i=0}^s X_i A_i\Big)
+ =\prod_\sigma\Big(\sum_{i=0}^s X_i\sigma(a_i)\Big)^{\ell_\sigma}.
+\]
+Here $\sigma$ runs through unital homomorphisms $B\to\mathbb C$, with conjugates counted separately. The multiplicity $\ell_\sigma$ is the dimension of the joint generalized eigenspace for all multiplication operators. Let $D$ be the least positive common denominator of the coefficients of $P$. Define
+\[
+ n h_B(1:\mathbf a)=\log D+S,\qquad
+ S=\sum_\sigma\ell_\sigma\log\max_{0\le i\le s}|\sigma(a_i)|.
+\]
+For $\alpha\in\mathbb Z_{\ge0}^s$ use the usual multi-index notation. Set $M_q=\sum_{|\alpha|\le q}\mathbf a^\alpha L$. For a positive integer $H$ count each distinct value once,
+\[
+ N_q(H)=\#\left\{\sum_{|\alpha|\le q,j}d_{\alpha j}\mathbf a^\alpha b_j
+ \ \middle|\ d_{\alpha j}\in\mathbb Z,\ \sum_{\alpha,j}|d_{\alpha j}|\le H\right\}.
+\]
+Then
+\[
+ [M_q:M_{q-1}]=D\quad(q\ge n),\qquad
+ \lim_{q\to\infty}\frac{\log N_q((q+1)^{s+1})}{nq}=h_B(1:\mathbf a).
+\]
+A sufficiently large linear budget also suffices. For some constant $C$ depending only on the fixed data, uniformly for $H\ge C(q+1)$,
+\[
+ \log N_q(H)=nq h_B(1:\mathbf a)+n\log H+O(\log(q+1)).
+\]
+For reduced $B$ the error is $O(1)$. Under this lower bound the same limit holds whenever $\log H=o(q)$.
+
+\Proof
+\textbf{Finite places.}
+Over a splitting field successively take generalized eigenspaces for multiplication by the basis elements. Commutativity preserves the previously obtained blocks. On each block all multiplication matrices are simultaneously triangular with a single diagonal value for each matrix. Taking diagonal entries preserves addition, multiplication and the unit, giving the characters and determinant factorization above. Conversely, each character is a nonzero common left eigenvector. It vanishes on every block with a mismatched eigenvalue, so it must occur in the decomposition.
+
+Fix a prime $p$ and choose a finite extension $F/\mathbb Q_p$ that splits these matrices, enlarged by an unramified extension so the residue field has more than $n$ elements. Write $O$ for its ring of integers, $\varpi$ for a uniformizer, and normalize $v_p(p)=1$. Denote the resulting characters by $\chi$ and put $r_\chi=\max_i|\chi(a_i)|_p$. Divide each linear factor by a coefficient of maximal absolute value. Their reductions modulo $\varpi$ have nonzero product. Since the coefficient of $X_0^n$ is one,
+\[
+ p^{v_p(D)}=\prod_\chi r_\chi^{\ell_\chi}.
+\]
+For a number field this gives the absolute logarithmic Weil height, counting local embeddings with their degrees.
+
+Choose $c=\sum_i t_i a_i$ with $t_i\in O$ and $|\chi(c)|_p=r_\chi$ for every $\chi$. Indeed, the reduced linear forms exclude at most $n$ hyperplanes, which cannot cover the residue space by counting. Thus $c$ is invertible and each $y_i=c^{-1}a_i$ has integral multiplication eigenvalues. Cayley--Hamilton expresses all powers of each $y_i$ as $O$-linear combinations of its first $n$ powers starting at exponent zero. Hence $U=O[y_0,\ldots,y_s](OL)$ is a rank-$n$ lattice.
+
+Put $U_q=c^{-q}OM_q$. Since $\sum t_i y_i=1$, this is generated by products of at most $q$ of the $y_i$ acting on $OL$. The images in $U/\varpi U$ increase and exhaust that space. The first image is nonzero, since otherwise every image would vanish. Equality of consecutive images implies stability under every $y_i$ and hence stabilization. The image thus fills the space by step $n-1$. Lifting a basis modulo $\varpi$ gives a unit determinant, so $U_q=U$ for $q\ge n-1$. For $q\ge n$ we obtain
+\[
+ v_p([M_q:M_{q-1}])=-v_p(\det m_c)=v_p(D),
+\]
+where $m_c$ is multiplication by $c$. The first equality compares consecutive basis determinants using $OM_q=c^qU$. Scalar extension retains the normalized valuation. This proves the index formula at every prime.
+
+\textbf{Pure powers suffice for the lower bound.}
+Let $M'_q=\sum_{i=0}^s\sum_{j=0}^q a_i^j L$. For each $p\mid D$, choose a full lattice $V_\chi$ inside each block, scaled so their direct sum lies in $OL$. Choose $i(\chi)$ attaining $r_\chi$. Then $OM'_q$ contains the direct sum of $a_{i(\chi)}^q V_\chi$. The determinant on each block yields
+$v_p([M'_q:L])\ge qv_p(D)-O_p(1)$. Since $M'_q\subseteq M_q$, the index formula gives
+\[
+ [M'_q:L]\asymp [M_q:L]\asymp D^q.
+\]
+Here the ratios are bounded above and below by positive constants independent of $q,H$.
+
+\textbf{Archimedean volume.}
+In $B\otimes\mathbb R$, let $K_q$ be the convex hull of all columns $\pm\mathbf a^\alpha b_j$ of degree at most $q$. For $K'_q$ use only $\pm a_i^k b_j$ with $k\le q$. Pair conjugate blocks into real blocks $W$ and put $\rho_W=\max_i|\sigma(a_i)|$. Each block has a fixed small ball contained in $K_0$. Applying $A_i^q$ for an index attaining $\rho_W$ multiplies its volume by $\rho_W^{q\dim_{\mathbb R}W}$. The convex hull of these images contains their Cartesian product scaled by the reciprocal of the block count. Conversely, on $W$ each $A_i/\rho_W$ has spectral radius at most one. Jordan form bounds its first $q$ powers polynomially in $q+1$. Only $s$ such powers are multiplied. For reduced $B$, the complexification is a product of fields, so simultaneous diagonalization gives a constant bound. For some $k\ge0$,
+\[
+ e^{qS}\ll\operatorname{vol} K'_q\le\operatorname{vol}K_q
+ \ll (q+1)^k e^{qS},
+\]
+with $k=0$ in the reduced case.
+
+\textbf{Rounding and counting.}
+A point in $M'_q\cap T K'_q$ has an integral representation and a real one of coefficient $\ell^1$ norm at most $T$. Give each pure-power column $a_i^k b_j$ a formal coordinate $u_{ikj}$, sharing $u_{0j}$ at degree zero. Choose a positive integer $d$ clearing the denominators of the $A_i$. The integral relations
+\[
+ d u_{ikj}-\sum_l d(A_i)_{lj}u_{i,k-1,l},
+ \quad 1\le i\le s,\quad 1\le k\le q,\quad u_{i,0,l}=u_{0l}
+\]
+are triangular in degree. There is one per positive-degree column, so they form a basis of the real kernel. Expand the integral representation minus the real one in that basis, round each coefficient to the nearest integer and subtract the resulting integral relation from the integral representation. The basis vectors have uniformly bounded $\ell^1$ norm, so the cost is at most $T+C_1 q$. Hence
+\[
+ \#(M'_q\cap (H-C_1q)K'_q)\le N_q(H)\le\#(M_q\cap HK_q).
+\]
+Both lattices contain $L$, so their Voronoi cells about zero lie in a fixed $c_0K_0$. For either lattice $\Lambda$ and corresponding body $K$, the cells centered in $\Lambda\cap TK$ cover $(T-c_0)K$ and lie in $(T+c_0)K$. When $T\ge 2c_0$, the count is therefore comparable to $T^n\operatorname{vol}K/\operatorname{covol}\Lambda$. Choose $C$ so both scales are at least $H/2$ and at least $2c_0$. Substitution of the volume and index bounds followed by logarithms proves all assertions.
+
+\Scope
+In \texttt{ahg.t06}, \texttt{count\_sums([[["3/2"]]], 2)} returns $155$ with $D=2$ and $h_B=\log3$. Enumeration is exact for small rational matrix inputs and raises an exception above its state limit. One finite count generally does not give the limit exactly.

@@ -1,0 +1,259 @@
+% Michael Li, Arithmetic Height Geometry, AHG-05 (2026)
+% Copyright (c) 2026 Michael Li. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+% Source https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-10-Research.zip
+\ZH{对角层长的七项非负分解}
+\Claim
+设 $R$ 为离散赋值环，分式域为 $K$，剩余域为 $k$，$v(\pi)=1$。
+设 $A$ 为秩 $d\ge2$ 的有限自由交换含幺 $R$ 代数，$A_K$ 是有限可分域扩张的直积。
+令 $I$ 为 $A\otimes_R A\to A$ 的乘法核，$\ell$ 表示基环长度，$\Delta=v(\operatorname{disc}A)$。
+取 $m=\binom d2$。对每个 $n\ge\max(1,m-1)$，
+\[
+\begin{aligned}
+ \ell(I^n/I^{n+1})&=T+W_{\rm ram}+C+G+E_H+E_J+E_{>1},\\
+ \Delta&=T+W_{\rm ram}+C+G .
+\end{aligned}
+\]
+七项均非负，后三项均为偶数。各项定义如下。
+
+\textbf{分歧与整阶。}
+令 $O$ 为正规化，$X^\#=\{z\in A_K:\operatorname{Tr}(zX)\subset R\}$，$\mathfrak f=\{z:zO\subset A\}$。
+对 $O$ 的各极大理想 $\mathfrak p_i$，以该处归一化赋值 $v_i$ 置
+$e_i=v_i(\pi)$，$f_i=[O/\mathfrak p_i:k]$，$D_i=-v_i(O^\#)$。定义
+\[
+\begin{aligned}
+ T&=\sum_i f_i(e_i-1), & W_{\rm ram}&=\sum_i f_i(D_i-e_i+1),\\
+ C&=\ell(O/\mathfrak f), &G&=2\ell(O/A)-C.
+\end{aligned}
+\]
+$W_{\rm ram}=0$ 当且仅当各剩余扩张可分且各 $e_i$ 在 $k$ 中非零。
+
+\textbf{几何纤维。}
+给 $A$ 选基 $u_l$，取独立变量 $Y_l$，置
+$R'=R[Y]_{(\pi)}$，$\theta=\sum_lY_l u_l$。
+这是平坦离散赋值环扩张，均匀化参数不变，有限长度不变。
+在 $k(Y)$ 的代数闭包上将特殊纤维分成局部块 $B_x$。
+设 $\mathfrak m_x$ 为各块极大理想，$N_x$ 为乘以 $\bar\theta-\bar\theta(x)$ 的算子。逐块置
+\[
+ h_i=\dim(\mathfrak m_x^i/\mathfrak m_x^{i+1}),\quad
+ b_j=\operatorname{rank}N_x^{j-1}-\operatorname{rank}N_x^j.
+\]
+把 $h_0,h_1,\ldots$ 降序重排成 $a_1,a_2,\ldots$，各列补零。定义
+\[
+ E_H=\sum_{x,i}h_i(h_i-1),\qquad E_J=\sum_{x,j}(b_j^2-a_j^2).
+\]
+
+\textbf{高阶提升。}
+临时在 $R'$ 上工作。令 $M=\operatorname{End}(A)$，$L$ 为乘法矩阵 $m_a$ 构成的子模，
+$P=M/L$，$U=L^\perp$ 取矩阵迹配对 $\operatorname{tr}(XY)$ 的正交补。
+令 $\alpha_l$ 为 $\psi:P\to U,\ [X]\mapsto[m_\theta,X]$ 的 Smith 指数。置
+\[
+ w_j=\#\{l:\alpha_l\ge j\},\qquad E_{>1}=\sum_{j\ge2}w_j.
+\]
+\Proof
+\textbf{一、稳定。}
+在 $R'$ 上把泛纤维扩至分裂域，$A$ 的 $d$ 个坐标记为 $\sigma_i$。令
+$\partial a=a\otimes1-1\otimes a$，$u=\partial\theta$。
+固定 $v$ 的一个延伸，对变量取 Gauss 赋值。因变量独立，
+\[
+ \beta_{ij}=v(\sigma_i\theta-\sigma_j\theta)
+ =\min_l v(\sigma_i u_l-\sigma_j u_l)<\infty\qquad(i\ne j).
+\]
+在离对角坐标上，$u$ 可逆，$\partial u_l/u$ 各坐标赋值非负。
+离对角部分在分裂前已定义，因为离对角支集在伽罗瓦作用下不变。
+上列比值在该部分的乘法特征多项式系数属于 $\operatorname{Frac}(R')$ 且赋值非负，故比值均整。
+它们生成的 $R'$ 代数 $E$ 有限自由，且因交换两槽不变，秩至多 $m$。
+令 $V$ 为这些比值的线性包，则 $1\in V$。
+$V^j$ 在 $E/\pi E$ 中的像从常数开始递增，一次相等就对 $V$ 乘法封闭，因而已张满。
+维数计数及 Nakayama 引理给出 $V^{m-1}=E$。
+
+令 $B_*$ 是张量环在离对角部分的像。因各 $\partial u_l$ 生成 $I$，
+且正幂在对角坐标上为零，$I^n=u^nV^nB_*$ 对 $n\ge1$ 成立。
+从而在所述范围内 $I^{n+1}=uI^n$。$I^n$ 是离对角部分的满格，
+故所求长度是乘 $u$ 的行列式赋值 $\gamma=\sum_{i\ne j}\beta_{ij}$。
+
+\textbf{二、交换子。}
+$X\mapsto m_{X(1)}$ 分裂 $L\subset M$，矩阵迹配对完美，故 $U=P^\vee$。
+由迹的循环性，$\psi$ 良定且交替。自然映射 $i:U\to P$ 的核为迹型的根基，因泛可分而为零。
+其余核为 $M/(U+L)\simeq L^\vee/L$，这里 $L$ 经迹型嵌入，故长度为 $\Delta$。
+分裂后 $i\psi$ 在离对角矩阵单位上的特征值为 $\sigma_i\theta-\sigma_j\theta$。
+因此 $\psi$ 泛可逆，且
+\[
+ \gamma=\Delta+\sum_l\alpha_l=\Delta+w_1+E_{>1}.
+\]
+还有一条直接计算式。通用元各坐标互异，$R'[\theta]$ 的幂基迹矩阵是 Vandermonde 矩阵与其转置的乘积，判别式赋值为 $\gamma$。换基得
+$\gamma-\Delta=2\ell(A/R'[\theta])$，这里 $A$ 已扩基。
+交替型每次选最小赋值的非零配对，用整系数消元分裂一个二阶块，故各指数成对出现。
+
+\textbf{三、第一层。}
+$U$ 是直和项，故 $w_1$ 等于模 $\pi$ 中心化子维数减 $d$。
+不同几何点在通用元上取值不同。每块内两个 Jordan 块之间的交织映射由较短块长度个参数确定，
+因为它等价于截断多项式模之间的同态。对所有有序块对求和即得
+$w_1=\sum_{x,j}b_j^2-d=E_H+E_J$。
+
+固定一块，写 $F_i=\mathfrak m_x^i$。对任意 $i_1<\cdots<i_s$，计算 $N_x^s$ 的秩时先分出
+$F_0/F_{i_1}$ 的维数，其余经一次乘法落入 $F_{i_1+1}$。
+再分出 $F_{i_1+1}/F_{i_2}$，依次继续，最后加 $\dim F_{i_s+1}$。
+故秩至多 $\dim B_x-\sum_t h_{i_t}$。
+选最大的 $s$ 层得 $q_s=\sum_{j\le s}(b_j-a_j)\ge0$。分部求和给出
+\[
+ \sum_j(b_j^2-a_j^2)=\sum_j\big((b_j-a_j)^2+2(a_j-a_{j+1})q_j\big)\ge0 .
+\]
+由 $r^2\equiv r\pmod2$ 及 $\sum b_j=\sum a_j$ 得偶性。
+
+\textbf{四、导子。}
+整元的迹整，故 $A\subset O\subset A^\#$，正规化有限。各域因子的整闭包是一维
+Noether 正规环，故在各极大理想处为离散赋值环。迹矩阵换基给
+$\Delta=v(\operatorname{disc}O)+2\ell(O/A)$。
+记 $\omega=A^\#$。由双对偶，$(O\omega)^\#=\mathfrak f$，于是
+$O\omega=\mathfrak f^{-1}O^\#$，故 $\ell(O\omega/O^\#)=C$。
+在上述平坦扩张后，可取 $\omega$ 的基的通用线性组合 $w$，使 $wO=O\omega$。
+确实，各支扩张后是 $O_{\mathfrak p_i}[Y]$ 在扩张后的极大理想处的局部化，
+各处的最小赋值由同一通用元达到。于是 $wA\subset\omega\subset wO$。
+由 $\ell(\omega/O^\#)=\ell(O/A)=\ell(wO/wA)$ 得
+$G=\ell(\omega/wA)\ge0$。
+
+\textbf{五、分歧。}
+$v(\operatorname{disc}O)=\ell(O^\#/O)=\sum_i f_iD_i$。
+模 $\pi$ 迹型的根基是 $(O\cap\pi O^\#)/\pi O$，各支维数为 $f_i\min(e_i,D_i)$。
+另一方面，中国剩余定理把 $O/\pi O$ 分成各支。按极大理想幂过滤，
+每支有 $e_i$ 个剩余域层，故迹型是剩余域迹型乘 $e_i$ 后的拉回。
+有限次域扩张的迹型在可分时非退化，在不可分时恒为零（Stacks Project，0BIL）。
+故各支根基维数在驯分歧情形为 $f_i(e_i-1)$，其余为 $f_i e_i$。
+比较即证 $D_i\ge e_i-1$ 及所述等号条件。合并五步得结论。
+
+\Scope
+逐支比较迹根基，无需基环完备或剩余域完美。\par
+\texttt{split(2,[0,1,1,2,1,1],3)} 得七项 $(5,6,10,2,12,2,4)$，和为 $41$。
+独立格运算得前三层 $28,39,41$。
+程序适用于 $\varpi^d=p$ 的单项式整阶，基为 $p^{a_j}\varpi^j$，$a_0=0$，$0\le a_1\le a_j$ 对 $j>0$ 成立，且须乘法封闭。
+各基向量的赋值模 $d$ 互异，故 $O$ 有基 $\varpi^j$，$\ell(O/A)=\sum_j a_j$。
+沿每个剩余类单独计数得导子指数 $C=1-d+\max_j(da_j+j)$。
+$x^d-p$ 的判别式给 $v(\operatorname{disc}O)=d-1+d\,v_p(d)$。
+因 $a_1$ 在正下标中最小，任意一对嵌入差的最小赋值都由 $p^{a_1}\varpi$ 达到，故上述幂基指数为 $\sum_j(ja_1-a_j)$。
+程序用此式算总量，并独立计算特殊纤维上的通用秩。
+
+\EN{Seven nonnegative terms in a diagonal layer}
+\Claim
+Let $R$ be a discrete valuation ring with fraction field $K$, residue field $k$ and $v(\pi)=1$.
+Let $A$ be a commutative unital finite free $R$-algebra of rank $d\ge2$ with $A_K$ a product of finite separable fields over $K$.
+Let $I$ be the multiplication kernel in $A\otimes_R A$, $\ell$ base-ring length, $\Delta=v(\operatorname{disc} A)$ and $m=\binom d2$.
+For $n\ge\max(1,m-1)$,
+\[
+\begin{aligned}
+ \ell(I^n/I^{n+1})&=T+W_{\rm ram}+C+G+E_H+E_J+E_{>1},\\
+ \Delta&=T+W_{\rm ram}+C+G .
+\end{aligned}
+\]
+All seven terms are nonnegative. The last three are even.
+
+\textbf{Ramification and order.}
+Write $O$ for the normalization, $X^\#=\{z\in A_K:\operatorname{Tr}(zX)\subset R\}$ and $\mathfrak f=\{z:zO\subset A\}$.
+At each maximal ideal $\mathfrak p_i$ of $O$, use the normalized valuation $v_i$ and set
+$e_i=v_i(\pi)$, $f_i=[O/\mathfrak p_i:k]$, $D_i=-v_i(O^\#)$. Put
+\[
+\begin{aligned}
+ T&=\sum_i f_i(e_i-1), & W_{\rm ram}&=\sum_i f_i(D_i-e_i+1),\\
+ C&=\ell(O/\mathfrak f), &G&=2\ell(O/A)-C .
+\end{aligned}
+\]
+$W_{\rm ram}=0$ exactly when all residue extensions are separable and all $e_i$ are nonzero in $k$.
+
+\textbf{Geometric fibre.}
+For a basis $u_l$ of $A$ and indeterminates $Y_l$, take
+$R'=R[Y]_{(\pi)}$, $\theta=\sum_lY_l u_l$.
+This flat extension of discrete valuation rings preserves the uniformizer and finite lengths.
+Over an algebraic closure of $k(Y)$ decompose the special fibre into local blocks $B_x$ with maximal ideals $\mathfrak m_x$.
+Let $N_x$ denote multiplication by $\bar\theta-\bar\theta(x)$. In each block set
+\[
+ h_i=\dim(\mathfrak m_x^i/\mathfrak m_x^{i+1}),\quad
+ b_j=\operatorname{rank}N_x^{j-1}-\operatorname{rank}N_x^j.
+\]
+Sort $h_0,h_1,\ldots$ in decreasing order as $a_1,a_2,\ldots$ and pad with zeros. Define
+\[
+ E_H=\sum_{x,i}h_i(h_i-1),\qquad E_J=\sum_{x,j}(b_j^2-a_j^2).
+\]
+
+\textbf{Higher lifts.}
+Work temporarily over $R'$. In $M=\operatorname{End}(A)$ let $L$ consist of multiplication matrices $m_a$.
+Let $P=M/L$ and $U=L^\perp$ for the matrix pairing $\operatorname{tr}(XY)$.
+For the Smith exponents $\alpha_l$ of $\psi:P\to U,\ [X]\mapsto[m_\theta,X]$, put
+\[
+ w_j=\#\{l:\alpha_l\ge j\},\qquad E_{>1}=\sum_{j\ge2}w_j.
+\]
+
+\Proof
+\textbf{1. Stabilization.}
+Over a splitting field write $\sigma_i$ for the $d$ coordinates of the generic fibre.
+Put $\partial a=a\otimes1-1\otimes a$ and $u=\partial\theta$.
+Extend the valuation to the splitting field of $A_K$ and use the Gauss valuation in the variables. Independence gives
+\[
+ \beta_{ij}=v(\sigma_i\theta-\sigma_j\theta)
+ =\min_l v(\sigma_i u_l-\sigma_j u_l)<\infty\qquad(i\ne j).
+\]
+On the off-diagonal part $u$ is invertible and all coordinates of $\partial u_l/u$ have nonnegative valuation.
+This part descends to the fraction field of $R'$ since its support is Galois invariant.
+The characteristic polynomial for multiplication by each ratio there has coefficients in that field of nonnegative valuation, proving integrality.
+The $R'$-algebra $E$ they generate is finite free, of rank at most $m$ by symmetry under exchange of factors.
+Their span $V$ contains $1$. The images of $V^j$ in $E/\pi E$ grow from the constants. Equality of consecutive images implies closure under multiplication by $V$, hence fullness. Dimension counting and Nakayama's lemma give $V^{m-1}=E$.
+
+Let $B_*$ be the projected tensor ring off the diagonal.
+The $\partial u_l$ generate $I$, and positive powers vanish on the diagonal, so $I^n=u^nV^nB_*$ for $n\ge1$.
+Thus $I^{n+1}=uI^n$ in the stated range.
+As $I^n$ is a full lattice off the diagonal, the length is the determinant valuation of multiplication by $u$, namely $\gamma=\sum_{i\ne j}\beta_{ij}$.
+
+\textbf{2. Commutator.}
+The map $X\mapsto m_{X(1)}$ splits $L\subset M$. The perfect matrix pairing identifies $U=P^\vee$.
+Cyclicity of trace makes $\psi$ well-defined and alternating.
+The natural $i:U\to P$ is injective by generic trace nondegeneracy.
+Its cokernel is $M/(U+L)\simeq L^\vee/L$ with the trace embedding, of length $\Delta$.
+After splitting, $i\psi$ acts on off-diagonal matrix units by $\sigma_i\theta-\sigma_j\theta$.
+Thus $\psi$ is generically invertible and
+\[
+ \gamma=\Delta+\sum_l\alpha_l=\Delta+w_1+E_{>1}.
+\]
+There is also a direct evaluation. Generic coordinates are distinct. The power basis of $R'[\theta]$ has trace matrix a Vandermonde matrix times its transpose, giving discriminant valuation $\gamma$.
+Change of basis yields $\gamma-\Delta=2\ell(A/R'[\theta])$ after scalar extension.
+Splitting off a two-dimensional alternating block using a pairing of least valuation requires only integral elimination. Iteration pairs all Smith exponents.
+
+\textbf{3. First layer.}
+As $U$ is a direct summand, $w_1$ equals the centralizer dimension modulo $\pi$ less $d$.
+The generic element separates distinct geometric points. Within each block, two Jordan blocks admit an intertwining space of dimension the shorter length, by viewing them as truncated polynomial modules.
+Summing over ordered pairs gives $w_1=\sum_{x,j}b_j^2-d=E_H+E_J$.
+
+In one block put $F_i=\mathfrak m_x^i$. For $i_1<\cdots<i_s$, bound the rank of $N_x^s$ by first counting $\dim F_0/F_{i_1}$ in full. The rest maps after one step into $F_{i_1+1}$. Count the quotient by $F_{i_2}$ there, continue and add $\dim F_{i_s+1}$ at the end.
+This bounds the rank by $\dim B_x-\sum_t h_{i_t}$.
+Choosing the largest $s$ layers gives $q_s=\sum_{j\le s}(b_j-a_j)\ge0$.
+Summation by parts gives
+\[
+ \sum_j(b_j^2-a_j^2)=\sum_j\big((b_j-a_j)^2+2(a_j-a_{j+1})q_j\big)\ge0 .
+\]
+Parity follows from $r^2\equiv r\pmod2$ and $\sum b_j=\sum a_j$.
+
+\textbf{4. Conductor.}
+Traces of integral elements are integral, so $A\subset O\subset A^\#$ and $O$ is finite.
+Each normalized field factor is a one-dimensional normal Noetherian domain, hence locally a discrete valuation ring at maximal ideals.
+Changing the trace basis gives $\Delta=v(\operatorname{disc}O)+2\ell(O/A)$.
+Put $\omega=A^\#$. Biduality gives $(O\omega)^\#=\mathfrak f$, so $O\omega=\mathfrak f^{-1}O^\#$ and $\ell(O\omega/O^\#)=C$.
+After the flat extension above, take a generic combination $w$ of a basis of $\omega$.
+At each branch the extended local ring is $O_{\mathfrak p_i}[Y]$ localized at the extended maximal ideal, so $w$ simultaneously attains all minimal valuations.
+Thus $wO=O\omega$ and $wA\subset\omega\subset wO$.
+Since $\ell(\omega/O^\#)=\ell(O/A)=\ell(wO/wA)$, we get $G=\ell(\omega/wA)\ge0$.
+
+\textbf{5. Ramification.}
+We have $v(\operatorname{disc}O)=\ell(O^\#/O)=\sum_i f_iD_i$.
+The radical of the trace pairing modulo $\pi$ is $(O\cap\pi O^\#)/\pi O$, of dimension $f_i\min(e_i,D_i)$ on branch $i$.
+The Chinese remainder theorem separates these branches in $O/\pi O$.
+The maximal-ideal filtration has $e_i$ residue field layers there, so the pairing pulls back from $e_i$ times the residue field trace pairing.
+A finite extension of fields has nondegenerate trace pairing when separable and zero trace otherwise (Stacks Project, 0BIL).
+Thus the radical contributes $f_i(e_i-1)$ in the tame case and $f_i e_i$ otherwise. Comparison proves $D_i\ge e_i-1$ and the equality criterion, completing the decomposition.
+
+\Scope
+The branchwise trace comparison works without completeness or a perfect residue field.\par
+\texttt{split(2,[0,1,1,2,1,1],3)} gives $(5,6,10,2,12,2,4)$ with sum $41$.
+An independent lattice computation gives $28,39,41$ in the first three layers.
+The routine treats multiplicatively closed orders with basis $p^{a_j}\varpi^j$, $\varpi^d=p$, $a_0=0$ and $0\le a_1\le a_j$ for $j>0$.
+Distinct valuations modulo $d$ give the basis $\varpi^j$ of $O$, so $\ell(O/A)=\sum_j a_j$.
+Counting each residue class separately gives conductor exponent $C=1-d+\max_j(da_j+j)$.
+The discriminant of $x^d-p$ gives $v(\operatorname{disc}O)=d-1+d\,v_p(d)$.
+Since $a_1$ is minimal among the positive-index levels, $p^{a_1}\varpi$ attains the least valuation for each pair of embedding differences.
+Thus the power-basis index length above is $\sum_j(ja_1-a_j)$. The program uses this total and computes generic ranks on the special fibre separately.

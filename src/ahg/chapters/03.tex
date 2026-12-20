@@ -1,0 +1,193 @@
+% Michael Li, Arithmetic Height Geometry, AHG-03 (2026)
+% Copyright (c) 2026 Michael Li. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+% Source https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-10-Research.zip
+\ZH{平方高度表的秩间隙与数域恢复}
+\Claim
+设 $H:X\times X\to\mathbb Z_{\ge0}$ 对称，恰在对角线上为零。标记 $o,e$ 满足 $H(o,e)=1$，且每个 $H(x,o)$ 都是整数平方。固定正偶数 $m$。称互异点列 $A=(a_0,\ldots,a_{2m})$ 合格，若对所有 $i,j$ 及每个 $z\in X$ 有
+\[
+\begin{aligned}
+H(a_i,a_j)&=(i-j)^m H(a_0,a_1),\\
+H(a_j,z)&=p_{A,z}(j),\qquad [T^m]p_{A,z}=H(a_0,a_1),
+\end{aligned}
+\]
+其中 $p_{A,z}\in\mathbb Q[T]$ 次数至多 $m$。要求任一有序异点对能起始这样的片段。令
+\[
+L(A,z)=[T^{m-1}](p_{A,z}-p_{A,o}),\qquad d=\operatorname{rank}_{\mathbb Q}L.
+\]
+要求 $m=2d$ 且沿任一合格片段 $B$，每行 $L(A,b_j)$ 关于 $j$ 的二阶差分都为零。无限矩阵秩取有限子矩阵秩的上确界。
+
+以 $R(x,y)$ 表示从 $x,y$ 开始的片段的第三点，下文证明唯一。令 $R(x,x)=x$，$U_{a,b}x=R(R(x,a),b)$。用 $t=0,\ldots,m$ 插值 $H(U_{a,b}^{t}x,o)$ 得次数至多 $m$ 的 $\sum c_i t^i$。置
+\[
+J(x,a,b)=c_1^2-2c_0c_2,\qquad r=\operatorname{rank}_{\mathbb Q}(J(x,a,b))_{x,(a,b)}.
+\]
+则 $r<2d$、$r=d$ 与下述实现的存在性三者等价。存在数域 $K$ 和单射 $j:X\to K$，满足 $j(o)=0,\ j(e)=1$ 且
+\[
+ H(x,y)=N_{K/\mathbb Q}\big(j(x)-j(y)\big)^2 .
+\]
+任何实现均有 $[K:\mathbb Q]=d$，两实现间存在唯一保持所有点标记的域同构。
+
+\Proof
+\textbf{一、由片段取得坐标。}
+选 $L$ 的 $d$ 个独立行作坐标 $s:X\to V=\mathbb Q^d$。像集 $S$ 张满 $V$，且 $s(o)=0$。从 $x,y$ 开始的片段满足
+$L(A,y)-L(A,x)=-mH(x,y)$，因为对两点的插值式分别为 $(T-1)^m H(x,y)$ 与 $T^mH(x,y)$。各行都由坐标行张成，故 $s$ 单射。二阶差分条件给出 $s(a_j)=s(a_0)+j(s(a_1)-s(a_0))$，故片段唯一。$R$ 对应 $2s(y)-s(x)$，$U_{a,b}$ 对应平移 $2(s(b)-s(a))$。插值节点 $0,\ldots,m$ 的拉格朗日基系数分母整除 $m!$，故 $\Lambda=\mathbb Z S$ 为满格，$S+2\Lambda=S$，$2\Lambda\subset S$。
+
+任意两点确定的整参数直线均在 $S$ 中，偶数和奇数位置分别由两端平移得到。相邻片段重叠 $2m$ 个节点，故每个固定点的高度沿整条线由同一个至多 $m$ 次多项式给出。在 $2\Lambda$ 上取格基，逐变量在 $0,\ldots,m$ 上插值，逐轴唯一性给出一个在全格表示原点列的有理多项式 $Q$。沿过零格直线有 $Q(nu)=n^mQ(u)$，因为起始片段即给出此式。整格上恒零的多项式逐变量看必恒零，故 $Q$ 齐次，次数为 $m$。由 $2u\in2\Lambda$ 将原点列公式扩到 $S$。比较片段到原点的最高项得
+\[
+ H(x,y)=Q(s(x)-s(y)),\quad Q(\varepsilon)=1,\quad \varepsilon=s(e).
+\]
+任一非零有理向量有正整数倍在 $2\Lambda$ 中，故 $Q$ 在该向量上为正。
+
+对任一多项式 $P$，记 $M_P=\nabla P\,\nabla P^{\mathsf T}-P\nabla^2P$，$\mathcal S_P$ 为其系数矩阵的复线性张成。若 $u=s(x),\,v=2(s(b)-s(a))$，则 $J=v^{\mathsf T} M_Q(u)v$。$u,v$ 的范围分别含 $2\Lambda,4\Lambda$。前者使矩阵取值张满系数空间，后者使二次型求值单射，扩标量不改秩。故 $r=\dim\mathcal S_Q$。
+
+\textbf{二、从平方值开平方。}
+取常数项为一的形式展开 $\sqrt{Q(\varepsilon+Tv)}=\sum C_i(v)T^i$。逐项平方递推知 $C_i$ 是 $i$ 次有理齐次式。固定 $v\in2\Lambda$，沿正偶数 $n\to\infty$，实解析展开给出
+\[
+ \sqrt{Q(n\varepsilon+v)}
+ =\sum_{i=0}^d C_i(v)n^{d-i}+O_v(n^{-1}).
+\]
+左边为整数，右边主项分母有界，故充分大时误差必为零。平方后的多项式恒等式取 $n=0$，再用满格稠密性，得 $Q=F^2$，其中 $F=C_d$ 且 $F(\varepsilon)=1$，后式由 $(1+T)^d$ 得到。
+
+\textbf{三、单个非线性因子的秩。}
+设 $P$ 是非线性复不可约齐次式。以方向导数核的零化空间 $U$ 为本质线性型空间。取适配坐标，$P$ 只依赖前 $t=\dim U$ 个变量，$\mathcal S_P\subseteq\operatorname{Sym}^2 U$。二元齐次式在复数域上分裂，故 $t\ge3$。以下证明 $\dim\mathcal S_P\ge 3t-3$。
+
+先给出两个乘积估计。非零有限维全纯函数芽空间 $E,D$ 的乘积张成维数至少为 $\dim E+\dim D-1$。按总次数再按字典序作首项消元，各基首项严格递增。将第一基依次乘第二基首元，再将第一基末元乘第二基其余各元，所得首项仍严格递增。若 $1\in E,\ \dim E=t$ 且某点有两个独立微分，则在该点首项指数含零及两个不同的一次指数。一般线性投影到平面保留 $t$ 个不同点及其非共线性。用所有点作直线三角剖分，边上点同时分割邻接三角形。边界有 $h$ 点时，由欧拉公式和三角形计边，边数为 $3t-3-h\ge2t-3$。顶点和各边中点两两不同，故两两和至少有 $3t-3$ 个。投影不增加和集大小，首项相加遂给出 $\dim E^2\ge3t-3$。
+
+在本质坐标中令 $g=\nabla P$。取 $P=0$ 的光滑开片 $g_1\ne0$，以 $z=(x_2,\ldots,x_t)$ 参数化，令 $y=g/g_1$。这样的片由 $P$ 关于 $x_1$ 的可分性和隐函数定理得到。$y$ 的分量在每个小片上线性独立。否则某非零常系数方向导数在片上消失。它次数较低，与 $P$ 互素，在 $\mathbb C(z)[x_1]$ 中作贝祖等式并清分母将使非零 $z$ 多项式在开集恒零，矛盾。
+
+片上 $yy^{\mathsf T}\in\mathcal S_P$，因为 $M_P=gg^{\mathsf T}$。矩阵族 $yy^{\mathsf T}$ 的张成维数等于坐标乘积的张成维数，两者由同一组常系数线性关系计算。若某处 $Dy$ 秩至少二，第二个估计即得所需。否则令 $A=\nabla^2P,\ w=e_1/g_1$，求方向导数时固定 $w$。在该点直接展开得
+\[
+ B=-D_wM_P+(w^{\mathsf T}Aw)M_P
+ =(I-wg^{\mathsf T})^{\mathsf T}A(I-wg^{\mathsf T})\in\mathcal S_P.
+\]
+因 $Bw=0$ 且对切向量 $v$ 有 $Bv=g_1D_vy$，故 $B$ 的秩至多一。于是 $(Bv)(Bv)^{\mathsf T}=(v^{\mathsf T}Bv)B$。记 $f=D_zy\,h$，让参数方向 $h$ 任意变化，则 $ff^{\mathsf T}\in\mathcal S_P$ 且首列为零。$f_2,\ldots,f_t$ 作为 $(z,h)$ 的函数独立，否则对应 $y_i$ 的线性组合为常数。第一个乘积估计给出至少 $2t-3$ 个首列为零的独立矩阵，而 $yy^{\mathsf T}$ 的首列张满 $t$ 维。相加即得下界。
+
+\textbf{四、合并有重叠的共轭因子。}
+将 $Q=\prod P_i^{a_i}$ 的互异绝对不可约因子在 $\varepsilon$ 处归一为一。它们可取代数数系数，因为在代数闭域 $\overline{\mathbb Q}$ 上分解后，再分解将给出一组有限系数方程的复解，弱零点定理便给出代数数解。由
+\[
+ M_Q/Q^2=\sum_i a_i M_{P_i}/P_i^2
+\]
+可知 $\mathcal S_{P_i}\subseteq\mathcal S_Q$。确实，给两边施以消灭 $\mathcal S_Q$ 的线性泛函，清分母后按 $P_i^2$ 取模，互素性使该因子对应分子被 $P_i^2$ 整除。次数更低，故分子必为零。
+
+任一共轭轨道的本质空间之和为 $V_{\mathbb C}^*$。否则公共导数核非零，因其由有理轨道积的方向导数核给出，可取非零有理向量。这里核相等由乘积求导再逐因子取模得出。轨道积沿该方向恒定，故在此向量上为零，与 $Q$ 无非零有理零点矛盾。
+
+若有非线性轨道，逐一加入其因子。旧空间之和为 $W$，新空间为 $U$，记 $b=\dim(U\cap W)$。旧矩阵都在 $\operatorname{Sym}^2 W$ 中。若 $b=0$，两对称平方空间交为零，新增至少 $3t-3\ge2t$ 维。若 $0<b<t$，取 $U$ 上全体线性函数与消灭 $U\cap W$ 的线性函数，后者可延拓成在 $W$ 上为零。限制到 $y$ 后分别有 $t,t-b$ 维。其乘积消灭旧矩阵，在 $yy^{\mathsf T}$ 上给出至少 $2t-b-1\ge2(t-b)$ 个独立读数。$b=t$ 时无需增量。由 $\sum(t-b)=d$ 得 $r\ge2d$。
+
+\textbf{五、构造乘法。}
+若 $r<2d$，$F$ 只能有一次因子。每个轨道张满 $d$ 维，$\deg F=d$，故恰有一轨 $d$ 个独立线性型 $\ell_i$，各重数一。取 $\ell_1$ 的系数生成的数域 $K$，其嵌入与不同共轭一一对应，故次数为 $d$。$\ell_1:V\to K$ 在有理向量上单射，因而为同构。共轭乘积给出 $F=N_{K/\mathbb Q}\circ\ell_1$，取 $j=\ell_1\circ s$。
+
+令 $L_0$ 以 $\ell_i$ 为行，$B=M_Q/Q^2$。在分裂坐标下
+\[
+\begin{aligned}
+ B(x)&=2L_0^{\mathsf T}\operatorname{diag}(\ell_i(x)^{-2})L_0,\\
+ u\star v&=-\tfrac12 B(\varepsilon)^{-1}(D_u B)(\varepsilon)v
+ =L_0^{-1}\operatorname{diag}(L_0u)L_0v .
+\end{aligned}
+\]
+各对角函数独立，故 $r=d$，第二式是域的逐嵌入乘法。
+
+\textbf{六、任意实现的逆向与唯一性。}
+设另一实现次数为 $n$，复嵌入坐标为 $Y_i$。每个 $s_k$ 是高度列的线性组合，故在点集函数代数 $A=\mathbb C[Y_1,\ldots,Y_n]$ 中。$S$ 含满格，故 $s_k$ 代数独立。对全部非零 $s$ 多项式局部化，再模任一极大理想，得到由 $Y_i$ 的像作为域生成的域 $E$，其中 $s_k$ 仍独立，故 $n\ge d$。把 $s_k$ 扩为超越基，取导子 $Ds=\varepsilon$，其余基元导数为零。特征零下导子沿代数扩张唯一延拓，形如 $p(a)=0$ 的极小多项式关系给出 $Da=-(Dp)(a)/p'(a)$。由莱布尼茨公式，$\sigma=\sum_{k\ge0}T^kD^k/k!$ 为环同态。
+
+两点恒等式属于 $A\otimes_{\mathbb C}A$，因为有限张量和若在点对上为零，可将第一组函数取成独立，再固定第二点即知系数函数全零。将两份映到 $E$，第一份再用 $\sigma$，得
+\[
+ T^{2d}=Q(T\varepsilon)=\prod_{i=1}^n(\sigma(Y_i)-Y_i)^2 .
+\]
+各差常数项为零，故 $n\le d$。于是 $n=d$ 且 $Y_i$ 代数独立。写 $s=G(Y)$，有 $G(0)=0$，于是 $Q(G(z))=\prod z_i^2$ 是自由多项式恒等式。取最低可能次数得 $Q(Cz)=\prod z_i^2$，其中 $C=DG(0)$。右边无非零方向导数恒零，故 $C$ 可逆。置 $W=C^{-1}G$，则 $\prod W_i^2=\prod z_i^2$ 且 $DW(0)=I$。总次数迫使各分量均一次，故 $W(z)=z$。于是 $Y=C^{-1}s$。取 $S$ 中一组有理基，其像由嵌入坐标独立性构成域基，给出保持全部点的有理线性同构。标记单位使这些嵌入线性型在 $\varepsilon$ 处均为一，故上面的乘法公式同样适用，$r=d$，且域同构由张满的点唯一确定。最后 $d\ge1$ 保证 $r=d$ 蕴含 $r<2d$。
+
+\Scope
+从 \texttt{ahg.t03} 导入函数后，已知首向量是单位、其余向量在 $\Lambda$ 中的一组有理基时，可调用 \texttt{recover(3, cubic)}。在 $(1,2\alpha)$ 上取 $|\alpha|\le2d$ 的非负整点，以多元二项式基插值，按总次数排列的求值矩阵为单位下三角。齐次化恢复 $Q$，需 $\binom{3d-1}{d-1}$ 次读数。三次例用 28 点得 $r=3$ 及 $A_\theta^3=2I$。程序核验插值模型，不检验无限表公理。结论不保证点集就是全整数环。
+
+\EN{A rank gap for squared heights and recovery of a number field}
+\Claim
+Let $H:X\times X\to\mathbb Z_{\ge0}$ be symmetric and vanish exactly on the diagonal. Mark $o,e$ with $H(o,e)=1$ and assume every $H(x,o)$ is an integer square. Fix a positive even integer $m$. Call a sequence $A=(a_0,\ldots,a_{2m})$ of distinct points admissible if, for all $i,j$ and each $z\in X$,
+\[
+\begin{aligned}
+H(a_i,a_j)&=(i-j)^m H(a_0,a_1),\\
+H(a_j,z)&=p_{A,z}(j),\qquad [T^m]p_{A,z}=H(a_0,a_1)
+\end{aligned}
+\]
+for some $p_{A,z}\in\mathbb Q[T]$ of degree at most $m$. Assume every ordered pair of distinct points starts an admissible sequence. Set
+\[
+L(A,z)=[T^{m-1}](p_{A,z}-p_{A,o}),\qquad d=\operatorname{rank}_{\mathbb Q} L.
+\]
+Require $m=2d$ and vanishing second differences of $L(A,b_j)$ in $j$ for all admissible $A,B$. Infinite ranks are suprema over finite submatrices.
+
+Let $R(x,y)$ be the third point of a sequence starting with $x,y$, proved unique below, with $R(x,x)=x$. Put $U_{a,b}x=R(R(x,a),b)$. Interpolate $H(U_{a,b}^{t}x,o)$ at $t=0,\ldots,m$ by $\sum c_it^i$ of degree at most $m$. Set
+\[
+J(x,a,b)=c_1^2-2c_0c_2,\qquad r=\operatorname{rank}_{\mathbb Q}(J(x,a,b))_{x,(a,b)}.
+\]
+Then $r<2d$, $r=d$, and the existence of the following realization are equivalent. A number field $K$ admits an injection $j:X\to K$ with $j(o)=0,\ j(e)=1$ and
+\[
+ H(x,y)=N_{K/\mathbb Q}\big(j(x)-j(y)\big)^2 .
+\]
+Every such field has degree $d$. Any two realizations admit a unique field isomorphism preserving all marked points.
+
+\Proof
+\textbf{1. Coordinates from the table.}
+Choose $d$ independent rows of $L$ as coordinates $s:X\to V=\mathbb Q^d$. The image $S$ spans $V$ and $s(o)=0$. A sequence starting with $x,y$ gives $L(A,y)-L(A,x)=-mH(x,y)$ by interpolating $(T-1)^mH(x,y)$ and $T^mH(x,y)$. Thus the coordinate rows separate points. The second differences give $s(a_j)=s(a_0)+j(s(a_1)-s(a_0))$, proving uniqueness. Hence $R$ acts by $2s(y)-s(x)$ and $U_{a,b}$ translates by $2(s(b)-s(a))$. The Lagrange basis at $0,\ldots,m$ has denominators dividing $m!$. Thus $\Lambda=\mathbb Z S$ is a full lattice, $S+2\Lambda=S$ and $2\Lambda\subset S$.
+
+Every integral line through two points belongs to $S$ by translating either endpoint for the two parities. Consecutive sequences overlap at $2m$ nodes, so the height to each fixed point is a single polynomial of degree at most $m$ along the line. In a basis of $2\Lambda$, interpolate on $0,\ldots,m$ in each coordinate. Successive univariate uniqueness gives a rational polynomial $Q$ representing the origin column on the full lattice. Lines through zero satisfy $Q(nu)=n^mQ(u)$ from their initial sequences. A polynomial vanishing on the lattice is zero by successive univariate specialization, so $Q$ is homogeneous of degree $m$. Doubling extends the origin formula to $S$. Comparing leading coefficients along a sequence now gives
+\[
+ H(x,y)=Q(s(x)-s(y)),\qquad Q(\varepsilon)=1,\qquad \varepsilon=s(e).
+\]
+Each nonzero rational vector has a positive integral multiple in $2\Lambda$, hence has positive $Q$.
+
+Write $M_P=\nabla P\,\nabla P^{\mathsf T}-P\nabla^2P$ and let $\mathcal S_P$ be the complex span of its coefficient matrices. With $u=s(x),\,v=2(s(b)-s(a))$, one gets $J=v^{\mathsf T}M_Q(u)v$. The ranges contain $2\Lambda$ and $4\Lambda$ respectively. Thus the values of $M_Q$ span its coefficient space, and evaluation on $v$ separates quadratic forms. Extension of scalars preserves rank, so $r=\dim\mathcal S_Q$.
+
+\textbf{2. A polynomial square root.}
+Expand $\sqrt{Q(\varepsilon+Tv)}=\sum C_i(v)T^i$ with constant term one. Squaring recursively gives rational forms $C_i$ of degree $i$. For fixed $v\in2\Lambda$ and positive even $n\to\infty$, Taylor expansion gives
+\[
+ \sqrt{Q(n\varepsilon+v)}
+ =\sum_{i=0}^d C_i(v)n^{d-i}+O_v(n^{-1}).
+\]
+The left side is integral and the main term has bounded denominator. The error must eventually vanish. Square and set $n=0$ in the resulting polynomial identity. Lattice density yields $Q=F^2$ for $F=C_d$. Taking $v=\varepsilon$ gives $F(\varepsilon)=1$ by expanding $(1+T)^d$.
+
+\textbf{3. A nonlinear absolute factor.}
+For an irreducible nonlinear complex form $P$, let $U$ be the annihilator of its constant directional derivative kernel. In adapted coordinates $P$ uses just $t=\dim U$ variables and $\mathcal S_P\subseteq\operatorname{Sym}^2 U$. Binary forms split over $\mathbb C$, so $t\ge3$. We prove $\dim\mathcal S_P\ge3t-3$.
+
+For nonzero finite-dimensional spaces of holomorphic germs $E,D$, the products span at least $\dim E+\dim D-1$ dimensions. Eliminate initial Taylor monomials in graded lexicographic order to obtain bases with strictly increasing initial exponents. Multiply the first basis by the initial member of the second, then the last member of the first by the remaining members of the second. The initial exponents strictly increase. If $1\in E,\ \dim E=t$ and two differentials are independent at a point, the exponent set there contains zero and two distinct degree-one vectors. A generic linear projection to the plane preserves distinctness and a noncollinear triple. Triangulate the points with straight edges, splitting adjacent triangles at any points on their edges. With $h$ boundary points, Euler's formula and edge counting give $3t-3-h\ge2t-3$ edges. Vertices and edge midpoints are all distinct, giving at least $3t-3$ pair sums. Projection cannot increase their number, so distinct initial exponents give $\dim E^2\ge3t-3$.
+
+In essential coordinates put $g=\nabla P$. On a smooth patch of $P=0$ with $g_1\ne0$, use parameters $z=(x_2,\ldots,x_t)$ and set $y=g/g_1$. Such a patch exists by separability in $x_1$ and the implicit function theorem. The components of $y$ are independent on every small patch. Otherwise a nonzero directional derivative of lower degree would vanish there. It is coprime to $P$, so clearing denominators in a B\'ezout identity over $\mathbb C(z)[x_1]$ makes a nonzero polynomial in $z$ vanish on an open set, a contradiction.
+
+On the patch $yy^{\mathsf T}\in\mathcal S_P$ since $M_P=gg^{\mathsf T}$. The dimension spanned by these matrices equals that spanned by the coordinate products, by the common linear relations on their entries. If $Dy$ ever has rank at least two, the second product estimate suffices. Otherwise put $A=\nabla^2P,\ w=e_1/g_1$ and hold $w$ fixed when differentiating. Direct expansion at the point gives
+\[
+ B=-D_wM_P+(w^{\mathsf T}Aw)M_P
+ =(I-wg^{\mathsf T})^{\mathsf T}A(I-wg^{\mathsf T})\in\mathcal S_P.
+\]
+Since $Bw=0$ and $Bv=g_1D_v y$ for tangent $v$, this symmetric matrix has rank at most one. Hence $(Bv)(Bv)^{\mathsf T}=(v^{\mathsf T}Bv)B$. For arbitrary parameter direction $h$ write $f=D_z y\,h$. Then $ff^{\mathsf T}\in\mathcal S_P$ with zero first column. As functions of $(z,h)$, the last $t-1$ entries of $f$ are independent, else the corresponding combination of the $y_i$ is constant. The first product bound gives at least $2t-3$ dimensions with zero first column. The first columns of $yy^{\mathsf T}$ span $t$ dimensions. Addition proves the bound.
+
+\textbf{4. Overlapping conjugate factors.}
+Write $Q=\prod P_i^{a_i}$ with distinct absolutely irreducible factors normalized at $\varepsilon$. The coefficients may be taken algebraic, since a factor irreducible over $\overline{\mathbb Q}$ that split over $\mathbb C$ would give polynomial coefficient equations with a complex solution, hence an algebraic one by the weak Nullstellensatz. The identity
+\[
+ M_Q/Q^2=\sum_i a_iM_{P_i}/P_i^2
+\]
+implies $\mathcal S_{P_i}\subseteq\mathcal S_Q$. Apply a linear functional annihilating $\mathcal S_Q$, clear denominators and reduce modulo $P_i^2$. Coprimality forces the corresponding numerator to be divisible by $P_i^2$, so it vanishes by degree.
+
+The essential spaces of any conjugate orbit span $V_{\mathbb C}^*$. Otherwise their common derivative kernel is nonzero. It is the derivative kernel of the rational orbit product, by differentiating and reducing modulo each factor, hence contains a nonzero rational vector. The product is constant along that direction and vanishes there by homogeneity, contradicting anisotropy of $Q$.
+
+For a nonlinear orbit, add its factors successively. Write $W$ for the sum of previous essential spaces, $U$ for the next, $b=\dim(U\cap W)$. Old matrices lie in $\operatorname{Sym}^2 W$. If $b=0$, the two symmetric squares intersect trivially, so the gain is at least $3t-3\ge2t$. If $0<b<t$, take all linear functions on $U$ and the subspace vanishing on $U\cap W$. Extend the latter to vanish on $W$. Restricted to $y$ these spaces have dimensions $t,t-b$. Their products vanish on old matrices as quadratic functionals and give at least $2t-b-1\ge2(t-b)$ independent evaluations on $yy^{\mathsf T}$. When $b=t$ no gain is required. As $\sum(t-b)=d$, a nonlinear orbit implies $r\ge2d$.
+
+\textbf{5. Recovering multiplication.}
+If $r<2d$, all factors of $F$ are linear. Each orbit spans $d$ dimensions and $\deg F=d$. Thus exactly one orbit of $d$ independent forms $\ell_i$ occurs, each once. The field $K$ generated by the coefficients of $\ell_1$ has degree $d$, since its embeddings correspond to the distinct conjugates. The rational linear map $\ell_1:V\to K$ is injective by anisotropy, hence an isomorphism. The conjugate product gives $F=N_{K/\mathbb Q}\circ\ell_1$. Take $j=\ell_1\circ s$.
+
+Let $L_0$ have rows $\ell_i$ and put $B=M_Q/Q^2$. In split coordinates,
+\[
+\begin{aligned}
+ B(x)&=2L_0^{\mathsf T}\operatorname{diag}(\ell_i(x)^{-2})L_0,\\
+ u\star v&=-\tfrac12 B(\varepsilon)^{-1}(D_u B)(\varepsilon)v
+ =L_0^{-1}\operatorname{diag}(L_0u)L_0v .
+\end{aligned}
+\]
+Independence of the diagonal functions gives $r=d$. The second line gives field multiplication in embedding coordinates.
+
+\textbf{6. Converse and uniqueness.}
+Take any realization of degree $n$ with complex embedding coordinates $Y_i$. Each $s_k$ is a linear combination of height columns and thus belongs to the algebra of functions $A=\mathbb C[Y_1,\ldots,Y_n]$ on $X$. The $s_k$ are algebraically independent by lattice density. Localize at all nonzero polynomials in $s$ and take a maximal ideal quotient. The resulting field $E$ is generated as a field by the images of the $Y_i$, while the $s_k$ remain independent. Thus $n\ge d$. Extend the $s_k$ to a transcendence basis, set $Ds=\varepsilon$ and kill the remaining basis elements. In characteristic zero this derivation extends uniquely through algebraic extensions by $Da=-(Dp)(a)/p'(a)$ for the minimal polynomial $p$ of $a$. The Leibniz rule gives a ring homomorphism $\sigma=\sum_{k\ge0}T^kD^k/k!$.
+
+The two-point identity holds in $A\otimes_{\mathbb C}A$. Indeed, for a sum of pure tensors vanishing on all point pairs, take independent first factors and fix the second point to see that every coefficient vanishes. Map both copies to $E$ and apply $\sigma$ to the first. This gives
+\[
+ T^{2d}=Q(T\varepsilon)=\prod_{i=1}^n(\sigma(Y_i)-Y_i)^2 .
+\]
+Each difference has zero constant term, hence $n\le d$. Thus $n=d$ and the $Y_i$ are algebraically independent. Write $s=G(Y)$ with $G(0)=0$. Then $Q(G(z))=\prod z_i^2$ is a polynomial identity in free variables. Its lowest possible degree gives $Q(Cz)=\prod z_i^2$ for $C=DG(0)$. The product has no nonzero constant direction of vanishing derivative, so $C$ is invertible. Set $W=C^{-1}G$. Then $\prod W_i^2=\prod z_i^2$ and $DW(0)=I$. Total degree forces every component to be linear, hence $W(z)=z$. Thus $Y=C^{-1}s$. A rational basis chosen in $S$ maps to a field basis by independence in embedding coordinates, giving a rational isomorphism respecting all points. The unit mark normalizes the embedding forms at $\varepsilon$. The same multiplication formula therefore applies and $r=d$. The spanning points uniquely specify this field isomorphism. Finally $d\ge1$ gives $r=d\Rightarrow r<2d$.
+
+\Scope
+Import both functions from \texttt{ahg.t03}. Given a rational basis with the unit first and all other vectors in $\Lambda$, call \texttt{recover(3, cubic)}. On $(1,2\alpha)$ with $\alpha$ nonnegative integral and $|\alpha|\le2d$, the multivariate binomial basis gives a unit lower triangular evaluation matrix in total degree order. Homogenizing recovers $Q$ from $\binom{3d-1}{d-1}$ readings. The cubic example uses 28 points and gives $r=3$ and $A_\theta^3=2I$. The code checks the interpolated model only. The table axioms are global. Its point set need not be the full ring of integers.

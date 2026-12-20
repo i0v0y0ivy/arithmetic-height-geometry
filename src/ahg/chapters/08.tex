@@ -1,0 +1,113 @@
+% Michael Li, Arithmetic Height Geometry, AHG-08 (2026)
+% Copyright (c) 2026 Michael Li. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+% Source https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-10-Research.zip
+\ZH{双方向有理性、偶数秩与主理想维数}
+\Claim
+设 $K$ 为特征零域，$A=K[W]$ 为交换含幺代数，$1\in W$ 且 $W$ 有有限基 $w_1,\ldots,w_b$。设线性读数 $\lambda:A\to K$ 分离乘法，即 $\lambda(az)=0$ 对所有 $z$ 成立时 $a=0$。用两组独立不定元组成
+$X=\sum_i X_iw_i,\ Y=\sum_iY_iw_i$。对 $a\in A$ 令
+\[
+ c_n=\sum_{j=0}^n\lambda(aX^jY^{n-j}),\qquad
+ \mathcal H_a=(c_{i+j})_{i,j\ge0},\qquad F_a(x,y)=\lambda\bigl(ax^{-1}y^{-1}\bigr).
+\]
+$x,y$ 为 $W$ 的两组变量，逆元在 $(1,1)$ 用几何级数定义。则
+\[
+ \dim_K Aa<\infty
+ \iff \operatorname{rank}_{K(X,Y)}\mathcal H_a<\infty
+ \iff F_a\text{ 有理}.
+\]
+满足这些条件的 $a$ 全体构成有限维理想。若 $a\ne0$ 且满足条件，把 $B=A/\operatorname{Ann}(a)$ 扩标量至代数闭包后分成局部块 $B_\gamma$。记极大理想为 $\mathfrak m_\gamma$，置
+$h_\gamma=\min\{h\ge1:\mathfrak m_\gamma^h=0\}$，$r=\sum_\gamma h_\gamma$。以 $w^\alpha=\prod_iw_i^{\alpha_i}$ 记单项式，则
+\[
+ \operatorname{rank}\mathcal H_a=2r,\qquad
+ \dim_K Aa=\operatorname{rank}_K
+ \bigl(\lambda(a w^\alpha w^\beta)\bigr)_{|\alpha|,|\beta|\le r-1}.
+\]
+
+\Proof
+\textbf{从数列到两组变量。}
+若 Hankel 矩阵秩有限，第一处列依赖向下平移就给出递推，乘相应的递推多项式即使生成级数变成多项式。反之有理级数的系数从某处起满足固定递推，故所有充分靠后的列由有限列生成。现在
+\[
+ C(t)=\sum_{n\ge0}c_nt^n=F_a(1-tX,1-tY).
+\]
+若 $C(t)$ 关于 $t$ 有理，清分母得 $D C=N$，其中 $D,N\in K[t,X,Y]$ 且 $D\ne0$。对每个 $X,Y$ 单项式，其系数关于 $t$ 是多项式，因为 $c_n$ 齐次且次数为 $n$。故可代入使 $D$ 不恒零的非零常数 $t_0$，再缩放变量，得到 $F_a$ 有理。
+
+\textbf{分母为何必须分开。}
+设 $F_a=N/D$ 已约分。则 $D(1,1)\ne0$。否则在基点平移至零后取一个零常数项的不可约因子 $p$。线性换元为 $(u,z)$ 使 $p(0,z)$ 非零，这是沿一条一般直线取值。$p$ 与 $N$ 在 $K(u)[z]$ 中互素，故清分母后某个非零 $R(u)$ 属于多项式理想 $(p,N)$。但形式级数中 $p$ 整除 $N$，故也整除 $R$。按 $u$ 的最低总次数比较，$R$ 该层每个系数皆被 $K[[z]]$ 中的非单位 $p(0,z)$ 整除，与至少一个系数为非零常数矛盾。由此也可直接代入上式，得到 $C$ 有理。
+
+设 $p$ 是同时依赖 $x,y$ 的不可约分母因子。对逆元求导给出
+\[
+ (y\cdot\partial_y)F_a=-F_a,\qquad
+ (x\cdot\partial_y)F_a=-F_a(y,y).
+\]
+若导子 $\delta$ 满足 $p\nmid\delta p$，对极点阶为 $m$ 的 $p^{-m}$ 乘局部单位求导，极点阶会增至 $m+1$。两式右端均不允许增加，第二式右端甚至与 $x$ 无关。故 $p$ 整除两个导子作用于 $p$ 的结果。第一式按 $y$ 次数比较，给出 $y\cdot\partial_y p$ 为 $p$ 的常数倍，故 $p$ 对 $y$ 正次齐次。第二个导子降低 $y$ 次数，故 $x\cdot\partial_y p=0$。于是 $p(x,y+tx)=p(x,y)$，从而 $p(x,x)=p(x,0)=0$，与基点正则矛盾。
+
+所以 $F_a=N/(Q(x)R(y))$ 是有限个 $f_i(x)g_i(y)$ 之和。展开 $F_a(1-X,1-Y)$，系数矩阵秩有限。去掉两侧非零多项式系数因子 $|\alpha|!/\prod_i\alpha_i!$ 及对应的 $\beta$ 因子，就得到未截断的乘法矩阵。单项式张成 $A$，且 $b\mapsto(z\mapsto\lambda(abz))$ 的核为 $\operatorname{Ann}(a)$，故此秩等于 $\dim_K Aa$。逆向若 $Aa$ 有限维，在其上以 $L_x,L_y$ 表示乘法，则 $F_a=\lambda(L_x^{-1}L_y^{-1}a)$ 有理。零元亦然。有限维主理想的生成元全体对加法和任意乘子封闭。由希尔伯特基定理，有限生成代数 $A$ 为诺特环，此理想是有限个有限维主理想之和。
+
+\textbf{精确秩。}
+扩域不改变矩阵秩。对 $B$ 中生成元的乘法算子逐个取广义特征空间，因它们交换，得到同时广义特征空间的直和。各空间是理想，彼此乘积为零，单位的投影为各块单位。块内生成元减去各自特征值后为幂零元，生成幂零理想，商为标量域，故这正是局部分解。以 $\chi_\gamma$ 记剩余映射。块内写 $N_X=X-\chi_\gamma(X)1_\gamma$，则
+\[
+ (1-tX)^{-1}=\sum_{j=0}^{h_\gamma-1}
+       \frac{t^jN_X^j}{(1-t\chi_\gamma(X))^{j+1}}
+ \quad\text{在 }B_\gamma\text{ 内}.
+\]
+极大理想由生成元的幂零部分生成。其 $h_\gamma-1$ 次幂非零，故展开一般线性组合的该次幂时，至少一个系数非零，特征零保证多项式系数不消失。所得最高幂被极大理想消去，$h_\gamma=1$ 时取块单位。读数 $\lambda_a(b)=\lambda(ab)$ 在 $B$ 上分离乘法，故该最高幂的读数非零，否则乘任何元素后的读数仍为零。另一个逆元在此幂上仅乘 $(1-t\chi_\gamma(Y))^{-1}$。各块特征在 $W$ 上互异，单位使各特征线性式非零，两组变量独立，故两侧各有精确的 $h_\gamma$ 阶极点，互不抵消。每个逆元在无穷处为 $O(t^{-1})$，故 $C$ 为既约分母次数 $2r$ 的真分式。此分母给出从首项起的 $2r$ 阶递推，而更短的列依赖会给出更小分母，故秩为 $2r$。上述最高幂非零还表明，$X$ 在各块上的最小多项式为 $(z-\chi_\gamma(X))^{h_\gamma}$。这些多项式互素，故全体的最小公倍式次数为 $r$。通过 $B\simeq Aa$，$r$ 正是列 $a,Xa,X^2a,\ldots$ 的通用秩，程序据此计算。
+
+\textbf{有限截断。}
+置 $Q(X)=\prod_\gamma(1-\chi_\gamma(X))^{h_\gamma}$。由块展开，$Q(X)Q(Y)F_a(1-X,1-Y)$ 是每组总次数至多 $r-1$ 的多项式。两侧乘以常数项为一的单组多项式，在每个按总次数截断的系数矩阵上都是可逆三角变换。因此秩在两侧字长 $r-1$ 时已取到。取 $A=K[z]/(z^r)$，$a=1$，$W=\langle1,z\rangle$，读 $z^{r-1}$ 的系数，配对为反对角单位阵，较短词长不能张成全空间。故 $r\ge2$ 时界一般不可降低。
+
+\Scope
+调用 \texttt{t08.demo()} 返回 $(6,4,2)$，依次为通用 Hankel 秩、主理想维数和充分字长。例为 $\mathbb Q[u,v]/(u^2,v^2)$，$a=1$，读常数项加 $uv$ 系数。程序输入有限维有理乘法矩阵，不能从有限前缀判定任意无限模型。
+
+\EN{Two directions, even Hankel rank and ideal dimension}
+\Claim
+Let $K$ be a field of characteristic zero and $A=K[W]$ a commutative unital algebra, with $1\in W$ and finite basis $w_1,\ldots,w_b$ of $W$. Let $\lambda:A\to K$ be linear and separating in the sense that $\lambda(az)=0$ for all $z$ implies $a=0$. Form $X=\sum_iX_iw_i$ and $Y=\sum_iY_iw_i$ with two independent sets of indeterminates. For $a\in A$ put
+\[
+ c_n=\sum_{j=0}^n\lambda(aX^jY^{n-j}),\qquad
+ \mathcal H_a=(c_{i+j})_{i,j\ge0},\qquad F_a(x,y)=\lambda(ax^{-1}y^{-1}).
+\]
+Here $x,y$ range over $W$, and inverses are geometric series about $(1,1)$. Then
+\[
+ \dim_K Aa<\infty
+ \iff \operatorname{rank}_{K(X,Y)}\mathcal H_a<\infty
+ \iff F_a\text{ is rational}.
+\]
+The elements satisfying these conditions form a finite-dimensional ideal. For a nonzero such $a$, split $B=A/\operatorname{Ann}(a)$ into local blocks $B_\gamma$ over an algebraic closure. Write $\mathfrak m_\gamma$ for the maximal ideals, $h_\gamma=\min\{h\ge1:\mathfrak m_\gamma^h=0\}$, $r=\sum_\gamma h_\gamma$, and $w^\alpha=\prod_iw_i^{\alpha_i}$. Then
+\[
+ \operatorname{rank}\mathcal H_a=2r,\qquad
+ \dim_K Aa=\operatorname{rank}_K
+ \bigl(\lambda(a w^\alpha w^\beta)\bigr)_{|\alpha|,|\beta|\le r-1}.
+\]
+
+\Proof
+\textbf{From the sequence to two variable groups.}
+If the Hankel rank is finite, shifting the first column dependence down gives a recurrence. Multiplication by its recurrence polynomial turns the generating series into a polynomial. Conversely, the coefficients of a rational series eventually satisfy a fixed recurrence, so finitely many columns span every late column. Now
+\[
+ C(t)=\sum_{n\ge0}c_nt^n=F_a(1-tX,1-tY).
+\]
+If $C(t)$ is rational in $t$, clear denominators to get $DC=N$ for polynomials $D,N\in K[t,X,Y]$, $D\ne0$. Every coefficient in $X,Y$ is polynomial in $t$ since $c_n$ is homogeneous of degree $n$. Specialize to a nonzero $t_0$ keeping $D$ nonzero, then rescale variables. This proves rationality of $F_a$.
+
+\textbf{Why the denominator separates.}
+Write $F_a=N/D$ in lowest terms. Then $D(1,1)\ne0$. Otherwise translate the base point to zero and choose an irreducible denominator factor $p$ vanishing there. Choose linear coordinates $(u,z)$ with $p(0,z)$ nonzero by restricting to a general line. In $K(u)[z]$ the polynomials $p,N$ are coprime. Clearing denominators in a Bézout identity puts some nonzero $R(u)$ in the polynomial ideal $(p,N)$. In formal series $p$ divides $N$ and hence $R$. At the lowest total $u$-degree, each coefficient of $R$ would thus be divisible in $K[[z]]$ by the nonunit $p(0,z)$, impossible for a nonzero constant coefficient. Regularity also permits direct substitution in the displayed identity to obtain rationality of $C$.
+
+Suppose an irreducible denominator factor $p$ depends on both $x$ and $y$. Differentiation of the inverses gives
+\[
+ (y\cdot\partial_y)F_a=-F_a,\qquad
+ (x\cdot\partial_y)F_a=-F_a(y,y).
+\]
+If $p\nmid\delta p$, applying a derivation $\delta$ to $p^{-m}$ times a local unit raises pole order $m$ to $m+1$. Neither right side permits such an increase, as the second is independent of $x$. Both derivatives of $p$ must therefore be divisible by $p$. The first, by degree, is a constant multiple of $p$. Thus $p$ is homogeneous of positive degree in $y$. The second lowers the $y$-degree, so $x\cdot\partial_y p=0$. This gives $p(x,y+tx)=p(x,y)$ and $p(x,x)=p(x,0)=0$, contradicting regularity at the base point.
+
+Consequently $F_a=N/(Q(x)R(y))$ is a finite sum of products $f_i(x)g_i(y)$. Its coefficient matrix at $(1-X,1-Y)$ has finite rank. Removing the nonzero row and column factors $|\alpha|!/\prod_i\alpha_i!$ and their $\beta$ counterparts gives the full moment matrix. Monomials span $A$, and the kernel of $b\mapsto(z\mapsto\lambda(abz))$ is $\operatorname{Ann}(a)$. Hence this rank is $\dim_K Aa$. Conversely, when $Aa$ is finite dimensional, represent multiplication there by $L_x,L_y$. Then $F_a=\lambda(L_x^{-1}L_y^{-1}a)$ is rational. The zero case is immediate. The generators of finite-dimensional principal ideals are closed under addition and arbitrary multiplication. By the Hilbert basis theorem $A$ is Noetherian, so this ideal is the sum of finitely many finite-dimensional principal ideals.
+
+\textbf{Exact rank.}
+Scalar extension preserves ranks. Successively split $B$ into generalized eigenspaces of the commuting multiplication operators of the generators. The simultaneous summands are ideals, products between them vanish, and the projected unit serves as the unit of each. Within each summand the generators minus their eigenvalues are nilpotent. They generate a nilpotent ideal with scalar quotient, giving the asserted local blocks. Write $\chi_\gamma$ for the residue map. In a block set $N_X=X-\chi_\gamma(X)1_\gamma$. Then
+\[
+ (1-tX)^{-1}=\sum_{j=0}^{h_\gamma-1}
+       \frac{t^jN_X^j}{(1-t\chi_\gamma(X))^{j+1}} .
+\]
+The nilpotent parts of the generators generate the maximal ideal, whose $(h_\gamma-1)$st power is nonzero. The corresponding power of their generic linear combination is nonzero by the multinomial expansion in characteristic zero. This highest power is killed by the maximal ideal, with the block unit used when $h_\gamma=1$. The reading $\lambda_a(b)=\lambda(ab)$ separates multiplication on $B$, so its value there is nonzero. Otherwise every multiple would read zero. The other inverse acts on that power by the scalar $(1-t\chi_\gamma(Y))^{-1}$. Distinct characters differ on $W$, each character form is nonzero because $1\in W$, and the two variable groups are independent. Thus both sets of poles have exact orders $h_\gamma$ with no cancellation. Each inverse is $O(t^{-1})$ at infinity. Hence $C$ is proper with reduced denominator degree $2r$. That denominator yields a recurrence of order $2r$ starting at the first possible index. A shorter column dependence would give a smaller denominator, proving the rank formula. The same nonvanishing power gives minimal polynomial $(z-\chi_\gamma(X))^{h_\gamma}$ on each block. These polynomials are coprime, so their least common multiple has degree $r$. Under $B\simeq Aa$ this is the generic rank of $a,Xa,X^2a,\ldots$, as used in the program.
+
+\textbf{Finite cutoff.}
+Set $Q(X)=\prod_\gamma(1-\chi_\gamma(X))^{h_\gamma}$. The block expansion shows that $Q(X)Q(Y)F_a(1-X,1-Y)$ has total degree at most $r-1$ in each variable group. Multiplication by each constant-term-one factor is an invertible triangular operation on every total-degree truncation of its side. Thus both word lengths $r-1$ suffice. In $A=K[z]/(z^r)$ take $a=1$, $W=\langle1,z\rangle$ and read the coefficient of $z^{r-1}$. The pairing on powers is the reverse identity and shorter words cannot span the space. The bound is sharp for $r\ge2$.
+
+\Scope
+The call \texttt{t08.demo()} returns $(6,4,2)$ for the generic Hankel rank, ideal dimension and sufficient word length in $\mathbb Q[u,v]/(u^2,v^2)$ with $a=1$, reading the constant plus the $uv$ coefficient. Input consists of finite rational multiplication matrices. A finite prefix cannot decide finiteness for arbitrary infinite models.

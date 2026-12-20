@@ -1,0 +1,90 @@
+% Michael Li, Arithmetic Height Geometry, AHG-02 (2026)
+% Copyright (c) 2026 Michael Li. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+% Source https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-10-Research.zip
+\ZH{整数整除阈值、模素数选点与对数微分秩}
+\Claim
+设 $Q\in\mathbb Z[X_1,\ldots,X_d]$ 非零且齐次，次数 $m\ge1$。记 $b(Q)$ 为使下式对任意 $b+1$ 个互异整数向量 $x_i$ 且 $Q(x_i)\ne0$ 成立的最小正整数，若不存在则取 $+\infty$。
+\[
+ \gcd_i |Q(x_i)|\ \bigm|\ \prod_{i<k}Q(x_i-x_k).
+\]
+令 $\alpha_p$ 为 $\mathbb F_p^d$ 中可选取的 $Q$ 零点的最大数目，要求不同两点之差均满足 $Q(x_i-x_k)\ne0$。令 $r_j$ 为所有 $j$ 阶偏导 $\partial^\beta\log|Q|$ 在有理函数域中对 $\mathbb Q$ 的张成维数，$j\ge1$。置 $\rho=r_1$，$s=\max(2,m-\rho+1)$。则
+\[
+ b(Q)=\sup_p\alpha_p=\limsup_{p\to\infty}\alpha_p
+ =\sup_{j\ge1}r_j
+ =\begin{cases}r_s,&r_s\le m,\\+\infty,&r_s>m.\end{cases}
+\]
+有限当且仅当 $Q$ 在 $K=\overline{\mathbb Q}$ 上完全分裂成线性因子，此时公共值为不同线性因子的个数 $h$，不计重数与非零常数倍。
+
+\Proof
+\textbf{从选点到整除。}
+若某个素数下能选出 $b+1$ 点，则逐点提升到 $Q(x_i)\ne0$ 的整数向量。每个剩余类都是稠密的，因为在每个坐标无穷多个值上逐次使用一元根数界即可。左端被 $p$ 整除而右端不被整除，故 $\sup_p\alpha_p\le b(Q)$。
+
+若 $Q=c\prod_{k=1}^h L_k^{m_k}$ 完全分裂，固定 $p$，取系数数域中 $p$ 上方的赋值 $v$，归一化 $v(p)=1$。分别缩放 $L_k$ 令系数最小赋值为零，调整 $c$。约化后的线性式乘积非零，故 $v(c)$ 为 $Q$ 系数的最小赋值，非负。对 $h+1$ 行输入，每个 $k$ 选取使 $v(L_k(x_i))$ 最大的行 $i_k$。有一行 $u$ 未选。于是
+\[
+ v(L_k(x_u-x_{i_k}))\ge v(L_k(x_u)).
+\]
+若有零差值因子，整除已成立。否则对各 $k$ 以重数计，把以上贡献计入边 $\{u,i_k\}$。同一条边可容纳不同因子的贡献，其他项非负，且至少计入一次 $v(c)$。故乘积赋值至少为 $v(Q(x_u))$，不小于公因数赋值。遍历所有 $p$ 得 $b(Q)\le h$。
+
+\textbf{在无穷多个素数上选点。}
+先在 $K$ 上作构造。完全分裂时每个超平面选一点。两个不同超平面的差为全空间，故每一对要求 $Q(x_i-x_k)\ne0$ 都给出非空开集。各超平面之积不可约，有限交非空。若有绝对不可约因子 $F$ 的次数大于一，令 $Z=V(F)$。若 $Q(x-y)$ 在 $Z^2$ 上恒零，不可约性迫使某个不可约因子 $G(x-y)$ 恒零。令 $y=0$，由零点定理可知 $F\mid G$。于是锥 $Z$ 对差封闭，成为线性子空间。它是超曲面，故为超平面，和 $\deg F>1$ 矛盾。因而在任意 $Z^N$ 上也能同时避开全部禁用等式。这里用到代数闭域上不可约代数簇的积仍不可约。直接看两个非空主开集，每个都可先固定一个第二坐标使第一坐标的可选集非空开，取交后再让第二坐标的两个非空开集相交即可。
+
+固定一组点。所有坐标和非零差值 $Q(x_i-x_k)$ 的逆均属于某个 $\mathbb Z[\theta,1/M]$，其中 $\theta$ 是共同数域的整本原元，$M$ 为正整数。令 $f$ 为 $\theta$ 的首一极小多项式。若 $f$ 的全部非零整数值只有有限多个素因子，记其积为 $P$，取 $a=f(c_0)\ne0$。则 $f(c_0+aPt)/a$ 是非常数整系数式，恒为 $1\bmod P$。选取绝对值大于一的值便矛盾。故对无穷多个 $p\nmid M$，$f$ 模 $p$ 有根。将 $\theta$ 送到此根即可约化，差值仍非零。于是完全分裂时上极限至少为 $h$，否则为无穷，前三个量相等。
+
+\textbf{用有限阶微分判定。}
+清去公分母后秩不随扩域改变。$r_j$ 也等于 $D^j\log Q$ 在 $Q\ne0$ 处的取值张量的张成维数，因为常系数关系正是这些取值的湮灭子。这里的对数只表示形式对数导数。取每个绝对不可约因子 $F$ 上不落在其他因子上的光滑点 $a$，记其法向量为 $\ell=dF(a)$。这些点稠密，因为特征为零且非零偏导次数更低。若 $F$ 的重数为 $u$，则
+\[
+ \left.F^jD^j\log Q\right|_a
+ =u(-1)^{j-1}(j-1)!\,\ell^{\otimes j}.
+\]
+这是逐次求导时只保留分母 $F^j$ 的项。清分母后常系数关系仍成立，故这些张量均在上述张成空间。全部法向量的张成维数为 $\rho$。事实上，若方向 $v$ 消去它们，则每个 $D_v F$ 在 $V(F)$ 上恒零，由零点定理和次数知其为零多项式，故 $D_v\log Q=0$。反向已由一阶极点式给出。
+
+完全分裂时，由对数求导，张成空间恰为各 $L_k^{\otimes j}$ 的线性包。要分离一个目标 $L_k$，将它补成法向量基。一个线性泛函消去其他 $\rho-1$ 个基向量且在目标上非零。对其余 $h-\rho$ 个向量分别再取这样的消去因子。乘积次数 $h-\rho+1\le s$，可乘目标处非零的线性式补足次数。因此 $r_s=h$，所有 $r_j\le h$。
+
+若有非线性 $F$，设其法向量张成空间维数为 $t$。垂直于它的方向均使 $D_vF=0$，故 $F$ 仅依赖 $t$ 个线性坐标。二元齐次式在 $K$ 上完全分裂，所以 $t\ge3$。对任意 $j\ge2$，可在该因子上取 $t+j$ 个法向量，使任意 $t$ 个无关。逐次避开已选至多 $t-1$ 个向量的张成空间即可，因为法向量集是不可约集且张满其空间。对每个目标，将其余 $t+j-1\le j(t-1)$ 个分成 $j$ 组，每组至多 $t-1$ 个。每组取一个消去该组且在目标处非零的线性泛函，相乘便分离目标。故这些 $j$ 次幂独立。再添 $\rho-t$ 个在商空间中独立的其他法向量，投影到商空间后其 $j$ 次幂仍独立。于是 $r_j\ge\rho+j$，既无界又有 $r_s>m$，证毕。
+
+\Scope
+这里用法向量的插值直接证明有限阶判据。标准事实参见 Stacks Project 的 00FS、030N、09E8。模块 \texttt{ahg.t02} 中，若 $x,y$ 是 SymPy 符号，\texttt{threshold(x*y*(x+y))} 返回 $3$。\texttt{packing(x*y*(x+y),2)} 返回 $1$。整除阈值由精确系数秩求出，模素数穷举仅供小规模复核。
+
+\EN{Divisibility, finite-field packings and logarithmic ranks}
+\Claim
+Let $0\ne Q\in\mathbb Z[X_1,\ldots,X_d]$ be homogeneous of degree $m\ge1$. Let $b(Q)$ be the least positive integer $b$ such that every $b+1$ distinct integer vectors $x_i$ with $Q(x_i)\ne0$ satisfy
+\[
+ \gcd_i |Q(x_i)|\ \bigm|\ \prod_{i<k}Q(x_i-x_k).
+\]
+Set $b(Q)=+\infty$ if none exists. Let $\alpha_p$ be the maximum size of a subset of zeros in $\mathbb F_p^d$ satisfying $Q(x_i-x_k)\ne0$ for distinct points. Let $r_j$ be the dimension over $\mathbb Q$ of the span of the order-$j$ partial derivatives of $\log|Q|$ as rational functions, $j\ge1$. Put $\rho=r_1$ and $s=\max(2,m-\rho+1)$. Then
+\[
+ b(Q)=\sup_p\alpha_p=\limsup_{p\to\infty}\alpha_p
+ =\sup_{j\ge1}r_j
+ =\begin{cases}r_s,&r_s\le m,\\+\infty,&r_s>m.\end{cases}
+\]
+The common value is finite exactly when $Q$ splits into linear factors over $K=\overline{\mathbb Q}$. It then counts the $h$ distinct factors up to scale, without multiplicity.
+
+\Proof
+\textbf{Packings and divisibility.}
+A packing of size $b+1$ modulo $p$ lifts to integer points with nonzero $Q$ values. Each residue class is Zariski dense by the univariate root bound applied successively in each variable. The gcd is divisible by $p$ while the product is a unit modulo $p$. Hence $\sup_p\alpha_p\le b(Q)$.
+
+Suppose $Q=c\prod_{k=1}^h L_k^{m_k}$ splits. For each prime $p$ take an extended valuation $v$ on a number field containing the coefficients, with $v(p)=1$. Rescale each $L_k$ to have minimum coefficient valuation zero and adjust $c$. The reduced product of the forms is nonzero, so $v(c)$ equals the minimum coefficient valuation of $Q$ and is nonnegative. Among $h+1$ rows, for each $k$ choose a row $i_k$ maximizing $v(L_k(x_i))$. Some row $u$ is unchosen. Then
+\[
+ v(L_k(x_u-x_{i_k}))\ge v(L_k(x_u)).
+\]
+A zero factor on the right of the divisibility statement settles the claim. Otherwise assign each displayed contribution with its multiplicity to edge $\{u,i_k\}$. An edge may take contributions from different factors. All remaining contributions are nonnegative, and $v(c)$ occurs at least once. The product valuation thus dominates $v(Q(x_u))$ and hence the gcd valuation. This proves $b(Q)\le h$.
+
+\textbf{Attainment at infinitely many primes.}
+First work over $K$. In the split case choose a point on each hyperplane. The difference of two distinct hyperplanes is the whole space, so each pairwise condition defines a nonempty open set in the irreducible product. Their intersection is nonempty. If an irreducible factor $F$ over $K$ is nonlinear, put $Z=V(F)$. Were $Q(x-y)$ identically zero on $Z^2$, irreducibility would force one irreducible factor $G(x-y)$ to vanish there. Taking $y=0$ gives $F\mid G$ by the Nullstellensatz. Thus the cone $Z$ would be closed under subtraction and would be a linear subspace. As a hypersurface it would be a hyperplane, contradicting $\deg F>1$. Hence on any $Z^N$ all pairwise conditions can be met at once. For the product irreducibility used here, take two nonempty principal opens in a product. For each, fixing a suitable second coordinate gives a nonempty open in the first factor. Intersect these opens, fix a common first coordinate, then intersect the two nonempty opens in the second factor.
+
+For a fixed configuration, its coordinates and the inverses of the nonzero $Q(x_i-x_k)$ belong to some $\mathbb Z[\theta,1/M]$ by the primitive element theorem and clearing denominators. Take $\theta$ integral with monic minimal polynomial $f$. If only finitely many primes divided the nonzero integer values of $f$, let $P$ be their product and choose $a=f(c_0)\ne0$. The nonconstant integral polynomial $f(c_0+aPt)/a$ is identically $1\bmod P$. A value of absolute size greater than one gives a contradiction. Thus $f$ has a root modulo infinitely many primes $p\nmid M$. Sending $\theta$ to the root preserves all required nonvanishings by the included inverses. The limsup is at least $h$ in the split case and infinite otherwise, proving the first two equalities.
+
+\textbf{A finite differential test.}
+Clearing denominators shows that scalar extension preserves the ranks. Equivalently, $r_j$ is the dimension spanned by values of $D^j\log Q$ on $Q\ne0$, since their annihilator consists of the constant linear relations. Only formal logarithmic derivatives are used. On each irreducible component $V(F)$ take the smooth points $a$ outside the other components. They form a dense open by characteristic zero and the degree bound on partials. With $u$ the multiplicity of $F$ and $\ell=dF(a)$, the leading pole gives
+\[
+ \left.F^jD^j\log Q\right|_a
+ =u(-1)^{j-1}(j-1)!\,\ell^{\otimes j}.
+\]
+Indeed, successive differentiations give this term by differentiating the denominator every time. Every relation survives this evaluation, so the value span contains these powers. The normals together span dimension $\rho$. A direction annihilating them satisfies $D_vF=0$ on each $V(F)$, hence identically by the Nullstellensatz and degree. Thus $D_v\log Q=0$, with the converse given by the first-order pole formula.
+
+In the split case the value span is exactly the span of $L_k^{\otimes j}$ by logarithmic differentiation. Extend any target $L_k$ to a basis of the normal span using these forms. One functional kills the other $\rho-1$ basis members while remaining nonzero on the target. Add one such separating factor per remaining point. Their product has degree $h-\rho+1\le s$. Pad to degree $s$ with a form nonzero on the target. Thus $r_s=h$ and all $r_j\le h$.
+
+For a nonlinear $F$, let $t$ be the dimension spanned by its normals. Directions annihilating this span kill $F$ by differentiation, so $F$ depends on only $t$ linear coordinates. Binary forms split over $K$, giving $t\ge3$. For any $j\ge2$, choose $t+j$ normals with every $t$ independent, successively avoiding spans of at most $t-1$ previous vectors. This is possible since the set of normals is irreducible and spans dimension $t$. For any target, partition the other $t+j-1\le j(t-1)$ vectors into $j$ groups of size at most $t-1$. Multiply functionals killing each group but nonzero on the target. This separates every target and proves independence of the $j$th powers. Adjoin $\rho-t$ further normals independent modulo this span of dimension $t$. Their powers remain independent in the symmetric power of the quotient. Hence $r_j\ge\rho+j$, proving unboundedness and $r_s>m$.
+
+\Scope
+This proof uses interpolation on normals for the finite test. Standard facts are in the Stacks Project, tags 00FS, 030N, 09E8. In \texttt{ahg.t02}, for SymPy symbols $x,y$, \texttt{threshold(x*y*(x+y))} gives $3$ and \texttt{packing(x*y*(x+y),2)} gives $1$. The threshold uses exact coefficient ranks. Exhaustive packing is for small grids.

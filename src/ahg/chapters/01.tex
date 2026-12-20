@@ -1,0 +1,133 @@
+% Michael Li, Arithmetic Height Geometry, AHG-01 (2026)
+% Copyright (c) 2026 Michael Li. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+% Source https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-10-Research.zip
+\ZH{带标记的单一谱高度恢复读数与乘法}
+\Claim
+设 $A$ 是 $n\ge1$ 维交换含幺有理代数，单位为 $e$。线性无关的有理泛函
+$\lambda_1,\ldots,\lambda_g$ 满足 $\lambda_i(e)=1$，且联合分离，即
+$\lambda_i(az)=0$ 对所有 $i,z$ 成立时 $a=0$。令 $m_x z=xz$，
+$P_i z=\lambda_i(z)e$，并把正整数 $i$ 用作第 $i$ 个读数的标记。设
+\[
+ T_x=\bigoplus_{i=1}^{g}(m_x+iP_i),\quad D=ng,\qquad
+ H_*(x)=\frac1D\sum_v\sum_{j=1}^D\log\max(1,|\alpha_{v,j}(T_x)|_v).
+\]
+$v$ 遍历有理数的无穷处和各素数处，$|p|_p=p^{-1}$，根在各处的代数闭包中按重数计。给定有理向量空间的坐标基、$e$ 和这一张精确函数表，就能唯一恢复 $g$、有序的全部读数及乘法表，包括幂零部分。每个读数单独给出的配对可以退化。保留生成元坐标后，还能恢复任意两个整数词和的读数是否相等。
+
+\Proof
+\textbf{先从关系构造模型。}
+设原有序标记生成交换多项式环 $R=\mathbb Q[X_1,\ldots,X_h]$。两列重复的比较只依赖形式差，判零的整系数差构成饱和加法子群 $Z_0$，即 $kf\in Z_0$ 且整数 $k\ne0$ 蕴含 $f\in Z_0$，并设 $1\notin Z_0$。令
+\[
+ Z=\mathbb Q Z_0,\quad I=\{a\in R:aR\subseteq Z\},\quad
+ A=R/I,\qquad \pi:A\longrightarrow R/Z .
+\]
+清分母说明 $Z$ 在整系数上恰为 $Z_0$。$I$ 是 $Z$ 中最大的理想，故 $\pi(aA)=0$ 蕴含 $a=0$。在任一由标记生成且联合分离的实现中，代入后为零的多项式恰好构成 $I$，因为该元素乘任意背景的读数都为零。这证明了最小模型的唯一性。若 $A$ 有限维，在 $R/Z$ 先取 $[1]$，再依总次数和字典序添入独立的单项式类。将对偶基 $\ell_i$ 换为 $\ell_1,\ell_1+\ell_2,\ldots,\ell_1+\ell_g$，再与 $\pi$ 复合，就得到所需的归一化读数。$A$ 的基同样可按单项式次序选取。如此固定坐标约定后，原关系确定 $H_*$。
+
+\textbf{从单一高度分离迹。}
+每个 $P_i$ 是秩一幂等算子。因此
+\[
+ n\bigl(H_*(2e)-\log 2\bigr)=
+ \frac1g\sum_{i=1}^g\log(1+i/2).
+\]
+严格递增数列的前段平均严格递增，故可在 $1\le g\le n$ 中确定 $g$。固定 $x$，令 $m=0,2,\ldots,8D$，读出 $Y_m=\exp(2D H_*(x+me))$。平移使每个根加上 $m$，有限处的截断因子由强三角不等式保持不变。记其总乘积为 $c$。每个复根至多有一个节点满足 $|m+\alpha|<1$。故至少有 $3D+1$ 个读数落在同一个多项式上。
+\[
+ P(z)=c^2\det(zI+T_x)^2 .
+\]
+$c$ 是正整数。事实上，各有限处的根因子乘积等于首一特征多项式的最大系数绝对值。该范数的乘法性可由各因子先除以绝对值最大的系数，再模极大理想相乘得到，因为剩余域上两个非零多项式之积非零。于是各有限处贡献均为非负次的素数幂，且几乎处处等于一。因此非有理读数只能出现在异常节点。在次数不超过 $2D$ 的多项式中 $P$ 是唯一的，因为两个候选至少在 $2D+1$ 点一致。枚举节点子集作插值即可求出它。除以首项系数，得到的倒序多项式 $Q(u)=\det(I+uT_x)^2$ 满足
+\[
+ \frac{Q'(u)}{2Q(u)}=
+ \sum_{r\ge1}(-1)^{r-1}p_r(x)u^{r-1},\qquad
+ p_r(x)=\operatorname{Tr}(T_x^r).
+\]
+此式由对各根的一次因子取对数导数得到。于是所有阶的迹均已确定。
+
+\textbf{从迹恢复读数。}
+记 $a_{i,k}=\lambda_i(x^k)$，$F_i(w)=\sum_{k\ge0}a_{i,k}w^k$，常数项为一。在形式幂级数环内，秩一行列式公式给出
+\[
+ \det(I-zT_{tx})=\det(I-ztm_x)^g
+ \prod_{i=1}^g(1-izF_i(zt)).
+\]
+这是因为 $(I-ztm_x)^{-1}e=\sum_{k\ge0}(zt)^kx^k$。取负形式对数，比较 $z^{k+s}t^k$ 的系数。第一因子只有两变量等次项，故当 $k,s\ge1$ 时
+\[
+ \frac{[t^k]p_{k+s}(tx)}{k+s}
+   =\sum_{i=1}^g\frac{i^s}{s}[w^k]F_i(w)^s .
+\]
+右边每个 $[w^k]F_i^s/s$ 等于 $a_{i,k}$ 加上只含低阶矩的已知项。逐阶扣除这些项，取 $s=1,\ldots,g$，所得矩阵 $(i^s)_{s,i}$ 的行列式为 $g!\prod_{i<j}(j-i)\ne0$。由此分离每个读数的前三阶矩。$p_r(tx)$ 关于 $t$ 的次数至多为 $r$，故 $t=0,\ldots,g+3$ 足够。
+
+\textbf{从矩恢复乘法。}
+设 $\Delta_b f(y)=f(y+b)-f(y)$。将乘方展开，差分消去未含全部变量的项，故
+\[
+ \frac{\Delta_{b_1}\cdots\Delta_{b_k}a_{i,k}(0)}{k!}
+       =\lambda_i(b_1\cdots b_k),\qquad k=1,2,3 ,
+\]
+这里把 $a_{i,k}$ 看成 $x$ 的函数。只需取至多三个基向量的和，允许重复。第一阶恢复各 $\lambda_i$。记二、三阶极化分别为 $B_i,C_i$。在所给基 $b_1,\ldots,b_n$ 中任选两个向量 $b,b'$，解
+\[
+ B_i(w,z)=C_i(b,b',z)\qquad(1\le i\le g,\ z\in\{b_1,\ldots,b_n\}).
+\]
+$bb'$ 是解，两解之差由联合分离性为零。由双线性得全部乘法，再对任何带标记的词和之差计算全部读数，即恢复判零表。任意加入的不可见理想仍只能在取商后识别。
+
+\Scope
+调用 \texttt{t01.demo()} 可从两通道恢复三维代数 $\mathbb Q[u,v]/(u,v)^2$。通用程序接收指数化后的精确有理高度样本。可将已知被截断的节点标为缺失，连同其余异常共不超过 $D$ 个。这些节点以零替代后，插值论证仍成立。结论预设表确由模型产生，不保证浮点误差下的稳定性。
+
+\EN{Recovering readings and multiplication from one tagged height}
+\Claim
+Let $A$ be a commutative unital $\mathbb Q$-algebra of dimension $n\ge1$ with unit $e$. Let $\lambda_1,\ldots,\lambda_g$ be independent rational linear forms with $\lambda_i(e)=1$. Assume joint separation, meaning that $\lambda_i(az)=0$ for every $i,z$ implies $a=0$. Put $m_xz=xz$ and $P_i z=\lambda_i(z)e$. Use the positive integer $i$ as the tag of channel $i$. Define
+\[
+ T_x=\bigoplus_{i=1}^{g}(m_x+iP_i),\quad D=ng,\qquad
+ H_*(x)=\frac1D\sum_v\sum_{j=1}^D\log\max(1,|\alpha_{v,j}(T_x)|_v).
+\]
+Here $v$ runs over the places of $\mathbb Q$, $|p|_p=p^{-1}$, and the eigenvalues in each local algebraic closure include multiplicities. A rational coordinate basis, $e$, and the single exact function $H_*$ uniquely determine $g$, all ordered readings, and the multiplication table, including its nilpotent part. Individual pairings may be degenerate. Marked generator coordinates then recover every equality between readings of integer sums of words.
+
+\Proof
+\textbf{Constructing the model from relations.}
+Take $R=\mathbb Q[X_1,\ldots,X_h]$ on ordered commuting labels. Suppose comparisons of repeated sums depend only on the formal difference. Assume the zero differences form an additive subgroup $Z_0$ of the integral polynomials with $1\notin Z_0$, saturated in the sense that $kf\in Z_0$ for a nonzero integer $k$ implies $f\in Z_0$. Set
+\[
+ Z=\mathbb Q Z_0,\quad I=\{a\in R:aR\subseteq Z\},\quad
+ A=R/I,\qquad \pi:A\longrightarrow R/Z .
+\]
+Clearing denominators shows that the integral part of $Z$ is $Z_0$. The largest ideal in $Z$ is $I$, so $\pi(aA)=0$ implies $a=0$. In any jointly separating realization generated by the labels, the kernel of evaluation is exactly $I$, since vanishing after multiplication against every background detects zero. This proves uniqueness of the minimal model. When $A$ is finite dimensional, start a basis of $R/Z$ with $[1]$ and append independent monomial classes in degree-lexicographic order. Replace its dual basis $\ell_i$ by $\ell_1,\ell_1+\ell_2,\ldots,\ell_1+\ell_g$, then compose with $\pi$. This gives the required normalized readings. The same monomial ordering fixes coordinates on $A$. With these conventions the relations determine $H_*$.
+
+\textbf{Extracting traces from heights.}
+Each $P_i$ is a rank-one idempotent. Hence
+\[
+ n\bigl(H_*(2e)-\log 2\bigr)=
+ \frac1g\sum_{i=1}^g\log(1+i/2).
+\]
+The initial averages of a strictly increasing sequence increase strictly, determining $g$ among $1,\ldots,n$. For fixed $x$ read $Y_m=\exp(2D H_*(x+me))$ at $m=0,2,\ldots,8D$. Translation adds $m$ to each root. At finite places the ultrametric inequality leaves all truncated factors unchanged. Denote their product by $c$. Each complex root has $|m+\alpha|<1$ at at most one node. Consequently
+\[
+ P(z)=c^2\det(zI+T_x)^2
+\]
+agrees with at least $3D+1$ readings. The factor $c$ is a positive integer. At each finite place the root factors multiply to the maximum coefficient norm of the monic characteristic polynomial. Indeed, normalize each linear factor by a coefficient of largest modulus and reduce modulo the maximal ideal. The product stays nonzero over the residue field, proving multiplicativity. Thus each local contribution is a nonnegative power of a prime and almost all are one. Nonrational readings can occur only at exceptional nodes. Two such fits of degree at most $2D$ agree at $2D+1$ or more nodes and coincide. Interpolation over subsets therefore recovers $P$. Normalize it to be monic and reverse its coefficients. The result $Q(u)=\det(I+uT_x)^2$ satisfies
+\[
+ \frac{Q'(u)}{2Q(u)}=
+ \sum_{r\ge1}(-1)^{r-1}p_r(x)u^{r-1},\qquad
+ p_r(x)=\operatorname{Tr}(T_x^r).
+\]
+Indeed, sum the logarithmic derivatives of its linear factors. This recovers every trace.
+
+\textbf{Separating the readings.}
+Set $a_{i,k}=\lambda_i(x^k)$ and $F_i(w)=\sum_{k\ge0}a_{i,k}w^k$, with constant term one. The rank-one determinant formula in formal power series gives
+\[
+ \det(I-zT_{tx})=\det(I-ztm_x)^g
+ \prod_{i=1}^g(1-izF_i(zt)),
+\]
+since $(I-ztm_x)^{-1}e=\sum_{k\ge0}(zt)^kx^k$. Take negative formal logarithms and compare coefficients of $z^{k+s}t^k$. The first factor contributes only equal powers of the two variables. Thus for $k,s\ge1$,
+\[
+ \frac{[t^k]p_{k+s}(tx)}{k+s}
+   =\sum_{i=1}^g\frac{i^s}{s}[w^k]F_i(w)^s .
+\]
+Each $[w^k]F_i^s/s$ equals $a_{i,k}$ plus a polynomial in lower moments. Subtract these known terms in increasing order of $k$. Using $s=1,\ldots,g$ gives the matrix $(i^s)_{s,i}$ with determinant $g!\prod_{i<j}(j-i)\ne0$. This separates all channels through degree three. Since $p_r(tx)$ has degree at most $r$ in $t$, the nodes $t=0,\ldots,g+3$ suffice.
+
+\textbf{Recovering multiplication.}
+Write $\Delta_b f(y)=f(y+b)-f(y)$. Expanding powers, differences cancel every term missing one of the variables. Viewing $a_{i,k}$ as a function of $x$ gives
+\[
+ \frac{\Delta_{b_1}\cdots\Delta_{b_k}a_{i,k}(0)}{k!}
+       =\lambda_i(b_1\cdots b_k),\qquad k=1,2,3 .
+\]
+Only sums of at most three basis vectors with repetitions are needed. Order one recovers each $\lambda_i$. Write $B_i,C_i$ for the second and third polarizations. For each pair $b,b'$ from the given basis $b_1,\ldots,b_n$, solve
+\[
+ B_i(w,z)=C_i(b,b',z)\qquad(1\le i\le g,\ z\in\{b_1,\ldots,b_n\}).
+\]
+The product $bb'$ is a solution. Joint separation kills the difference of two solutions. Bilinearity gives every product. Evaluating all readings on differences of marked word sums now recovers every zero test. In the presence of additional invisible ideals only the minimal quotient is identifiable.
+
+\Scope
+The call \texttt{t01.demo()} recovers $\mathbb Q[u,v]/(u,v)^2$ from two channels. The general routine takes exact rational exponentiated samples. Known clipped nodes can be erased if at most $D$ nodes in total are erased or exceptional. Replacing erasures by zero preserves the interpolation argument. Realizability is assumed. No stability under floating-point error is asserted.

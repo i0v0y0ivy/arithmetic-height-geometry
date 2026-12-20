@@ -1,0 +1,234 @@
+% Michael Li, Arithmetic Height Geometry, AHG-10 (2026)
+% Copyright (c) 2026 Michael Li. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+% Source https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-10-Research.zip
+\ZH{度量极值、导子与可逆理想的反射}
+\Claim
+设 $K$ 为 $d$ 次数域，$R\subset O=\mathcal O_K$ 是满秩整阶。
+写 $\mathfrak f=\{a\in K:aO\subseteq R\}$，$\omega=R^\#=\{y:\operatorname{Tr}(yR)\subseteq\mathbb Z\}$，$\Delta_R=|\operatorname{disc}R|$。
+在 $K\otimes_{\mathbb Q}\mathbb R$ 上，取所有满足 $g[x]\ge d|N_{K/\mathbb Q}(x)|^{2/d}$ 对每个 $x\in R$ 成立的正定二次型。令 $D_{\min}$ 为其在 $R$ 的整基下的行列式最小值。设
+\[
+ \delta_p=v_p[O:R],\qquad c_p=v_p[O:\mathfrak f],\qquad G_p=2\delta_p-c_p .
+\]
+对 $M=R,\omega$，仅枚举包含于 $M$ 的满秩可逆分式 $R$ 理想 $I$，定义
+\[
+\begin{aligned}
+ Z_M(s)&=\sum_{I\subseteq M,\ I\ {\rm invertible}} [M:I]^{-s},
+ &\Lambda_M(s)&=\Delta_R^{s/2}\Gamma_\infty(s)Z_M(s),\\
+ \Gamma_\infty(s)&=\big[\pi^{-s/2}\Gamma(s/2)\big]^{r_1}
+ \big[2(2\pi)^{-s}\Gamma(s)\big]^{r_2}.
+\end{aligned}
+\]
+$r_1,r_2$ 是实位和复位数。两级数在 $\operatorname{Re}s>1$ 绝对收敛，完成函数亚纯延拓至全平面。成立
+\[
+ \Lambda_R(s)=\Lambda_\omega(1-s),\qquad
+ \frac{D_{\min}}{\Delta_O[O:\mathfrak f]}
+ =\frac{\Delta_R}{\Delta_O[O:\mathfrak f]}=\prod_p p^{G_p},\quad G_p\ge0 .
+\]
+并且
+\[
+ \frac{D_{\min}}{\Delta_O[O:\mathfrak f]}=1
+ \iff \omega\ \text{可逆}
+ \iff \Lambda_R(s)=\Lambda_R(1-s).
+\]
+
+\Proof
+\textbf{一、度量最小值。}
+齐次性先将不等式延至 $K$，再由稠密性延至实张量空间。
+实位取坐标 $y=x_v$，复位取一对坐标 $\sqrt2(\operatorname{Re}x_v,\operatorname{Im}x_v)$。
+此时 $g_0=\sum y_i^2$ 的矩阵为单位阵，迹配对为对角元 $\pm1$ 的对角阵，故 $\det_R g_0=\Delta_R$。
+以 $d_v=1,2$ 分别表示实位、复位权重。加权算术几何平均给出 $g_0=\sum_v d_v |x_v|^2\ge d|N(x)|^{2/d}$。
+对任意容许型的坐标矩阵 $H$，取 $H^{-1}=LL^\top$，其中 $L$ 下三角且对角元正。
+逐行选符号 $\varepsilon_i=\pm1$，使 $y=L\varepsilon$ 满足 $|y_i|\ge L_{ii}$，只须令本项与前项之和同号。
+此时 $g[x]=d$，而每对复坐标满足 $|x_v|^2\ge|y_i y_{i+1}|$。故
+\[
+ 1\ge |N(x)|^2\ge\prod_i y_i^2\ge(\det L)^2=1/\det H .
+\]
+所以 $\det_R g=\Delta_R\det H\ge\Delta_R$，最小值由 $g_0$ 达到。
+
+\textbf{二、导子。}
+迹矩阵换基给 $\Delta_R=\Delta_O[O:R]^2$。固定 $p$，下文暂以 $R,O,\omega$ 表示张量 $\mathbb Z_p$ 后的格，略去 $\delta,c,G$ 的下标。
+由第 05 条证明第四步，经 $\mathbb Z_p\to\mathbb Z_p[Y]_{(p)}$ 平坦扩张后，取 $w\in\omega$ 使 $wO=\omega O$，有 $G=\ell(\omega/wR)\ge0$。
+若 $\omega$ 可逆，则在半局部环 $R$ 上由单个元生成，直接用该元作 $w$ 即得 $G=0$。
+这里单生成性来自在每个极大理想处选模该理想的生成元，由中国剩余定理合并，再用 Nakayama 引理。
+反之 $G=0$ 给出扩张后的单生成性。每个原极大理想的剩余域 $k$ 在扩张后变为 $k(Y)$，故相应纤维维数仍为一，同法可在原环上取生成元。满秩保证它在每一域分量非零，因而可逆。
+全局可逆性可逐素判断，因为 $\omega(R:\omega)=R$ 可逐素检验，冒号由有限个格条件定义。
+
+\textbf{三、导子商上的配对。}
+写 $O=\prod_i O_i$，各支素元为 $\pi_i$，剩余域大小 $q_i=p^{f_i}$。
+取 $\mathfrak f=aO$，$a_i=\pi_i^{k_i}$，则 $c=\sum_i f_i k_i$。取 $O^\#=b^{-1}O$。
+在 $F=O/aO$ 上，令 $\psi(xy)$ 为 $\operatorname{Tr}(xy/(ab))$ 经核为 $\mathbb Z_p$ 的标准加法特征所得的值。
+因 $abO^\#=aO$，配对完美。令 $A=R/aO$，$R^!=ab\omega$。
+由迹对偶和字符正交性，
+\[
+ A^\perp=R^!/aO,\quad |A|=p^{c-\delta},\quad
+ |A^\perp|=p^\delta,\quad [O:R^!]=p^{c-\delta}.
+\]
+乘 $ab$ 同时缩放格及其中的理想，所以 $R^!$ 与 $\omega$ 的计数一致。
+
+\textbf{四、有限傅里叶计算。}
+在一支上略去下标，以 $q,k$ 记其参数。对 $x\in O_i/\pi_i^kO_i$ 置
+\[
+ g_i(x,T)=
+ \begin{cases}
+ T^k & x=0,\\
+ (1-T)T^j/((q-1)q^{k-j-1}) & j=v_i(x)<k .
+ \end{cases}
+\]
+取该支的字符 $\psi_i$。若 $y\ne0$，记 $l=v_i(y)$。
+在 $\pi_i^jO_i/\pi_i^kO_i$ 上求和 $\psi_i(xy)$，由完美性得
+$q^{k-j}\mathbf1_{j+l\ge k}$。
+相邻两式相减并按层乘上 $g_i$，再加零类，得
+$T^{k-l}-(1-T)T^{k-l-1}/(q-1)$。当 $y=0$ 时总和为一。故
+\[
+ \sum_x g_i(x,T)\psi_i(xy)=(qT)^k g_i(y,1/(qT)).
+\]
+这也包括 $k=0$。令 $P_B(\mathbf T)=\sum_{x\in B}\prod_i g_i(x_i,T_i)$。
+用 $|A^\perp|^{-1}\sum_{y\in A^\perp}\psi(xy)=\mathbf1_A(x)$ 得
+\[
+ P_A(\mathbf T)=p^{c-\delta}\Big(\prod_i T_i^{k_i}\Big)
+ P_{A^\perp}\big(((q_iT_i)^{-1})_i\big).
+\]
+
+\textbf{五、接回理想计数。}
+记 $t=p^{-s}$，令 $Z_{M,p}(t)$ 以 $t^{\log_p[M:I]}$ 计当地可逆理想，
+$Q_M(t)=Z_{M,p}(t)\prod_i(1-t^{f_i})$。
+半局部可逆理想是 $xR$，其中 $x$ 各分量非零。对 $M=R,R^!$，包含关系等价于 $x\in M$。
+将 $O^\times$ 的乘法体积归一为一，每个生成元轨道 $xR^\times$ 的体积为 $1/u$，其中 $u=[O^\times:R^\times]$。
+一支中赋值 $j<k$ 的剩余类平均分割该层为 $(q-1)q^{k-j-1}$ 份，零类包含从 $k$ 起的所有层。故 $g_i$ 即剩余类的赋值体积级数乘 $1-T$。
+再由 $[O:xR]=p^{\delta+\sum_i f_iv_i(x)}$ 得
+\[
+ Q_R(t)=uP_A((t^{f_i})_i),\qquad
+ Q_\omega(t)=u t^{2\delta-c}P_{A^\perp}((t^{f_i})_i).
+\]
+它们均为多项式。代入第四步并整理指数得
+\[
+ Q_R(t)=p^\delta t^{2\delta}Q_\omega(1/(pt)).
+\]
+
+\textbf{六、全局反射。}
+有限指数子格由各素处子格唯一拼合，因每组有限条件可模公倍数用中国剩余定理实现。可逆性逐素判定，指数相乘。除有限多处外 $R_p=O_p$，两修正因子均为一。因此
+$Z_M(s)=\zeta_K(s)\prod_p Q_{M,p}(p^{-s})$，从而在所述半平面绝对收敛。
+用经典的 Hecke 定理（MIT 18.785，2015 秋，注 18.14，复位的常数因子不影响反射），$\Delta_O^{s/2}\Gamma_\infty(s)\zeta_K(s)$ 亚纯延拓且在 $s\mapsto1-s$ 下不变。
+第五步给 $p^{\delta s}Q_R(p^{-s})=p^{\delta(1-s)}Q_\omega(p^{-(1-s)})$，相乘即得成对反射。
+若 $\omega$ 可逆，乘 $\omega$ 将两侧所数理想一一对应，局部同乘一个生成元保持指数。
+反之，自反射和成对反射给 $Z_R=Z_\omega$。实数 $s\to+\infty$ 时仅余指数一项，左边为一，右边只能由 $\omega$ 自身贡献，故它可逆。
+
+\Scope
+\texttt{ahg.t10.split\_order(2,3,1)} 对 $\mathbb Z_2^3$ 中三坐标模二相同的局部整阶给出 $G=1$，
+$Q_R=1-3t+3t^2$ 和 $Q_\omega=3t^2-6t^3+4t^4$。
+程序计算分裂局部例子。这里 $\omega$ 侧最低次数为二，不能与 $G$ 混同。反射不确定零点位置。
+
+\EN{Metric minimum, conductor and reflection of invertible ideals}
+\Claim
+Let $K$ be a number field of degree $d$, $O=\mathcal O_K$ and $R\subset O$ an order of full rank.
+Write $\mathfrak f=\{a\in K:aO\subseteq R\}$, $\omega=R^\#=\{y:\operatorname{Tr}(yR)\subseteq\mathbb Z\}$ and $\Delta_R=|\operatorname{disc}R|$.
+Among positive definite quadratic forms on $K\otimes_{\mathbb Q}\mathbb R$ satisfying $g[x]\ge d|N_{K/\mathbb Q}(x)|^{2/d}$ for all $x\in R$, let $D_{\min}$ be the minimum determinant in an integral basis of $R$. Put
+\[
+ \delta_p=v_p[O:R],\qquad c_p=v_p[O:\mathfrak f],\qquad G_p=2\delta_p-c_p .
+\]
+For $M=R,\omega$, count only the full-rank invertible fractional $R$-ideals $I$ contained in $M$. Define
+\[
+\begin{aligned}
+ Z_M(s)&=\sum_{I\subseteq M,\ I\ {\rm invertible}} [M:I]^{-s},
+ &\Lambda_M(s)&=\Delta_R^{s/2}\Gamma_\infty(s)Z_M(s),\\
+ \Gamma_\infty(s)&=\big[\pi^{-s/2}\Gamma(s/2)\big]^{r_1}
+ \big[2(2\pi)^{-s}\Gamma(s)\big]^{r_2}.
+\end{aligned}
+\]
+Here $r_1,r_2$ count real and complex places. Both series converge absolutely in $\operatorname{Re}s>1$ and their completions extend meromorphically to the plane. We have
+\[
+ \Lambda_R(s)=\Lambda_\omega(1-s),\qquad
+ \frac{D_{\min}}{\Delta_O[O:\mathfrak f]}
+ =\frac{\Delta_R}{\Delta_O[O:\mathfrak f]}=\prod_p p^{G_p},\quad G_p\ge0 .
+\]
+Moreover,
+\[
+ \frac{D_{\min}}{\Delta_O[O:\mathfrak f]}=1
+ \iff \omega\ \text{is invertible}
+ \iff \Lambda_R(s)=\Lambda_R(1-s).
+\]
+
+\Proof
+\textbf{1. Metric minimum.}
+Homogeneity extends the inequality to $K$ and density extends it to the real tensor space.
+Use $y=x_v$ at real places and the coordinate pair $\sqrt2(\operatorname{Re}x_v,\operatorname{Im}x_v)$ at complex places.
+Then $g_0=\sum y_i^2$ has identity matrix and the trace form has diagonal entries $\pm1$ with all other entries zero, so $\det_R g_0=\Delta_R$.
+With weights $d_v=1,2$ at real and complex places, weighted arithmetic-geometric mean gives $g_0=\sum_v d_v|x_v|^2\ge d|N(x)|^{2/d}$.
+For the coordinate matrix $H$ of any admissible form, write $H^{-1}=LL^\top$ with $L$ lower triangular and positive on the diagonal.
+Choose signs $\varepsilon_i=\pm1$ successively so $y=L\varepsilon$ has $|y_i|\ge L_{ii}$, aligning the diagonal term with the preceding sum.
+Then $g[x]=d$ and $|x_v|^2\ge |y_i y_{i+1}|$ for each complex pair. Hence
+\[
+ 1\ge |N(x)|^2\ge\prod_i y_i^2\ge(\det L)^2=1/\det H .
+\]
+Thus $\det_R g=\Delta_R\det H\ge\Delta_R$, attained at $g_0$.
+
+\textbf{2. Conductor.}
+Changing the trace basis gives $\Delta_R=\Delta_O[O:R]^2$.
+Fix $p$ and temporarily write $R,O,\omega$ for the lattices tensored with $\mathbb Z_p$, omitting the subscript on $\delta,c,G$.
+By Step 4 in Theorem 05, after the flat extension $\mathbb Z_p\to\mathbb Z_p[Y]_{(p)}$, we can take $w\in\omega$ with $wO=\omega O$ and have $G=\ell(\omega/wR)\ge0$.
+If $\omega$ is invertible, it already has one generator over the semilocal ring $R$. Indeed, choose generators modulo its maximal ideals, combine them by the Chinese remainder theorem and use Nakayama's lemma. Taking this generator for $w$ gives $G=0$.
+Conversely $G=0$ gives one generator after extension. Each original residue field $k$ becomes $k(Y)$, so the original fibre dimension is one as well. The same argument gives a generator over $R$. Full rank forces all field components to be nonzero, giving invertibility.
+Globally one checks $\omega(R:\omega)=R$ prime by prime, since the colon is defined by finitely many lattice conditions.
+
+\textbf{3. Pairing on the conductor quotient.}
+Write $O=\prod_iO_i$ with uniformizers $\pi_i$ and residue cardinalities $q_i=p^{f_i}$.
+Write $\mathfrak f=aO$ with $a_i=\pi_i^{k_i}$, so $c=\sum_i f_i k_i$. Choose $O^\#=b^{-1}O$.
+On $F=O/aO$ pair $x,y$ by applying the standard additive character of $\mathbb Q_p$ with kernel $\mathbb Z_p$ to $\operatorname{Tr}(xy/(ab))$, writing the result as $\psi(xy)$.
+This is perfect since $abO^\#=aO$. Put $A=R/aO$ and $R^!=ab\omega$. Trace duality and character orthogonality give
+\[
+ A^\perp=R^!/aO,\quad |A|=p^{c-\delta},\quad
+ |A^\perp|=p^\delta,\quad [O:R^!]=p^{c-\delta}.
+\]
+Scaling both lattices and ideals by $ab$ identifies the counts for $\omega$ and $R^!$.
+
+\textbf{4. Finite Fourier calculation.}
+In one branch abbreviate $q_i,k_i$ by $q,k$. For $x\in O_i/\pi_i^kO_i$ put
+\[
+ g_i(x,T)=
+ \begin{cases}
+ T^k & x=0,\\
+ (1-T)T^j/((q-1)q^{k-j-1}) & j=v_i(x)<k .
+ \end{cases}
+\]
+Let $\psi_i$ denote the branch character. For $y\ne0$ of valuation $l$, the sum of $\psi_i(xy)$ on $\pi_i^jO_i/\pi_i^kO_i$ is $q^{k-j}\mathbf1_{j+l\ge k}$ by perfection.
+Taking consecutive differences, weighting each shell by $g_i$ and including zero gives
+$T^{k-l}-(1-T)T^{k-l-1}/(q-1)$. For $y=0$ the sum is one. Thus
+\[
+ \sum_x g_i(x,T)\psi_i(xy)=(qT)^k g_i(y,1/(qT)).
+\]
+This includes $k=0$. Put $P_B(\mathbf T)=\sum_{x\in B}\prod_i g_i(x_i,T_i)$.
+Using $|A^\perp|^{-1}\sum_{y\in A^\perp}\psi(xy)=\mathbf1_A(x)$ yields
+\[
+ P_A(\mathbf T)=p^{c-\delta}\Big(\prod_i T_i^{k_i}\Big)
+ P_{A^\perp}\big(((q_iT_i)^{-1})_i\big).
+\]
+
+\textbf{5. Recovering ideal counts.}
+Put $t=p^{-s}$. Let $Z_{M,p}(t)$ count local invertible ideals by $t^{\log_p[M:I]}$ and put $Q_M(t)=Z_{M,p}(t)\prod_i(1-t^{f_i})$.
+Semilocal invertible ideals are $xR$ with all components of $x$ nonzero. For $M=R,R^!$, containment means $x\in M$.
+Normalize multiplicative volume by $\operatorname{vol}(O^\times)=1$. Each generator orbit $xR^\times$ has volume $1/u$, where $u=[O^\times:R^\times]$.
+In a branch, classes of valuation $j<k$ divide their shell into $(q-1)q^{k-j-1}$ equal parts, and the zero class comprises all shells from $k$ onwards.
+Thus $g_i$ is the valuation series of class volumes multiplied by $1-T$.
+Using $[O:xR]=p^{\delta+\sum_i f_i v_i(x)}$ gives
+\[
+ Q_R(t)=uP_A((t^{f_i})_i),\qquad
+ Q_\omega(t)=u t^{2\delta-c}P_{A^\perp}((t^{f_i})_i).
+\]
+Both are polynomials. Substitution into Step 4 gives
+\[
+ Q_R(t)=p^\delta t^{2\delta}Q_\omega(1/(pt)).
+\]
+
+\textbf{6. Global reflection.}
+Finite-index lattices glue uniquely from their local data by the Chinese remainder theorem modulo a common multiple.
+Invertibility is local and indices multiply. Away from finitely many primes $R_p=O_p$ and both corrections are one. Hence
+$Z_M(s)=\zeta_K(s)\prod_p Q_{M,p}(p^{-s})$, giving absolute convergence in the stated half-plane.
+By Hecke's classical functional equation (MIT 18.785, Fall 2015, Remark 18.14, up to a constant factor per complex place), $\Delta_O^{s/2}\Gamma_\infty(s)\zeta_K(s)$ continues meromorphically and is invariant under $s\mapsto1-s$.
+Step 5 gives $p^{\delta s}Q_R(p^{-s})=p^{\delta(1-s)}Q_\omega(p^{-(1-s)})$.
+Multiplication yields paired reflection.
+If $\omega$ is invertible, multiplication by $\omega$ bijects the ideals counted on the two sides and preserves indices by local principality.
+Conversely, self-reflection and paired reflection give $Z_R=Z_\omega$. Letting real $s\to+\infty$ leaves only index one. Its coefficient on the left is one, while on the right it requires $\omega$ itself to be invertible.
+
+\Scope
+For triples in $\mathbb Z_2^3$ congruent modulo two, \texttt{ahg.t10.split\_order(2,3,1)} yields $G=1$, $Q_R=1-3t+3t^2$ and $Q_\omega=3t^2-6t^3+4t^4$.
+The code treats split local examples. The least degree on the dual side is two here and differs from $G$. Reflection does not locate the zeros.

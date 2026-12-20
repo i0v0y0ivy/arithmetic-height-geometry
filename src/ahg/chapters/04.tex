@@ -1,0 +1,170 @@
+% Michael Li, Arithmetic Height Geometry, AHG-04 (2026)
+% Copyright (c) 2026 Michael Li. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+% Source https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-10-Research.zip
+\ZH{单点四阶微分与最细变量分解}
+\Claim
+设 $H$ 是实 $n$ 维空间 $V$ 上的 $d$ 次齐次多项式，$d\ge1$，$H(e)\ne0$。假设 $H$ 关于 $e$ 双曲，即对每个 $v\in V$，$H(te-v)$ 的根全实。记
+\[
+ f=\log|H|,\quad B_x=-D^2f_x,\quad B=B_e,\quad
+ L_u=-\tfrac12 B^{-1}(D_u B)_e .
+\]
+假设 $B$ 非退化。只用 $e$ 处至多四阶的微分即可构造
+\[
+ G=\tfrac12 D^2\log|\det B_x|\big|_{x=e},\qquad
+ \mathcal D(u,v)=G(u,v)-\operatorname{tr}_V(L_u L_v).
+\]
+所谓独立分解是指 $V=\bigoplus_j V_j$，$x=\sum_j x_j$，$e=\sum_j e_j$，且
+$H(x)/H(e)=\prod_j h_j(x_j)$，每个 $h_j$ 非恒定、齐次且 $h_j(e_j)=1$。
+不能再细分的分解除排列外唯一。设其块数为 $b$，则
+\[
+ \mathcal D\succeq0,\qquad
+ \ker\mathcal D=\bigoplus_{j=1}^b \mathbb R e_j,\qquad
+ b=n-\operatorname{rank}\mathcal D .
+\]
+若 $u=\sum c_j e_j$，则 $L_u|_{V_j}=c_j I$，故取 $c_j$ 两两不同就能读回全部子空间。若 $H,e$ 有理，则有理核上由 $a\cdot b'=L_a b'$ 定义的代数为全实数域的有限直积。
+
+\Proof
+\textbf{一、正性及等号条件。}
+令 $C=\tfrac12D^3 f_e$，$Q=-\tfrac16D^4 f_e$。三阶对称性给出
+$B(L_uv,w)=C(u,v,w)$，故 $L_u$ 自伴且 $L_uv=L_vu$。
+由 $B_{te}=t^{-2}B$ 得 $L_e=I$。若 $H(te-v)$ 的根按重数为 $\lambda_i$，则 $H(e+tv)/H(e)=\prod_i(1+t\lambda_i)$，故 $B(v,v)=\sum_i\lambda_i^2$。结合非退化性得 $B>0$。
+
+固定 $u$，选 $B$ 标准正交基 $b_j$ 使 $L_u b_j=c_j b_j$。对 $\log|\det B_x|$ 的一阶公式 $\operatorname{tr}(B_x^{-1}D_u B_x)$ 再求导。因 $(D_u B)_e=-2BL_u$ 且 $(D_u^2 B)_e=6Q(u,u,\cdot,\cdot)$，有
+\[
+ \mathcal D(u,u)=3\sum_{j=1}^n \bigl(Q(u,u,b_j,b_j)-c_j^2\bigr).
+\]
+使用三元 Lax 行列式表示定理（Lewis、Parrilo、Ramana，2005，基于 Helton 与 Vinnikov 的结果）。每个关于 $(1,0,0)$ 双曲且在那里取值为 $1$ 的实三元 $d$ 次齐次式均有实对称矩阵表示。因此对任意 $v$，
+\[
+ H(te+su+rv)/H(e)=\det(tI_d+sU+rW).
+\]
+令 $r=0$ 可知 $U$ 的谱只依赖 $u$。每次作正交共轭，均可取 $U=\operatorname{diag}(\lambda_1,\ldots,\lambda_d)$，此处 $\lambda_i$ 是 $H(te-u)$ 的根。无须假设 $W$ 随 $v$ 线性变化。
+
+对 $v=b_j$ 记 $W=W_j$。将 $\log\det(I+Z)=\sum_{k\ge1}(-1)^{k+1}\operatorname{tr}(Z^k)/k$ 展开至四阶，按迹的循环性合并同类项，得
+\[
+ \begin{aligned}
+ \operatorname{tr}(W_j^2)&=1,\qquad \operatorname{tr}(UW_j^2)=c_j,\\
+ 3Q(u,u,b_j,b_j)&=2\operatorname{tr}(U^2W_j^2)+\operatorname{tr}(UW_jUW_j).
+ \end{aligned}
+\]
+右端把 $U$ 换为 $U-c_jI$ 恰减去 $3c_j^2$。按矩阵元展开并交换两指标取平均，得
+\[
+ \mathcal D(u,u)=\sum_{j,\alpha,\beta}
+ \left[3\left(\frac{\lambda_\alpha+\lambda_\beta}{2}-c_j\right)^2
+       +\frac{(\lambda_\alpha-\lambda_\beta)^2}{4}\right]
+ |(W_j)_{\alpha\beta}|^2 .
+\]
+因此 $\mathcal D$ 半正定。若 $u$ 在核内，每个非零矩阵元都满足 $\lambda_\alpha=\lambda_\beta=c_j$。由于 $\operatorname{tr}(W_j^2)=1$，每个 $c_j$ 确实是 $U$ 的特征值。
+
+\textbf{二、由等号推出全局分解。}
+现固定核内的 $u$。对 $U$ 的每个不同特征值 $a$，记其重数为 $m_a$，令 $P_a$ 为 $L_u$ 的 $a$ 特征空间的 $B$ 正交投影，暂许为零。上段表明 $\sum_a P_a=I$。定义
+\[
+ h_a(v)=
+ \frac{[t^{m_a}]H(u-ae+tv)}
+      {[t^{m_a}]H(u-ae+te)} .
+\]
+分母为 $H(e)\prod_{c\ne a}(c-a)^{m_c}\ne0$。在 $\det(U-aI+tW)$ 中，最低可能次数的项必须从 $a$ 块的所有行取 $tW$，其余行取对角常数。故
+$h_a(se+rv)=\det(sI_{m_a}+rW_{aa})$，其中下标指 $U$ 的谱分块。
+于是 $h_a$ 齐次、双曲且 $h_a(e)=1$。写 $B^a=-D^2\log|h_a|_e$，有
+$B^a(v,v)=\lVert W_{aa}\rVert_F^2$，此处下标 $F$ 表示矩阵元平方和开方。
+
+下列两个关于 $v$ 的二次型都半正定，
+\[
+ \begin{aligned}
+ A(v)&=B(v,v)-\sum_a B^a(v,v)=\sum_{a\ne c}\lVert W_{ac}\rVert_F^2,\\
+ S(v)&=\sum_a B^a((I-P_a)v,(I-P_a)v).
+ \end{aligned}
+\]
+等号条件表明 $A(b_j)=S(b_j)=0$。半正定型的零向量都在其核中，故二式恒零。于是任意 $v$ 的表示矩阵 $W$ 都分块对角，且 $(I-P_a)v$ 落在 $B^a$ 的核内。若 $B^a(z,z)=0$，把同一三元表示定理用于 $h_a$ 的 $(e,z,w)$ 切片，表示 $z$ 的实对称矩阵平方迹为零，故为零。因此 $h_a(w+z)=h_a(w)$。这给出
+\[
+ H(v)/H(e)=\prod_a\det W_{aa}=\prod_a h_a(P_a v).
+\]
+$h_a(P_a e)=1$ 且 $m_a>0$，所以 $P_a$ 全部非零。
+
+\textbf{三、唯一性与有理结构。}
+每次真细分都增加块数，至多有 $n$ 块。独立乘积的对数相加，所以 $B,L,\mathcal D$ 均按块分解，每块仍双曲且度量正定。由齐次性，块上 $L_{e_j}=I$，$G(e_j,e_j)=\dim V_j$，后式来自沿径向的行列式按 $t^{-2\dim V_j}$ 缩放。故 $e_j$ 属于核。若某不可再分块有非径向核向量 $u$，则 $L_u e_j=u$ 说明 $L_u$ 非标量，第二步将给出真细分，矛盾。核公式及块标量公式即得。若有两种最细分解，在共同的核中避开两套块标量相等的有限个超平面，两分解均是同一算子的特征空间分解。
+
+当数据有理时，各矩阵均有理。核上的乘法扩标量至实数后成为 $\mathbb R^b$ 的逐坐标乘法，故在有理数上封闭、交换、结合且单位为 $e$。选上述分离方向 $u$ 为有理向量，这是由有理点的稠密性保证的。$e,u,\ldots,u^{b-1}$ 的坐标矩阵为可逆的 Vandermonde 矩阵。因此代数为 $\mathbb Q[T]/(m_u)$，其中最小多项式有 $b$ 个互异实根。对其不同有理不可约因子应用中国剩余定理，所得各域均全实。最后，核上 $B(a,a')=\sum_j(\deg h_j)c_j c'_j$ 由径向齐次性得到，而 $G(a,a')=\sum_j(\dim V_j)c_j c'_j$ 来自 $\mathcal D$ 在核上为零。这里 $c_j,c'_j$ 为 $a,a'$ 的块坐标。
+
+\Scope
+对符号变量 $x,y$，\texttt{split4(x*y*(x+y),(x,y),(1,1)).blocks} 返回 $1$，而 $xy$ 返回 $2$。程序按有理数精确运算，双曲性须另证。例如 $(x^2-y^2)^3$ 与它加上 $y^6$ 后在 $(1,0)$ 处直到五阶均相同。后者在 $y=1$ 时有非实根，故不满足双曲性。四阶数据给出子空间，完整块多项式仍须从 $H$ 的切片读取。
+
+\EN{The finest splitting from a fourth-order jet}
+\Claim
+Let $H$ be a real homogeneous polynomial of degree $d\ge1$ on an $n$-dimensional real space $V$, with $H(e)\ne0$. Assume hyperbolicity at $e$, meaning that $H(te-v)$ has only real roots for every $v\in V$. Write
+\[
+ f=\log|H|,\quad B_x=-D^2f_x,\quad B=B_e,\quad
+ L_u=-\tfrac12 B^{-1}(D_u B)_e .
+\]
+Suppose $B$ is nonsingular. Derivatives through order four at $e$ determine
+\[
+ G=\tfrac12 D^2\log|\det B_x|\big|_{x=e},\qquad
+ \mathcal D(u,v)=G(u,v)-\operatorname{tr}_V(L_u L_v).
+\]
+An independent splitting consists of $V=\bigoplus_j V_j$, $x=\sum_j x_j$, $e=\sum_j e_j$, and $H(x)/H(e)=\prod_j h_j(x_j)$ with each $h_j$ nonconstant, homogeneous and normalized by $h_j(e_j)=1$. The finest splitting is unique up to permutation. For its $b$ blocks one has
+\[
+ \mathcal D\succeq0,\qquad
+ \ker\mathcal D=\bigoplus_{j=1}^b \mathbb R e_j,\qquad
+ b=n-\operatorname{rank}\mathcal D .
+\]
+For $u=\sum c_j e_j$ one has $L_u|_{V_j}=c_j I$. Thus distinct $c_j$ recover all the subspaces. For rational $H,e$, the rational kernel with product $a\cdot b'=L_a b'$ is a finite product of totally real number fields.
+
+\Proof
+\textbf{1. Positivity and equality.}
+Set $C=\tfrac12D^3 f_e$ and $Q=-\tfrac16D^4 f_e$. Since $B(L_uv,w)=C(u,v,w)$, symmetry gives self-adjointness of $L_u$ and $L_uv=L_vu$. The identity $B_{te}=t^{-2}B$ yields $L_e=I$. If $\lambda_i$ are the roots of $H(te-v)$ counted with multiplicity, then $H(e+tv)/H(e)=\prod_i(1+t\lambda_i)$, so $B(v,v)=\sum_i\lambda_i^2$. Nonsingularity gives $B>0$.
+
+Fix $u$ and take a $B$-orthonormal basis $b_j$ with $L_u b_j=c_j b_j$. Differentiate the first derivative $\operatorname{tr}(B_x^{-1}D_u B_x)$ of $\log|\det B_x|$ once more. Using $(D_u B)_e=-2BL_u$ and $(D_u^2 B)_e=6Q(u,u,\cdot,\cdot)$ gives
+\[
+ \mathcal D(u,u)=3\sum_{j=1}^n \bigl(Q(u,u,b_j,b_j)-c_j^2\bigr).
+\]
+We invoke the ternary Lax representation theorem of Lewis, Parrilo and Ramana (2005), based on Helton and Vinnikov. Every real ternary form of degree $d$ hyperbolic at $(1,0,0)$ and normalized to $1$ there has a real symmetric determinantal representation. Applied for each $v$, it gives
+\[
+ H(te+su+rv)/H(e)=\det(tI_d+sU+rW).
+\]
+Putting $r=0$ fixes the spectrum of $U$. By orthogonal conjugation on each slice take $U=\operatorname{diag}(\lambda_1,\ldots,\lambda_d)$, now using the roots of $H(te-u)$. We need no linear dependence of $W$ on $v$.
+
+For $v=b_j$ denote $W$ by $W_j$. Expanding $\log\det(I+Z)=\sum_{k\ge1}(-1)^{k+1}\operatorname{tr}(Z^k)/k$ through degree four and grouping cyclic words gives
+\[
+ \begin{aligned}
+ \operatorname{tr}(W_j^2)&=1,\qquad \operatorname{tr}(UW_j^2)=c_j,\\
+ 3Q(u,u,b_j,b_j)&=2\operatorname{tr}(U^2W_j^2)+\operatorname{tr}(UW_jUW_j).
+ \end{aligned}
+\]
+Replacing $U$ on the right by $U-c_jI$ subtracts $3c_j^2$. Expanding in entries and averaging over the interchange of indices gives
+\[
+ \mathcal D(u,u)=\sum_{j,\alpha,\beta}
+ \left[3\left(\frac{\lambda_\alpha+\lambda_\beta}{2}-c_j\right)^2
+       +\frac{(\lambda_\alpha-\lambda_\beta)^2}{4}\right]
+ |(W_j)_{\alpha\beta}|^2 .
+\]
+Hence $\mathcal D$ is positive semidefinite. For $u$ in its kernel every nonzero entry satisfies $\lambda_\alpha=\lambda_\beta=c_j$. Since $\operatorname{tr}(W_j^2)=1$, each $c_j$ is an eigenvalue of $U$.
+
+\textbf{2. From equality to a global splitting.}
+Fix such a $u$. For each distinct eigenvalue $a$ of $U$ let $m_a$ be its multiplicity and $P_a$ the $B$-orthogonal projection onto the $a$-eigenspace of $L_u$, provisionally allowing zero. The previous step gives $\sum_aP_a=I$. Define
+\[
+ h_a(v)=
+ \frac{[t^{m_a}]H(u-ae+tv)}
+      {[t^{m_a}]H(u-ae+te)} .
+\]
+The denominator is $H(e)\prod_{c\ne a}(c-a)^{m_c}\ne0$. In $\det(U-aI+tW)$ the lowest possible degree requires a term from $tW$ in every row of the $a$ block, and diagonal constants elsewhere. Thus $h_a(se+rv)=\det(sI_{m_a}+rW_{aa})$ in the spectral blocks of $U$. Consequently $h_a$ is homogeneous and hyperbolic, with $h_a(e)=1$. For $B^a=-D^2\log|h_a|_e$ this gives $B^a(v,v)=\lVert W_{aa}\rVert_F^2$ in Frobenius norm.
+
+The following are positive semidefinite quadratic forms in $v$,
+\[
+ \begin{aligned}
+ A(v)&=B(v,v)-\sum_a B^a(v,v)=\sum_{a\ne c}\lVert W_{ac}\rVert_F^2,\\
+ S(v)&=\sum_a B^a((I-P_a)v,(I-P_a)v).
+ \end{aligned}
+\]
+The support condition gives $A(b_j)=S(b_j)=0$. Null vectors of a positive semidefinite form lie in its kernel, so both forms vanish identically. Every $W$ is therefore block diagonal, and $(I-P_a)v$ lies in the kernel of $B^a$. If $B^a(z,z)=0$, apply the same ternary theorem to $h_a$ on $(e,z,w)$. The symmetric matrix representing $z$ has zero trace of its square, hence vanishes. Thus $h_a(w+z)=h_a(w)$, and
+\[
+ H(v)/H(e)=\prod_a\det W_{aa}=\prod_a h_a(P_a v).
+\]
+Since $h_a(P_a e)=1$ and $m_a>0$, no $P_a$ vanishes.
+
+\textbf{3. Uniqueness and rational structure.}
+Each proper refinement increases the block count, bounded by $n$. Logarithms add on independent products, so $B,L,\mathcal D$ split by blocks. Each block remains hyperbolic with positive definite metric. Homogeneity gives $L_{e_j}=I$ on that block and $G(e_j,e_j)=\dim V_j$, since its metric determinant scales radially by $t^{-2\dim V_j}$. Hence $e_j$ belongs to the kernel. If an indecomposable block had a nonradial kernel vector $u$, then $L_u e_j=u$ would make $L_u$ nonscalar, giving a proper splitting by step 2. This proves both kernel and block scalar formulas. For two finest splittings choose $u$ in the common kernel avoiding the finitely many hyperplanes of coincident scalars for either splitting. Both are the eigenspace decomposition of the same operator.
+
+For rational data all matrices are rational. On the real kernel the product is coordinatewise in $\mathbb R^b$. Hence the rational kernel is closed under it and is commutative and associative with unit $e$. Density gives a rational separating $u$. The coordinate matrix of $e,u,\ldots,u^{b-1}$ is invertible by Vandermonde. Thus the algebra is $\mathbb Q[T]/(m_u)$ with minimal polynomial having $b$ distinct real roots. The Chinese remainder theorem applied to its distinct rational irreducible factors gives totally real fields. Finally, for kernel elements $a,a'$ with block coordinates $c_j,c'_j$, radial homogeneity gives $B(a,a')=\sum_j(\deg h_j)c_j c'_j$, while vanishing of $\mathcal D$ gives $G(a,a')=\sum_j(\dim V_j)c_j c'_j$.
+
+\Scope
+The ternary theorem appears in A.\ S.\ Lewis, P.\ A.\ Parrilo and M.\ V.\ Ramana, \emph{The Lax conjecture is true}, Proc.\ Amer.\ Math.\ Soc.\ 133 (2005), 2495--2499.
+For symbols $x,y$, \texttt{split4(x*y*(x+y),(x,y),(1,1)).blocks} returns $1$, compared with $2$ for $xy$. Computations are exact over the rationals. Hyperbolicity requires separate justification. For instance $(x^2-y^2)^3$ and its perturbation by $+y^6$ agree through order five at $(1,0)$. The latter has nonreal roots at $y=1$, so it fails hyperbolicity. The jet determines subspaces. Recovering the full block polynomials still requires slices of $H$.

@@ -1,0 +1,98 @@
+% Michael Li, Arithmetic Height Geometry, AHG-07 (2026)
+% Copyright (c) 2026 Michael Li. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+% Source https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-10-Research.zip
+\ZH{从最高混合差分的判零表恢复标量域与齐次式}
+\Claim
+给定阿贝尔群 $A$、标记 $e$、整数 $d\ge2$ 和完整的 $d$ 元真假表 $Z$。目标是在有效商空间上实现
+\[
+ Z(v_1,\ldots,v_d)\iff \Delta_{v_1}\cdots\Delta_{v_d}P(0)=0,
+ \qquad \Delta_vP(x)=P(x+v)-P(x),
+\]
+其中 $P$ 为未知特征零域上的 $d$ 次齐次式，$P(e)\ne0$，有效维数有限且至少为二。下面三项为充要条件，依次检验。
+
+\textbf{一。} 表对槽位置换不变。对任意其余参数均标零的第一槽方向构成子群 $N$，表在每一槽均下降到 $V=A/N$。仍用原字母记商上的表及标记。
+
+\textbf{二。} 对 $\mathbf v=(v_2,\ldots,v_d)$ 令 $L_{\mathbf v}=\{u:Z(u,\mathbf v)\}$。在逐点加法及复合下，
+\[
+ K_0=\{T\in\operatorname{End}_{\rm add}(V):
+          T(L_{\mathbf v})\subseteq L_{\mathbf v}\text{ 对每个 }\mathbf v\}
+\]
+为特征零域，按其自然作用有 $2\le\dim_{K_0} V<\infty$。若有模型，则 $K_0$ 恰为其全体标量乘法。
+
+\textbf{三。} 在 $\operatorname{Sym}^d_{K_0}V$ 中，所有标零的乘积 $v_1\cdots v_d$ 的线性张成 $L$ 余维为一，$e^d\notin L$，且任何未标零的乘积均不属于 $L$。此时归一化 $P(e)=1$ 后有唯一解
+\[
+ P(x)=c\quad\Longleftrightarrow\quad x^d-ce^d\in L.
+\]
+
+\Proof
+\textbf{极化与有效商。}
+设模型已存在，域为 $K$。每个 $d$ 次单项式都是 $d$ 个线性式的乘积。将这些线性式在 $d$ 个槽位上的乘积对置换取平均，再按系数相加，得对称多线性型 $B$，满足 $P(x)=B(x,\ldots,x)$。混合差分按子集作交替和，恰消去没有用遍全部 $v_i$ 的项，剩下 $d!B(v_1,\ldots,v_d)$。故 $N$ 是共同根基，第一项成立。商上的非零收缩 $\ell=B(-,\mathbf v)$ 张满 $V^*$，因为它们的共同核为零。
+
+\textbf{逐槽连通。}
+任意两组给出非零收缩的参数，均可通过每次仅改一槽的非零收缩相连。任选中间组作变量，要求从每一端依次换到中间组时，各步收缩均非零。每一步取中间组等于该端点就可满足，因此可挑一个坐标使其非零条件对应于一个非零多项式。有限个此类多项式的乘积在无限域上不会处处消失，故可同时满足。对 $B$ 的非零取值组也有相同结论。
+
+\textbf{恢复标量。}
+若 $T\in K_0$，对每个非零收缩 $\ell$，因 $\ell$ 满射且 $T$ 保持其核，存在加性映射 $\sigma_\ell:K\to K$ 使 $\ell T=\sigma_\ell\ell$。取相邻且线性无关的收缩 $\ell,m$。它们只差一槽，故对每个 $c\in K$，$\ell+cm$ 仍是收缩。任取 $t\in K$，由线性无关可选 $u$ 使 $(\ell(u),m(u))=(-ct,t)$。保核给出
+\[
+ \sigma_\ell(ct)=c\,\sigma_m(t).
+\]
+先取 $c=1$，再取 $t=1$，得两映射均为同一标量乘法。因维数至少为二，收缩张满对偶且逐槽连通，必有一对这样的相邻收缩。若 $m=a\ell$ 且 $\ell T=b\ell$，则 $mT=bm$。于是沿路径所有收缩共享标量 $b$，共同核为零给出 $T=b\,\mathrm{id}_V$。每个标量均保持全部核，第二项得证。
+
+\textbf{恢复齐次式。}
+把 $B$ 视为对称幂上的泛函，则 $L\subseteq\ker B$。任取消去 $L$ 的泛函 $B'$，视为对称多线性型。固定其他槽，若 $B$ 的收缩非零，$B'$ 的相应收缩消去同一个核，故为它的倍数。因此在 $B\ne0$ 的组上，$B'/B$ 每次改变一槽保持不变。由逐槽连通，该比值恒定。其余组上两者均为零，且所有纯乘积张满对称幂，故 $B'$ 是 $B$ 的倍数。于是 $L=\ker B$，第三项必要。
+
+反过来，若三项成立，则 $\operatorname{Sym}^d V/L$ 是以 $[e^d]$ 为基的一维空间。用此基读坐标，便得到一个对称多线性型，取其对角为 $P$。极化公式和第三项保证恰好实现原表。第一项的商已消去共同根基。所选坐标由归一化唯一确定。
+
+\textbf{一维边界。}
+有效维数为一时，收缩的核只有 $0$ 和 $V$，故 $K_0=\operatorname{End}_{\rm add}(K)$。例如 $\mathbb Q(\sqrt{2})$ 和 $\mathbb Q(\sqrt{3})$ 的加法群可按基对应并保留 $1$。取 $P(x)=x^d$，两表均只检测是否有零槽。两域却不同构，因为 $(a+b\sqrt{3})^2=2$ 对有理 $a,b$ 会迫使 $ab=0$，两种情形均无解。若还能比较两组最高差分是否相等，则要求 $T$ 作用于第一槽后保持所有相等关系。这样 $B(Tu,\mathbf v)$ 只依赖 $B(u,\mathbf v)$，记为 $\sigma(B(u,\mathbf v))$。取一组值为 $1$ 的输入，把第二槽乘以任意 $c$，得 $\sigma(c)=c\sigma(1)$。故又恰好恢复标量。
+
+\Scope
+最高差分无法恢复低次项。程序 \texttt{ahg.t07} 假定已有有理坐标。取 $u=(1,0)$、$v=(0,1)$、$w=(1,1)$、$q=(1,-1)$。\texttt{preservers([[u],[v],[w]])} 给出由单位矩阵张成的空间。\texttt{recover\_form(u,[(u,v),(w,q)])} 给出 $x_0^2+x_1^2$。有限见证只能检验给出的子空间与样本，不能认证任意无限群上的完整表。
+
+\EN{Scalars and forms from mixed-difference zeros}
+\Claim
+Suppose we know an abelian group $A$, a marked element $e$, an integer $d\ge2$ and a complete $d$-ary predicate $Z$. We seek a realization on the effective quotient by a homogeneous form $P$ of degree $d$ over an unknown field of characteristic zero, with $P(e)\ne0$ and finite effective dimension at least two, such that
+\[
+ Z(v_1,\ldots,v_d)\iff\Delta_{v_1}\cdots\Delta_{v_d}P(0)=0,
+ \qquad \Delta_vP(x)=P(x+v)-P(x).
+\]
+The following three conditions, taken in order, are necessary and sufficient.
+
+\textbf{1.} The table is symmetric. The first-slot directions marked zero for all other arguments form a subgroup $N$, and the table descends in all slots to $V=A/N$. Retain the symbols for the induced predicate and mark.
+
+\textbf{2.} For $\mathbf v=(v_2,\ldots,v_d)$ put $L_{\mathbf v}=\{u:Z(u,\mathbf v)\}$. Under pointwise addition and composition,
+\[
+ K_0=\{T\in\operatorname{End}_{\rm add}(V):
+           T(L_{\mathbf v})\subseteq L_{\mathbf v}\text{ for every }\mathbf v\}
+\]
+is a field of characteristic zero with $2\le\dim_{K_0}V<\infty$ under evaluation. In any such model $K_0$ consists exactly of its scalar multiplications.
+
+\textbf{3.} In $\operatorname{Sym}^d_{K_0}V$ the span $L$ of all products $v_1\cdots v_d$ marked zero has codimension one. Neither $e^d$ nor any product marked nonzero belongs to $L$. The unique solution normalized by $P(e)=1$ satisfies
+\[
+ P(x)=c\quad\Longleftrightarrow\quad x^d-ce^d\in L.
+\]
+
+\Proof
+\textbf{Polarization and the quotient.}
+Assume a model over $K$ exists. For each degree-$d$ monomial, distribute its $d$ linear factors among the slots and average over permutations. Summing with the original coefficients gives a symmetric multilinear form $B$ with $P(x)=B(x,\ldots,x)$. The alternating subset sum for the mixed difference kills precisely the terms missing some $v_i$, leaving $d!B(v_1,\ldots,v_d)$. Hence $N$ is the common radical and condition 1 holds. On the quotient, nonzero contractions $\ell=B(-,\mathbf v)$ span $V^*$ because their common kernel is zero.
+
+\textbf{Changing one slot at a time.}
+Any two tuples giving nonzero contractions can be joined by single-slot changes through nonzero contractions. Introduce a variable intermediate tuple. Require that replacing successive slots from either endpoint toward this tuple never gives a zero contraction. Each individual condition holds at its own endpoint, so a suitable coordinate is a nonzero polynomial in the variables. The product of these finitely many polynomials cannot vanish everywhere over the infinite field $K$. This proves the assertion, and the same argument applies to tuples with nonzero $B$ values.
+
+\textbf{Recovery of scalars.}
+Take $T\in K_0$. For each nonzero contraction $\ell$, surjectivity and kernel preservation yield an additive map $\sigma_\ell:K\to K$ satisfying $\ell T=\sigma_\ell\ell$. For adjacent independent contractions $\ell,m$, the sum $\ell+cm$ is a contraction for every $c\in K$ by multilinearity in the changed slot. Given $t\in K$, choose $u$ with $(\ell(u),m(u))=(-ct,t)$ by independence. Kernel preservation gives
+\[
+ \sigma_\ell(ct)=c\,\sigma_m(t).
+\]
+Taking $c=1$ and then $t=1$ shows both maps multiply by the same scalar. Since the contractions span a space of dimension at least two and are joined by single-slot paths, an independent adjacent pair exists. If $m=a\ell$ and $\ell T=b\ell$, then $mT=bm$. Propagation along paths gives one scalar $b$ for all contractions. Their common kernel is zero, hence $T=b\,\mathrm{id}_V$. Every scalar preserves every kernel, proving condition 2.
+
+\textbf{Recovery of the form.}
+View $B$ as a functional on the symmetric power. Then $L\subseteq\ker B$. Let $B'$ be any functional annihilating $L$, also viewed as a multilinear form. Fix all slots but one. Wherever the contraction of $B$ is nonzero, the corresponding contraction of $B'$ kills its kernel and hence is proportional to it. On tuples with $B\ne0$, the ratio $B'/B$ is thus unchanged by each single-slot move. The path argument makes the ratio constant. Elsewhere both vanish. Pure products span the symmetric power, so $B'$ is a multiple of $B$. This proves $L=\ker B$ and the necessity of condition 3.
+
+Conversely, under the three conditions, $[e^d]$ is a basis of the one-dimensional quotient $\operatorname{Sym}^d V/L$. Taking the coordinate in this basis gives a symmetric multilinear form. Its diagonal defines $P$. Polarization and condition 3 recover every table entry. The quotient in condition 1 has removed the common radical. The normalization fixes the coordinate uniquely.
+
+\textbf{The one-dimensional boundary.}
+In effective dimension one the only kernels are $0$ and $V$, so $K_0=\operatorname{End}_{\rm add}(K)$. For example, identify the additive groups of $\mathbb Q(\sqrt{2})$ and $\mathbb Q(\sqrt{3})$ by their standard bases, preserving $1$. For $P(x)=x^d$ both predicates merely test for a zero argument. The fields are nonisomorphic since $(a+b\sqrt{3})^2=2$ over the rationals forces $ab=0$ and neither case works. If equality of two top differences is also observable, require that applying $T$ to the first slot preserve all these equalities. Then $B(Tu,\mathbf v)=\sigma(B(u,\mathbf v))$ for a well-defined function $\sigma$. In a tuple of value $1$, multiply the second slot by $c$ to obtain $\sigma(c)=c\sigma(1)$. This again singles out precisely the scalars.
+
+\Scope
+Top differences discard all lower-degree terms. Module \texttt{ahg.t07} assumes rational coordinates. Put $u=(1,0)$, $v=(0,1)$, $w=(1,1)$ and $q=(1,-1)$. Then \texttt{preservers([[u],[v],[w]])} returns a basis consisting of the identity, and \texttt{recover\_form(u,[(u,v),(w,q)])} gives $x_0^2+x_1^2$. Finite witnesses test only the supplied subspaces and observations. They cannot certify a complete table on an arbitrary infinite group.

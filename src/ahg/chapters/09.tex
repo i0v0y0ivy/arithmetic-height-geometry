@@ -1,0 +1,136 @@
+% Michael Li, Arithmetic Height Geometry, AHG-09 (2026)
+% Copyright (c) 2026 Michael Li. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+% Source https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-10-Research.zip
+\ZH{有限对角张量与各维分量的重数}
+\Claim
+设 $A$ 是由 $x_1,\ldots,x_s$ 生成的有限型交换含幺 $\mathbb Q$ 代数。固定这组生成元给出的仿射嵌入。对每个 $0\le d\le\dim A$，置
+\[
+ F_d=\{a\in A:\dim\operatorname{Supp}(Aa)\le d\},\qquad F_{-1}=0.
+\]
+支撑包括循环模局部化非零的全部素理想，空集维数取 $-\infty$。以下求和只遍历 $\mathcal P_d=\{\mathfrak p\in\operatorname{Ass} A:\dim A/\mathfrak p=d\}$。记
+\[
+ \begin{aligned}
+ K_{\mathfrak p}&=\operatorname{Frac}(A/\mathfrak p),&
+ \Delta_{\mathfrak p}&=\deg(A/\mathfrak p),\\
+ \mu_{\mathfrak p}&=\operatorname{length}_{A_{\mathfrak p}}
+ \{v\in A_{\mathfrak p}:\exists r\ge1,\ \mathfrak p^r v=0\}.
+ \end{aligned}
+\]
+这里次数取射影闭包的次数，重数在嵌入素处取局部零次上同调长度。
+
+用 $d$ 个一般的有理线性组合作投影坐标，即令 $C=\mathbb Q[t_1,\ldots,t_d]$ 的 $t_i$ 作用为这些组合。置 $L=\operatorname{Frac}C$，$B=A\otimes_C L$，$M=F_d\otimes_C L$。当 $d=0$ 时 $C=L=\mathbb Q$。则 $h=\dim_L M$ 有限，且换用 $F_d/F_{d-1}$ 得到同一个 $M$。
+
+对 $j\ge1$，在 $B^{\otimes_L j}$ 中令 $J_j$ 由 $x_i^{(k)}-x_i^{(1)}$ 生成，$1\le i\le s$，$2\le k\le j$，上标表示张量槽。设
+\[
+ V_j=M^{\otimes_L j}/J_j^{1+j(h-1)}M^{\otimes_L j}
+\]
+（若 $h=0$，直接取 $V_j=0$）。则对 $a\in B$ 有
+\[
+ \begin{aligned}
+ T_j(a)&=\operatorname{Tr}_L(a^{(1)}\mid V_j)
+ =\sum_{\mathfrak p\in\mathcal P_d}\mu_{\mathfrak p}^j
+       \operatorname{Tr}_{K_{\mathfrak p}/L}(\bar a),\\
+ N_j&=\dim_L V_j=\sum_{\mathfrak p\in\mathcal P_d}
+                      \Delta_{\mathfrak p}\mu_{\mathfrak p}^{j}.
+ \end{aligned}
+\]
+前 $h=N_1$ 个维数确定每种重数对应的合计次数。若保留所有带乘子标记的 $T_1(a)$ 以及 $B$ 的运算，则还可逐个恢复该层的素理想、次数、重数及全部 $T_j$。
+
+\Proof
+\textbf{一、逐层定位。}
+$F_d$ 是理想，因为循环模中元素的支撑不会扩大，而和的支撑包含于两个支撑之并。它有限生成，故其支撑维数至多为 $d$。对 $\dim A/\mathfrak p=d$，严格小于 $\mathfrak p$ 的素理想有更高的商维数，所以 $(F_d)_{\mathfrak p}$ 只可能支撑在局部闭点。有限生成性使某次极大理想幂消去它。反之，若 $\mathfrak p^r$ 消去 $v/s\in A_{\mathfrak p}$，对 $\mathfrak p^r$ 的有限组生成元清除分母，可取 $b\notin\mathfrak p$ 使 $\mathfrak p^r b v=0$。于是 $bv\in F_d$。因此该局部模恰为所定义的挠子模，长度为 $\mu_{\mathfrak p}$。它非零恰当 $\mathfrak p$ 是伴随素。事实上非零时取最后一个非零极大理想幂的像中非零元，其消去理想是局部极大理想，清分母即得全局消去理想为 $\mathfrak p$ 的元素。反向由伴随素定义直接得到。
+
+\textbf{二、一般投影。}
+维数低于 $d$ 的支撑分量上，$d$ 个投影坐标代数相关，故张量到 $L$ 后消失。对每个维数 $d$ 的分量，射影闭包在无穷远处维数至多 $d-1$。逐次取不包含任一剩余不可约分量的超平面即可用 $d$ 个线性式避开该集合。这样的选择构成非空开集，有限多个分量可同时选定，且 $\mathbb Q$ 无限。记齐次坐标环为 $R$，齐次化变量为 $X_0$，这些线性式为 $\ell_i$。因无公共射影零点，$R/(X_0,\ell_1,\ldots,\ell_d)$ 有限维，逐次按次数归纳可见 $R$ 在这些元生成的子环上模有限。该子环因维数为 $d+1$ 而为多项式环。取一组齐次泛点基，其生成的自由子模的商为低维挠模。比较 Hilbert 多项式的首项，得模秩为 $\Delta_{\mathfrak p}$。除以 $X_0$ 去齐次后两边分式域分别为 $K_{\mathfrak p}(X_0)$ 与 $L(X_0)$，故 $[K_{\mathfrak p}:L]=\Delta_{\mathfrak p}$。
+
+所以 $M$ 只支撑在上述有限个闭点，剩余域为 $K_{\mathfrak p}$，相应局部长度不变。有限生成模的消去理想根基为这些极大理想之交，其某次幂消去 $M$。按中国剩余定理分解并取局部组成列，得 $h=\sum\Delta_{\mathfrak p}\mu_{\mathfrak p}<\infty$。这一步无须 $B$ 本身有限维。
+
+\textbf{三、对角截断。}
+扩张到 $L$ 的代数闭包。各剩余域可分，组成列中每个 $K_{\mathfrak p}$ 分成 $\Delta_{\mathfrak p}$ 个由嵌入标记的一维因子。按广义特征空间分解，每个几何点所得空间维数为 $\mu_{\mathfrak p}$，对应极大理想的 $h$ 次幂消去它。若张量槽并非全属同一点，某个生成元的槽差在该块为非零标量加幂零算子，可逆，所以该块在商中消失。若全属同一点，把每个槽差写为两个减去共同特征值的算子之差。展开 $1+j(h-1)$ 个槽差的乘积，每项至少有一槽受到 $h$ 次极大理想作用，故为零。因此商恰保留同点块。其维数为 $\mu_{\mathfrak p}^j$，第一槽的迹等于此维数乘以相应特征值。对嵌入求和即得两式，扩标量不改变维数与迹。
+
+\textbf{四、反演及其边界。}
+用形式对数得到
+\[
+ \prod_{\mathfrak p\in\mathcal P_d}
+   (1-\mu_{\mathfrak p}z)^{\Delta_{\mathfrak p}}
+   =\exp\left(-\sum_{j\ge1}N_j z^j/j\right).
+\]
+左侧次数至多为 $h$，故前 $h$ 项足够。相同重数只能合并计数。例如两个有理单点和一个二次域点都可给出恒为 $2$ 的数列。
+
+标记全部乘子时，令 $E=B/\{a:T_1(ab)=0\ \forall b\in B\}$。由中国剩余定理和各可分域迹配对的非退化性，$E=\prod K_{\mathfrak p}$，因为各权重 $\mu_{\mathfrak p}$ 非零。记 $m_c$ 为 $E$ 上乘以 $c$。同样的非退化性说明有唯一 $u$ 满足
+\[
+ \operatorname{Tr}_L(m_{ua})=T_1(a)\quad(a\in E).
+\]
+逐分量比较得 $u=(\mu_{\mathfrak p})$，因而 $T_j(a)=T_1(u^{j-1}a)$。本原幂等元选出各域，它们的维数即次数，$A$ 到各域的映射核即相应素理想。若给出 $M$ 上的生成矩阵，只须在其像代数上运算，因为作用核已被迹根基消去。$h>0$ 时像代数维数至多 $h^2$，从单位开始，词长过滤一旦停止增长就对生成元稳定，故字长 $h^2-1$ 足以张成。
+
+\Scope
+\texttt{recover\_degrees([5,9,17,33,65])} 给出重数 $1,2$ 的合计次数 $1,2$。
+\texttt{layer\_from\_matrices} 用第一槽迹计算高阶迹，输入须已完成分层及一般投影。例如 $A=\mathbb Q[x,y]/(x^3,xy)$ 的零维层由 $x,x^2$ 张成，$x$ 的作用为二阶幂零 Jordan 块，$y$ 的作用为零，故嵌入点贡献 $N_j=2^j$。
+
+\EN{Finite diagonal tensors and multiplicities in every dimension}
+\Claim
+Let $A$ be a commutative unital algebra of finite type over $\mathbb Q$. Fix the affine embedding given by generators $x_1,\ldots,x_s$. For $0\le d\le\dim A$ put
+\[
+ F_d=\{a\in A:\dim\operatorname{Supp}(Aa)\le d\},\qquad F_{-1}=0 .
+\]
+Support consists of the primes at which the cyclic module has nonzero localization. Set $\dim\varnothing=-\infty$. All sums below range over $\mathcal P_d=\{\mathfrak p\in\operatorname{Ass} A:\dim A/\mathfrak p=d\}$. Write
+\[
+ \begin{aligned}
+ K_{\mathfrak p}&=\operatorname{Frac}(A/\mathfrak p),&
+ \Delta_{\mathfrak p}&=\deg(A/\mathfrak p),\\
+ \mu_{\mathfrak p}&=\operatorname{length}_{A_{\mathfrak p}}
+ \{v\in A_{\mathfrak p}:\exists r\ge1,\ \mathfrak p^r v=0\}.
+ \end{aligned}
+\]
+Degree refers to the projective closure. At an embedded prime the multiplicity here is the length of the zeroth local cohomology module.
+
+Use $d$ general rational linear combinations of the generators as projection coordinates, giving the action of $C=\mathbb Q[t_1,\ldots,t_d]$. Put $L=\operatorname{Frac}C$, $B=A\otimes_C L$ and $M=F_d\otimes_C L$. For $d=0$ take $C=L=\mathbb Q$. Then $h=\dim_L M$ is finite. Replacing $F_d$ by $F_d/F_{d-1}$ gives the same $M$.
+
+For $j\ge1$, let $J_j$ in $B^{\otimes_L j}$ be generated by the differences $x_i^{(k)}-x_i^{(1)}$ for $1\le i\le s$ and $2\le k\le j$, with superscripts indicating tensor slots. Set
+\[
+ V_j=M^{\otimes_L j}/J_j^{1+j(h-1)}M^{\otimes_L j}
+\]
+when $h>0$, and $V_j=0$ otherwise. For $a\in B$,
+\[
+ \begin{aligned}
+ T_j(a)&=\operatorname{Tr}_L(a^{(1)}\mid V_j)
+ =\sum_{\mathfrak p\in\mathcal P_d}\mu_{\mathfrak p}^j
+       \operatorname{Tr}_{K_{\mathfrak p}/L}(\bar a),\\
+ N_j&=\dim_L V_j=\sum_{\mathfrak p\in\mathcal P_d}
+                      \Delta_{\mathfrak p}\mu_{\mathfrak p}^{j}.
+ \end{aligned}
+\]
+The first $h=N_1$ dimensions determine the sum of degrees for each multiplicity. Retaining the marked traces $T_1(a)$ for all multipliers and the operations of $B$ recovers individual primes, degrees, multiplicities and every $T_j$.
+
+\Proof
+\textbf{1. Localization by dimension.}
+The support of a sum is contained in the union of supports, and multiplication cannot increase support. Thus $F_d$ is an ideal. It is finitely generated, so its support has dimension at most $d$. If $\dim A/\mathfrak p=d$, every prime strictly smaller than $\mathfrak p$ has larger quotient dimension. Therefore $(F_d)_{\mathfrak p}$ is supported at most at the closed point. Finite generation implies that a power of the maximal ideal kills it. Conversely, if $\mathfrak p^r$ kills $v/s\in A_{\mathfrak p}$, clearing denominators for a finite generating set of $\mathfrak p^r$ gives $b\notin\mathfrak p$ with $\mathfrak p^r b v=0$. Hence $bv\in F_d$. The localized module is exactly the indicated torsion submodule of length $\mu_{\mathfrak p}$. It is nonzero precisely for an associated prime. Indeed a nonzero element in the last surviving maximal-ideal power of this module has annihilator the local maximal ideal. Clearing denominators gives an element with global annihilator $\mathfrak p$. The converse follows from the definition of associated primes.
+
+\textbf{2. Generic projection.}
+On every component of dimension below $d$ the projection coordinates are algebraically dependent, so that component disappears upon localization to $L$. On each $d$-dimensional component the projective closure meets infinity in dimension at most $d-1$. Successive hyperplanes avoiding containment of any remaining irreducible component give $d$ linear forms with no common zero on that intersection. These choices form a nonempty open set and work simultaneously on finitely many components over the infinite field $\mathbb Q$.
+
+Let $R$ be the homogeneous coordinate ring of such a closure, $X_0$ the homogenizing variable and $\ell_i$ the projection forms. Since there is no common projective zero, $R/(X_0,\ell_1,\ldots,\ell_d)$ is finite dimensional. Induction on degree gives module finiteness over the subring generated by those forms and $X_0$. This subring has dimension $d+1$, so is polynomial. A homogeneous basis at the generic point generates a free submodule with lower-dimensional torsion quotient. Comparing leading Hilbert coefficients gives rank $\Delta_{\mathfrak p}$. Dehomogenization exhibits the fraction fields as $K_{\mathfrak p}(X_0)$ and $L(X_0)$, so $[K_{\mathfrak p}:L]=\Delta_{\mathfrak p}$.
+
+Thus $M$ has support only at these finitely many closed points with residue fields $K_{\mathfrak p}$ and unchanged local lengths. The radical of its annihilator is the intersection of their maximal ideals and some power of this intersection annihilates $M$. The Chinese remainder theorem and local composition series yield $h=\sum\Delta_{\mathfrak p}\mu_{\mathfrak p}<\infty$. The algebra $B$ itself may be infinite dimensional.
+
+\textbf{3. Truncation on the diagonal.}
+Extend scalars to an algebraic closure of $L$. Separability splits each composition factor $K_{\mathfrak p}$ into $\Delta_{\mathfrak p}$ lines indexed by the embeddings. Each geometric point therefore has a simultaneous generalized eigenspace of dimension $\mu_{\mathfrak p}$, killed by the $h$-th power of its maximal ideal. If some tensor slots come from different points, a generator difference acts on that block as a nonzero scalar plus a nilpotent and hence is invertible. This block vanishes in the quotient. For slots at one point write each difference as the difference of two operators centered at their common eigenvalue. In each term of an expanded product of $1+j(h-1)$ differences, some slot receives at least $h$ maximal-ideal factors, so the product vanishes. Thus precisely the equal-point blocks survive. Each has dimension $\mu_{\mathfrak p}^j$ and first-slot trace equal to this dimension times the corresponding eigenvalue. Summing over embeddings proves both identities since scalar extension preserves traces and dimensions.
+
+\textbf{4. Inversion and its limits.}
+Formal logarithms give
+\[
+ \prod_{\mathfrak p\in\mathcal P_d}
+   (1-\mu_{\mathfrak p}z)^{\Delta_{\mathfrak p}}
+   =\exp\left(-\sum_{j\ge1}N_j z^j/j\right).
+\]
+The left side has degree at most $h$, so $h$ terms suffice. Equal multiplicities contribute in aggregate. Two simple rational points and one simple point of degree two both give the constant sequence $2$.
+
+With marked multipliers, form $E=B/\{a:T_1(ab)=0\ \forall b\in B\}$. The Chinese remainder theorem and nondegeneracy of the separable field trace pairings give $E=\prod K_{\mathfrak p}$ since the weights $\mu_{\mathfrak p}$ are nonzero. Write $m_c$ for multiplication by $c$ on $E$. The same nondegeneracy gives a unique $u$ satisfying
+\[
+ \operatorname{Tr}_L(m_{ua})=T_1(a)\quad(a\in E).
+\]
+Componentwise comparison gives $u=(\mu_{\mathfrak p})$, hence $T_j(a)=T_1(u^{j-1}a)$. Primitive idempotents select the fields. Their dimensions are the degrees and the kernels of the maps from $A$ are the primes. Given generator matrices on $M$, one may work in their image algebra because the action kernel lies in the trace radical. For $h>0$ this algebra has dimension at most $h^2$. The word filtration starts with the identity and is stable under the generators as soon as it stops growing. Words through length $h^2-1$ therefore span.
+
+\Scope
+\texttt{recover\_degrees([5,9,17,33,65])} returns total degrees $1,2$ for multiplicities $1,2$.
+The routine \texttt{layer\_from\_matrices} computes higher traces from the first trace given the matrices after filtration and generic projection. For instance, the dimension-zero layer of $\mathbb Q[x,y]/(x^3,xy)$ has basis $x,x^2$. Multiplication by $x$ is a nilpotent Jordan block of size two and $y$ acts by zero. The embedded point contributes $N_j=2^j$.
