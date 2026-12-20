@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arithmetic-height-geometry"
+version = "1.2.0"
+description = "Bilingual theorem records, exact arithmetic examples, reciprocal-pi series and a research query client"
+readme = "README.md"
+authors = [{name = "Michael Li"}]
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE-MIT.txt", "LICENSE-CONTENT.txt"]
+requires-python = ">=3.10"
+dependencies = ["sympy==1.14.0"]
+keywords = ["arithmetic", "geometry", "height", "pi", "number theory"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Natural Language :: English",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.urls]
+Homepage = "https://arithmetic-height-geometry.tendersundae16.chatgpt.site"
+"Research archive" = "https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-10-Research.zip"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["ahg"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+ahg = ["theorems.json", "chapters/*.tex"]

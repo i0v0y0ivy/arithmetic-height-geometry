@@ -1,0 +1,29 @@
+Arithmetic Height Geometry / 算术高度几何
+Copyright (c) 2026 Michael Li
+Sole author / 唯一作者     Michael Li
+
+Papers, question text, mathematical expositions, the chapter sources in
+ahg/chapters/*.tex and theorem data in ahg/theorems.json are licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+License     https://creativecommons.org/licenses/by/4.0/
+Legal code  https://creativecommons.org/licenses/by/4.0/legalcode
+
+Credit the author, identify the source, link to the license and indicate
+changes. For individual records, include the corresponding title or ID.
+
+Suggested credit for the bundled records
+Michael Li, Arithmetic Height Geometry · Ten Core Theorems, 2026,
+AHG-10 research edition 1.0.0, CC BY 4.0.
+https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-10-Research.zip
+
+Public research archive, papers and questions
+https://arithmetic-height-geometry.tendersundae16.chatgpt.site
+
+This package adds record provenance, attribution and package-specific
+commands. The separate MIT license applies to the Python code, tests and
+example scripts. The two licenses cover different parts of the distribution.
+
+本项目论文、问题文字、数学说明、TeX 章节及定理数据采用知识共享署名
+4.0 国际许可（CC BY 4.0）。使用时请注明 Michael Li、作品来源及许可链接，
+并说明有无修改。程序、测试及示例脚本采用独立的 MIT 许可。

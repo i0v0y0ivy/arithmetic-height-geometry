@@ -1,0 +1,122 @@
+{
+  "AHG-01": {
+    "readings": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "product": [
+      4,
+      13,
+      18
+    ]
+  },
+  "AHG-02": {
+    "threshold": 3,
+    "packings": {
+      "2": 1,
+      "3": 3,
+      "5": 3
+    },
+    "nonsplit": "inf"
+  },
+  "AHG-03": {
+    "samples_each": 28,
+    "field_rank": 3,
+    "boundary_rank": 6,
+    "theta_action": [
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "theta_cubed_equals_two": true
+  },
+  "AHG-04": {
+    "xy": 2,
+    "xy(x+y)": 1
+  },
+  "AHG-05": {
+    "terms": [
+      5,
+      6,
+      10,
+      2,
+      12,
+      2,
+      4
+    ],
+    "stable": 41,
+    "layers": [
+      28,
+      39,
+      41
+    ],
+    "bound": 14,
+    "hilbert": [
+      1,
+      4,
+      1
+    ],
+    "jordan": [
+      4,
+      2
+    ],
+    "disc_valuation": 23
+  },
+  "AHG-06": {
+    "count": 155,
+    "layer_index": 2,
+    "exp_nh": 3
+  },
+  "AHG-07": {
+    "preserving_dimension": 1,
+    "form": "x0**2 + x1**2"
+  },
+  "AHG-08": {
+    "hankel": 6,
+    "ideal": 4,
+    "cutoff": 2
+  },
+  "AHG-09": {
+    "1": 1,
+    "2": 2
+  },
+  "AHG-10": {
+    "delta": 2,
+    "conductor_length": 3,
+    "G": 1,
+    "R": [
+      1,
+      -3,
+      3
+    ],
+    "dual": [
+      0,
+      0,
+      3,
+      -6,
+      4
+    ],
+    "paired": true,
+    "self_reflecting": false
+  }
+}

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Cite the software version and identify any research draft or question used. 引用时请注明程序版本和所用研究原稿或问题的编号。"
+title: "Arithmetic Height Geometry"
+type: software
+authors:
+  - family-names: "Li"
+    given-names: "Michael"
+version: "1.2.0"
+date-released: 2026-12-20
+license:
+  - MIT
+  - CC-BY-4.0
+url: "https://arithmetic-height-geometry.tendersundae16.chatgpt.site"
+abstract: "Bilingual theorem statements and proofs, exact arithmetic examples, reciprocal-pi series, and a research query client. Software is licensed under MIT. The research text and data are licensed under CC BY 4.0."
+keywords:
+  - arithmetic geometry
+  - height functions
+  - exact arithmetic
+  - number theory
+repository-code: "https://github.com/i0v0y0ivy/arithmetic-height-geometry"

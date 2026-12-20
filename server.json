@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "site.chatgpt.tendersundae16.arithmetic-height-geometry/ahg",
+  "title": "Arithmetic Height Geometry",
+  "description": "Search bilingual math questions, trace proofs to pages, compute ranks and estimate pi.",
+  "version": "1.2.0",
+  "websiteUrl": "https://arithmetic-height-geometry.tendersundae16.chatgpt.site/questions",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://arithmetic-height-geometry.tendersundae16.chatgpt.site/api/mcp"
+    }
+  ]
+}

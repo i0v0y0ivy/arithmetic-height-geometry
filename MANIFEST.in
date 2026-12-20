@@ -1,0 +1,2 @@
+include examples.json run_all.py requirements.txt
+recursive-include tests test_*.py
