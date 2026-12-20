@@ -2,6 +2,8 @@
 
 Michael Li · 2026 · CC BY 4.0 · AI-assisted research drafts, not peer reviewed. 研究稿经 AI 辅助整理，尚未经过同行评审。
 
+[Two-state matrix products · 二状态矩阵乘积的最优顺序](Two-State-Orders/) — AHG-R10. Exact recovery and two counts of optimal orders from sparse observations. 中英文预印本、两种最优顺序计数、完整证明与复算记录。
+
 [One theta series and the recovery of multiplication · 单变量反射与乘法恢复](One-Theta.md) — AHG-R09. A pair of locally isomorphic rings and a test recovering 44 rank-two tables. 含局部同构反例与 44 张秩二乘法表的反演检验。
 
 [Moments, divisibility and reciprocal π · 幂和、整除与圆周率](Moments-and-Pi.md) — AHG-R08, PI-05 and PI-06. Includes a worked example, scope notes and commands for both verification scripts. 含精确算例、条件说明和两组复算命令。
@@ -19,6 +21,7 @@ Michael Li · 2026 · CC BY 4.0 · AI-assisted research drafts, not peer reviewe
 | AHG-R07 | [从闭环比较到算术 ζ 的函数方程 · From Closed-Loop Comparisons to Functional Equations of Arithmetic Zeta Functions](Wiring-Zeta.pdf) | 21 | PDF |
 | AHG-R08 | [低阶幂和的恢复界与配对中的整数结构 · Recovery Thresholds for Power Sums and Integer Structure in Pairings](Moment-Recovery.pdf) | 21 | [TeX](Moment-Recovery.tex) · [Python](Moment-Checks.py) |
 | AHG-R09 | [一个单变量反射函数能否恢复整数乘法 · Can a Single Function with a Reflection Equation Recover Multiplication over the Integers?](One-Theta.pdf) | 17 | [TeX](One-Theta.tex) · [Python](One-Theta-Checks.py) |
+| AHG-R10 | [二状态矩阵乘积的最优顺序与稀疏布尔观测](Two-State-Orders/Two-State-Orders-ZH.pdf) · [Optimal orderings of two-state matrix products from sparse Boolean evaluations](Two-State-Orders/Two-State-Orders-EN.pdf) | 中文 8 · EN 9 | [TeX · Python · BibTeX](Two-State-Orders/) |
 | PI-00 | [整除极值与模形式 · Divisibility Extrema and Modular Forms](Modular-Identities.pdf) | 7 | [TeX](Modular-Identities.tex) |
 | PI-01 | [从三次式判零到圆周率 · From a Cubic Zero Test to π](Pi23.pdf) | 9 | [TeX](Pi23.tex) |
 | PI-02 | [从整除关系到圆周率 · From Divisibility to π](Pi-General.pdf) | 11 | [TeX](Pi-General.tex) |
@@ -27,7 +30,7 @@ Michael Li · 2026 · CC BY 4.0 · AI-assisted research drafts, not peer reviewe
 | PI-05 | [五次模方程与一个圆周率级数 · A Quintic Modular Equation and a Series for Reciprocal π](Pi-Quintic.pdf) | 5 | [TeX](Pi-Quintic.tex) · [Python](Pi-Pairing.py) |
 | PI-06 | [从原始配对到任意整数层的模方程 · From Pairings to Modular Equations at Every Positive Integer Level](Pi-Pairing.pdf) | 11 | [TeX](Pi-Pairing.tex) · [Python](Pi-Pairing.py) |
 
-Use the table above for additions since the v1.1.0 snapshot, including AHG-R08, AHG-R09, PI-05 and PI-06. 下方压缩包为 v1.1.0 快照，新增研究稿与复算程序请用上表链接。
+Use the table above for additions since the v1.1.0 snapshot, including AHG-R08, AHG-R09, AHG-R10, PI-05 and PI-06. 下方压缩包为 v1.1.0 快照，新增研究稿与复算程序请用上表链接。
 
 [Earlier archive with page text, scripts and indexes · 含分页检索文本、脚本和索引的早期研究包](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-Papers-v1.1.0.zip)
 
