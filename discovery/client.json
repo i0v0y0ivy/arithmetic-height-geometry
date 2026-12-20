@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "arithmetic-height-geometry": {
+      "type": "http",
+      "url": "https://arithmetic-height-geometry.tendersundae16.chatgpt.site/api/mcp"
+    }
+  }
+}
