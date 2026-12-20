@@ -1,0 +1,318 @@
+% AHG-R10 | Michael Li | CC BY 4.0 | Compile three times with XeLaTeX.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=16pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{fontspec,amsmath,amsthm,unicode-math,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{172F43}\definecolor{teal}{HTML}{006D67}\definecolor{muted}{HTML}{42596C}
+\setmathfont{Latin Modern Math}
+\setmainfont[ItalicFont={Noto Serif CJK SC}]{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 1pt
+\linespread{1.24}
+\usepackage[unicode,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal,bookmarksnumbered]{hyperref}
+\newcommand{\Title}{二状态矩阵乘积的最优顺序与稀疏布尔观测}
+\hypersetup{pdfauthor={Michael Li},pdftitle={\Title},pdfsubject={张量链、精确学习与最优找序}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}矩阵乘积与最优顺序}
+\fancyhead[R]{\small\sffamily\color{muted}Michael Li\quad / \quad AHG-R10}
+\fancyfoot[L]{\small\sffamily\color{muted}预印本\quad / \quad 中文版}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage\quad /\quad\pageref*{end}}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheoremstyle{study}{7pt}{5pt}{\normalfont}{}{\color{teal}\bfseries\sffamily}{.}{.5em}{}
+\theoremstyle{study}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\newcommand{\Q}{\mathbb Q}\newcommand{\rk}{\operatorname{rank}}\newcommand{\spn}{\operatorname{span}}
+
+\newcommand{\subh}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{teal}#1}\quad}
+\newcommand{\ProofEnd}{\hfill$\square$}
+\newcommand{\sect}[1]{\section{#1}}
+\newcommand{\one}{\mathbf 1}
+\setlength{\parindent}{1.35em}\setlength{\parskip}{2.3pt}\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.2}\raggedbottom
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}\color{navy}
+\pdfbookmark[1]{摘要}{abstract}
+\noindent{\sffamily\bfseries\small\color{teal}精确学习 \quad / \quad 代数复杂度}\par\vspace{2mm}
+{\noindent\sffamily\bfseries\fontsize{21}{26}\selectfont\Title\par}
+\smallskip\noindent{\sffamily\color{muted}\textbf{Michael Li}\quad\textbar\quad AHG-R10\quad\textbar\quad2026 年 12 月 20 日}\par
+\medskip\hrule\medskip
+\noindent\textbf{摘要。}
+设二值张量仅通过精确标量点值给出。存在未知顺序，使关闭转移为单位阵，开启转移为任意二阶有理矩阵，且全关值非零。我们在允许奇异与精确抵消的条件下刻画全部最小张量链宽度顺序。确定性算法只查询 $O(n^2)$ 个至多开启三位的输入，即可恢复一个等价表示、全部最优顺序的紧凑描述和数量。即使仅求一条最优顺序，也必须允许三位观测。允许查询任意布尔点时，成功率至少为 $2/3$ 的随机算法，单独找序或单独计数均至少需要 $\Omega(n^2)$ 次查询。另给出换序后仍可保持单位关闭转移的充要条件，并计入结构发现、找序与输出的位成本。
+\par\smallskip\noindent{\small\sffamily\color{muted}关键词\quad 张量链，查询复杂度，交换子，精确重建}\par
+\sect{问题与主要定理}
+变量的排列会改变矩阵乘积的中间维数。知道一条低宽度顺序，未必知道有多少条顺序达到同一宽度。四个开关可以有八条最优顺序，其中只有两条允许关闭转移继续取单位阵。本文研究仅通过标量点值确定这些顺序和数量需要多少信息。
+
+以 $[n]=\{1,\ldots,n\}$ 标记开关。查询指定开启集合 $S$，返回精确值 $f(S)$。记 $g=f(\varnothing)\ne0$，$F=f/g$，$e=e_1$。假设存在排列 $\pi$ 和 $d$ 阶有理矩阵使
+\begin{equation}\label{model}
+ F(S)=e^\top\prod_{i\in S}^{\pi}M_i e.
+\end{equation}
+全文固定状态维数 $d=2$。顺序、因子与重复均隐藏，关闭贡献 $I$。模型包括关闭因子 $A_j$ 可逆且全关值非零的链。在真实位置 $j$ 记开启因子为 $B_j$，$P_0=I$, $P_j=A_1\cdots A_j$。用 $P_{j-1}B_jP_j^{-1}$ 代替开启因子，并将 $P_n$ 吸收到终向量中。归一化后两端配对为一。以终向量为首个基向量，其余从初始余向量的核中补齐，即得 \eqref{model}。复杂度按实际输入与输出位长计费。
+
+令 $H_S=(F(U\cup V))_{U\subseteq S,V\subseteq S^c}$，$P_j(\sigma)$ 表示排列 $\sigma$ 的前 $j$ 个标号。普通目标允许两个符号的转移都重新构造，求
+\begin{equation}\label{obj}
+ w(\sigma)=\max_{0\le j\le n}\rk H_{P_j(\sigma)},\qquad
+ w_*=\min_\sigma w(\sigma),\qquad N_*=\#\{\sigma:w(\sigma)=w_*\}.
+\end{equation}
+这就是给定顺序的最小张量链宽度 \cite{tt}。每个分界均经中间坐标分解。反向以未读变量的剩余函数线性包为状态空间，将下一位限制为任一符号均为线性映射，各空间维数正是分界秩。由此也得有理数域上的结论。生成维数 $d$ 只是 $w_*$ 的上界。
+
+\begin{thm}\label{main}
+在 $d=2$ 时，确定性算法用 $O(n^2)$ 个至多开启三位的输入，即可求出 $w_*$、一个等价表示、一条最优顺序、全部最优顺序的紧凑描述与 $N_*$。若 $w_*=1$，所有顺序均可。否则删掉 $n-m$ 个自由标号后得到大小为 $b_i$ 的块 $B_1,\ldots,B_k$。至多一块时没有次序限制。$k\ge2$ 时，最优顺序恰为按块正排或逆排、块内任意排列、自由标号任意插入。因此
+\begin{equation}\label{count}
+ N_*=\begin{cases}n!& w_*=1\ \ \text{或}\ k\le1,\\
+ (n!/m!)\,2\prod_{j=1}^{k} b_j!&\text{其余情形}.\end{cases}
+\end{equation}
+仅求一条最优顺序或仅求 $N_*$ 时，二阶以内的观测均不够。即便已知 $w_*=2$，若要在每个输入上以至少 $2/3$ 的概率成功，两项任务各自在最坏情况下都需要 $\Omega(n^2)$ 次不限制开启位数的布尔查询。
+\end{thm}
+第 3 至 6 节给出证明。另以 $N_I$ 计数在宽度 $w_*$ 下仍可保持单位关闭转移的顺序。输入属于约定模型，本文不提供任意黑箱的模型归属检验。
+\sect{与已有结果的关系}
+\subh{寻找顺序。}
+构造多项式 $\sum_S F(S)\prod_{i\in S}z_i$。其系数矩阵恰为 $H_S$，乘积因子为 $I+z_iM_i$，故宽度问题是只读一次、顺序固定的代数分支程序（ROABP）变量排序问题的特例。Bhargava、Dutta、Ghosh 和 Tengse \cite{bdgt} 的引理 6.5 和定理 6.6 处理一般位置。单变量次数为一、宽度为二时，一般位置下大小从 $2$ 到 $n-2$ 的低秩分界只来自前缀或其补集。嵌套性给出两个方向，每端各有两种交换，故 $n\ge4$ 时共八种。所有常数因子可逆且基值非零构成非空开集。本文不主张这一一般位置计数的优先权。我们研究的是 \eqref{model} 内全部例外输入的分类以及怎样从单个系数学习顺序。
+
+Chen、Lu 和 Zhang \cite{clz} 在秩和模尺寸假设下恢复一维张量网络顺序。其张量链假设 4.7 要求内部物理维数至少为 $R^2$，且 $R^2$ 严格大于最大键维。键维为二的二值模无法满足该假设。在域上求多项式点值、读取张量单项和查询系数的代价可能不同。本文只用后两种，它们在这里相同。
+
+\subh{局部检验与低支撑。}
+关于 $I,B,D,BD$ 的行列式恒等式已有经典结果 \cite[定理 3]{as}。系统发育重建中也使用边子式和四元组检验 \cite{ar,sfb}，从三元边缘分布重建模型与借助树累积量识别参数也有先例 \cite{chang,zs}。边缘分布要对其余位求和。这里未参与的标号全部关闭，并允许局部矩阵奇异。第 5 节的边着色属于带符号日期的有根树特例 \cite{dress}，本文还需从标量观测选择可用端点。文献 \cite[引理 35]{agks} 研究低支撑矩阵系数的线性包。单一已知乘积的张成性质不能直接给出比较两个不同隐藏顺序的规则。
+
+\sect{中心化微分与完整的四元组检验}
+令 $a_i=F(\{i\})$，在零点作混合微分，每个标号只求导一次。
+\begin{align}
+ N_i&=M_i-a_iI=\begin{pmatrix}0&p_i\\q_i&r_i\end{pmatrix},\qquad
+ \Phi(z)=e^\top\prod_i^\pi(I+z_iN_i)e, \nonumber\\
+ \mu_S&=\partial_S\Phi(0)=\sum_{T\subseteq S}F(T)\prod_{i\in S\setminus T}(-a_i).
+ \label{center}
+\end{align}
+这是各二值模上的可逆剪切变换，逆变换将负号改为正号，保持全部分界秩。任意正阶 $h$ 以内的点值等价于 $a_i$ 和 $|S|\le h$ 的 $\mu_S$。二阶记 $C$，三阶记 $T$，下标无序。在生成顺序 $i<j<k<l$ 下，
+\begin{equation}\label{words}
+ C_{ij}=p_iq_j,\quad T_{ijk}=p_i r_j q_k,\quad
+ \mu_{ijkl}=p_i(q_jp_k+r_jr_k)q_l .
+\end{equation}
+长度至少为二的词都含首位的 $p$ 与末位的 $q$。若所有配对均零，则 $F(S)=\prod_{i\in S}a_i$。否则任一非零配对在分开两标号的分界上，用空集和单点即可得到非奇异二阶子矩阵。因此前者 $w_*=1$，后者为 $2$。
+
+\begin{lem}\label{quart}
+固定其他位关闭，只保留 $a<b<c<d'$。记 $B=N_b$，$D=N_c$，$K=BD-DB$，$s=p_aq_{d'}$。分法 $ab\mid cd'$ 秩至多二。若 $s=0$，另外两种也都至多二。否则 $ac\mid bd'$ 与 $ad'\mid bc$ 的秩分别为
+\[
+ 2+\rk K,\qquad \dim\spn\{I,B,D,BD\}.
+\]
+综上，这两个秩同时超过二当且仅当 $s\ne0$ 且 $K\ne0$。对任意候选分法 $ij\mid kl$，秩至多二等价于 $A_{ij;kl}$、$A_{kl;ij}$ 均秩至多一，其中
+\[
+ A_{ij;kl}=\begin{pmatrix}C_{ik}&C_{il}&T_{ikl}\\ C_{jk}&C_{jl}&T_{jkl}\end{pmatrix}.
+\]
+\end{lem}
+\begin{proof}
+真实分界经过两个坐标分解。设 $L_0=\operatorname{diag}(1,p_a)$，$R_0=\operatorname{diag}(1,q_{d'})$。在中心化坐标中以 $c$ 的状态分行组、$b$ 的状态分列组。交错矩阵为
+\[
+ \operatorname{diag}(L_0,L_0)
+ \begin{pmatrix}I&B\\D&BD\end{pmatrix}
+ \operatorname{diag}(R_0,R_0).
+\]
+嵌套矩阵的列由 $X=I,D,B,BD$ 对应的 $L_0 X R_0$ 逐行向量化得到。因此边界奇异时秩至多二。否则消元给出第一式，向量化给出第二式。每侧采用 $(00,01,10,11)$ 次序时，两行列式均为 $-s^2\det K$，前者需交换中间两行，后者用 \cite{as} 中的恒等式。记 $v_i=(p_i,q_i,r_i)$，则精确的交换性检验为
+\begin{equation}\label{positive}
+ \|K\|_F^2=2(p_bq_c-p_cq_b)^2+(p_br_c-r_bp_c)^2+(r_bq_c-q_br_c)^2.
+\end{equation}
+故 $K=0$ 恰对应向量线性相关，此时由凯莱--哈密顿定理知线性包至多二维。否则 $I,B,D$ 独立。交换子奇异且非零时，两分界秩均为三。例如取 $B=E_{22}$、$D=E_{12}$ 和 $s=1$，这里 $E_{ij}$ 为矩阵单位。单看行列式会漏掉这一情形。
+
+加入空行和空列令每个检验矩阵的秩至少增加一，证明必要性。若 $s\ne0$，则 $A_{bc;ad'}$ 的两行是 $(q_i,p_i,r_i)$ 按列乘 $p_a,q_{d'},s$。交错分法用 $A_{ac;bd'}$ 的第 $12,23$ 列对及 $A_{bd';ac}$ 的第 $13$ 列对。相应子式为
+\[
+ s(q_bp_c-p_bq_c),\qquad sq_{d'}(p_br_c-r_bp_c),\qquad
+ sp_a(q_br_c-r_bq_c).
+\]
+由 \eqref{positive}，每对不交换矩阵均由某个子式检出，充分性得证。仅一种分法通过时称四元组可辨，其余情况则三种都通过。
+\end{proof}
+\sect{从分界推到全部最优顺序}
+设存在非零配对。若对所有不含 $i$ 的 $S$ 有 $F(S\cup\{i\})=a_iF(S)$，称 $i$ 自由。中心化后所有含它的项均为零，删除不影响诱导分界秩，可任意插回。取 $L$ 为首个 $p_L\ne0$ 的标号，$R$ 为末个 $q_R\ne0$ 的标号。则 $L<R$。由首尾因子知外部标号均自由。因 $C_{LR}\ne0$，两端都有效。内部由 $C_{Li},C_{iR},T_{LiR}$ 分别探测 $v_i$ 三个坐标，故内部自由标号恰为零向量。把有效内点按向量成比例划为极大连续段。被隔开的不同段可以再次出现同方向。弱初段指取若干完整首段，再任取下一段的一部分。
+
+\begin{lem}\label{cut}
+在有效子序列上取分界 $A\mid B$，$L\in A$。若 $R\in B$，秩至多二等价于 $A$ 的内部部分为弱初段。若 $R\in A$，则等价于 $B$ 为空或包含于一段。
+\end{lem}
+\begin{proof}
+若 $R\in B$，先出现 $B$ 的标号再出现异方向的 $A$ 的标号，配上 $L,R$ 即得禁止的交错四元组。限制变量不会升秩。两段方向虽可相同，但若形成逆序，隔在中间的异方向标号必与一侧形成禁止的逆序。故只允许弱初段。反之由 \eqref{positive} 可交换同段逆序对使之成为前缀。
+
+若 $R\in A$，$B$ 含两种方向就会产生禁止的嵌套四元组。若 $B$ 的两个同方向标号夹着 $A$ 中异方向的 $Z$，将其余内点关闭，把两个单点列缩放到使用同一个矩阵 $X$。撤去两端可逆映射后，分别读取 $Z$ 关闭与开启的行，空列和两个单点列给出
+\[
+ (I,Z),\qquad (X,XZ),\qquad (X,ZX).
+\]
+因 $I,X$ 独立且 $XZ\ne ZX$，三列独立。因此 $B$ 只能在一段内。反之，同段子集可通过交换聚为连续区间。由凯莱--哈密顿定理，其乘积落在 $\spn(I,X)$ 中，秩至多二。
+\end{proof}
+
+\subh{嵌套与定向。}
+把 $L$ 并入首段、$R$ 并入末段，内部为空时合为一块。取 $L$ 早于 $R$ 的方向。在加入 $L$ 前一刻，前缀包含于一段，加入后内部又须为弱初段，因此只有首段标号能早于 $L$。同理只有末段标号能晚于 $R$。两端之间由引理 \ref{cut} 强制按段推进。反之，按块排列时每个前缀均符合引理。至少两段时两个方向互斥，至多一段时所有前缀都允许。将 $n-m$ 个自由标号任意插入有 $\binom nm(n-m)!=n!/m!$ 种，得到 \eqref{count}。
+
+\begin{prop}\label{ends}
+在 $w_*=2$ 时，一条普通最优顺序可用宽度二的单位关闭表示实现，当且仅当首末有效标号 $u,v$ 满足 $C_{uv}\ne0$。因此
+\begin{equation}\label{icount}
+ N_I=\frac{n!}{m!}\begin{cases}
+ 2t(m-2)!&k\le1,\\
+ 2t(b_1-1)!(b_k-1)!\displaystyle\prod_{1<j<k}b_j!&k\ge2 .
+ \end{cases}
+\end{equation}
+第一种情形的 $t$ 为有效标号中非零配对的无序对数，第二种为首末块之间的非零配对数。若 $w_*=1$，则 $N_I=n!$。
+\end{prop}
+\begin{proof}
+必要性对任一候选表示删去自由位即可。充分性方面，必要时反向并转置，使生成顺序中 $u$ 早于 $v$，于是 $p_uq_v\ne0$。若 $u\ne L$，通过交换把 $u$ 移到 $L$ 旁，再交换二者位置，仅将 $N_L$ 改为 $N'_L=(p_L/p_u)N_u$。四种开闭的初始行均不变，因为
+\[
+ e^\top N'_L=e^\top N_L,\qquad e^\top N_uN'_L=e^\top N_LN_u .
+\]
+另一端按需取 $N'_R=(q_R/q_v)N_v$ 并使用转置恒等式。若两端都要换，先把不同的 $u,v$ 移到内部两端，即使只有一段也可行。两次交换涉及的标号不重叠。换入内部的旧端点具有相应段的方向，可在段内任意移动。把自由标号以 $a_iI$ 插回并撤销中心化。按两个方向统计可用端点，即得 \eqref{icount}。
+\end{proof}
+
+\begin{cor}\label{three}
+寻找一条最优顺序、计算最优顺序数量或恢复整个张量，在最坏情况下都需要允许三位观测。
+\end{cor}
+\begin{proof}
+下列三个例子均取 $g=1$，宽度均为二。固定 $M_1=M_3=E_{12}$、$M_4=E_{21}$，用 $1234$ 简写顺序 $(1,2,3,4)$。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+顺序&$M_2$&秩至多二的二二分界&$N_*$&$N_I$\\\midrule
+$1234$&$E_{22}$&$12\mid34$&8&2\\
+$3214$&$E_{22}$&$23\mid14$&8&2\\
+$1234$&$0$&全部三种&24&16\\\bottomrule
+\end{tabular}
+\end{center}
+三者单点值全零，非零配对都只有 $C_{14}=C_{34}=1$。由引理 \ref{quart}，前两个例子各有唯一通过的分界且彼此不同。任一顺序的前两位只确定一个分界，故两者没有共同的最优顺序。它们唯一的非零三阶项分别为 $124$ 和 $234$。第三例中标号 2 自由，任何顺序都最优。第一行跨块非零配对只有 $14$，末行的三个有效标号允许两个非零配对。代入 \eqref{count} 与 \eqref{icount} 得表中计数。只查询至多两位的随机程序在三个输入上的输出分布相同。仅求一条顺序时，前两例中至少有一例的成功率至多为 $1/2$。对任一计数，取首末两行即得同样结论。
+\end{proof}
+
+\sect{无已知顺序时的端点恢复}
+\subh{第一步。用一对标号找见证。}
+扫描配对找到任一 $C_{st}\ne0$，若不存在即返回乘积解。只检查包含这对标号的四元组，直到找到可辨者。若至少两段，必能找到。设 $s<t$，则 $p_sq_t\ne0$。两者均为端点时加两个异方向内点。仅一者为端点时补另一端和与已选内点异方向的一位。两者为异方向内点时加 $L,R$。若为同方向内点，选异方向的 $z$。按 $z$ 在两者之前、之间或之后，分别用 $(L,z,s,t)$、$(L,s,z,t)$ 或 $(s,t,z,R)$，均满足引理 \ref{quart}。若找不到可辨者，由命题 \ref{ends} 可直接用 $u=s,v=t$。
+
+\subh{第二步。取得一侧候选。}
+任选可辨分法的一侧为左。必要时反向并转置，证明中按真实顺序记为 $a<b<c<d'$。算法只用两组无序对 $\{a,b\},\{c,d'\}$。令 $U$ 初含 $a,b$，加入所有使 $xa\mid cd'$ 或 $xb\mid cd'$ 为唯一通过分法的外部标号 $x$。每个这样的 $x$ 均早于 $c$。若 $L\ne a$，则 $Lb\mid cd'$ 可辨，故 $L\in U$。从右对取与左对有非零配对的 $t$。因 $C_{ad'}\ne0$，此选择存在。于是 $q_t\ne0$ 且
+\[
+ L\in P=\{x\in U:C_{xt}\ne0\}\subseteq\{x:x<t,\ p_x\ne0\}.
+\]
+\begin{lem}\label{peel}
+以下过程无须知道两对内部的次序，就能返回首块中一个 $p$ 非零的标号。
+\end{lem}
+\begin{proof}
+若 $|P|=1$，直接返回唯一候选。否则给每条无向边赋值
+\[
+ \chi_{xy}=\frac{(C_{xy},T_{xyt})}{C_{xt}C_{yt}}
+ =\left(\frac{q_y}{p_yq_t^2},\frac{r_y}{p_yq_t}\right)\qquad(x<y<t).
+\]
+只要边值尚未全相同，就删除任一关联边同值的点。最晚者必可删除，$L$ 的关联边包含全部颜色，故不能删除。停止时余集 $H$ 至少两位，公共边值为 $\chi$。其中除 $L$ 外方向相同。对每个 $z\notin H\cup\{t\}$，在原 $H$ 上计算
+\[
+ h_x(z)=\frac{(C_{xz},T_{xzt})}{C_{xt}}=
+ \begin{cases}
+ (q_z/q_t,r_t q_z/q_t)&t<z,\\
+ (q_z/q_t,r_z)&x<z<t,\\
+ C_{zt}\chi&z<x<t .
+ \end{cases}
+\]
+若此列不恒定，就划去满足 $h_x(z)=C_{zt}\chi$ 的候选。若 $z<L$，则 $p_z=0$，整列为零。若 $z>t$，则此列恒定。若 $L<z<t$ 且两值不同，$L$ 属于 $x<z$ 的一组，其值不可能等于被划去的值。故 $L$ 通过全部检验。若幸存者 $x\ne L$，而 $L,x$ 之间有异方向有效点 $z$，则 $z$ 在 $H$ 外，且它在 $L,x$ 的值不同，因为相等将推出 $v_z=(p_z/p_x)v_x$。这会划去 $x$。故任一幸存者都可用。右侧独立镜像执行。
+\end{proof}
+
+\subh{第三步。重建与定序。}
+有可辨四元组时，两次搜索分别在不同的首末块内得到 $u,v$，在所选方向上 $p_uq_v\ne0$。否则初选配对已非零。两种情形均可记 $w=C_{uv}\ne0$，由命题 \ref{ends} 将 $u,v$ 置于两端。对角换基令 $p_u=1,q_v=w$，端点无关坐标置零。对其余标号计算
+\begin{equation}\label{recovery}
+ (p_i,q_i,r_i)=(C_{iv}/w,\ C_{ui},\ T_{uiv}/w).
+\end{equation}
+去掉作为自由位的零向量。对每对剩余内点，将 $(C_{ij},T_{uij},T_{ijv})$ 与 $(p_iq_j,r_iq_j,p_ir_jw)$ 和逆序预测比较。由 \eqref{positive}，两预测相同恰对应交换。否则按匹配的预测从先到后连有向边。所有边都沿一条真实顺序，相邻段间有完整正向边，段内无边。因此每轮同时删除所有入度为零的点，恰好逐段取出。并入两端，插回自由位，恢复 $a_iI$ 和 $g$，得到一个等价表示。原始因子不一定唯一可辨。例如，用同一可逆对角矩阵共轭全部因子不改变观测。
+
+\sect{查询最优性、位成本与比较范围}
+缓存所有不同查询。每个三位查询均触及首个可辨四元组或最终两端。此前每个三位检验都碰到初选配对之一，而该配对属于首个可辨四元组。无见证时只需初选配对。因此一致上界为
+\[
+ Q_2\le 1+n+\binom n2+\binom n3-\binom{\max(0,n-6)}3.
+\]
+四元组检验有 $O(n^2)$ 次。平衡树记录各点的关联颜色重数，队列维护同色点。每侧每条边至多插入和删除一次。列比较、定向和删除源点另用 $O(n^2)$ 次操作。计数 $t$ 可在恢复出的生成顺序中由矩阵直接计算，无须新增查询。
+
+\subh{位模型。}
+记输入读入和预处理成本为 $P_f$，内部每次求值不含传输的成本为 $T_f$，请求长度为 $D$ 位，有理返回值分子分母共至多 $B$ 位。按位计费的随机访问模型配合快速整数运算给出
+\begin{equation}\label{bits}
+ P_f+O(n^2 T_f)+\widetilde O\!\left(n^2(B+D+\log(n+1))\right).
+\end{equation}
+局部有理表达式深度有界，约分后中间位长为 $O(B)$。比较与索引引入对数因子。因子、分块和计数共需 $O(nB+n\log(n+1))$ 位输出。阶乘和整除可用乘积树与快速除法。稀疏请求 $D=O(\log(n+1))$，整串位掩码 $D=n$。结构发现和找序均已计入。若逐一列出所有排列，还需另计该输出。
+
+\begin{proof}[定理 \ref{main} 的下界证明]
+对 $n\ge4$ 均匀选取互异的有序四标号 $L,D,U,R$。按此序赋开启矩阵 $E_{12},E_{22},E_{12},E_{21}$，其他开启矩阵均为零。非空且响应非零的集合恰为 $LR,UR,LDR$。每条固定输出顺序恰对 $8/24=1/3$ 的实例最优。固定算法的随机位，沿空集回答一、其他集合全答零的假想记录运行。该路径上每个预定查询命中隐藏支撑的概率至多为 $2/\binom n2$，因为 $1/\binom n3$ 不更大。首次命中前实际执行沿同一路径。因此成功概率至多为
+\[
+ \frac13+\frac{2Q}{\binom n2}.
+\]
+再对随机位平均，最坏查询预算为 $Q$、成功率至少为 $2/3$ 时，找一条顺序需 $Q\ge\binom n2/6$。若只计数，再等概率选取 $M_D=0$ 或 $E_{22}$。由推论 \ref{three} 和自由位的任意插入，$N_*$ 的两个可能值为 $n!$ 和 $n!/3$，$N_I$ 的两个可能值为 $2n!/3$ 和 $n!/12$。所有输入的宽度仍为二。无命中路径上的固定输出对任一计数都至多在半数实例上正确。每次查询的命中概率上界没有增加。因此
+\[
+ \frac{2}{3}\le\frac{1}{2}+\frac{2Q}{\binom n2}
+ \quad\Longrightarrow\quad Q\ge\frac{1}{12}\binom n2 .
+\]
+结合构造即证定理 \ref{main}。
+\end{proof}
+
+特别地，若接口每次都按完整的 $n$ 位请求计费，在这族困难输入上最坏须传输 $\Omega(n^3)$ 位请求。就请求传输量而言，本文算法达到同阶上界。稀疏接口采用另一种计费约定。
+
+\subh{严格分离的对象。}
+令 $n=2m$，$m\ge2$。取顺序 $L,D_1,\ldots,D_{m-1},U_1,\ldots,U_{m-1},R$，在 $L,U_i$ 取开启因子 $I+E_{12}$，在 $D_i$ 取 $I+E_{22}$，在 $R$ 取 $I+E_{21}$。布尔输入上直接相乘得到
+\[
+ F(x)=1+x_R\left(x_L\,2^{\sum_i x_{D_i}}+\sum_i x_{U_i}\right).
+\]
+两块大小为 $m,m$，共 $2(m!)^2$ 条最优顺序。它们不同的非空真前缀包括任一块的所有非空子集，以及一整块再加另一块的非空真子集，共 $2^{m+2}-6$ 个。文献 \cite{bdgt} 的算法 1 若按阈值二完整建立可达低秩图，即便每次测秩只算一步，也必须包含这些集合。若点值访问成本与位长均为多项式，本文界为多项式。这给出同族上相对于该特定完整建图过程的指数分离，对其他方法、提前停止或对称压缩均不给出下界。
+
+输入承诺不可忽略。若允许任意奇异关闭转移，未知非空 $W$ 对应的 $1+\one_{S=W}$ 是两个乘积之和，宽度至多二。当 $n\ge2$ 时它的宽度恰为二，常数一的宽度为一。确定性点查询区分两者可能需要全部 $2^n-1$ 个非空输入。
+
+\sect{复算与局限}
+配套程序使用精确分数和整数消元。对长度四和五，\texttt{audit.py} 遍历中心化字母 $(p,q,r)\in\{0,1\}^3$ 的每条有序串，按固定随机种子重标号，检查全部点值及排列，共 $4{,}096+32{,}768$ 条串。另测 600 个有符号整数样本和 20 个有理样本。对四标号，\texttt{normalized.py} 独立以有限像集检验 $98{,}304$ 个串与排列组合。其中 $10{,}816$ 个只通过普通判据。该有限检验使用二值中心化字母表，有理数域上的论证由命题 \ref{ends} 给出。
+
+使用 \texttt{hundred.py} 复核四组百变量实例，均有 $w_*=2$。通过核实交换、反向转置或将两端各两位合组来对齐两条链。对每个对齐块，令 $D_s$ 为两条链在该块赋值 $s$ 下乘积的分块直和。从联合初始行的外积出发迭代 $G\mapsto\sum_s D_s^\top G D_s$，最后用带符号的终向量收缩，得到 $\sum_S(F(S)-\widehat F(S))^2=0$。该证书在学习结束后使用原实例，与查询接口独立。
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+实例&查询数&$N_*$&$N_I$\\\midrule
+\texttt{old}&17,673&8&8\\
+\texttt{two}&8,541&$2(50!)^2$&$2(49!)^2$\\
+\texttt{passive}&14,655&$100!$&$2(100!)/51$\\
+\texttt{many}&9,821&5,760&288\\\bottomrule
+\end{tabular}
+\end{center}
+
+对 \texttt{two}，完整可达图至少包含 $2^{52}-6$ 个非空真前缀集合。这个数统计集合，而 $8{,}541$ 统计标量查询，两数相除不能得到时间倍率。复算时，在附带的 \texttt{code} 目录用 Python 3.10 或以上版本与 SymPy 运行 \texttt{python3 -B run\_checks.py}。参考程序采用散列表，\eqref{bits} 中的确定性位成本界采用平衡树字典。
+
+\subh{适用范围与展望。}
+算法用精确有理观测恢复一个等价乘积，对开启矩阵不作一般位置假设。下界针对逐个布尔点值的访问，不能直接用于可以读取隐藏矩阵的算法。有噪声时，精确交换与任意小的非零交换子可能难以区分。若追求稳定性，需要定量分离假设或较弱的输出要求。
+
+\subh{研究说明。}
+作者为 Michael Li。ChatGPT 参与数学分析、写作与程序测试。本预印本未经同行评审。正文采用 CC BY 4.0 许可，配套代码采用 MIT 许可。
+\par\smallskip\noindent\href{https://github.com/i0v0y0ivy/arithmetic-height-geometry/tree/main/archive/Two-State-Orders}{\sffamily\small GitHub 上的 AHG-R10 \quad 源文件、程序与复算记录}
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{agks} M. Agrawal, R. Gurjar, A. Korwar and N. Saxena.
+Hitting-sets for low-distance multilinear depth-3.
+\href{https://arxiv.org/abs/1312.1826}{arXiv:1312.1826} (2013), Lemma 35.
+\bibitem{ar} E. S. Allman and J. A. Rhodes.
+Phylogenetic ideals and varieties for the general Markov model.
+\href{https://arxiv.org/abs/math/0410604}{arXiv:math/0410604}, v2 (2006), Theorem 4.
+\bibitem{as} H. Aslaksen and A. B. Sletsjøe.
+Generators of matrix algebras in dimension 2 and 3.
+\emph{Linear Algebra Appl.} 430 (2009), 1--6.
+\href{https://doi.org/10.1016/j.laa.2006.05.022}{doi:10.1016/j.laa.2006.05.022}.
+\bibitem{bdgt} V. Bhargava, P. Dutta, S. Ghosh and A. Tengse.
+The complexity of order-finding for ROABPs.
+\href{https://arxiv.org/abs/2411.18981}{arXiv:2411.18981} (2024), Algorithms 1--2, Lemma 6.5 and Theorem 6.6.
+\bibitem{dress} S. Böcker and A. W. M. Dress.
+Recovering symbolically dated, rooted trees from symbolic ultrametrics.
+\emph{Adv. Math.} 138 (1998), 105--125.
+\href{https://doi.org/10.1006/aima.1998.1743}{doi:10.1006/aima.1998.1743}.
+\bibitem{chang} J. T. Chang.
+Full reconstruction of Markov models on evolutionary trees: identifiability and consistency.
+\emph{Math. Biosci.} 137 (1996), 51--73.
+\href{https://doi.org/10.1016/S0025-5564(96)00075-2}{doi:10.1016/S0025-5564(96)00075-2}.
+\bibitem{clz} Z. Chen, J. Lu and A. R. Zhang.
+One-dimensional tensor network recovery.
+\emph{SIAM J. Matrix Anal. Appl.} 45 (2024), 1217--1244.
+\href{https://doi.org/10.1137/23M159888X}{doi:10.1137/23M159888X}.
+\href{https://arxiv.org/abs/2207.10665}{Preprint v3}, Assumption 4.7.
+\bibitem{tt} I. V. Oseledets. Tensor-train decomposition.
+\emph{SIAM J. Sci. Comput.} 33 (2011), 2295--2317.
+\href{https://doi.org/10.1137/090752286}{doi:10.1137/090752286}.
+\bibitem{sfb} J. Snyman, C. Fox and D. Bryant.
+Parsimony and the rank of a flattening matrix.
+\href{https://arxiv.org/abs/2111.14961}{arXiv:2111.14961}, v3 (2021), Theorem 1.
+\bibitem{zs} P. Zwiernik and J. Q. Smith.
+Tree cumulants and the geometry of binary tree models.
+\href{https://arxiv.org/abs/1004.4360}{arXiv:1004.4360}, v3 (2012).
+\end{thebibliography}
+\endgroup
+\label{end}
+\end{document}

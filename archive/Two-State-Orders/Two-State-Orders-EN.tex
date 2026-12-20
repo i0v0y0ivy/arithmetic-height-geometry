@@ -1,0 +1,317 @@
+% AHG-R10 | Michael Li | CC BY 4.0 | Compile three times with XeLaTeX.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=16pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{fontspec,amsmath,amsthm,unicode-math,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{172F43}\definecolor{teal}{HTML}{006D67}\definecolor{muted}{HTML}{42596C}
+\setmathfont{Latin Modern Math}
+\setmainfont{Latin Modern Roman}\setsansfont{Latin Modern Sans}
+\linespread{1.09}
+\usepackage[unicode,colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal,bookmarksnumbered]{hyperref}
+\newcommand{\Title}{Optimal orderings of two-state matrix products from sparse Boolean evaluations}
+\hypersetup{pdfauthor={Michael Li},pdftitle={\Title},pdfsubject={Tensor trains, exact learning and order finding}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}Matrix products and optimal orders}
+\fancyhead[R]{\small\sffamily\color{muted}Michael Li\quad / \quad AHG-R10}
+\fancyfoot[L]{\small\sffamily\color{muted}Preprint\quad / \quad English edition}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage\quad /\quad\pageref*{end}}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheoremstyle{study}{7pt}{5pt}{\normalfont}{}{\color{teal}\bfseries\sffamily}{.}{.5em}{}
+\theoremstyle{study}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\renewcommand{\proofname}{Proof}
+\renewcommand{\refname}{References}
+\newcommand{\Q}{\mathbb Q}\newcommand{\rk}{\operatorname{rank}}\newcommand{\spn}{\operatorname{span}}
+
+\newcommand{\subh}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{teal}#1}\quad}
+\newcommand{\ProofEnd}{\hfill$\square$}
+\newcommand{\sect}[1]{\section{#1}}
+\newcommand{\one}{\mathbf 1}
+\setlength{\parindent}{1.35em}\setlength{\parskip}{2.3pt}\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.2}\raggedbottom
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}\color{navy}
+\pdfbookmark[1]{Abstract}{abstract}
+\noindent{\sffamily\bfseries\small\color{teal}EXACT LEARNING \quad / \quad ALGEBRAIC COMPLEXITY}\par\vspace{2mm}
+{\noindent\sffamily\bfseries\fontsize{21}{26}\selectfont\Title\par}
+\smallskip\noindent{\sffamily\color{muted}\textbf{Michael Li}\quad\textbar\quad AHG-R10\quad\textbar\quad20 December 2026}\par
+\medskip\hrule\medskip
+\noindent\textbf{Abstract.}
+We consider binary tensors given by exact scalar evaluations. In an unknown order each zero acts by the identity, each one by an arbitrary rational two-state matrix, and the all-zero evaluation is nonzero. We characterize every order of minimum tensor-train width, including singular and cancelling cases. A deterministic procedure recovers a realization, a compact description of all minimizing orders and their number using $O(n^2)$ evaluations of Hamming weight at most three. Weight three is necessary even to find one optimum. With unrestricted Boolean queries, any randomized algorithm with success probability at least $2/3$ needs $\Omega(n^2)$ queries to find one optimum or to count the optima. We characterize which orders preserve identity off transitions and bound the bit cost of discovery, ordering and output.
+\par\smallskip\noindent{\small\sffamily\color{muted}Keywords\quad tensor train, query complexity, commutator, exact reconstruction}\par
+\sect{Problem and main theorem}
+The order of the modes of a tensor can change the intermediate dimensions of a matrix product. A low-width representation in one order need not reveal how many other orders attain the same width. Four switches can admit eight minimizing orders, only two of which allow every off transition to remain the identity. We ask what information must be read to resolve this distinction.
+
+Write $[n]=\{1,\ldots,n\}$. A query names a set $S$ of switched-on labels. The oracle returns $f(S)$ exactly. Put $g=f(\varnothing)\ne0$, $F=f/g$, and $e=e_1$. We assume the existence of a permutation $\pi$ and rational $d\times d$ matrices satisfying
+\begin{equation}\label{model}
+ F(S)=e^\top\prod_{i\in S}^{\pi}M_i e.
+\end{equation}
+The state dimension is $d=2$ throughout. The order, factors and any repetitions are hidden. A label outside $S$ contributes $I$. This includes chains with invertible zero factors $A_j$ and nonzero baseline. In true position $j$, with on-state factor $B_j$ and $P_0=I$, $P_j=A_1\cdots A_j$, use $P_{j-1}B_jP_j^{-1}$ and absorb $P_n$ into the terminal vector. After normalization the two boundary vectors pair to one. Taking the terminal vector as first basis vector and completing it in the kernel of the initial covector gives \eqref{model}. All complexity bounds charge the actual input and output heights.
+
+For $S\subseteq[n]$ define $H_S=(F(U\cup V))_{U\subseteq S,V\subseteq S^c}$. For an order $\sigma$ let $P_j(\sigma)$ be its first $j$ labels. Our ordinary objective allows new transitions for both symbols and minimizes
+\begin{equation}\label{obj}
+ w(\sigma)=\max_{0\le j\le n}\rk H_{P_j(\sigma)},\qquad
+ w_*=\min_\sigma w(\sigma),\qquad N_*=\#\{\sigma:w(\sigma)=w_*\}.
+\end{equation}
+This equals minimum tensor-train width in the specified order \cite{tt}. A cut factors through its intermediate coordinates. Conversely, use the span of residual functions on the remaining labels as state space. Restriction of the next bit to either symbol is linear, and each dimension equals the cut rank. This also proves the assertion over $\Q$. The generating dimension $d$ is only an upper bound for $w_*$.
+
+\begin{thm}\label{main}
+For $d=2$, a deterministic algorithm using $O(n^2)$ queries of weight at most three computes $w_*$, an equivalent realization, one minimizing order, a compact description of all minimizers and $N_*$. If $w_*=1$ every order works. Otherwise, deleting $n-m$ free labels leaves blocks $B_1,\ldots,B_k$ of sizes $b_i$, with at most one block interpreted as unrestricted. For $k\ge2$ exactly the two block directions, arbitrary permutations inside blocks and arbitrary insertions of free labels are optimal. Hence
+\begin{equation}\label{count}
+ N_*=\begin{cases}n!& w_*=1\ \ \text{or}\ k\le1,\\
+ (n!/m!)\,2\prod_{j=1}^{k} b_j!&\text{otherwise}.\end{cases}
+\end{equation}
+For either finding one minimizer or computing $N_*$, observations through weight two are insufficient. Even given $w_*=2$, each task requires $\Omega(n^2)$ unrestricted Boolean queries in the worst case for success probability at least $2/3$ on every input.
+\end{thm}
+Sections 3--6 prove the theorem. We distinguish the stricter count $N_I$ of orders admitting an identity-off representation of width $w_*$. The algorithm assumes the input promise and does not test it.
+\sect{Relation to prior results}
+\subh{Order finding.}
+Form the polynomial $\sum_S F(S)\prod_{i\in S}z_i$. Its coefficient matrices are exactly $H_S$, and its product uses factors $I+z_iM_i$. Thus the width question is a special case of variable ordering for read-once oblivious algebraic branching programs (ROABPs). Lemma 6.5 and Theorem 6.6 of Bhargava, Dutta, Ghosh and Tengse \cite{bdgt} give a generic result. In individual degree one and width two, generically the intermediate low cuts of sizes $2$ through $n-2$ are prefixes or complements. Nesting gives two directions and two swaps at either end, hence eight orders for $n\ge4$. Invertibility of all constant factors and nonvanishing of the baseline hold on a nonempty open set. We claim no priority for this generic count. The issue here is classifying \emph{all} exceptional inputs under \eqref{model} and learning their orders from individual coefficients.
+
+Chen, Lu and Zhang \cite{clz} recover a one-dimensional tensor-network order under rank and mode-size assumptions. In particular their tensor-train Assumption 4.7 requires internal physical dimensions at least $R^2$ with $R^2$ strictly larger than the largest bond dimension. Binary modes of bond dimension two cannot satisfy that hypothesis. An evaluation of a polynomial at a field point, a full tensor entry and a coefficient query may have quite different costs. We use only the last two, which coincide for our tensor and associated polynomial.
+
+\subh{Local tests and low support.}
+The determinant identity for $I,B,D,BD$ is classical \cite[Thm.~3]{as}. Edge minors and quartet tests also occur in phylogenetic reconstruction \cite{ar,sfb}. Full recovery from triple marginals and identification using tree cumulants have also been studied \cite{chang,zs}. A marginal sums over the other bits. Here all unused labels are fixed to zero, and singular local matrices are allowed. The edge colors in Section 5 are a special case of a symbolically dated rooted tree \cite{dress}. We must additionally select viable endpoints from scalar observations. The low-support matrix-coefficient span in \cite[Lemma~35]{agks} is a related tool. Spanning in a known product does not by itself give a rule for comparing two different hidden orders.
+
+\sect{Centered derivatives and a complete quartet test}
+Define $a_i=F(\{i\})$, and use the following mixed derivatives at zero, with each label differentiated once.
+\begin{align}
+ N_i&=M_i-a_iI=\begin{pmatrix}0&p_i\\q_i&r_i\end{pmatrix},\qquad
+ \Phi(z)=e^\top\prod_i^\pi(I+z_iN_i)e, \nonumber\\
+ \mu_S&=\partial_S\Phi(0)=\sum_{T\subseteq S}F(T)\prod_{i\in S\setminus T}(-a_i).
+ \label{center}
+\end{align}
+This is an invertible shear in each binary mode, with inverse obtained by changing each minus to a plus. It preserves all cut ranks. Through any positive order $h$, the data consist equivalently of the $a_i$ and $\mu_S$ with $|S|\le h$. Denote pairs by $C$ and triples by $T$. Indices on observations are unordered. For $i<j<k<l$ in the generating order,
+\begin{equation}\label{words}
+ C_{ij}=p_iq_j,\quad T_{ijk}=p_i r_j q_k,\quad
+ \mu_{ijkl}=p_i(q_jp_k+r_jr_k)q_l .
+\end{equation}
+Every word of length at least two has the factors $p_{\rm first}$ and $q_{\rm last}$. If all pairs vanish then $F(S)=\prod_{i\in S}a_i$. Otherwise a nonzero pair gives a nonsingular two-by-two submatrix on every cut separating its two labels, by using the empty and singleton indices. Thus $w_*=1$ in the former case and $2$ in the latter.
+
+\begin{lem}\label{quart}
+Restrict to four labels $a<b<c<d'$ by setting the other bits to zero. Write $B=N_b$, $D=N_c$, $K=BD-DB$, $s=p_aq_{d'}$. The split $ab\mid cd'$ has rank at most two. If $s=0$ both other splits also have rank at most two. Otherwise the ranks of $ac\mid bd'$ and $ad'\mid bc$ respectively are
+\[
+ 2+\rk K,\qquad \dim\spn\{I,B,D,BD\}.
+\]
+Over all cases, both ranks exceed two exactly when $s\ne0$ and $K\ne0$. For any proposed split $ij\mid kl$, rank at most two is equivalent to both $A_{ij;kl}$ and $A_{kl;ij}$ having rank at most one, where
+\[
+ A_{ij;kl}=\begin{pmatrix}C_{ik}&C_{il}&T_{ikl}\\ C_{jk}&C_{jl}&T_{jkl}\end{pmatrix}.
+\]
+\end{lem}
+\begin{proof}
+The true split factors through two coordinates. Put $L_0=\operatorname{diag}(1,p_a)$, $R_0=\operatorname{diag}(1,q_{d'})$. In centered coordinates group rows by the bit at $c$ and columns by the bit at $b$. The crossed matrix is
+\[
+ \operatorname{diag}(L_0,L_0)
+ \begin{pmatrix}I&B\\D&BD\end{pmatrix}
+ \operatorname{diag}(R_0,R_0).
+\]
+The nested matrix has columns given by row-wise vectorizations of $L_0 X R_0$ for $X=I,D,B,BD$. Hence a singular boundary gives rank at most two. Otherwise elimination gives the first rank formula and vectorization the second. In input order $(00,01,10,11)$ on each pair the two determinants equal $-s^2\det K$, by a middle-row interchange in the first case and the identity of \cite{as} in the second. To check commutation exactly, put $v_i=(p_i,q_i,r_i)$. Then
+\begin{equation}\label{positive}
+ \|K\|_F^2=2(p_bq_c-p_cq_b)^2+(p_br_c-r_bp_c)^2+(r_bq_c-q_br_c)^2.
+\end{equation}
+Thus $K=0$ precisely for dependent vectors. In that case Cayley--Hamilton bounds the span by two. Otherwise $I,B,D$ are independent. A singular nonzero commutator gives rank three on both cuts. For instance take $B=E_{22}$ and $D=E_{12}$ with $s=1$, where $E_{ij}$ denotes a matrix unit. A determinant test alone loses this case.
+
+The empty row and column augment the rank of each displayed test matrix by at least one, proving necessity. For $s\ne0$, the rows of $A_{bc;ad'}$ are $(q_i,p_i,r_i)$ scaled columnwise by $p_a,q_{d'},s$. For the crossed split use columns $12,23$ of $A_{ac;bd'}$ and $13$ of $A_{bd';ac}$. Their minors are
+\[
+ s(q_bp_c-p_bq_c),\qquad sq_{d'}(p_br_c-r_bp_c),\qquad
+ sp_a(q_br_c-r_bq_c).
+\]
+By \eqref{positive} some minor detects every noncommuting pair. This proves sufficiency. Call a quartet \emph{resolved} when exactly one split passes. Otherwise all three pass.
+\end{proof}
+\sect{From cuts to every minimizing order}
+Assume a nonzero pair exists. Call $i$ free if $F(S\cup\{i\})=a_iF(S)$ for all $S$ excluding $i$. All centered entries involving it vanish. Deletion preserves induced cut ranks and reinsertion is arbitrary. Let $L$ be the first label with $p_L\ne0$, $R$ the last with $q_R\ne0$. Then $L<R$. Exterior labels are free by the outer factors of a word. Both endpoints are active by $C_{LR}\ne0$. Inside, $C_{Li},C_{iR},T_{LiR}$ detect the three coordinates of $v_i$, so exactly the zero vectors are free there. Partition the active interior into maximal consecutive runs of proportional vectors. Separated runs may have the same direction. A weak initial segment takes whole initial runs and possibly part of the next run.
+
+\begin{lem}\label{cut}
+On the active subsequence take a cut $A\mid B$ with $L\in A$. If $R\in B$, rank at most two is equivalent to the interior of $A$ being a weak initial segment. If $R\in A$, it is equivalent to $B$ being empty or contained in one run.
+\end{lem}
+\begin{proof}
+With $R\in B$, a label of $B$ followed by one of $A$ in a different direction gives a forbidden crossed quartet with $L,R$. Restriction cannot increase rank. An inversion between separated equal directions also forces such an inversion via a different direction in the gap. Thus only a weak initial segment is possible. Conversely commute inverted pairs within its partial run by \eqref{positive} to obtain a prefix.
+
+If $R\in A$, two different directions in $B$ give a forbidden nested quartet. Suppose two labels of $B$ with common direction straddle a different direction $Z$ in $A$. Set the other interior labels to zero and scale the singleton columns to use the same matrix $X$. Undoing the invertible endpoint maps and reading the rows with $Z$ off and on gives, for the empty and two singleton columns,
+\[
+ (I,Z),\qquad (X,XZ),\qquad (X,ZX).
+\]
+These are independent since $I,X$ are independent and $XZ\ne ZX$. Thus $B$ lies in one run. Conversely gather any such subset into a contiguous interval by commuting factors. Its products lie in $\spn(I,X)$ by Cayley--Hamilton, giving rank at most two.
+\end{proof}
+
+\subh{Nesting and orientation.}
+Merge $L$ into the first run and $R$ into the last, using one block for empty interior. Take $L$ before $R$. Immediately before $L$ the prefix lies in a single run, and immediately after $L$ its interior is a weak initial segment. Hence only first-run labels can precede $L$. Symmetrically only last-run labels can follow $R$. Between the endpoints Lemma~\ref{cut} forces progress in run order. Conversely every block-respecting order satisfies the lemma at every prefix. With at least two runs the two orientations are disjoint. With at most one run every prefix works. Arbitrary insertion of $n-m$ free labels gives $\binom nm(n-m)!=n!/m!$ possibilities, proving \eqref{count}.
+
+\begin{prop}\label{ends}
+At $w_*=2$, an ordinary optimal order admits an identity-off realization of width two if and only if its first and last active labels $u,v$ satisfy $C_{uv}\ne0$. Consequently
+\begin{equation}\label{icount}
+ N_I=\frac{n!}{m!}\begin{cases}
+ 2t(m-2)!&k\le1,\\
+ 2t(b_1-1)!(b_k-1)!\displaystyle\prod_{1<j<k}b_j!&k\ge2 .
+ \end{cases}
+\end{equation}
+Here $t$ counts unordered active pairs with nonzero $C$ in the first case and nonzero pairs across $B_1,B_k$ in the second. For $w_*=1$ we have $N_I=n!$.
+\end{prop}
+\begin{proof}
+Necessity follows by trimming any proposed realization. For sufficiency orient the generating order so $u$ precedes $v$, reversing and transposing if necessary. Then $p_uq_v\ne0$. Move $u$, if distinct from $L$, next to $L$ by commutations. Switch their order and replace only $N_L$ by $N'_L=(p_L/p_u)N_u$. The four initial rows agree since
+\[
+ e^\top N'_L=e^\top N_L,\qquad e^\top N_uN'_L=e^\top N_LN_u .
+\]
+At the other end take $N'_R=(q_R/q_v)N_v$ if needed, using the transposed identities. When both swaps are needed, first place the distinct $u,v$ at opposite interior ends, possible even in one run. The swaps then involve disjoint labels. Each displaced endpoint has the direction of its new run and can move anywhere in it. Reinsert free labels as $a_iI$ and undo centering. Counting eligible endpoints in both directions gives \eqref{icount}.
+\end{proof}
+
+\begin{cor}\label{three}
+For finding one minimizing order, counting the minimizers or reconstructing the tensor, weight three is necessary in general.
+\end{cor}
+\begin{proof}
+Consider three width-two examples with $g=1$, $M_1=M_3=E_{12}$ and $M_4=E_{21}$. Write $1234$ for the order $(1,2,3,4)$.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+Order&$M_2$&Two-by-two splits of rank at most two&$N_*$&$N_I$\\\midrule
+$1234$&$E_{22}$&$12\mid34$&8&2\\
+$3214$&$E_{22}$&$23\mid14$&8&2\\
+$1234$&$0$&All three&24&16\\\bottomrule
+\end{tabular}
+\end{center}
+The singleton values vanish and the only nonzero pairs are $C_{14}=C_{34}=1$ in all cases. The first two examples have distinct unique passing splits by Lemma~\ref{quart}. No order can minimize both since its first two labels specify one split. Their nonzero triples are respectively $124$ and $234$. In the third example label 2 is free and every order minimizes width. In the first row the only nonzero pair across the two blocks is $14$. In the last row both nonzero pairs are available among the three active labels. This gives the counts from \eqref{count} and \eqref{icount}. A randomized procedure restricted to pairs or smaller sets has the same output distribution on all three inputs. For finding one order it succeeds with probability at most $1/2$ on at least one of the first two. For either count use the first and last rows.
+\end{proof}
+
+\sect{Finding the endpoints without a given order}
+\subh{Step 1. A witness through one pair.}
+Scan pairs for any $C_{st}\ne0$, returning the product solution if none exists. Test only quartets containing this pair until a resolved quartet occurs. If there are at least two runs this succeeds. To see it, suppose $s<t$, so $p_sq_t\ne0$. If both are endpoints add two interiors of different directions. If just one is an endpoint add the other endpoint and an interior of direction different from the selected interior. For two nonparallel interiors add $L,R$. For parallel interiors choose $z$ of a different direction. Use $(L,z,s,t)$, $(L,s,z,t)$ or $(s,t,z,R)$ as $z$ lies before, between or after them. Each choice satisfies Lemma~\ref{quart}. If nothing resolves, Proposition~\ref{ends} permits $u=s,v=t$.
+
+\subh{Step 2. Candidates at one end.}
+Choose either side of the resolved split as left. In the proof write $a<b<c<d'$ for the corresponding true order, reversing and transposing if necessary. Only the unordered pairs $\{a,b\},\{c,d'\}$ are used. Start $U$ with $a,b$ and add each outside $x$ for which $xa\mid cd'$ or $xb\mid cd'$ is the unique passing split. Every such $x$ precedes $c$. Also $L\in U$ since $Lb\mid cd'$ resolves if $L\ne a$. Choose $t$ in the right pair with a nonzero pair to the left pair. Such a choice exists by $C_{ad'}\ne0$. Thus $q_t\ne0$ and
+\[
+ L\in P=\{x\in U:C_{xt}\ne0\}\subseteq\{x:x<t,\ p_x\ne0\}.
+\]
+\begin{lem}\label{peel}
+The following procedure returns a member of the first block with nonzero $p$, without knowing the order within either pair.
+\end{lem}
+\begin{proof}
+Return the only candidate if $|P|=1$. Otherwise color every unordered edge by
+\[
+ \chi_{xy}=\frac{(C_{xy},T_{xyt})}{C_{xt}C_{yt}}
+ =\left(\frac{q_y}{p_yq_t^2},\frac{r_y}{p_yq_t}\right)\qquad(x<y<t).
+\]
+While the graph is not monochromatic, remove any vertex with uniform incident color. The last vertex always qualifies and $L$ never does, since its incident colors include every color. Stop with at least two vertices $H$ and common color $\chi$. All members except possibly $L$ have a common direction. For every $z\notin H\cup\{t\}$ compute on the original $H$
+\[
+ h_x(z)=\frac{(C_{xz},T_{xzt})}{C_{xt}}=
+ \begin{cases}
+ (q_z/q_t,r_t q_z/q_t)&t<z,\\
+ (q_z/q_t,r_z)&x<z<t,\\
+ C_{zt}\chi&z<x<t .
+ \end{cases}
+\]
+If this profile is nonconstant discard candidates with $h_x(z)=C_{zt}\chi$. For $z<L$ we have $p_z=0$ and the profile vanishes. For $z>t$ it is constant. If $L<z<t$ and the two values differ, $L$ lies in the $x<z$ group and its value cannot be the one discarded. Thus $L$ survives every test. If $x\ne L$ survives, a nonparallel active $z$ between $L$ and $x$ would be outside $H$. Its two displayed values at $L,x$ would be distinct, since equality implies $v_z=(p_z/p_x)v_x$. Thus it would discard $x$. Every survivor is eligible. Apply the mirror procedure independently on the right.
+\end{proof}
+
+\subh{Step 3. Reconstruction and ordering.}
+In the resolved case the two searches give $u,v$ in distinct extreme blocks with $p_uq_v\ne0$ in the chosen orientation. In the unresolved case the seed already has nonzero pairing. In either case put $w=C_{uv}\ne0$ and use Proposition~\ref{ends} to place $u,v$ at the ends. A diagonal change of basis fixes $p_u=1,q_v=w$. Unused endpoint coordinates can be set to zero. For all other labels compute
+\begin{equation}\label{recovery}
+ (p_i,q_i,r_i)=(C_{iv}/w,\ C_{ui},\ T_{uiv}/w).
+\end{equation}
+Remove zero vectors as free. For each remaining interior pair compare $(C_{ij},T_{uij},T_{ijv})$ with $(p_iq_j,r_iq_j,p_ir_jw)$ and its reversed prediction. Equality between predictions is precisely commutation by \eqref{positive}. Otherwise direct an edge from the earlier to the later label according to the matching prediction. Edges follow a true order, with complete forward edges between consecutive runs and none inside a run. Removing all sources simultaneously at each round therefore extracts exactly the successive runs. Merge endpoints, reinsert free labels, restore $a_iI$ and $g$. This constructs one equivalent realization. The original factors need not be identifiable. For example, conjugating every factor by the same nonsingular diagonal matrix preserves the data.
+
+\sect{Query optimality, bit costs and the scope of comparison}
+Cache all distinct requests. Every triple tested meets the first resolved quartet or the two final endpoints. Earlier tests contain one of the seed labels, themselves in that quartet. Without a witness the seed pair suffices. Thus a uniform upper bound is
+\[
+ Q_2\le 1+n+\binom n2+\binom n3-\binom{\max(0,n-6)}3.
+\]
+There are $O(n^2)$ quartet tests. Store incident color multiplicities in balanced trees and keep a queue of uniform vertices. Each edge is inserted and removed at most once per side. The profile scans, orientation and source deletion use $O(n^2)$ additional operations. The count $t$ uses the recovered factors in their realized order. No new queries are needed.
+
+\subh{Bit model.}
+Charge $P_f$ for input loading and preprocessing, $T_f$ per internal oracle evaluation excluding transport, $D$ bits to specify a query and $B$ bits per rational reply, including numerator and denominator. A bit-cost random-access model with fast integer arithmetic gives
+\begin{equation}\label{bits}
+ P_f+O(n^2 T_f)+\widetilde O\!\left(n^2(B+D+\log(n+1))\right).
+\end{equation}
+All local rational expressions have bounded depth, so intermediate lengths are $O(B)$ after reduction. Comparison and indexing introduce logarithmic factors. The output uses $O(nB+n\log(n+1))$ bits including factors, blocks and counts. Factorials and exact divisions can use product trees. Sparse requests have $D=O(\log(n+1))$ and literal bit masks have $D=n$. These bounds include discovering structure and choosing the order. Listing every permutation separately would require charging for that output.
+
+\begin{proof}[Lower bound for Theorem~\ref{main}]
+For $n\ge4$ choose uniformly four distinct ordered labels $L,D,U,R$. Assign them the on-state matrices $E_{12},E_{22},E_{12},E_{21}$ in this order and all other labels the zero matrix. The only nonempty sets with nonzero response are $LR,UR,LDR$. Every fixed output permutation is optimal on exactly $8/24=1/3$ of instances. Fix the algorithm's coins and follow the hypothetical transcript with all nonempty replies zero and empty reply one. Each predetermined query on that path hits the hidden support with probability at most $2/\binom n2$, since $1/\binom n3$ is no larger. Until the first hit the actual execution follows that path. The success probability is therefore at most
+\[
+ \frac13+\frac{2Q}{\binom n2}.
+\]
+Averaging over coins gives $Q\ge\binom n2/6$ for finding one order with success at least $2/3$ and worst-case query budget $Q$. For counting alone additionally choose $M_D=0$ or $E_{22}$ with equal probability. The two possible values of $N_*$ are $n!$ and $n!/3$, from Corollary~\ref{three} and the arbitrary insertions of free labels. For $N_I$ they are $2n!/3$ and $n!/12$. All inputs still have width two. The no-hit output for either count is correct on at most half the instances. The per-query hit bound has not increased. Thus
+\[
+ \frac{2}{3}\le\frac{1}{2}+\frac{2Q}{\binom n2}
+ \quad\Longrightarrow\quad Q\ge\frac{1}{12}\binom n2 .
+\]
+Together with the construction this proves Theorem~\ref{main}.
+\end{proof}
+
+In particular, an interface charging for an entire $n$-bit request on every call incurs $\Omega(n^3)$ request bits on this family of hard inputs in the worst case. The bound is attained in order of magnitude by our algorithm for request traffic. A sparse interface is a different convention.
+
+\subh{What is separated.}
+Let $n=2m$, $m\ge2$. Take the order $L,D_1,\ldots,D_{m-1},U_1,\ldots,U_{m-1},R$, with on-state factors $I+E_{12}$ at $L,U_i$, $I+E_{22}$ at $D_i$ and $I+E_{21}$ at $R$. Direct multiplication on Boolean inputs gives
+\[
+ F(x)=1+x_R\left(x_L\,2^{\sum_i x_{D_i}}+\sum_i x_{U_i}\right).
+\]
+The blocks have sizes $m,m$. There are $2(m!)^2$ optimal orders. Distinct proper nonempty prefixes of these orders comprise all nonempty subsets of either block, and one whole block plus a nonempty proper subset of the other. Their number is $2^{m+2}-6$. Algorithm 1 of \cite{bdgt}, when run to build its full reachable low-rank graph at threshold two, must include all these sets even at unit cost per rank test. Our bound is polynomial for polynomial-cost point access and polynomial heights. This is an exponential separation from this specific full graph construction on the same family. It supplies no lower bound for other methods, early stopping or symmetry reductions.
+
+The input promise matters. With unrestricted singular zero transitions, $1+\one_{S=W}$ for an unknown nonempty $W$ has width at most two by summing two products. For $n\ge2$ its width is two, whereas the constant one has width one. Distinguishing them by deterministic point access may require all $2^n-1$ nonempty queries.
+
+\sect{Reproducibility and limitations}
+The companion programs use exact fractions and integer elimination. For each length four and five, \texttt{audit.py} tests every ordered word of centered letters $(p,q,r)\in\{0,1\}^3$ with a seeded relabeling, checking all values and permutations. The total is $4{,}096+32{,}768$ words. Additional tests use 600 signed integer and 20 rational cases. In an independent finite-image test on four labels, \texttt{normalized.py} compares $98{,}304$ pairs of words and permutations. Of these, $10{,}816$ pass the ordinary criterion alone. This finite test uses the binary centered alphabet. Proposition~\ref{ends} supplies the argument over $\Q$.
+
+We tested four 100-label instances using \texttt{hundred.py}. In each, $w_*=2$. Exact equivalence is certified by aligning the two chain orders through verified commutations, reversal with transposition or grouping the two end pairs. For aligned blocks let $D_s$ be the block diagonal direct sum of their two products at assignment $s$. Propagating $G\mapsto\sum_s D_s^\top G D_s$ from the outer product of the joint initial row and contracting with the signed terminal vector gives $\sum_S(F(S)-\widehat F(S))^2=0$. The certificate uses the fixture after learning. It is independent of the query interface.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Fixture&Queries&$N_*$&$N_I$\\\midrule
+\texttt{old}&17,673&8&8\\
+\texttt{two}&8,541&$2(50!)^2$&$2(49!)^2$\\
+\texttt{passive}&14,655&$100!$&$2(100!)/51$\\
+\texttt{many}&9,821&5,760&288\\\bottomrule
+\end{tabular}
+\end{center}
+
+For \texttt{two} the full reachable graph requires at least $2^{52}-6$ nonempty proper prefix sets. This counts stored sets, whereas $8{,}541$ counts scalar queries. Their ratio does not measure wall-clock speedup. Run \texttt{python3 -B run\_checks.py} in the accompanying \texttt{code} directory with Python 3.10 or newer and SymPy. The reference implementation uses hash tables. The deterministic bit bound in \eqref{bits} uses balanced dictionaries.
+
+\subh{Scope and outlook.}
+The procedure recovers an equivalent product from exact rational observations and requires no genericity of the on-state matrices. The lower bounds concern access through individual Boolean values. They do not constrain algorithms with explicit access to the hidden matrices. With noisy replies, exact commutation and an arbitrarily small nonzero commutator may be indistinguishable. A stability theorem would need a quantitative separation hypothesis or a weaker output criterion.
+
+\subh{Research statement.}
+Michael Li is the author. ChatGPT assisted with mathematical analysis, drafting and program testing. This preprint has not undergone peer review. The text is licensed under CC BY 4.0 and the accompanying code under the MIT license.
+\par\smallskip\noindent\href{https://github.com/i0v0y0ivy/arithmetic-height-geometry/tree/main/archive/Two-State-Orders}{\sffamily\small AHG-R10 on GitHub \quad Source, programs and verification records}
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{agks} M. Agrawal, R. Gurjar, A. Korwar and N. Saxena.
+Hitting-sets for low-distance multilinear depth-3.
+\href{https://arxiv.org/abs/1312.1826}{arXiv:1312.1826} (2013), Lemma 35.
+\bibitem{ar} E. S. Allman and J. A. Rhodes.
+Phylogenetic ideals and varieties for the general Markov model.
+\href{https://arxiv.org/abs/math/0410604}{arXiv:math/0410604}, v2 (2006), Theorem 4.
+\bibitem{as} H. Aslaksen and A. B. Sletsjøe.
+Generators of matrix algebras in dimension 2 and 3.
+\emph{Linear Algebra Appl.} 430 (2009), 1--6.
+\href{https://doi.org/10.1016/j.laa.2006.05.022}{doi:10.1016/j.laa.2006.05.022}.
+\bibitem{bdgt} V. Bhargava, P. Dutta, S. Ghosh and A. Tengse.
+The complexity of order-finding for ROABPs.
+\href{https://arxiv.org/abs/2411.18981}{arXiv:2411.18981} (2024), Algorithms 1--2, Lemma 6.5 and Theorem 6.6.
+\bibitem{dress} S. Böcker and A. W. M. Dress.
+Recovering symbolically dated, rooted trees from symbolic ultrametrics.
+\emph{Adv. Math.} 138 (1998), 105--125.
+\href{https://doi.org/10.1006/aima.1998.1743}{doi:10.1006/aima.1998.1743}.
+\bibitem{chang} J. T. Chang.
+Full reconstruction of Markov models on evolutionary trees: identifiability and consistency.
+\emph{Math. Biosci.} 137 (1996), 51--73.
+\href{https://doi.org/10.1016/S0025-5564(96)00075-2}{doi:10.1016/S0025-5564(96)00075-2}.
+\bibitem{clz} Z. Chen, J. Lu and A. R. Zhang.
+One-dimensional tensor network recovery.
+\emph{SIAM J. Matrix Anal. Appl.} 45 (2024), 1217--1244.
+\href{https://doi.org/10.1137/23M159888X}{doi:10.1137/23M159888X}.
+\href{https://arxiv.org/abs/2207.10665}{Preprint v3}, Assumption 4.7.
+\bibitem{tt} I. V. Oseledets. Tensor-train decomposition.
+\emph{SIAM J. Sci. Comput.} 33 (2011), 2295--2317.
+\href{https://doi.org/10.1137/090752286}{doi:10.1137/090752286}.
+\bibitem{sfb} J. Snyman, C. Fox and D. Bryant.
+Parsimony and the rank of a flattening matrix.
+\href{https://arxiv.org/abs/2111.14961}{arXiv:2111.14961}, v3 (2021), Theorem 1.
+\bibitem{zs} P. Zwiernik and J. Q. Smith.
+Tree cumulants and the geometry of binary tree models.
+\href{https://arxiv.org/abs/1004.4360}{arXiv:1004.4360}, v3 (2012).
+\end{thebibliography}
+\endgroup
+\label{end}
+\end{document}
