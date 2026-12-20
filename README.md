@@ -6,7 +6,13 @@ Read ten theorem statements, proofs and scope notes in Chinese and English. Run 
 
 本包收录十条定理的中英文陈述、证明与适用范围。安装后，可离线复算有限示例及六组圆周率级数。需要检索公开资料时，可调用只读网络接口。
 
-[English preprint (PDF) · 英文预印本](preprint/main.pdf) · [LaTeX](preprint/main.tex) · [Manuscripts · 17 篇原稿](archive/) · [MCP Registry · 官方目录](https://registry.modelcontextprotocol.io/v0.1/servers?search=arithmetic-height) · [Recorded example · 调用实录](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/discovery/AHG-MCP-demo.mp4)
+[English preprint (PDF) · 英文预印本](preprint/main.pdf) · [LaTeX](preprint/main.tex) · [Manuscripts · 18 篇原稿](archive/) · [MCP Registry · 官方目录](https://registry.modelcontextprotocol.io/v0.1/servers?search=arithmetic-height) · [Recorded example · 调用实录](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/discovery/AHG-MCP-demo.mp4)
+
+## One theta series and the recovery of multiplication · 单变量反射与乘法恢复
+
+[AHG-R09 · Bilingual guide · 双语导读](archive/One-Theta.md) · [Chinese PDF · 中文研究稿](archive/One-Theta.pdf) · [TeX](archive/One-Theta.tex) · [Python checks · 复算程序](archive/One-Theta-Checks.py)
+
+The note constructs a Dirichlet series whose nonzero indices determine the ring under the stated hypotheses. The script recovers 44 rank-two multiplication tables. 文中给出从特制级数的非零下标恢复环的条件，并用一对局部同构的环说明普通理想计数的局限。
 
 ## Moments, divisibility and reciprocal π · 幂和、整除与圆周率
 
