@@ -6,7 +6,15 @@ Read ten theorem statements, proofs and scope notes in Chinese and English. Run 
 
 本包收录十条定理的中英文陈述、证明与适用范围。安装后，可离线复算有限示例及六组圆周率级数。需要检索公开资料时，可调用只读网络接口。
 
-[English preprint (PDF) · 英文预印本](preprint/main.pdf) · [LaTeX](preprint/main.tex) · [Manuscripts · 14 篇原稿](archive/) · [MCP Registry · 官方目录](https://registry.modelcontextprotocol.io/v0.1/servers?search=arithmetic-height) · [Recorded example · 调用实录](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/discovery/AHG-MCP-demo.mp4)
+[English preprint (PDF) · 英文预印本](preprint/main.pdf) · [LaTeX](preprint/main.tex) · [Manuscripts · 17 篇原稿](archive/) · [MCP Registry · 官方目录](https://registry.modelcontextprotocol.io/v0.1/servers?search=arithmetic-height) · [Recorded example · 调用实录](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/discovery/AHG-MCP-demo.mp4)
+
+## Moments, divisibility and reciprocal π · 幂和、整除与圆周率
+
+[Formula guide and exact example · 公式导读与精确算例](archive/Moments-and-Pi.md) · [Recovery threshold · 恢复阶数](archive/Moment-Recovery.pdf) · [Quintic series · 五次级数](archive/Pi-Quintic.pdf) · [Integer levels · 任意整数层](archive/Pi-Pairing.pdf)
+
+Six distinct interior readings require six power sums in the single-layer model. On a cyclic group of order six, the first two sums on each of four divisor layers recover the same multiset. The guide gives the calculation, the conditions for preserving gcds, and two standalone verification scripts.
+
+六个互异的区间内部读数，单独观测需要六阶幂和。在六阶循环群上，同时读取四个约数层的前两阶就能恢复同一多重集。导读给出计算步骤、最大公因式无损的条件及两份独立复算脚本。
 
 ## Start here · 使用入口
 
