@@ -1,0 +1,486 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec,amsmath,amssymb,geometry,booktabs,fancyhdr,xcolor,hyperref}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=23mm,headheight=16pt,headsep=8mm,footskip=12mm}
+\setmainfont[BoldFont={Noto Serif CJK SC Bold}]{Noto Serif CJK SC}
+\setsansfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.09em
+\definecolor{ink}{HTML}{182F45}
+\definecolor{jade}{HTML}{006762}
+\definecolor{warm}{HTML}{A55228}
+\definecolor{mute}{HTML}{495F70}
+\definecolor{fog}{HTML}{EDF6F5}
+\hypersetup{pdftitle={一个单变量反射函数能否恢复整数乘法},pdfsubject={算术高度几何研究续稿},colorlinks=true,urlcolor=jade,linkcolor=jade,bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{jade}算术高度几何\quad\textcolor{mute}{研究续稿}}
+\fancyhead[R]{\sffamily\small\color{mute}整数乘法与单变量反射 \quad 2026.12.20}
+\fancyfoot[L]{\sffamily\small\color{mute}Arithmetic Height Geometry\quad / \quad Research note}
+\fancyfoot[R]{\sffamily\small\bfseries\color{jade}\thepage\quad / \quad\pageref{last}}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .7pt minus .5pt}
+\linespread{1.23}\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}\newcommand{\N}{\mathbb N}
+\newcommand{\OO}{\mathcal O}\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}\newcommand{\ZZ}{\mathcal Z}\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\sm}{\operatorname{Sym}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\cont}{\operatorname{cont}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Span}{\operatorname{span}}\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\vol}{\operatorname{vol}}\newcommand{\inv}{\mathrm{inv}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Nm}{\operatorname{N}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\id}{\operatorname{id}}\newcommand{\fr}{\mathfrak f}
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#1 #3}{pg#1}
+{\sffamily\small\bfseries\color{jade}#1\quad / \quad #2}\par
+{\sffamily\fontsize{18}{24}\selectfont\bfseries\color{ink}#3}\par\vspace{1mm}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\large\color{ink}#1}\par\nopagebreak}
+\newcommand{\kkey}[1]{\textcolor{jade}{\sffamily\bfseries #1}\quad}
+\newcommand{\pf}{\textcolor{warm}{\sffamily\bfseries 证明}\quad}
+\newcommand{\eqb}[1]{\[\boxed{\displaystyle #1}\]}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}#1}}\endgroup\par}
+\newcommand{\bt}[1]{\par\vfill{\color{jade}\rule{.15\textwidth}{.7pt}}\par{\small\color{mute}#1}\par}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+
+\newcommand{\Tor}{\operatorname{Tor}}\newcommand{\Nil}{\operatorname{Nil}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\Ev}{\mathbb E}
+\newcommand{\Ph}{\mathcal H}
+
+\newcommand{\cok}{\operatorname{coker}}\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\Ann}{\operatorname{Ann}}\newcommand{\res}{\operatorname{res}}
+\newcommand{\LQ}{\Lambda_{\Q}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ind}{\operatorname{ind}}\newcommand{\epi}{\operatorname{epi}}
+
+\newcommand{\cT}{\mathcal T}\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cS}{\mathcal S}\newcommand{\cD}{\mathcal D}
+\newcommand{\Gram}{\operatorname{Gram}}\newcommand{\suppp}{\operatorname{supp}}
+\pdfbookmark[0]{一个单变量反射函数能否恢复整数乘法}{front}
+{\sffamily\color{jade}\bfseries 研究续稿\quad / \quad 从一族带标记函数到一个标量函数}\par\vspace{4mm}
+{\sffamily\fontsize{22}{30}\selectfont\bfseries 一个单变量反射函数\\[2mm]能否恢复整数乘法}\par
+\vspace{3mm}
+{\sffamily\fontsize{12}{18}\selectfont\color{mute}局部信息的局限、正定二次型与完整的乘法反演}\par
+\vspace{3mm}
+\panel{\textbf{主定理}\quad 每个非零、加法群有限自由的交换含幺环 \(R\) 都可以配上一条非负整数系数的普通 Dirichlet 级数 \(Z_R\)。它有关于 \(s\leftrightarrow1-s\) 的完备函数。按本文固定规则，两个环同构，当且仅当这两条级数相同，当且仅当完备函数相同。允许幂零、零因子和退化的普通迹。}
+\hd{可以恢复到什么程度}
+设 \(n=\rk_\Z R\)，\(N=n^2\)，\(a_m\) 为 \(Z_R\) 的系数，\(M\) 为最小的正支撑点。第 4--8 页给出构造和证明。
+\eqb{N=1+\frac{a_{2M}}{a_M},\qquad
+ \{m\le(2n+1)M:a_m>0\}\ \text{确定 }R.}
+采用素数底数时，从首个下标 \(M\) 就能读出秩，连系数大小也无需输入。这里 \(M\) 可能很大。证明依靠特制的格点高度。普通理想级数的适用边界见第 2 页。
+\hd{三个互相补充的结果}
+第 2--3 页给出局部完全相同、整体不同构的一对幂零环，在正定二元情形甚至可以直接用平方乘积的整数指数恢复原环。第 9 页给出免去最小化的变体，代价是使用实数长度。第 10--11 页保留可逆理想计数，用单变量反演各层重数，并精确说明它缺失的信息。
+\hd{没有有限加法秩时}
+第 13--14 页给出一个判零识别准则。在三槽或更多槽中，完整的混合消去可以保留任意交换含幺环，包括有加法挠元和任意深度幂零元的情形。第 15 页直接由这些方向的投影恢复行列式和混合幂。第 16 页对作为环有限生成的对象另给一个单变量反射，两种反演使用的信息不同。
+\bt{这是关于可恢复性的研究稿。主要构造尚未作系统首创性查证或独立同行复核。第 12 页给出复算与参数代价，第 17 页列出适用界限。}
+
+\pg{01}{局部信息的界限}{所有有限商相同，整体乘法仍可能不同}
+取 \(X=\Z^2\)，给正定整数对称矩阵 \(B\) 配一个交换含幺环
+\[
+ R(B)=\Z\oplus X\oplus\Z y,\qquad
+ uv=(u^tBv)y,\qquad Xy=y^2=0 .
+\]
+记 \(J=\Nil R=X\oplus\Z y\)，则 \(J^3=0\)。由非退化性 \(Y=\Ann_R J=\Z y\)，故 \(J/Y=X\) 可从环内恢复。正定性指定 \(y\) 的正向。于是两环同构当且仅当两矩阵整合同。环的有限商却未必保留这项区别。
+
+\hd{命题一\quad 一对可直接核验的反例}
+取
+\[
+ B_1=\begin{pmatrix}2&1\\1&12\end{pmatrix},\quad
+ B_2=\begin{pmatrix}4&1\\1&6\end{pmatrix},\quad
+ T_2=\begin{pmatrix}2&0\\0&1\end{pmatrix},\quad
+ T_3=\begin{pmatrix}0&3\\1&0\end{pmatrix}.
+\]
+均有 \(\det B_i=23\)。直接相乘得
+\eqb{T_c^t B_1T_c=c B_2,\qquad |\det T_c|=c\quad(c=2,3).}
+所以 \(R(B_2)\to R(B_1)\) 的映射 \(u\mapsto T_cu,\ y\mapsto cy\) 在每个奇素数处取 \(c=2\)，在素数二处取 \(c=3\)，即为各处的整同构。中国剩余定理给出相容的全部模 \(m\) 同构，实数上也同构。每个指数 \(m\) 理想必含 \(mR\)，故两环每个指数的理想数也相同。
+
+\hd{一个由平方生成的指数就能区分两环}
+对 \(0\ne\bar u\in J/Y\)，定义 \(q(\bar u)=[Y:\Z u^2]\)。它与提升无关，等于 \(\bar u^t B\bar u\)。第一环的最小正值为二，恰由 \(\pm(1,0)\) 取得，因
+\(2a^2+2ab+12b^2=2(a+b/2)^2+23b^2/2\)。
+第二环的最小正值为四，因 \(4a^2+2ab+6b^2\ge3a^2+5b^2\)，而 \(b=0\) 时易查。故两环不同构。
+\bt{结论针对只依赖各局部同构类或无标记有限商的规则。若把同一整数方向在不同素数处的识别关系也保留下来，那已是额外的全局资料。}
+
+\pg{02}{不用人为编码的情形}{二元正定幂零乘法由平方指数完全确定}
+对上一页的环模型令 \(D=\det B\)，定义
+\[
+ E_R(s)=\sum_{0\ne\bar u\in J/Y}[Y:\Z u^2]^{-s},\qquad
+ \cF_R(s)=D^{1/4}\left(\frac{\sqrt D}{\pi}\right)^s\Gamma(s)E_R(s).
+\]
+\kkey{定理一}在这一类环中，平方指数级数和完备函数分别决定环的同构类，且
+\eqb{\cF_R(s)=\cF_R(1-s).}
+
+\pf 置 \(G=B/\sqrt D\)，则 \(\det G=1\)。取 \(J_2=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\)，有 \(J_2^tGJ_2=G^{-1}\)。格点高斯求和给出 \(\theta_G(t)=t^{-1}\theta_G(1/t)\)。取 Mellin 变换得到上述反射，且在 \(s=1\) 的留数为 \(D^{1/4}\)。故由完备函数先读出 \(D\) 再读出 \(E_R\)。若只给 \(E_R\)，其留数为 \(\pi/\sqrt D\)。
+
+\hd{从前几个长度恢复一组基}
+设 \(a\) 是最小正长度平方，取其一个实现 \(u\)。它本原。将 \(\pm ju\) 的贡献 \(2a^{-s}\zeta(2s)\) 扣除，取剩余的最小正长度平方 \(c\)，由向量 \(v\) 实现。这两个量都能从系数读到。它们给出了独立向量的连续两个最小值。
+
+若 \(\Z u+\Z v\) 为真子格，则有非零剩余类的代表 \(w=\alpha u+\beta v\)，其中 \(|\alpha|,|\beta|\le1/2\)。本原性排除 \(\beta=0\)。由三角不等式和线性无关性，
+\(\|w\|<\|v\|\)，矛盾。因此 \(u,v\) 是整基，内积 \(b\) 的绝对值为
+\[
+ |b|=\sqrt{ac-D}.
+\]
+变 \(v\) 的符号即可选择 \(b\ge0\)，恢复整合同类。第 2 页两例得到 \((a,c,|b|)=(2,12,1),(4,6,1)\)。
+\bt{完备式另乘 \(D^{1/4}\) 用于保留整体尺度。若只用行列式为一的归一化型，\(B\) 与正整数倍的 \(B\) 会有同一条归一化函数。此页的计数没有使用辅助方向权。}
+
+\pg{03}{一般环的构造}{把整数乘法放进一个正定二次型}
+设 \(R\) 为非零交换含幺环，加法群为秩 \(n\) 的自由整格。对每个有序整基 \(e_i\) 写
+\[
+ e_a e_b=\sum_{l=1}^n c_{ab}^l e_l,\qquad
+ C_l=(c_{ab}^l)_{a,b},\qquad H(c)=\max_{a,b,l}|c_{ab}^l|.
+\]
+取所有整基中 \(H(c)\) 的最小值 \(H\ge1\)，保留全部达到最小值的不同乘法表，记为 \(\cC_R\)。它非空且有限，因为同一高度盒内只有有限个整数数组。环同构把整基集合双向对应，故这个集合不依赖最初给出的基。相同表只计一次。
+
+\hd{每个秩都使用同一个编号规则}
+记
+\[
+ N=n^2,\quad K=n^2(n+1)/2,\quad L=K+1,\quad h=nH.\] 按下式取素数底数与尺度 \[
+ B=\min\{p\ \text{素数}:p>16n(L+2)h^2\},\quad M=B^{4L}.
+\]
+按字典序给 \((i,j,l)\) 编号 \(\nu=1,\ldots,K\)，其中 \(1\le i\le j\le n,\ 1\le l\le n\)。\(E^+_{ij}\) 在 \(i<j\) 时为 \(E_{ij}+E_{ji}\)，在 \(i=j\) 时为 \(E_{ii}\)。置 \(A_\nu=E^+_{ij}\otimes C_l\)。对每个 \(c\in\cC_R\) 定义对称矩阵
+\eqb{S_c(t)=t^L I_N+\sum_{\nu=1}^K t^{L+\nu} A_\nu+t^{2L}I_N.}
+将 \(X,Y\in\Z^N\) 各分为 \(n\) 个长度为 \(n\) 的列块。写
+\[
+ Q_c(t;X,Y)=\|X\|^2+\|Y+S_c(t)X\|^2,\qquad
+ q_c(X,Y)=M Q_c(1/B;X,Y).
+\]
+\(q_c\) 是正定整数二次型，因为 \(B^{2L}S_c(1/B)\) 整数，且 \(q_c\) 是两个整数向量平方范数之和。
+
+\hd{为什么安排这些次数}
+首项让低次系数识别 \(X=Y\)，中间项记录不同槽的乘积。二次交叉误差从 \(2L\) 次才出现，超过最后一个读数的次数 \(2L-1\)。末项保证从归一化长度也能认出分母。
+\bt{这是固定规则下的构造，不断言存在唯一自然的编码方式。求全局最小高度可能困难，不能把遍历任意有限批整基得到的最低值自动当作 \(H\)。第 9 页给出无需此步骤的变体。}
+
+
+\pg{04}{整体反射}{同一个整数级数的两种解析表示}
+在本页写 \(S=S_c(1/B)\)，\(d=|\cC_R|\)。二次型 \(q_c/M\) 的矩阵 \(G\) 有
+\[
+ G=\begin{pmatrix}I+S^2&S\\S&I\end{pmatrix}
+ =\begin{pmatrix}I&S\\0&I\end{pmatrix}\begin{pmatrix}I&0\\S&I\end{pmatrix},
+ \qquad J_*=\begin{pmatrix}0&I\\-I&0\end{pmatrix}.
+\]
+直接相乘得 \(\det G=1,\ J_*^tGJ_*=G^{-1}\)。这里 \(J_*\) 是整基变换，所以每一项的对偶格与原格等距。定义
+\[
+ \theta_R(t)=\sum_{c\in\cC_R}\sum_{X,Y}e^{-\pi t q_c(X,Y)/M},
+ \qquad Z_R(w)=\sum_{c\in\cC_R}\sum_{(X,Y)\ne0}q_c(X,Y)^{-w}
+ =\sum_{m\ge1}a_m m^{-w}.
+\]
+后式在 \(\Re w>N\) 绝对收敛。由高斯泊松求和，\(\theta_R(t)=t^{-N}\theta_R(1/t)\)。
+
+\hd{定理二\quad 完备函数与极点}
+\eqb{\Lambda_R(s)=\left(\frac M\pi\right)^{Ns}\Gamma(Ns) Z_R(Ns)
+ =\Lambda_R(1-s).}
+\pf 先在 \(\Re s>1\) 对 \(\theta_R(t)-d\) 积分。在一处分开，在小于一的一段换元 \(t\mapsto1/t\)，可得下列全平面亚纯表达
+\[
+ \Lambda_R(s)=\int_1^\infty(\theta_R(t)-d)
+ \big(t^{Ns}+t^{N(1-s)}\big)\frac{\dd t}{t}
+ +\frac dN\left(\frac1{s-1}-\frac1s\right).
+\]
+积分因指数衰减给出整函数。两极点 \(0,1\) 的留数分别为 \(-d/N,d/N\)。
+
+\hd{整数系数还给出一个模形式}
+偶整矩阵 \(A=2MG\) 满足 \(4M^2 A^{-1}=2M J_*^tGJ_*\) 仍为偶整矩阵。按经典 theta 定理 [1]，
+\[
+ d+\sum_{m\ge1}a_m e^{2\pi i m\tau}
+ \in M_N\!\left(\Gamma_0(4M^2),\chi_{(-1)^N(2M)^{2N}}\right),
+\]
+其特征用 Kronecker 符号表示。每张表的权、所用群和特征相同，故可直接求和。
+\bt{极点和反射来自经典 Epstein 理论 [2]。下两页证明，在这个专门构造的格族中，混合求和后仍可把乘法表逐一反演出来。}
+
+\pg{05}{从一个整数读出多项式}{从首个非零下标求秩，再拆开所有低次项}
+暂时固定一张表和一对向量，写
+\[
+ Q_c(t;X,Y)=\sum_{j=0}^{4L} b_j t^j,\qquad
+ m=q_c(X,Y)=\sum_{j=0}^{4L} b_jB^{4L-j}.
+\]
+将平方展开可知
+\[
+ \begin{aligned}
+ b_0&=\|X\|^2+\|Y\|^2,& b_L&=2Y^tX,\\
+ b_{L+\nu}&=2Y^t A_\nu X\quad(1\le\nu\le K),&
+ b_{4L}&=\|X\|^2 .
+ \end{aligned}
+\]
+
+\hd{引理\quad 在反演区间内各位没有混淆}
+若 \(m\le(2n+1)M\)，则 \(b_0\le2n+1\)，并且 \(|b_j|<B/2\)。反过来，凡 \(b_0=2n\) 的向量对都在此区间内。
+
+\pf 由 \(\|A_\nu\|_{\rm op}\le h\)，有
+\[
+ \sigma=\|S_c(1/B)\|_{\rm op}\le B^{-L}(1+h/(B-1)+B^{-L})<1/(16n).
+\]
+变换 \((X,Y)\mapsto(X,Y+SX)\) 及其逆的算子范数均至多 \(1+\sigma\)。由
+\((1+\sigma)^2(2n+1)<2n+2\) 和 \(b_0\) 是整数得第一断言。同理 \((1+\sigma)^2\,2n<2n+1\) 给出反向包含。平方项的每次系数至多出现 \(L+1\) 项矩阵乘积，所以
+\[
+ |b_j|\le(1+h+(L+1)h^2)b_0\le(L+3)h^2(2n+1)<B/2.
+\]
+因 \(B\) 为奇数，逐次取绝对值最小的模 \(B\) 余数、减去后除以 \(B\)，便唯一得到 \(b_{4L},\ldots,b_0\)。同一个 \(m\) 对应的所有格点给出同一组数字。
+
+\hd{定理三\quad 秩也不用输入}
+非零向量对必有 \(q_c\ge M\)，取 \(X=0\) 和单位长度的 \(Y\) 就达到等号。在 \(m=M,2M\) 处末位均为零，迫使 \(X=0\)。于是
+\eqb{a_M=2Nd,\qquad a_{2M}=4\binom N2d,\qquad N=1+a_{2M}/a_M.}
+\bt{更强地，若只知支撑，\(M=B^{4L}\) 的素数幂指数除以四即为 \(L\)，方程 \(2(L-1)=n^2(n+1)\) 有唯一正整数解。若改用任意超过界限的固定规则奇数底数，则用上面的系数比恢复秩。}
+
+\pg{06}{完整反演}{为什么混合后的乘法表不会冒出伪解}
+对所有 \(a_m>0,\ m\le(2n+1)M\) 的下标按上一页拆位，只留下
+\eqb{b_0=b_L=2n.}
+由 \(b_0-b_L=\|X-Y\|^2\) 得 \(X=Y=(x_1,\ldots,x_n)\)，\(\sum_i\|x_i\|^2=n\)。将 \(b_{L+\nu}\) 在 \(i=j\) 时除以二，在 \(i<j\) 时除以四。所得整数恰是 \(x_i\cdot_c x_j\) 的第 \(l\) 坐标。记 \(P\) 的列为 \(x_i\)，则读出一个候选乘法
+\[
+ \mu(u,v)=(Pu)\cdot_c(Pv).
+\]
+只保留存在整单位元的候选。检验 \(\mu(e,e_j)=e_j\) 对所有基向量成立，等价于解一组整线性方程。
+
+\hd{定理四\quad 通过检验的不同表恰好组成 \(\cC_R\)}
+\pf 若 \(e\) 是候选的单位元，则在原表中置 \(a=Pe\)，以 \(L_a\) 表示乘 \(a\)。由 \(\mu(e,v)=v\) 得
+\eqb{L_aP=I_n.}
+两者都是整方阵，因此都可整逆。\(a\) 是原环的单位，且 \(P=L_{a^{-1}}\)。于是 \(\mu(u,v)=a^{-2}\cdot_c u\cdot_c v\)。映射 \(u\mapsto a^{-2}\cdot_c u\) 把 \(\mu\) 同构到原表。
+
+又因 \(P\) 可整逆而列的平方长度和为 \(n\)，每列只有一个非零坐标，值为 \(\pm1\)，且所处行各异。所以输入列仅作带符号的排列，\(\mu\) 的表高仍为 \(H\)。反过来，每张原表都可取 \(P=I_n,\ X=Y\) 读出，且位于规定区间内。证毕。
+\panel{只给支撑也足够。若两个环的首个非零下标相同，取第一环任意最小表的 \(P=I_n\) 所产生的下标。第二环在此一处系数为正，便与第一环同构。}
+
+\hd{只给完备函数也够}
+由最小归一化长度为一和 Stirling 公式，\(\lim_{\sigma\to+\infty}\log\Lambda_R(\sigma)/(\sigma\log\sigma)=N\)。除去 \(\pi^{-Ns}\Gamma(Ns)\) 后，由 Dirichlet 级数唯一性得各 \(m/M\) 和重数。取 \(X\) 为坐标单位向量、\(Y=0\)，有 \(m\equiv1\bmod B\)。故所有约分后分母的最小公倍数正好是 \(M\)。
+\bt{同构给出相同的最小表集合。反向用本页即证首页的两条等价。这里恢复的是环的同构类，无法选回原来任意指定的整基。}
+
+
+\pg{07}{与前稿的衔接}{判零怎样给出环，反演后怎样取回各层}
+\hd{原始记录的可实现性}
+给标签集 \(E\)，设有固定数量的对称槽 \(k\ge3\)。并列、重复和消去给出整次数差 \(F=\Z^{(E)}\)。在无序 \(k\) 重标签组上取自由交换群，记为 \(D_0\)。从每槽选一个标签、连同次数作全组合，得对称逐槽可加的 \(p:F^k\to D_0\)。用报零结果生成子群 \(H_0\)，取 \(P_0=p\bmod H_0\)。
+
+这些记录能由交换群值的对称多加性读数实现，当且仅当每条报非零结果均不属于 \(H_0\)。必要性来自每个实现都经此商分解，充分性由 \(P_0\) 本身给出。设 \(V=F/\{v:P_0(v,F,\ldots,F)=0\}\)，取
+\[
+ C=\{A\in\End_\Z V:P_0(Au,v,\ldots)=P_0(u,Av,\ldots)\}.
+\]
+连续把 \(AB\) 从第一槽移到第二槽得到 \(BA\)。改经第三槽先移 \(A\)，再将 \(B,A\) 依次移入第二槽得到 \(AB\)。除去公共根基后两者相同，故复合封闭且 \(C\) 为交换含幺环。
+
+\hd{什么时候适用本稿的反演}
+起点不要求有限维。若 \(V\) 有限生成，则 \(C\) 亦有限生成于加法，\(R=C/\Tor C\) 在非零时适用上面的定理。若 \(C\) 已有限自由，直接取 \(R=C\)。商掉加法挠元会丢失信息，幂零元则无须预先去除。一般得到的是所选判零实现的相容算子环，不能无条件认作未知的原始模型。
+
+\hd{从支撑恢复退化、混合乘积与局部对偶}
+令 \(L_a\) 为乘 \(a\)。在恢复的表中有
+\eqb{J=\Nil R=\{a:\Tr(L_a L_b)=0\ \text{对每个 } b\in R\}.}
+若 \(a\) 幂零则 \(ab\) 幂零。反过来取 \(b=1,a,\ldots,a^{n-1}\)，用 Newton 恒等式得 \(L_a^n=0\)，再作用于一。取 \(J^j\) 的所有混合乘积生成列，在任一素数处化为 Smith 形，保留实际像及饱和指数。模 \(p^r\) 后，乘积像的正交补恰是转置映射的核，配对由取值给出。
+\bt{前稿的二、三阶微分也可从表重建。在 \(R\oplus R^\vee\) 上取 \(\Phi(x,\lambda)=\lambda(x/(1-x))\)，则二阶型是原格与对偶格的交叉配对，三阶型除以二再用二阶型升指标即得平凡扩张乘法。}
+
+\pg{08}{免去整基最小化}{可数多个乘法表仍能合成一个函数}
+用 \(\cT_R\) 表示所有整基下不同乘法表的集合。给每张表权重
+\[
+ \rho_c=\frac{2^{-\sum_{i\le j,l}|c_{ij}^l|}}
+ {\sum_{c'\in\cT_R} 2^{-\sum_{i\le j,l}|c_{ij}^{\prime\,l}|}}.
+\]
+分母是正数，且至多为 \((\sum_{m\in\Z}2^{-|m|})^K=3^K\)。保留第 4 页的 \(S_c(t),Q_c(t)\)，把 \(1/B\) 换成 \(\alpha=2^{-1/(4L+1)}\)。以 \(q=Q_c(\alpha;X,Y)\) 记归一化长度平方。定义
+\[
+ Z_R^*(w)=\sum_{c\in\cT_R}\rho_c\sum_{(X,Y)\ne0}q^{-w},
+ \qquad \Lambda_R^*(s)=\pi^{-Ns}\Gamma(Ns)Z_R^*(Ns).
+\]
+\kkey{定理五}\(\Lambda_R^*(s)=\Lambda_R^*(1-s)\)，且此函数仍唯一确定 \(R\) 的同构类。
+
+\hd{统一估计保证求和合法}
+对任意实对称 \(S\) 和 \(t>0\)，内层平移高斯和在零平移取最大值。把它按泊松求和展开，各频率的系数均非负，直接取绝对值即证。因此
+\[
+ \sum_{X,Y} e^{-\pi t(\|X\|^2+\|Y+SX\|^2)}
+ \ \le\ \left(\sum_{X\in\Z^N}e^{-\pi t\|X\|^2}\right)^2.
+\]
+减去一后，在 \(t\ge1\) 一致指数衰减。每张表仍自对偶。按概率权相加，套用第 5 页积分式，取 \(d=1\) 即得反射和延拓。因 \(q\ge1\) 且有等号，仍从正实轴增长恢复 \(N\)。
+
+\hd{长度可以聚集，改用紧区间上的矩}
+由 \(Z_R^*(N+1+j)\) 得有限正测度 \(\mu=\sum_{c,X,Y}'\rho_c q^{-N-1}\delta_{1/q}\) 在 \([0,1]\) 上的全部矩，撇号略去零向量对。对每个 \(y\in[0,1]\) 有
+\[
+ \mu(\{y\})=\lim_{m\to\infty}\int(1-(x-y)^2)^m\dd\mu(x).
+\]
+故恢复全部原子。由 Eisenstein 判别法，\(\alpha^{-1}\) 的次数为 \(4L+1\)。每个 \(q\) 唯一确定次数至多 \(4L\) 的整数多项式。按第 7 页筛选便得到全部表，因每张表权重严格为正。
+\bt{这个变体没有整基最小化，仍要对全部不同的表赋权。所需的是精确函数，未断言离散支撑、有限停止或普通整数下标的 Dirichlet 展开。}
+
+
+\pg{09}{真正的理想计数}{把各个幂零层放进同一个反射变量}
+仍取 \(R\) 加法有限自由。记 \(J=\Nil R,\ S=R/J,\ \pi:R\to S\)，置 \(E_j=R\cap(J_\Q)^j,\ V_j=E_j/E_{j+1},\ E_0=R\)。由于 \(JV_j=0\)，各层为 \(S\) 模。约化后分解 \(S_\Q=\prod_i K_i\)，记 \(d_i=[K_i:\Q]\)，\(h_{ij}=\dim_{K_i}(V_j\otimes\Q)_i\)，\(r_j=\rk_\Z V_j=\sum_i d_i h_{ij}\)，其中 \(h_{i0}=1\)。分解和秩均由原环导出。
+
+\hd{提升计数与变量}
+对可逆整理想 \(I\subset R\) 置 \(B'=\pi I,\ n_j=[V_j:B'V_j]\)。固定一个有限指数可逆 \(B'\) 时，提升数为 \(\prod_{j\ge1}n_j\)。事实上，在每个素数处可把局部生成元调到同一陪集 \(x_0+J_p\)。其中代表同一理想的块为 \(x(1+J_p)=x+xJ_p\)，相对体积为 \([J_p:xJ_p]^{-1}\)。在各层上乘 \(x\) 的行列式给出这些指数，逐处相乘即得结论。
+
+取 \(b\) 为序列 \(2,4,16,256,65536,\ldots\) 中第一个超过 \(n\) 的数，每步平方。置 \(w_j=b^j,\ \ell_i=\sum_j w_jh_{ij},\ z_i(s)=1/2+\ell_i(s-1/2),\ W=\sum_j w_jr_j\)。令 \(D=|\disc S|\)，\(S^\#\) 为迹对偶格，\(H_*=\pi^{-1}(DS^\#)\subset R\)。对 \(U=R,H_*\) 定义
+\[
+ A_U(s)=\sum_{\substack{I\subseteq U\\ I\ \text{为 }R\text{ 的可逆整理想}}}
+ \frac{\prod_{j\ge1} n_j^{\,w_j/2-1}}{(n_0\prod_{j\ge1}n_j^{w_j})^s}.
+\]
+两式均按原格测指数。令 \(\Gamma_\infty(\mathbf z)\) 为每个实位取 \(\pi^{-z_i/2}\Gamma(z_i/2)\)、复位取 \(2(2\pi)^{-z_i}\Gamma(z_i)\) 的乘积。
+
+\kkey{定理六}下列完备函数有亚纯延拓，并且自反射。
+\eqb{\mathcal I_R(s)=D^{Ws}\Gamma_\infty(\mathbf z(s))^2 A_R(s)A_{H_*}(s)
+ =\mathcal I_R(1-s).}
+\pf 令 \(F_T(\mathbf z)\) 在有限伊代尔群上积分 \(\mathbf1_{\widehat T}(x)\prod_i|x_i|_f^{z_i}\)，用 \(\widehat S^\times\) 体积为一的乘法测度。每个单位陪集给一个可逆分式理想。由提升计数和各层行列式，
+\(F_S=A_R,\ F_{S^\#}=D^{\sum_i d_i z_i}A_{H_*}\)。
+\bt{这里 \(DS^\#\subseteq S\) 来自迹矩阵的伴随矩阵。把分式理想乘 \(D\) 才变成所需的整理想。公式在绝对收敛半平面先成立，下一页完成反射与反演。}
+
+\pg{10}{只读一个好素数}{由一条局部级数反推出秩、层数与重数}
+有限处自对偶迹测度下，\(\mathbf1_{\widehat S}\) 的傅里叶变换为 \(D^{-1/2}\mathbf1_{\widehat{S^\#}}\)，因为两格互为正交格且指数为 \(D\)。无穷处取自对偶高斯。逐域用 Tate 函数方程 [3]，则 \(\Gamma_\infty F_S\) 在反射后等于 \(D^{-1/2}\Gamma_\infty F_{S^\#}\)，反向因子为 \(D^{1/2}\)。二式相乘后常数相消，再用 \(\sum_i d_i z_i=Ws+(r_0-W)/2\)，即证定理六。不同域在有限处的试验函数可分解成乘积函数的有限和。
+
+\hd{定理七\quad 仅需一个好素数的完整局部因子}
+写 \(A_RA_{H_*}=\sum_m u_m m^{-s}\)，令 \(m_*=\min\{m:u_m>0\}\)。取任意 \(p\nmid m_*\)。这是好素数，此处两格相同，由各处理想独立拼合及所有权重为正，
+\eqb{P_p(T)=\left(\sum_{k\ge0}\frac{u_{m_*p^k}}{u_{m_*}}T^k\right)^{-1/2}
+ =\prod_{i,\,\mathfrak p\mid p}(1-p^{(a-f)/2}T^a).}
+取常数项一的分支。每个因子中 \(f=f_{\mathfrak p}\) 为剩余次数，\(a=f\ell_i\)。好素数处 \(S_p\) 为非分歧整数环之积，各支取素元的所有幂即得几何级数。因 \(m_*\) 在好素数处的指数为零，坏素数处的贡献在所取比值中消去。
+
+\hd{底数、总秩和分支均可反推}
+由各 \(K_i\) 的剩余次数之和为 \(d_i\)，得
+\eqb{W=\deg P_p,\qquad r_0=W-2v_p(\operatorname{lc} P_p).}
+若 \(W=r_0\)，则 \(n=r_0\)。否则 \(0<r_1<b\)，因为有理幂零理想非零时不可能等于自身平方。写 \(b=2^k\)，则
+\[
+ k\le v_2(W-r_0)=k+v_2(r_1)<2k .
+\]
+\(k\) 是不超过此赋值的最大二的幂。于是 \(W\) 的 \(b\) 进位数字就是 \(r_j\)，其和为 \(n\)。再逐次读 \(P_p-1\) 的最低次 \(a\)。它的 \(b\) 进位数字为 \(f,fh_{i1},fh_{i2},\ldots\)，每个均不超过 \(n\)。该项系数除以 \(-p^{(a-f)/2}\) 即为重数。除去相应因子后递推。
+\bt{无需给定 \(D\)。由 \([S:DS^\#]=D^{r_0-1}\)，坏素数都整除 \(m_*\)（若 \(r_0=1\) 则 \(D=1\)）。好素数处可取单位理想，故都不整除 \(m_*\)。已知 \(W\) 时只需读到 \(k=W\)。未知上界时不主张有限停止。}
+
+\pg{11}{可复算实验}{只给非零下标，逐一比对恢复出的表}
+\hd{秩二的完整小盒检验}
+程序 \texttt{One-Theta-Checks.py} 枚举 \(3^6=729\) 张表。每表给 \(e_1^2,e_1e_2,e_2^2\) 六个坐标，均在 \(\{-1,0,1\}\) 内。乘法算子两两交换等价于交换乘法的结合律。以整线性方程检验幺元，取迹配对的行列式分组。
+
+秩二时幺元必本原，否则 \(1=mu,\ |m|>1\) 会使全格等于其真子格 \(mR\)。扩成基 \(1,x\)，写 \(x^2=a+bx\)，判别式 \(\Delta=b^2+4a\)。同判别式的 \(b\) 同奇偶，平移 \(x\) 一个整数可令两表的 \(b\) 相同，进而 \(a\) 相同。因此下表每行恰好是一整个环同构类的全部高度一表。非零含幺环达不到高度零。
+
+\begin{center}\small
+\begin{tabular}{r r r r r r}
+\toprule
+\(\Delta\)&原表数&不同正下标&格点总数&初筛下标&反演表数\\
+\midrule
+ \(0\)&12&12\,289&32\,544&116&12\\
+ \(1\)&12&9\,365&32\,512&96&12\\
+ \(-3\)&12&14\,461&32\,640&136&12\\
+ \(5\)&8&9\,293&21\,760&88&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+统计范围为 \(1\le m\le5M\)。正向把所有格点按下标合并，反演端只接收正支撑集合。程序逐张检查集合相等，另将每张表对应的 \(P=I_2\) 下标送入四组支撑，均只在本组命中。这里 \(B=1153,\ M=1153^{28}\approx5.3854\times10^{85}\)。直接枚举小球，无须逐项扫至 \(5M\)。
+
+\hd{两种总秩相同的厚化}
+取分层秩 \((1,3,4)\) 与 \((1,5,1,1)\)。两组单项式基可取 \(1,x,y,z,x^2,xy,y^2,z^2\) 和 \(1,x,y,z,u,v,x^2,x^3\)，各自将基外的单项式全置零。两环可逆理想无权级数都是 \(\zeta(8s-7)\)，按 \(1,2,4,8\) 加权也都给出二十三。定理七用 \(b=16\)，分别得到
+\[
+ W_1=1+3\cdot16+4\cdot16^2=1073,\qquad
+ W_2=1+5\cdot16+16^2+16^3=4433 .
+\]
+\bt{脚本还对八种分支配置在二、三、五处测试多项式反演，低次数时直接展开几何级数再开方核对。反例的模同构复核到模一百。任意模与任意秩的论证见正文。}
+
+
+\pg{12}{不要求有限秩的识别定理}{只从换槽与消去识别完整乘法}
+回到第 8 页。记 \(U=D_0/H_0\)，\(P=P_0:V^k\to U\) 已除去公共根基，\(C\) 为相容算子环，\(k\ge3\)。下面的条件只涉及这个读数。既不要求 \(V,U\) 有限生成，也不要求它们无挠。
+
+\hd{定理八\quad 三个条件与一种乘法模型等价}
+在 \(V\) 中寻找 \(e_1,\ldots,e_k\)，以 \(\phi_i(v)\) 表示把第 \(i\) 个 \(e_i\) 换为 \(v\) 后的读数，\(\phi=(\phi_i)_i\)。要求
+
+\kkey{一} \(P(e_i,e_i,v_3,\ldots,v_k)=0\) 对每个 \(i\) 和所有其余方向成立。
+
+\kkey{二} \(\phi:V\to U^k\) 单射，即这 \(k\) 次读数能分离所有方向。
+
+\kkey{三} \(\rho:C\to U,\ \rho(A)=P(Ae_1,e_2,\ldots,e_k)\) 满射。
+
+存在这样的一组方向，当且仅当有一个交换含幺环 \(A_0\)，使加法群 \(U,V\) 可分别识别为 \(A_0,A_0^k\)，且对各列 \(v_j=(x_{ij})_{i=1}^k\) 有
+\eqb{P(v_1,\ldots,v_k)=\sum_{\sigma\in S_k}\prod_{j=1}^k x_{\sigma(j),j}
+ =\operatorname{per}(x_{ij}).}
+这里出现的是积和式（permanent）。行列式中的置换符号在此没有出现，因为原读数换槽对称。
+
+\hd{证明\quad 由三条条件推出环}
+对 \(A\in C\)，有 \(\phi_i(Ae_i)=\rho(A)\)。当 \(j\ne i\) 时，\(\phi_j(Ae_i)\) 中含 \(Ae_i,e_i\)。把 \(A\) 移到第三个位置，按条件一此值为零。因此
+\[
+ \phi(Ae_i)=(0,\ldots,\rho(A),\ldots,0).
+\]
+条件三推出 \(\phi\) 满射，条件二使它成为同构。若 \(\rho(A)=0\)，则所有 \(Ae_i=0\)。在 \(\phi_i(Av)\) 中移走 \(A\) 即知 \(Av=0\)，故 \(\rho\) 也为加法同构。把 \(C\) 的复合移到 \(U\) 上，单位元就是 \(P(e_1,\ldots,e_k)\)。
+\bt{第三条有实质内容，它要求每个输出值可由一个对所有方向都相容的加法作用实现。它不预设这些作用唯一、彼此交换或带有指定的乘法表。}
+
+\pg{13}{反向实现与不丢失性}{为什么只报零或非零就能保留整个环}
+记 \(t_i(x)=\phi^{-1}(0,\ldots,x,\ldots,0)\)。上一页说明 \(t_i(x)=\rho^{-1}(x)e_i\)。因此有不用除法的恢复式
+\eqb{1_U=P(e_1,\ldots,e_k),\qquad
+ x\cdot y=P(t_1(x),t_2(y),e_3,\ldots,e_k).}
+事实上把各算子移到同一槽，就得到复合。把每个 \(v_j\) 展为各 \(t_i\) 的和，重复行的项由条件一消失，留下各排列，给出积和式。反过来，在积和式模型中取坐标单位向量。各 \(\phi_i\) 就是坐标投影，同时乘任意元素都是相容算子。三条条件全部成立。选取别的满足条件的方向组，所得环仍与内在的 \(C\) 同构。
+
+\hd{从任意环构造原始真假表，再反向恢复}
+取任意交换含幺环 \(A_0\)，给 \(A_0^k\) 任意加法生成标签，允许有限整次数差。只报告积和式是否为零，随后忘掉全部坐标值。第 8 页的普遍商 \(U\) 映到 \(A_0\)，这个映射是同构。
+
+\pf 加法标签的每个关系放入任一槽都必报零，故在普遍商内可直接使用 \(A_0^k\) 的方向。令 \(\iota_i(a)\) 表示第 \(i\) 坐标为 \(a\) 的方向。逐槽展开，重复行的项已经报零。对 \(i\ne j\) 用如下两列，其他列各占其余一行，
+\[
+ \iota_i(a)-\iota_j(1),\qquad \iota_i(ab)+\iota_j(b).
+\]
+积和式为零。展开这条零关系，恰把两行的 \(a,b\) 换成 \(ab,1\)。反复施行后，每个生成读数都等于只在第一行放乘积、其余行放一的读数。后者对乘积可加，给出 \(A_0\to U\) 的双侧逆。坐标投影又分离方向，公共根基商恰好给出 \(A_0^k\)。
+
+\hd{无限秩与小特征}
+例如 \(A_0=\Z[t,u]/(2u,u^2)\) 有无限加法秩，且 \(u\ne0,\ 2u=u^2=0\)。上述证明逐次只用有限项，对它完全适用。随附程序另对 \(\mathbb F_2[u]/(u^2)\) 的三槽模型穷举零关系，五十六维对称立方降为二维，恢复的相容算子空间也为二维，含非零平方零算子。
+\bt{这是一类记录的充要识别定理。若只在一个整域内询问 \(xyz=0\)，读数仅报告某一项是否为零，便没有这些混合方向所提供的消去关系。}
+
+
+\pg{14}{由同一读数得到行列式}{先分开各排列，再取符号和}
+原判零记录对称，直接把整列换位再交错相加会给零。定理八让我们先取出列在各个方向上的分量。记 \(\pi_i=t_i\phi_i\in\End_\Z V\)。给每列各分量一个独立的形式变量 \(w_{ij}\)，写 \(W=(w_{ij})\)。定义
+\[
+ \mathcal P_e(W;v)=P\left(\sum_i w_{i1}\pi_i v_1,\ldots,
+                                  \sum_i w_{ik}\pi_i v_k\right).
+\]
+这里可先把系数当作加法群 \(U\) 的元素，形式变量只记录每项用了哪些分量。由定理八，
+\eqb{\mathcal P_e(W;v)=\sum_{\sigma\in S_k}
+       \left(\prod_{j=1}^k w_{\sigma(j),j}\right)
+       P(\pi_{\sigma(1)}v_1,\ldots,\pi_{\sigma(k)}v_k).}
+\hd{两个读法和一个恢复式}
+把每个 \(w_{ij}\) 取一，得到原始 \(P(v_1,\ldots,v_k)\)。把每个排列的系数按符号相加，得到
+\[
+ \Delta_e(v)=\sum_{\sigma\in S_k}\operatorname{sgn}(\sigma)
+ P(\pi_{\sigma(1)}v_1,\ldots,\pi_{\sigma(k)}v_k)
+ =\det[\phi_i(v_j)]_{i,j=1}^k .
+\]
+右端在定理八恢复的环上计算。左端只要加法和消去，既不除以 \(k!\)，也不需要分辨正负号的特征假设。把前两列换成下式，立即有
+\eqb{x\cdot y=\Delta_e(e_1-t_2(y),e_2+t_1(x),e_3,\ldots,e_k)-1_U.}
+因为前两行的块为 \(\left(\begin{smallmatrix}1&x\\-y&1\end{smallmatrix}\right)\)。这说明最小的混合块就能保留退化方向。即使 \(x\) 幂零，代入 \(y=1_U\) 仍可读出 \(x\)。
+
+\hd{所有混合幂与选择的影响}
+对 \(2\le j\le k\)，将头 \(j\) 列改为 \(e_i+t_{i+1}(x_i)\)，第 \(j\) 列循环回第一行，其余列不改。行列式中只有恒等和完整循环有贡献，故得到
+\[
+ \Delta_e=1_U+(-1)^{j-1}x_1\cdots x_j.
+\]
+更长的乘积迭代两列式即可。把 \(x_i\) 取遍幂零根基，输出的差生成实际的 \(J^j\)，无需先取饱和。经 \(\rho^{-1}\) 回到 \(C\) 后，任一合格的方向组都是 \(V\) 的 \(C\) 基。固定输入列而换基，行列式只乘一个单位，故它生成的主理想与方向组无关。
+\bt{推导顺序很重要。先通过判零商与相容算子证明各列可分解，再由这些投影得到交错行列式。三条条件中任何一条未经验证，都不能直接套用这里的恢复结论。}
+\pg{15}{无限加法秩的反射}{有限生成的环可以有无限多个独立方向}
+对任意交换含幺环 \(A_0\)，固定一个与环无关的可数清单，交替列出以下两类问题。可将合法的有限表示和有限运算表按字符串长度再按字典序排列。所有环同态保幺。
+
+\kkey{生成关系} 对整数多项式有限表 \(f_1,\ldots,f_r\)，能否找到生成整个环的 \(m\) 个元素，使各 \(f_i\) 同时为零。等价于从 \(B=\Z[X_1,\ldots,X_m]/(f_1,\ldots,f_r)\) 存在到 \(A_0\) 的满射。
+
+\kkey{有限商} 给定一个有限环的加法与乘法表，能否从 \(A_0\) 满射到它。
+
+以 \(\varepsilon_j\in\{0,1\}\) 记录第 \(j\) 问的答案，\(j\ge1\)。置 \(\alpha_j=(2j+1+\varepsilon_j)^{-1}\)，\(Q_j(x,y)=x^2+(y+\alpha_j x)^2\)。定义
+\eqb{\Psi_{A_0}(s)=\pi^{-s}\Gamma(s)\sum_{j\ge1}2^{-j}
+  \sum_{(x,y)\in\Z^2\setminus\{0\}}Q_j(x,y)^{-s}=\Psi_{A_0}(1-s).}
+第 9 页一致高斯界与第 5 页反射证明适用于 \(N=1\)。用第 9 页的矩反演可知全部原子。在 \(1<Q_j<5/4\) 中仅有 \((x,y)=(\pm1,0)\)，故每项给出唯一值 \(1+\alpha_j^2\)。各 \(j\) 的两个候选值彼此不交，因而恢复全部答案。
+
+\hd{定理九\quad 两种恢复}
+若 \(A_0\) 作为含幺环有限生成，第一类答案就决定其同构类。事实上由 Hilbert 基定理 [5]，每个此类环有限表示且 Noetherian。若两环答案相同，把各自的表示交给对方，得双向满射。复合所得的满自同态 \(F\) 的核链 \(\ker F^m\) 稳定。取稳定后的 \(m\)，每个 \(x\in\ker F\) 写成 \(F^m y\)，便有 \(y\in\ker F^{m+1}=\ker F^m\)，所以 \(x=0\)。
+
+若每个给定的有限指数只对应有限多个理想，第二类答案决定全体有限商的逆极限。令 \(K_m\) 是指数至多 \(m\) 的理想之交。两环有相同有限商时，每侧的 \(A_0/K_m\) 都是对侧相应商的商，因它嵌入指数至多 \(m\) 的商的有限乘积。对侧到它的满射再接各坐标投影，核均包含对侧的 \(K_m\)，故满射经对侧相应商分解。两有限环于是同构。这类同构向下相容地限制，用有限分支树取一条无限链，即得完备化同构。
+\bt{这里把生成与有限商的真假显式编码进长度。生成性可能需要无限核查，故这个反射式不提供通用的有限判定算法。只有第二类答案时，第 2 页已证明原环可能无法恢复。}
+
+\pg{16}{推广与边界}{单位元、有限性和外加选择分别用在哪里}
+\hd{若允许一条固定的辅助方向，可以再去掉幺元}
+对任意正秩、加法有限自由且有对称双线性乘法的对象，甚至不要求结合律，保持最小表规则。令 \(H=\max(1,\min H(c))\)。取 \(v\in\Z^{n^2}\) 为单位矩阵逐列排成的向量。仅将第 4 页 \(S_c(t)\) 的首项换成 \(t^L vv^t\)。
+
+所有范数估计仍可用，因为 \(\|vv^t\|=n\le h\)。第 6 页的上界相应换为 \(\sigma\le B^{-L}(h+h/(B-1)+B^{-L})<1/(16n)\)。现有
+\[
+ b_L=2(v^tY)(v^tX)\le n(\|X\|^2+\|Y\|^2)=n b_0.
+\]
+筛选 \(b_0=2n,\ b_L=2n^2\)，等号强迫 \(X=Y=v\) 或 \(X=Y=-v\)。所读中间数字直接给出原表。这样仍有单变量反射和支撑反演，省去单位元检验，代价是利用整基中预先固定的向量。
+
+\hd{三种结论的适用范围}
+\kkey{平方指数}二元正定模型中直接来自 \(u^2\) 的指数，可区分局部同构的幂零环。一般高维格不能沿用第 3 页二元的基论证。
+
+\kkey{整数乘法}第 4--7 页针对特制的正定格族。所用次数与底数是人为选择，既不推出通常商环计数具有该性质，也未证明能高效计算最小表。第 16 页的无限秩反射要用另一组可数的生成与商问题。
+
+\kkey{可逆理想}第 10--11 页使用真实理想并赋权，保留每个好素数的分层数据。第 2 页两环均有分层秩 \(1,2,1\)，故此计数仍无法恢复层间乘法。
+
+\hd{解析工具与前稿}
+{\small
+[1] C. Burrin，\href{https://user.math.uzh.ch/burrin/download/Topics2022.pdf}{L-functions and Modular Forms}，定理 32，偶整二次型的模性。\\
+{}[2] \href{https://math.berkeley.edu/~ltomczak/notes/Mich2022/MF_Notes.pdf}{Modular Forms 讲义}，定理 5.11，Epstein 级数与对偶格。\\
+{}[3] B. Poonen，\href{https://math.mit.edu/~poonen/786/notes.pdf}{MIT 18.786 讲义}，定理 5.16，全局 zeta 积分。\\
+{}[4] 前稿 \texttt{Nilpotent-Determinant.tex}，相容算子、混合行列式和提升计数。\\
+{}[5] The Stacks Project，\href{https://stacks.math.columbia.edu/tag/00FM}{Tag 00FM}，有限型整代数的 Noether 性。}
+\bt{复算环境为 Python 3.8 或以上并安装 SymPy。运行 \texttt{python3 One-Theta-Checks.py}。}
+\label{last}
+\end{document}
