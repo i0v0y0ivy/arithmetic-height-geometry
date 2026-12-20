@@ -6,7 +6,15 @@ Read ten theorem statements, proofs and scope notes in Chinese and English. Run 
 
 本包收录十条定理的中英文陈述、证明与适用范围。安装后，可离线复算有限示例及六组圆周率级数。需要检索公开资料时，可调用只读网络接口。
 
-[English preprint (PDF) · 英文预印本](preprint/main.pdf) · [LaTeX](preprint/main.tex) · [Manuscripts · 18 篇原稿](archive/) · [MCP Registry · 官方目录](https://registry.modelcontextprotocol.io/v0.1/servers?search=arithmetic-height) · [Recorded example · 调用实录](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/discovery/AHG-MCP-demo.mp4)
+[English preprint (PDF) · 英文预印本](preprint/main.pdf) · [LaTeX](preprint/main.tex) · [Manuscripts · 19 篇原稿](archive/) · [MCP Registry · 官方目录](https://registry.modelcontextprotocol.io/v0.1/servers?search=arithmetic-height) · [Recorded example · 调用实录](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/discovery/AHG-MCP-demo.mp4)
+
+## Optimal orderings of two-state matrix products · 二状态矩阵乘积的最优顺序
+
+[AHG-R10 · Bilingual guide · 双语导读](archive/Two-State-Orders/) · [English PDF](archive/Two-State-Orders/Two-State-Orders-EN.pdf) · [中文 PDF](archive/Two-State-Orders/Two-State-Orders-ZH.pdf) · [Code and checks · 复算程序](archive/Two-State-Orders/code/)
+
+For a two-state chain with identity off transitions and a nonzero all-off value, exact queries activating at most three labels recover all minimum-width orders in compact form. The worst-case query complexity is quadratic, even for finding one such order.
+
+在关闭转移为单位阵、全关值非零的二状态链上，每次至多开启三位即可恢复全部最小宽度顺序的紧凑描述。即使仅找一条最优顺序，最坏查询次数也为二次量级。
 
 ## One theta series and the recovery of multiplication · 单变量反射与乘法恢复
 
