@@ -1,0 +1,491 @@
+﻿编号,PDF页码,所在节,条目或上下文,源码标签,源码行号,核心问题,要点,LaTeX公式（联立式保留整组）
+式（1.1）,7,问题与主要结论,两条重构路线,eq:main-bridge,250,基本等式,幂矩的混合差分、乘积读数与形式微分相等。,"\frac{\Delta_{v_1}\cdots\Delta_{v_j}m_j(0)}{j!}
+ =\lambda(v_1\cdots v_j)
+ =\frac{(-1)^{j-1}}{(j-1)!}D^jf_e[v_1,\ldots,v_j]."
+式（1.2）,7,问题与主要结论,从局部增长到算术高度,eq:main-growth,261,,,"\lim_{q\to\infty}\nabla_q^r(h_{q,k},t_{p,q,k})
+ =\len_{A_\p}(A_\p/\p^k A_\p)\,(\Delta,d_p)."
+式（2.1）,8,从判零关系构造标量实现,词、读数与全背景关系,eq:base-ideal,277,,,"\begin{aligned}
+ I&=\{b\in P:ubv\in Z\text{ 对一切词 }u,v\},\\
+ B&=P/I,\qquad G=P/Z,\qquad \pi:B\to G.
+\end{aligned}"
+式（2.2）,8,从判零关系构造标量实现,存在性与全部实现,eq:base-criterion,296,标量实现,判零表何时允许特征零的归一化交换实现。,"Z\text{ 是饱和加法子群},\qquad 1\notin Z,\qquad
+ [x_i,x_j]\in I\quad(1\le i,j\le m)."
+式（2.3）,9,从判零关系构造标量实现,词、读数与全背景关系,eq:base-quotient,307,,,"J_l=\{a\in D:l(ab)=0\text{ 对一切 }b\in D\},\qquad
+ A_F=D/J_l,\qquad \lambda([a])=l(a)."
+式（2.4）,9,从判零关系构造标量实现,哪些标量来自原有复合,eq:base-ratio,329,,,"\lambda(b)=a/c\quad\Longleftrightarrow\quad
+ c\pi(b)=a\pi(1),\qquad a,c\in C,\quad c\ne0 ."
+式（2.5）,9,从判零关系构造标量实现,保核环,eq:base-field,343,保核环,用最高混合差分的零集判定哪些操作是标量。,"K\,\id_V=\{T\in\End_{\mathrm{add}}V:T(L_{\mathbf v})\subseteq L_{\mathbf v}
+                       \ \text{对每个 }{\mathbf v}\}."
+式（2.6）,10,从判零关系构造标量实现,从零张量恢复多项式,eq:base-hom,364,,,P(x)=c\quad\Longleftrightarrow\quad x^d-ce^d\in L .
+式（2.7）,10,从判零关系构造标量实现,由最高混合差分的零集唯一确定域,eq:base-rec,371,,,"\sum_{i=0}^{n-1}p_i(-1)^{n-1-i}m_{n-i}=\frac{n}{d}p_n,\qquad n\ge1 ."
+式（3.1）,11,单泛函、插值与连续对偶,内部标量,so:scale,394,,,"\lambda_w(b)=c\quad\Longleftrightarrow\quad b-cw\in Z',\qquad c\in C ."
+式（3.2）,12,单泛函、插值与连续对偶,整数层的插值与最小分母,so:compat,425,,,\sum_i d_i b_i=0\quad\Longrightarrow\quad\sum_i g_i(b_i)=0 .
+式（3.3）,12,单泛函、插值与连续对偶,目标值的三种情形,so:den,432,整数分母,由目标在商群中的阶计算全部可能的读数。,"\{f(p):f|_D=g_D\}
+ =f_0(p)+
+ \begin{cases}
+ \{0\},&n=1,\\
+ \frac1n\Z/\Z,&n\ge2,\\
+ T,&n=0 .
+ \end{cases}"
+式（3.4）,12,单泛函、插值与连续对偶,整数层的插值与最小分母,so:local,448,,,"\#\Hom_\Z(U,T[\ell^k])=\ell^{\min(k,v_\ell(n))}."
+式（3.5）,12,单泛函、插值与连续对偶,单泛函的平移,so:interp,459,,,"A/U^\perp\simeq U^*,\qquad
+ \varprojlim_{\dim U<\infty} A/U^\perp\simeq A^* ."
+式（3.6）,12,单泛函、插值与连续对偶,单泛函的平移,so:zero,464,,,"\forall x\in A,\quad
+ \big[\,\lambda(xc_\nu)=0\ \text{对全部 }\nu\,\big]
+ \quad\Longrightarrow\quad\lambda(xp)=0 ."
+式（3.7）,13,单泛函、插值与连续对偶,两次稳定的秩差,so:rank,482,两次极限,用两张矩阵的秩差测量目标中未确定的维数。,"\lim_{n\to\infty}\lim_{m\to\infty}
+ \big(\rk H(W_m,D_n+V)-\rk H(W_m,D_n)\big)
+ =\dim_K V/(V\cap D)."
+式（3.8）,13,单泛函、插值与连续对偶,域上的精确插值与秩差,so:finite,497,,,"f(p)=\big(g_D(c_1),\ldots,g_D(c_s)\big)
+ H^{-1}\big(\lambda(x_i p)\big)_{i=1}^s ."
+式（3.9）,13,单泛函、插值与连续对偶,两种完备化的共同约束,so:match,514,,,"\overline{\delta(A)}=
+ \{(f,h)\in A^*\times\widehat A:
+                 f(b)=\lambda(hb)\quad\forall b\in J_{\rm fin}\}."
+式（3.10）,13,单泛函、插值与连续对偶,线性读数与乘法截断何时相容,so:finite-ideal,529,,,"b\in J_{\rm fin}\quad\Longleftrightarrow\quad
+ \rk\big(\lambda(bxy)\big)_{x,y\in A}<\infty ,"
+式（3.11）,14,单泛函、插值与连续对偶,由配对恢复相容的连续空间,so:mackey,540,,,"p_D(L)=\sup_{b\in D}|L(b)|,\qquad
+ E_\lambda=\widehat{J}^{\,\{p_D:D\in\mathcal D\}} ."
+式（3.12）,14,单泛函、插值与连续对偶,连续对偶与乘子的刻画,so:comm,548,,,"E_\lambda'=A,\qquad
+ \{S\in\End_{\rm cont}(E_\lambda):ST_a=T_aS\ \forall a\in A\}
+ =\{T_b:b\in A\}."
+式（3.13）,14,单泛函、插值与连续对偶,存在性、可度量性与唯一性,so:cofinal,571,连续结构,哪些乘法配对能恢复相容的可度量完备空间。,"\exists (D_n)_{n\ge1}\subseteq\mathcal D,\quad
+ \forall D\in\mathcal D\quad\exists n,m\ge1,\qquad D\subseteq mD_n ."
+式（3.14）,15,单泛函、插值与连续对偶,联合闭包,so:joint,608,,,"(g,y)\in\overline\Gamma\ \Longleftrightarrow\
+ \left[\sum_i d_i b_i+\sum_\ell c_\ell p_\ell=0
+ \ \Longrightarrow\
+ \sum_i g_i(b_i)+\sum_\ell c_\ell y_\ell=0\right],"
+式（3.15）,15,单泛函、插值与连续对偶,全部通道的极限与反演代价,so:sequence,630,,,"p\in D\quad\Longleftrightarrow\quad
+ \forall (x_k)\subset A,\quad
+ \big[\forall i,b,\ \lambda(x_kd_i b)\to0\big]
+ \ \Longrightarrow\ \lambda(x_kp)\to0 ."
+式（3.16）,16,单泛函、插值与连续对偶,全部通道的极限与反演代价,so:cost,639,,,"\boxed{\displaystyle
+ \sup_{x\in A}\frac{|\lambda(xp)|}{\sup_{b\in D_0}|\lambda(xdb)|}
+ =\inf_{dy=p}\|y\|_{D_0}.}"
+式（4.1）,16,幂矩、形式高度与保留原读数的延拓,幂矩的双向重建,eq:mom-log,676,,,"f(e+h)=\sum_{n\ge1}\frac{(-1)^{n-1}}{n}m_n(h),
+ \qquad D_e f(e-h)=U(h)."
+式（4.2）,16,幂矩、形式高度与保留原读数的延拓,幂矩的双向重建,eq:mom-mixed,681,,,"T_n(e)[v_1,\ldots,v_n]=\lambda(v_1\cdots v_n)."
+式（4.3）,17,幂矩、形式高度与保留原读数的延拓,从重复复合到形式对数,eq:mom-quotient,705,反向构造,由所有阶的矩关系重建带标记的可见代数。,"I_l=\{p\in S:l(pq)=0\ \text{对所有 }q\in S\},
+ \qquad A=S/I_l ."
+式（4.4）,17,幂矩、形式高度与保留原读数的延拓,从重复复合到形式对数,eq:mom-shift,715,,,"\begin{aligned}
+ T_n(e+h)[p]
+ &=\sum_{r\ge0}(-1)^r\binom{n+r-1}{r}\lambda(ph^r)\\
+ &=\lambda\big(p(1+h)^{-n}\big).
+ \end{aligned}"
+式（4.5）,17,幂矩、形式高度与保留原读数的延拓,指数界与解析性,eq:mom-estimate,734,,,"|\lambda(w_1\cdots w_n)|
+ \le C R^n \prod_{i=1}^n\|w_i\|\qquad(n\ge1)."
+式（4.6）,19,幂矩、形式高度与保留原读数的延拓,保留指定泛函的相对实现,eq:mom-relative,796,,,t_D(\m)\le 1\qquad\text{对每个极大理想 }\m\subset D.
+式（5.1）,20,独立观测、分式与差分的停止阶,独立观测的关系商,eq:op-tensor,862,张量积,独立观测的乘法如何与高度构造相容。,"F^{(A\times B)}\Big/\bigcap_{u,v}\ker\mathcal R_{u,v}
+ \ \simeq\ A\otimes_F B ."
+式（5.2）,21,独立观测、分式与差分的停止阶,局部化的对偶,eq:op-local-dual,898,,,"C^\vee\simeq
+ \left\{(\phi_s)_{s\in S}\in\prod_{s\in S}A^\vee:
+       \phi_s=t\phi_{st}\ \text{对所有 }s,t\in S\right\}."
+式（5.3）,22,独立观测、分式与差分的停止阶,停止阶与局部幂零指数,eq:op-stop,941,,,s<\infty\quad\Longleftrightarrow\quad \dim_F D<\infty .
+式（5.4）,22,独立观测、分式与差分的停止阶,停止阶与局部幂零指数,eq:op-order,945,差分停止,对角理想的幂何时稳定，如何测量幂零阶。,"s=2h-1,\qquad h=\max_\gamma\min\{r\ge1:\m_\gamma^r=0\}."
+式（5.5）,22,独立观测、分式与差分的停止阶,各块的联合像,eq:op-length,987,,,"\begin{aligned}
+ e_\gamma E_j
+ &=\spn_k\{z_\gamma^\alpha:|\alpha|\le j\},\\
+ \dim_k e_\gamma E_{h-1}
+ &=\len_{D_\gamma}D_\gamma .
+ \end{aligned}"
+式（6.1）,24,由一个标量场反演全部微分,混合方向反演,eq:mix-inv,1026,,,"f(x)-f(b)=(m-1)!\int_{\R_+^m}
+    \big[h(b+a(s))-h(x+a(s))\big]\,\dd s ."
+式（6.2）,25,由一个标量场反演全部微分,合并单纯形,eq:mix-simplex,1063,,,"\Lambda_f\left(\frac{P}{\prod_i x_i}\right)
+ =(-1)^n(m-1)!\int_{\Delta_{m+n-1}}
+ (P(\partial)h)\left(\sum_j s_j a_j+\sum_i t_i x_i\right)\dd(s,t)."
+式（6.3）,25,由一个标量场反演全部微分,微分关系与基点代数,eq:mix-ann,1075,,,"I=\bigoplus_{n\ge0}I_n=\Ann_S h,\qquad
+ R=S/I,\qquad r_n=\dim_{\R}\{P(\partial)h:P\in S_n\}."
+式（6.4）,26,由一个标量场反演全部微分,一般齐次观测的可逆性,eq:mix-kernel,1118,,,"\anpair{K_A(u)}{z(u)^{-m}}=\frac{1}{A(z)},\qquad z\in Z_\Omega ."
+式（6.5）,27,由一个标量场反演全部微分,一般齐次观测的可逆性,eq:mix-beta,1146,,,"T_n^{J_Ah}(x)[P]=\frac{(-1)^n}{(n-1)!}
+ \int_0^1 t^{m-1}(1-t)^{n-1}
+ \anpair{K_A(u)}{(P(\partial)h)((1-t)x+tu)}\,\dd t ."
+式（6.6）,28,由一个标量场反演全部微分,乘积分母,eq:mix-den,1182,混合分母,从一个标量场读取含多项式分母的观测。,"\boxed{\displaystyle
+ \Lambda_f\left(\frac{P}{Q}\right)=
+ (-1)^n\frac{(m-1)!}{(m+n-1)!}\,
+ \anpair{K_{AQ}}{P(\partial)h}.}"
+式（6.7）,28,由一个标量场反演全部微分,对指定的势做商，恰好去掉不可见部分,eq:mix-quotient,1200,,,"\big(\mathcal{U}^{-1}R_f\big)_0
+ \ \simeq\ (\mathcal{U}^{-1}S)_0\Big/\{a:\Lambda_f(ab)=0\ \ \forall b\}."
+式（7.1）,28,连续观测的乘法与仅用等值关系的重构,连续观测代数,eq:obs-product,1213,观测乘法,两个连续观测如何借助同一条线段积分相乘。,"(a\star b)(f)=
+ \anpair{\mu_a(u)\otimes\mu_b(v)}
+ {\int_0^1 T_2^f((1-t)u+tv)[e,e]\,\dd t}."
+式（7.2）,29,连续观测的乘法与仅用等值关系的重构,在所有光滑势上定义乘法,eq:obs-cone,1235,,,\Omega=\{x\in V:\chi(x/e)>0\ \ \text{对每个非零实连续特征 }\chi\}.
+式（7.3）,29,连续观测的乘法与仅用等值关系的重构,连续分母的有界性判据,eq:obs-bound,1252,,,"\left|\sum_j c_j\right|
+ \le C\max_{|\alpha|\le N}\sup_{u\in D}
+ \left|\partial_u^\alpha\sum_j c_j\,\widehat a(z_j)g_{z_j}(u)\right|."
+式（7.4）,29,连续观测的乘法与仅用等值关系的重构,连续分母的有界性判据,eq:obs-inverse,1259,,,"b=\mathbf 1\circ R_a^{-1},\qquad f=R_b h,\qquad c(f)=(b\star c)(h)."
+式（7.5）,30,连续观测的乘法与仅用等值关系的重构,由等高与乘积判零确定标量运算,eq:obs-chord,1281,,,"Q_f(x,y)=2\int_0^1
+ \frac{f((1-t)y+tx)-(1-t)f(y)-tf(x)}{t(1-t)}\,\dd t ."
+式（7.6）,30,连续观测的乘法与仅用等值关系的重构,由等高与乘积判零确定标量运算,eq:obs-gamma,1289,,,"(\Delta_{xy}\star\Delta_{zv})(f)
+ =(t_x-t_y)(t_z-t_v)-\Gamma(p_x,p_y;p_z,p_v)."
+式（7.7）,31,连续观测的乘法与仅用等值关系的重构,由等高与乘积判零确定标量运算,eq:obs-hua,1312,,,"\begin{aligned}
+ S_u(a)&=a-J\big(J(a)+J(u-a)\big),\\
+ a\odot b&=\tfrac12\big(S_u(a+b)-S_u(a)-S_u(b)\big).
+\end{aligned}"
+式（7.8）,32,连续观测的乘法与仅用等值关系的重构,何时可从可见射线恢复原方向,eq:cone-unit,1360,方向与单位,在非退化二次截面上从可见射线重建原锥。,"\rho=\sqrt{\gamma(N,N)},\qquad
+ X_{\rm rec}(x)=\exp\big(\rho T_x-\gamma(N,Y_x)\big)(1,h_x)."
+式（8.1）,32,单点整除与连续反演,从含幺环辨认标量与有限阶商,oi:jet,1384,,,"\widehat a(X)=\anpair{\mu_a}{(1+t\cdot X)^{-1}}
+ =\sum_{\alpha\in\N^k}(-1)^{|\alpha|}
+ \binom{|\alpha|}{\alpha}\anpair{\mu_a}{t^\alpha}X^\alpha ."
+式（8.2）,32,单点整除与连续反演,内在实标量与全部复值特征,oi:squares,1396,,,"\R\mathbf 1=\{a\in\mathcal A:P(a)\in S\ \text{对所有次数至多二的 }
+ P\in\Z[T]\}."
+式（8.3）,33,单点整除与连续反演,单点的各阶商,oi:trunc,1428,,,"\mathcal A/\m^{r+1}\simeq\R[X_1,\ldots,X_k]/(X_1,\ldots,X_k)^{r+1},
+ \qquad \bigcap_{r\ge0}\m^{r+1}=0 ."
+式（8.4）,33,单点整除与连续反演,从单点读数恢复光滑势,oi:limitrows,1445,,,"\mathcal L=\{b\mapsto\lim_j L_j(b):L_j\in J,\ 
+                    \text{对每个 }b\in\mathcal A\text{ 极限均存在}\}."
+式（8.5）,33,单点整除与连续反演,全部有限阶读数的整除判据,oi:test,1470,单点整除,怎样由某个实特征处的有限阶商检验理想成员。,"\boxed{\quad p\in D\quad\Longleftrightarrow\quad
+ \forall (L_j)\subset J,\quad
+ \Big[(\forall i,b,\ L_j(d_i b)\to0)\ \Longrightarrow\ L_j(p)\to0\Big].\quad}"
+式（8.6）,34,单点整除与连续反演,整除与唯一性的差别,oi:recover,1496,,,"\begin{aligned}
+ p(f)\text{ 由 }Tf\text{ 唯一确定}
+    &\iff p\in\overline D^{\,\sigma(\mathcal A,\mathcal L)},\\
+ p(f)\text{ 是 }Tf\text{ 的连续线性函数}
+    &\iff p\in D .
+ \end{aligned}"
+式（8.7）,34,单点整除与连续反演,有限阶提升、极限与最小放大倍数,oi:lift,1522,,,"\mathcal A/\m^{n+1}\ \xrightarrow{\ \times d\ }\ \mathcal A/\m^{n+s+1},
+ \qquad R_d:J_{n+s}\twoheadrightarrow J_n ."
+式（8.8）,34,单点整除与连续反演,逼近的全部可能值,oi:limits,1531,,,"\mathcal V_{d,p}(g)=
+ \begin{cases}
+ \{g(y)\},&p=dy,\quad y\in\mathcal A,\\
+ \R,&p\notin d\mathcal A .
+ \end{cases}"
+式（8.9）,34,单点整除与连续反演,有限阶提升、极限与最小放大倍数,oi:powers,1550,,,"g(y)=\lim_{j\to\infty}\frac1c\sum_{h=0}^{n_j}
+           U_j\big(p(\mathbf 1-d/c)^h\big)."
+式（8.10）,34,单点整除与连续反演,有限阶提升、极限与最小放大倍数,oi:cost,1560,,,\sup_{n\ge0}C_n=\inf_{dy=p}\ \sup_{q(g)\le1}|y(g)| .
+式（8.11）,35,单点整除与连续反演,一个标量场与统一分式反演,oi:shift,1581,,,"\begin{aligned}
+ H_{a,m}(x)&=T_m^{R_a f}(x)[e^m],\qquad H_{a,m+1}=-\tfrac1mD_eH_{a,m},\\
+ H_{a,1}(x)&=(m-1)\int_0^1t^{m-2}
+ H_{a,m}((1-t)x+te)\,\dd t\quad(m\ge2).
+ \end{aligned}"
+式（8.12）,35,单点整除与连续反演,分式反演与多因子公式,oi:kernel,1599,分式反演,当乘积分母可逆时，从给定通道读出目标分式。,"\boxed{\displaystyle
+ \left(\frac pq\right)(f)=
+ \left\langle\mu_B(u)\otimes\mu_p(v),\,
+    \int_0^1 H_{a,2}((1-t)u+tv)\,\dd t\right\rangle .}"
+式（8.13）,35,单点整除与连续反演,分式反演与多因子公式,oi:simplex,1606,,,"(ab_1\cdots b_n)(f)=(n-1)!
+ \left\langle\bigotimes_{j=1}^n\mu_{b_j}(u_j),\,
+       \int_{\Delta_{n-1}} H_{a,n}\left(\sum_j t_j u_j\right)\dd t\right\rangle ."
+式（8.14）,36,单点整除与连续反演,连续逆的管域判据,oi:tube,1647,逆的存在,在适当的复管域上检验变换的一致多项式下界。,"\boxed{\displaystyle |\widehat a(\xi+\mathrm i\eta)|
+ \ge c\left(\frac{|\xi|}{|\xi+\mathrm i\eta|}\right)^N
+ \qquad(\xi\in\Gamma,\ \eta\in V^*).}"
+式（8.15）,36,单点整除与连续反演,复管域中的精确增长条件,oi:laplace,1669,,,G(z)=\anpair{\nu(u)}{z(u)^{-1}}.
+式（8.16）,37,单点整除与连续反演,无零点、唯一辨识与连续逆的严格区分,oi:chain,1719,,,"a\in\mathcal A^\times\quad\Longrightarrow\quad
+ \ker R_a=0\quad\Longrightarrow\quad
+ \chi(a)\ne0\quad\text{对所有含幺实代数同态 }\chi:\mathcal A\to\C ."
+式（8.17）,37,单点整除与连续反演,无零点、唯一辨识与连续逆的严格区分,oi:slit,1731,,,"\phi(w)=\sqrt{1-\rho^2/(w-c)^2},\qquad
+ F_\alpha(w)=\exp(-\phi(w)^\alpha),\qquad 0<\alpha\le1 ."
+式（8.18）,37,单点整除与连续反演,无零点、唯一辨识与连续逆的严格区分,oi:jump,1737,,,"\mu_F=F(0)\delta_0+
+ \frac{F_-(t)-F_+(t)}{2\pi\mathrm i\,t}\,\mathbf 1_I(t)\,\dd t,
+ \qquad F_{\mu_F}=F ."
+式（8.19）,38,单点整除与连续反演,无零点、唯一辨识与连续逆的严格区分,oi:finite,1798,,,"[a]\in A_f^\times\quad\Longleftrightarrow\quad
+ \det\big(\lambda(a u_i u_j)\big)_{i,j}\ne0 ."
+式（9.1）,38,单泛函的幂分离与反演代价,单泛函的幂分离与反演代价,pw:sep,1809,,,"\big[\lambda(au^n)=0\ \text{对一切 }n\in S\big]\quad\Longrightarrow\quad a=0
+ \qquad(a\in A)."
+式（9.2）,38,单泛函的幂分离与反演代价,一个势同时分离所有非标量乘子的幂,pw:height,1823,,,"\begin{aligned}
+ f_*(x)&=\sum_{j\ge1}2^{-j}
+ \left(\frac12\log\big(\ell(x)^2+\eta_j(x)^2\big)
+           -\arctan\frac{\eta_j(x)}{\ell(x)}\right),\\
+ \lambda_*(a)&=a(f_*).
+ \end{aligned}"
+式（9.3）,38,单泛函的幂分离与反演代价,同一个势的幂分离,pw:progression,1835,,,\big[\lambda_*(au^{r+mn})=0\quad\forall n\ge0\big]\ \Longrightarrow\ a=0 .
+式（9.4）,39,单泛函的幂分离与反演代价,一个势同时分离所有非标量乘子的幂,pw:phase,1849,,,\lambda_*(a)=\sum_{j\ge1}2^{-j}\Re\big((1+\mathrm i)\chi_j(a)\big).
+式（9.5）,39,单泛函的幂分离与反演代价,一个势同时分离所有非标量乘子的幂,pw:asymptotic,1853,,,"F(\mathrm i\xi_j)=c\,\mathrm i^{|\alpha|}
+       2^{-\sum_{h=1}^k\alpha_h j^h}(1+o(1))."
+式（9.6）,39,单泛函的幂分离与反演代价,有限维标记空间,pw:zeros,1889,任取幂次,另选泛函后，有限维方向内最多能漏掉多少次。,\#\{n\ge0:\lambda(au^n)=0\}\le \dim U+\dim V_0-2 .
+式（9.7）,40,单泛函的幂分离与反演代价,由紧性控制逐阶反演,pw:price,1916,,,"C_N=\sup_{P\in\mathcal P_N}
+ \frac{|\lambda(pP(u))|}{\sup_{b\in D}|\lambda(dbP(u))|},
+ \qquad 0/0=0,\quad t/0=+\infty\ (t>0)."
+式（9.8）,40,单泛函的幂分离与反演代价,逐阶最小代价,pw:cost,1924,代价极限,逐阶最小值何时给出真正的反演代价。,"\begin{aligned}
+ C_N&=\inf\{\|y\|_D:\lambda((p-dy)u^{n_j})=0,\ 1\le j\le N\},\\
+ \lim_{N\to\infty} C_N&=\inf_{dy=p}\|y\|_D .
+ \end{aligned}"
+式（9.9）,41,单泛函的幂分离与反演代价,上例的代价增长阶,pw:order,1958,代价增长,积分观测例中，最小代价为何按四次幂增长。,\boxed{\qquad cN^4\le C_N\le CN^4\qquad(N\ge1). \qquad}
+式（10.1）,42,移动基点的留数与有限维理想,移动留数的核,eq:res-kernel,2035,移动留数,一般直线上的对数项遗漏哪一个理想。,"\ker\Psi_q=\{P\in\Sym^q V:P/e^q\in J\},\qquad
+ \im\Psi_q\simeq(F_q+J)/J ."
+式（10.2）,43,移动基点的留数与有限维理想,切向极点与无留数函数,eq:res-pole,2057,,,"\left.l^{2k-1}R_p\right|_{l=0}
+ =(-1)^{k-1}\binom{2k-2}{k-1}N(p)\left.Q^{k-1}\right|_{l=0}."
+式（10.3）,44,移动基点的留数与有限维理想,有限维理想的双向判据,eq:res-primitive,2133,,,"G(x+sh)=\frac{\dd}{\dd s}
+ \left(\frac{\ell((L_x+sL_h)^{1-m}L_h^{-1}a)}{1-m}\right)."
+式（10.4）,44,移动基点的留数与有限维理想,有限维理想的双向判据,eq:res-algebra,2142,,,"\begin{aligned}
+ A/J&\simeq(\Sym V/I_{\log})/(e-1),\\
+ \Psi_q(P)\star\Psi_n(Q)&=\Psi_{q+n}(PQ),\\
+ \Psi_q(P)&\longmapsto\Psi_{q+1}(eP).
+ \end{aligned}"
+式（11.1）,45,双变量分母与有限维理想,总次数的单列检验,hk:test,2192,,,"a\in J\iff\rk_{K(X,Y)}\mathcal H_a<\infty
+ \iff F_a(x,y)=\lambda\!\left(\frac{a}{xy}\right)\text{ 是有理函数}."
+式（11.2）,46,双变量分母与有限维理想,有限秩时的两个不同整数,hk:rank,2222,两种有限秩,区分极大理想幂零阶之和与局部长度之和。,"\rk\mathcal H_a=2r,\qquad
+ \dim_K Aa=\rk_K\big(\lambda(a\,w^\alpha w^\beta)\big)_{|\alpha|,|\beta|\le r-1}."
+式（11.3）,47,双变量分母与有限维理想,固定直线上的二分,ra:valuation,2274,,,\min_{1\le i\le s}v_p(b_{i p^\nu-1})=-\nu .
+式（12.1）,49,齐次多项式的函数秩与范数分解,平面曲线与常系数微分关系,eq:poly-pole,2373,,,"\left.F^qP(\partial)\log F\right|_{F=0}
+ =(-1)^{q-1}(q-1)!\,(\tfrac12)_{\underline k}\,c^k L(g)."
+式（12.2）,50,齐次多项式的函数秩与范数分解,函数秩二分,eq:poly-growth,2390,,,"I_j(H)\cap\Sym^jU=0,\qquad r_j\ge\binom{j+2}{2}."
+式（12.3）,50,齐次多项式的函数秩与范数分解,统一阈值及其最优性,eq:poly-threshold,2425,最优阈值,只给关系空间时，几阶足以确认线性分裂。,H\ \text{完全线性分裂}\quad\Longleftrightarrow\quad r_{q_D}\le D .
+式（12.4）,51,齐次多项式的函数秩与范数分解,四阶恒等式与范数幂积,eq:poly-fourth,2451,四阶恒等式,在二阶型非退化时识别数域范数的幂积。,"Q_x(u,v,w,z)=B_x(L_x(u)v,L_x(w)z)."
+式（12.5）,51,齐次多项式的函数秩与范数分解,四阶恒等式与范数幂积,eq:poly-norm,2457,,,\frac{H(x)}{H(e)}=\prod_i N_{K_i/\Q}(x_i)^{m_i}.
+式（12.6）,52,齐次多项式的函数秩与范数分解,消去重数的迹配对,eq:poly-trace,2500,,,"\begin{aligned}
+ G_x(u,v)&:=\sum_{i,j}B_x^{ij}Q_x(u,v,v_i,v_j)\\
+ &=\Tr_{A/\Q}(x^{-2}uv)
+ =\tfrac12 D^2\log|\det B_x|[u,v],\\
+ N(x)^2&=\det B_e/\det B_x .
+ \end{aligned}"
+式（13.1）,52,整数整除、有限域零点与微分秩,整除所需的点数,dv:gcd,2538,,,\gcd_i |Q(x_i)|\ \mid\ \prod_{i<j}Q(x_i-x_j).
+式（13.2）,53,整数整除、有限域零点与微分秩,三个读数的共同值,dv:triple,2546,整除点数,比较整数整除、有限域零点与函数秩。,"\boxed{\begin{aligned}
+ b(Q)&=\sup_p\alpha_p(Q)=\limsup_{p\to\infty}\alpha_p(Q)=\sup_{j\ge1}r_j\\
+ &=\begin{cases}
+ h,& Q\text{ 分裂为 }h\text{ 个不同线性因子的正次幂之积},\\
+ +\infty,& Q\text{ 含有次数大于一的不可约因子}.
+ \end{cases}
+\end{aligned}}"
+式（13.3）,53,整数整除、有限域零点与微分秩,辨认分裂与读出精确点数所需的阶数,dv:order,2575,,,"b(Q)=\begin{cases}r_s,&r_s\le m,\\+\infty,&r_s>m.\end{cases}"
+式（14.1）,54,因子次数、重数与接触阶,因子次数、重数与接触阶,fr:data,2608,,,"\frac{H}{H(e)}=\prod_{i=1}^s F_i^{m_i},\quad
+ F_i(e)=1,\quad d_i=\deg F_i,\quad \mu_i=\frac{m_i}{b},\quad
+ R=\prod_i F_i,\quad \delta=\sum_i d_i ."
+式（14.2）,54,因子次数、重数与接触阶,全阶关系的局限与两个补充条件,fr:loss,2618,,,I_j(H)=\bigcap_i I_j(F_i)\qquad (j\ge1).
+式（14.3）,55,因子次数、重数与接触阶,全阶关系的局限与两个补充条件,fr:pole,2649,,,"A_j\in S_{j(\delta-1)},\qquad
+ A_j\equiv\mu_i L^j\pmod{F_i},\qquad
+ \text{\(h_j\) 的最简分母为 }R^j ."
+式（14.4）,55,因子次数、重数与接触阶,闭有理微分式与乘法,fr:closed,2659,,,"\mathcal A_R=\{U\in S_{\delta-1}^{\,n}:R\,\dd U^\flat=\dd R\wedge U^\flat\}."
+式（14.5）,56,因子次数、重数与接触阶,闭有理微分式与乘法,fr:product,2674,,,"L W_e\equiv U_eV_e\pmod R,\qquad
+ L^{j-1}\mathsf w_e\equiv A_j\pmod R ."
+式（14.6）,56,因子次数、重数与接触阶,次数与重数的联合秩,fr:det,2692,,,"\begin{aligned}\det(tI_s-uL_{\mathsf d}-vL_{\mathsf m})
+ &=\prod_{i=1}^s(t-ud_i-vm_i),\\
+ N_{d,m}:=\#\{i:(d_i,m_i)=(d,m)\}
+ &=s-\rk_K\begin{pmatrix}
+ L_{\mathsf d}-dI_s\\ L_{\mathsf m}-mI_s
+ \end{pmatrix}.\end{aligned}"
+式（14.7）,56,因子次数、重数与接触阶,次数与重数的联合秩,fr:main,2696,联合秩,由留数乘法同时读取因子的次数、重数与个数。,"\begin{aligned}\det(tI_s-uL_{\mathsf d}-vL_{\mathsf m})
+ &=\prod_{i=1}^s(t-ud_i-vm_i),\\
+ N_{d,m}:=\#\{i:(d_i,m_i)=(d,m)\}
+ &=s-\rk_K\begin{pmatrix}
+ L_{\mathsf d}-dI_s\\ L_{\mathsf m}-mI_s
+ \end{pmatrix}.\end{aligned}"
+式（14.8）,56,因子次数、重数与接触阶,从两个迹读出次数与重数,fr:scale,2704,,,"b_{\min}=\lcm_i\operatorname{den}(\mu_i)=b/\gcd_i m_i,\qquad
+ (b',m_i')=(a b_{\min},a b_{\min}\mu_i),\quad a\in\Z_{\ge1}."
+式（14.9）,57,因子次数、重数与接触阶,在基域上合并分量,fr:rational,2712,,,"P=\frac{R}{\gcd(R,p_e)},\qquad
+ \deg P=\lambda_R(p),\qquad
+ \ord_P H=\frac{\Tr(L_pL_{\mathsf m})}{\rk L_p}."
+式（14.10）,57,因子次数、重数与接触阶,不预设多项式来源的检验,fr:model,2725,,,\rk\left(\prod_{k=1}^{a}(aL_B-kI_s)\right)=0 .
+式（14.11）,57,因子次数、重数与接触阶,曲线接触阶与同次同重因子,fr:curve,2734,,,"\tau(\mathsf a_\gamma\star U)
+ =[t^{-1}]\frac{U(\gamma(t))\cdot\gamma'(t)}{R(\gamma(t))}."
+式（14.12）,57,因子次数、重数与接触阶,曲线接触阶与同次同重因子,fr:arc,2739,,,"\#\{i:(d_i,m_i,a_i)=(d,m,a)\}
+ =s-\rk\begin{pmatrix} L_{\mathsf d}-dI_s\\
+ L_{\mathsf m}-mI_s\\ L_{\mathsf a_\gamma}-aI_s\end{pmatrix}."
+式（14.13）,58,因子次数、重数与接触阶,从一个基点的有限阶读数恢复模型,fr:mom,2761,,,"p_q(v)=\sum_\alpha w_\alpha\theta_\alpha^q,\qquad
+ h_j(e-tv)=\sum_{q\ge0}\binom{j+q-1}{q}p_q(v)t^q ."
+式（14.14）,58,因子次数、重数与接触阶,矩形矩阵的秩,fr:matrix,2768,,,"\rk_{K(v)}G_{k,E}=\min(k,\delta),\qquad
+ \det G_{\delta,\delta}=\disc(P)\prod_i\mu_i^{d_i}."
+式（14.15）,58,因子次数、重数与接触阶,三种先验条件下的最小统一阶数,fr:cut,2788,,,"N=\begin{cases}
+ b & \text{已知总次数 }b,\\
+ 2D-2 & \text{仅知 }b\le D,\ D\ge2,\\
+ 2E-1 & \text{仅知 }\delta\le E,\ E\ge1 .
+ \end{cases}"
+式（14.16）,58,因子次数、重数与接触阶,从一个基点的有限阶读数恢复模型,fr:newton,2798,,,"\frac{H(v)}{H(e)}
+ =(-1)^b[t^b]\exp\left(-b\sum_{q=1}^b p_q(v)t^q/q\right)."
+式（14.17）,59,因子次数、重数与接触阶,有限方向的最小条数,fr:num,2823,,,M=\dim_K\Sym^D U^*=\binom{n+D-2}{D}
+式（15.1）,60,曲率修正与微分关系环,一个光滑图给出的有限递推,cv:C,2854,,,"L_i=-\phi_i+\tau\partial_{z_i},\qquad
+ C(Q)=Q(L_1,\ldots,L_{d-1})1=\sum_{j\ge0}\tau^j C_j(Q)."
+式（15.2）,60,曲率修正与微分关系环,一个光滑图给出的有限递推,cv:rec,2859,,,C_j(\xi_i Q)=-\phi_i C_j(Q)+\partial_{z_i} C_{j-1}(Q).
+式（15.3）,60,曲率修正与微分关系环,一个光滑图给出的有限递推,cv:jets,2863,,,"C_0(Q)=Q(-\nabla\phi),\qquad
+ C_1(Q)=-\frac12\sum_{i,l}\phi_{il}
+  (\partial_{\xi_i}\partial_{\xi_l}Q)(-\nabla\phi)."
+式（15.4）,60,曲率修正与微分关系环,从极部恢复关系环,cv:ring,2872,,,"P\in I_n(F)\quad\Longleftrightarrow\quad C(Q)=0,\qquad
+ (R_F[\sigma^{-1}])_0\simeq\C[\xi]/\ker C ."
+式（15.5）,60,曲率修正与微分关系环,一个光滑图给出的有限递推,cv:res,2886,,,"\mathcal R_t(h)=
+ \sum_{a=1}^k\frac{(-t)^{a-1}}{(a-1)!}h_{-a}(z)."
+式（15.6）,60,曲率修正与微分关系环,一个光滑图给出的有限递推,cv:action,2893,,,"\mathcal R_t(\partial_s h)=t\mathcal R_t(h),\qquad
+ \mathcal R_t(\partial_{z_i} h)
+  =(\partial_{z_i}-t\phi_i)\mathcal R_t(h)."
+式（15.7）,61,曲率修正与微分关系环,有限层分解与增维量,cv:split,2923,曲率修正,将法向贡献与低阶极点的附加贡献分离。,"\begin{aligned}r_n(F)&=h_Y(n)+\sum_{j=1}^{n-1}\rho_{n,j},\qquad \rho_{n,0}=h_Y(n),\\
+ m-r&=\lim_{n\to\infty}\frac{\log\!\left(1+
+         \displaystyle\frac{\sum_{j=1}^{n-1}\rho_{n,j}}{h_Y(n)}\right)}{\log n}.\end{aligned}"
+式（15.8）,61,曲率修正与微分关系环,有限层分解与增维量,cv:growth,2926,,,"\begin{aligned}r_n(F)&=h_Y(n)+\sum_{j=1}^{n-1}\rho_{n,j},\qquad \rho_{n,0}=h_Y(n),\\
+ m-r&=\lim_{n\to\infty}\frac{\log\!\left(1+
+         \displaystyle\frac{\sum_{j=1}^{n-1}\rho_{n,j}}{h_Y(n)}\right)}{\log n}.\end{aligned}"
+式（15.9）,61,曲率修正与微分关系环,首项的传递,cv:transport,2944,,,"\mathcal R_t(G(\partial)h)
+ =t^{k+b-2}\,a(z)\left(\frac{d-2}{2}-(\nu-k)\right)\alpha(z)
+  +\text{更低次项}."
+式（15.10）,62,曲率修正与微分关系环,全部关系的二分,cv:main,2972,,,"\boxed{\displaystyle
+ I_F=
+ \begin{cases}
+ (G^{d/2}), & d\text{ 为偶数且 }G(\partial)^{d/2}\log F=0,\\
+ (0), & \text{其余情形}.
+ \end{cases}}"
+式（15.11）,62,曲率修正与微分关系环,所有修正层的秩,cv:layers,2999,,,"\rho_{n,i}=\sum_{\substack{0\le j\le n/b,\ h_j\ne0\\u_j=i}}
+ h_Y(n-jb),\qquad
+ h_Y(l)=\binom{l+d-1}{d-1}-\binom{l-b+d-1}{d-1}\quad(l\ge0),"
+式（15.12）,63,曲率修正与微分关系环,同为三次曲面，第六阶读出不同维数,cv:cubic,3029,,,"\begin{array}{c|cc}
+  &G_i(\partial)\log F_i&G_i(\partial)^2\log F_i\\ \hline
+ 1&-2(U+V)/(U-V)^2&0\\[2pt]
+ 2&-3(2U+7V)/(U-V)^2&-36/(U-V)^2 .
+ \end{array}"
+式（16.1）,64,读数的秩、共轭分量与独立副本,读数秩的约束,eq:rep-rank,3086,,,h_F(q)\le h_*(q)\le h_0(q)\le s h_F(q).
+式（16.2）,65,读数的秩、共轭分量与独立副本,共轭分量的重叠,eq:rep-overlap,3130,,,"s\Delta_F-\Delta_0
+ =\sum_{j=2}^s \deg_d\big(R/(K_{j-1}+J_j)\big)."
+式（16.3）,66,读数的秩、共轭分量与独立副本,维数的斜率与截距,eq:rep-slope,3186,独立副本,复制观测后分离几何维数与公共参数。,"\begin{aligned}
+ &0=b_0\le b_1\le\cdots\le\tau,\\
+ &b_{j+1}-b_j\le b_j-b_{j-1}\quad(j\ge1),\\
+ &D_j=jd+\tau\qquad(j\ge\tau).
+ \end{aligned}"
+式（16.4）,67,读数的秩、共轭分量与独立副本,公共定义域,eq:rep-field,3218,,,"E\subseteq F_{a+1},\qquad
+ E=F_{a+1}\cap F'_{a+1}."
+式（16.5）,67,读数的秩、共轭分量与独立副本,固定生成元的有理判据,eq:rep-rational,3239,,,"\begin{aligned}
+ d_0=d&\iff [E:\Q]<\infty,\\
+ d_0=d&\ \Longrightarrow\ \Delta_0=[E:\Q]\Delta,\\
+ E=\Q&\iff(d_0,\Delta_0)=(d,\Delta).
+ \end{aligned}"
+式（17.1）,68,有理方向的下降与自对偶格,有限截断的决定性,eq:rat-stability,3288,,,"m\ge N,\quad \mathcal R_m\ne\varnothing
+ \quad\Longrightarrow\quad \mathcal R_m=\mathcal R_N ."
+式（17.2）,69,有理方向的下降与自对偶格,唯一嵌入模型的收缩判据,eq:rat-unique,3344,有理方向,何时张量收缩能唯一确定有理模型。,"\#\mathcal R_\infty=1
+ \quad\Longleftrightarrow\quad
+ \spn_{\R}\mathcal V=W,\quad \mathcal S\subseteq\Q ."
+式（17.3）,70,有理方向的下降与自对偶格,由收缩格得到全部候选,eq:rat-lattice,3384,,,"J=J^\perp,\qquad M_j(L_J^j)\subseteq\Z\quad(j\ge3)."
+式（18.1）,71,有限维约化代数中的有理模型和整阶,有限维约化代数中的有理模型和整阶,eq:euler-def,3407,,,"\lambda(Ex)=\sum_i\lambda(xb_i b^i)=\Tr(m_x),\qquad
+ \ker m_E=\Nil A,\qquad EA=\Ann(\Nil A)."
+式（18.2）,71,有限维约化代数中的有理模型和整阶,联合有理性,eq:euler-field,3428,,,"P_{\mathbf u}\in\Q[X]
+ \quad\Longleftrightarrow\quad
+ \lambda(E\mathbf u^\alpha)\in\Q\quad(1\le|\alpha|\le n)."
+式（18.3）,72,有限维约化代数中的有理模型和整阶,自对偶整阶的有限分类,eq:euler-discriminant,3452,,,"\begin{aligned}
+ &\Z[E]\subseteq R,\qquad
+ \mathfrak c=(R:\mathcal O)=E\mathcal O^\vee=\mathcal O^\#,\\
+ &|\disc\mathcal O|\,[\mathcal O:R]^2=|\disc R|=|\det m_E|.
+ \end{aligned}"
+式（19.1）,73,字长与局部精度的联合增长,字长的一致估计,eq:vert-uniform,3491,,,"b(q,k)=c_k\frac{q^r}{r!}+O\big(k^{s+1}q^{r-1}\big)."
+式（19.2）,74,字长与局部精度的联合增长,从重复和中分别读出次数、维数和重数,eq:vert-local,3532,,,"b(q,k)=\frac{\Delta\ell_k}{r!}q^r\big(1+O(k/q)\big)\qquad(q\ge Ck)."
+式（19.3）,74,字长与局部精度的联合增长,从重复和中分别读出次数、维数和重数,eq:vert-joint,3542,,,"\begin{aligned}
+ \mathcal G(q,m,k)&=\lim_{L\to\infty}\frac{\log N_L}{\log(L+1)}=\rho_m(c)b(q,k),\\
+ &=\rho_m(c)\frac{\Delta e_{\p}}{r!\,\delta!}\,q^r k^\delta
+ \big(1+O(k/q+1/k)\big).
+ \end{aligned}"
+式（20.1）,75,整数挠的首项与重复对角的幂矩,无穷远超平面上的竖直分量,eq:vert-dp,3567,,,"d_p(A,\mathbf a)=
+ \sum_{P\cap\Z=(p)}\len_{S_P} C_P\,\deg_{\F_p}(S/P)."
+式（20.2）,75,整数挠的首项与重复对角的幂矩,各分量的共同权重,eq:vert-additivity,3581,,,"(h_q,t_{p,q})=B_d(q)\sum_i\ell_i(\Delta_i,d_{p,i})+O_p(q^{d-1})."
+式（20.3）,76,整数挠的首项与重复对角的幂矩,任意素点的长度与整数挠,eq:vert-jet,3609,局部增长,同一个局部长度如何控制有理秩和整数挠。,"(R_k,T_{p,k}):=\lim_{q\to\infty}\nabla_q^r(h_{q,k},t_{p,q,k})
+              =\ell_k(\Delta,d_p)."
+式（20.4）,76,整数挠的首项与重复对角的幂矩,超曲面的每一层,eq:vert-hypersurface,3622,,,"G_{q,k}\simeq\Z^{u(q)-u(q-ak)}
+ \oplus (\Z/c^k\Z)^{u(q-ak)} ."
+式（20.5）,77,整数挠的首项与重复对角的幂矩,几何次数与竖直系数的幂矩,eq:vert-moments,3647,多重对角,重数的幂矩如何记录次数与竖直贡献。,"\begin{aligned}
+ (M_j,V_{p,j})&=\lim_{n\to\infty}\frac{s!}{n^s}
+     \lim_{q\to\infty}\frac{(h_q(j,n),t_{p,q}(j,n))}{B_d(q)}\\
+ &=\sum_i \ell_i^j(\Delta_i,d_{p,i}).
+ \end{aligned}"
+式（21.1）,78,局部配对、赋值与整性,有限商中可由乘子表示的泛函,lp:visible,3699,,,\Phi(A)\cap(A/I)^\vee=\Phi(\Ann_A I)=(A/(I+P))^\vee .
+式（21.2）,78,局部配对、赋值与整性,字符闭包与相对整性,lp:quotient,3718,,,"K_m:=(I^m)^\perp/R^\perp\simeq\widehat{R/I^m},
+ \qquad gK_m=0\ \Longleftrightarrow\ g\in I^m ."
+式（21.3）,79,局部配对、赋值与整性,字符闭包与相对整性,lp:integral,3732,,,"a\text{ 整于 }R
+ \ \Longleftrightarrow\ \exists n\ge0,\ C_n=C_{n+1}
+ \ \Longleftrightarrow\ \exists n\ge0,\ a C_n\subseteq C_n ."
+式（21.4）,79,局部配对、赋值与整性,同一个整体配对中的局部商,lp:pair,3749,,,"\mathcal B((a,\alpha),(b,\beta))
+ =\lambda(ab)+\alpha(b)+\beta(a)\pmod{\Z}."
+式（21.5）,79,局部配对、赋值与整性,局部商与乘法的正交判据,lp:orth,3761,,,"\mathcal B(a\Lambda_U,\Lambda_V)=0
+ \quad\Longleftrightarrow\quad aU\subseteq V\ \text{且}\ aV\subseteq U ."
+式（21.6）,79,局部配对、赋值与整性,局部商与乘法的正交判据,lp:two,3766,,,"\Lambda_U/H\simeq U/V,\qquad
+ \Lambda_V/H\simeq\widehat{U/V}."
+式（21.7）,79,局部配对、赋值与整性,同一个整体配对中的局部商,lp:fourier,3780,,,"(\mathcal F f)(y,\beta)
+ =\sum_{a\in A} f_y(a)\,\mathrm e(-\lambda(ay)-\beta(a)),
+ \qquad \mathcal F^2 f(y,\beta)=f(-y,-\beta)."
+式（21.8）,80,局部配对、赋值与整性,同一个整体配对中的局部商,lp:poisson,3786,,,"\int_{\Lambda_U} f\,\dd\nu_U
+ =\sum_{a,b\in U} f_b(a)\,\mathrm e(-\lambda(ab)/2)
+ =\int_{\Lambda_U}\mathcal F f\,\dd\nu_U ."
+式（21.9）,80,局部配对、赋值与整性,由幂次增长分出各个除子赋值,lp:order,3796,,,"o_I(g)=\max\{m\ge0:\mathcal B(g\Lambda_R,\Lambda_{I^m})=0\}
+       =\max\{m\ge0:g\in I^m\}."
+式（21.10）,80,局部配对、赋值与整性,由总增长率分离各支,lp:samuel,3804,,,"\begin{aligned}
+ s(g)&=\lim_{n\to\infty}o_I(g^n)/n=\min_i w_i(g),\\
+ \lfloor ns(g)\rfloor-C&\le o_I(g^n)\le\lfloor ns(g)\rfloor .
+ \end{aligned}"
+式（21.11）,80,局部配对、赋值与整性,由总增长率分离各支,lp:branch,3811,赋值分离,从同一素数下的总增长率分离各支。,"\begin{aligned}
+ D_b(g)&=\lim_{N\to\infty}\bigl(s(b^Ng)-Ns(b)\bigr)
+          =\min_{\{i:w_i(b)=s(b)\}}w_i(g),\\
+ \{D_b\mid &\,D_b(gh)=D_b(g)+D_b(h)\ \text{对所有 }g,h\}
+          =\{w_1,\ldots,w_l\}.
+ \end{aligned}"
+式（21.12）,80,局部配对、赋值与整性,同一素数上的两支,lp:gauss,3832,,,"o_I(g)=\min(w_x(g),w_y(g)),\qquad
+ w_x(g)=\min_{i,j}(v_p(c_{ij})+i),\quad
+ w_y(g)=\min_{i,j}(v_p(c_{ij})+j)."
+式（21.13）,81,局部配对、赋值与整性,变动整模型后得到的竖直除子,lp:vertical,3846,,,"\bigcup_R\mathcal V_p(R)=
+ \{v\text{ 为 }F\text{ 的赋值}:v|_{\Q}\sim v_p,\ 
+       \trdeg_{\F_p}\kappa(v)=d\}."
+式（21.14）,81,局部配对、赋值与整性,变动整模型后得到的竖直除子,lp:constant,3861,,,"a\in A\text{ 代数于 }\Q
+ \quad\Longleftrightarrow\quad
+ \sup_{v\in\mathcal V_p}|a|_v<\infty ."
+式（21.15）,81,局部配对、赋值与整性,几何除子与仿射图的选择,lp:geometric,3871,,,"\bigcup_{S,h}\mathcal V_h(S)=
+ \{v\text{ 为 }F\text{ 的非平凡赋值}: v|_{\Q^\times}=0,\
+        \trdeg_\Q\kappa(v)=d-1\}."
+式（22.1）,83,整对角层、判别式与分歧,稳定层长,eq:diagstable,3904,,,"H_n\le\gamma:=\Delta+2c_v,\qquad H_n=\gamma\quad(n\ge N)."
+式（22.2）,83,整对角层、判别式与分歧,稳定层长,eq:diagglobal,3908,,,"\#(I^n/I^{n+1})=|\disc A|\,c^2\qquad(n\ge N)."
+式（22.3）,83,整对角层、判别式与分歧,稳定层长及其最优统一界,eq:diagcontact,3920,,,\sum_{i\ne j}\beta_{ij}=\Delta+2c_v.
+式（22.4）,83,整对角层、判别式与分歧,稳定层长及其最优统一界,eq:diagremainder,3925,,,H_n+\len_{R'}(I^{n+1}/uI^n)=\gamma .
+式（22.5）,85,整对角层、判别式与分歧,特殊纤维与同余层,eq:diagsplit,3983,,,"\begin{aligned}
+ \gamma={}&\Delta+\sum_{x,i}h_{x,i}(h_{x,i}-1)+\sum_{s\ge2}w_s\\
+ &+\sum_{x,j}\left((b_{x,j}-a_{x,j})^2
+ +2(a_{x,j}-a_{x,j+1})t_{x,j}\right).
+ \end{aligned}"
+式（22.6）,85,整对角层、判别式与分歧,从对角零化子到差理想,eq:diagdifferent,4010,,,\mu(\Ann_B I^n)=(A:A^\#)=\Ann_A(A^\#/A).
+式（22.7）,85,整对角层、判别式与分歧,从对角零化子到差理想,eq:diagmono,4020,,,"(A:A^\#)=(F'(y)),\qquad I^n/I^{n+1}\simeq A/(F'(y))."
+式（22.8）,85,整对角层、判别式与分歧,从对角零化子到差理想,eq:diagfield,4026,,,"I^n/I^{n+1}\simeq A/\mathfrak D_K,\qquad
+ \#(I/I^{n+1})=|\disc K|^n ."
+式（22.9）,86,整对角层、判别式与分歧,下分歧群阶,eq:diaggroup,4060,,,"|G_j|=\mathcal L(n,r_j)-\mathcal L(n,r_j-1)\qquad(j\ge0)."
+式（22.10）,87,整对角层、判别式与分歧,由一个有限阶对角商恢复分歧群阶,eq:diagsmith,4082,,,|s_l(n)-n i_l|\le a.
+式（23.1）,87,正规化与对角层长的七项分解,交替配对的 Pfaffian,ds:pf,4108,,,"\operatorname{Pf}(\Psi_y)=\pm D(y),\qquad
+ (-1)^{\binom d2}\det(i\psi_y)=\disc_b(A)D(y)^2 ,"
+式（23.2）,88,正规化与对角层长的七项分解,幂基行列式与交替配对,ds:finite,4126,,,\Delta=\gamma-\sum_{s=1}^{\lfloor\gamma/2\rfloor} w_s .
+式（23.3）,88,正规化与对角层长的七项分解,有限商的自扩张,ds:extformula,4137,,,"\begin{aligned}
+ W_y&\simeq L\otimes_S\omega
+     \simeq\Tor_1^S(L,D_R L)
+     \simeq D_R\bigl(\operatorname{Ext}^1_S(L,L)\bigr),\\
+ \ell\bigl(\operatorname{Ext}^1_S(L,L)\bigr)&=2\ell(L)=2v(D(y)).
+ \end{aligned}"
+式（23.4）,88,正规化与对角层长的七项分解,从同余核到差理想,ds:ideal,4168,,,"A^\#=\pi^{-m_0}A_{m_0},\qquad
+ \mathfrak D_A=\{a\in A:aA_{m_0}\subseteq\pi^{m_0} A\}."
+式（23.5）,89,正规化与对角层长的七项分解,逐支扣除整阶的影响,ds:conductor,4183,,,"\boxed{\mathfrak D_A O=\mathfrak D_O\mathfrak f(\mathfrak t O)},\qquad
+ 2\delta=C+G,\quad G\ge0 ."
+式（23.6）,89,正规化与对角层长的七项分解,分离正规化的分歧与整阶的误差,ds:branch,4209,,,d_i=v_i(\mathfrak D_A O)-v_i(\mathfrak f)-v_i(\mathfrak t O).
+式（23.7）,89,正规化与对角层长的七项分解,分离正规化的分歧与整阶的误差,ds:trace,4213,,,"\tau_s(O_i)=f_i\min\{e_i,\max(0,d_i-(s-1)e_i)\},\qquad
+ d_i=\frac1{f_i}\sum_{s\ge1}\tau_s(O_i)."
+式（23.8）,90,正规化与对角层长的七项分解,对角层长的七项非负分解,ds:seven,4229,七项分解,在稳定范围内把分歧与整阶、幂基误差分开。,"\boxed{\displaystyle
+ \ell(I^n/I^{n+1})=
+ \underbrace{T+W_{\rm ram}}_{\Delta_O}
+ +\underbrace{C+G}_{2\delta}
+ +\underbrace{E_H+E_J+E_{>1}}_{2c_v}.}"
+式（23.9）,90,正规化与对角层长的七项分解,对角层长的七项非负分解,ds:wild,4237,,,W_{\rm ram}=\epsilon(O)+\sum_{s\ge2}\tau_s(O).
+式（23.10）,90,正规化与对角层长的七项分解,由交换子的特征多项式读取群阶,ds:group,4250,,,|G_j|=1+\frac1d\#\{\beta\in\mathcal B:e\beta\ge j+1\}\qquad(j\ge0).
+式（23.11）,91,正规化与对角层长的七项分解,同一高度给出的六次整阶,ds:fortyone,4272,,,"41=\underbrace{5+6}_{\text{正规化的分歧}}
+     +\underbrace{10+2}_{\text{整阶的影响}}
+     +\underbrace{12+2+4}_{\text{幂基修正}} ."
+式（24.1）,92,由整数和的计数恢复全局高度与原泛函,指数的稳定,eq:glob-index,4324,,,"\begin{aligned}
+ {}[M_q:M_{q-1}]&=D(\mathbf a) &&(q\ge n),\\
+ v_pD(\mathbf a)&=\sum_{\chi}\ell_\chi
+       \max_{0\le i\le s}\{-v_p(\chi(a_i))\}.
+ \end{aligned}"
+式（24.2）,92,由整数和的计数恢复全局高度与原泛函,有限处的联合分布,eq:glob-joint,4376,,,"n-U_p(m)+U_p(m-\mathbf 1)
+ =\sum_{\substack{\chi:\ r v_p(\chi(a_i))\ge m_i\\ 1\le i\le s}}\ell_\chi ."
+式（24.3）,93,由整数和的计数恢复全局高度与原泛函,同一行列式与乘积公式,eq:glob-product,4410,,,"\sum_\sigma\ell_\sigma\log|\sigma(x)|
+ +\sum_p\sum_\chi\ell_\chi\log|\chi(x)|_p=0 ."
+式（24.4）,93,由整数和的计数恢复全局高度与原泛函,同一行列式与乘积公式,eq:glob-height,4416,,,"n h_B(1:\mathbf a)=\log D(\mathbf a)
+  +\sum_\sigma\ell_\sigma\log\max_{0\le i\le s}|\sigma(a_i)|."
+式（24.5）,93,由整数和的计数恢复全局高度与原泛函,重复和的计数,eq:glob-count,4438,算术高度,由不同整数和的数目取指数增长率。,h_B(1:\mathbf a)=\lim_{q\to\infty}\frac{\log N_q}{nq}.
+式（24.6）,94,由整数和的计数恢复全局高度与原泛函,带欧拉元的反演,eq:glob-inverse,4523,,,"\lambda(w)=n\lim_{j\to\infty}j
+ \left[h\left(j!\left(1+\frac{w}{jE}\right)\right)-\log(j!)\right]."
+式（25.1）,96,从整数关系读回混合矩,有限次指数读数,eq:end-main,4613,有限反演,给定欧拉元后，由格指数恢复任意阶的混合矩。,"\boxed{\displaystyle
+ T_j(e)[v_1,\ldots,v_j]=
+ \frac12\sum_{k=1}^{2n}\frac{(-1)^{k+1}}{k}
+ \binom{2n}{k}\left[\Phi_L(1+kw/E)-1\right].}"
+式（25.2）,96,从整数关系读回混合矩,有限次指数读数,eq:end-diagonal,4620,,,"\frac{\#(I^l/I^{l+1})}{c^2}
+ =|\disc R|=|\det m_E|
+ =\frac{d_L(E^{-1})}{d_L(E)} ."
+式（25.3）,97,从整数关系读回混合矩,含幂零元时的最大可恢复子空间,eq:end-partial,4647,非约化边界,存在幂零元时，哪些读数仍唯一确定。,"T_j(e)[v_1,\ldots,v_j]=a+\mathcal T_L(y)."
+式（25.4）,98,从整数关系读回混合矩,有限维部分的适用边界,eq:end-kernel,4713,,,"\ker\left(A\longrightarrow\prod_{0\ne a\in J}A_a\right)
+ =\Ann J=J^{\perp_\beta}."
+式（26.1）,99,范数平方、迹对偶与整阶的函数方程,由高度表得到加法、乘法与度量,zz:metric,4730,,,"B=-\tfrac12 D^2\log Q(1),\quad C=\tfrac14D^3\log Q(1),\qquad
+ B(xy,z)=C(x,y,z)."
+式（26.2）,99,范数平方、迹对偶与整阶的函数方程,度量极值,zz:det,4739,,,"D_{\min}:=\min_g\det_R g=|\disc R|,\qquad
+ g_z[x]=\sum_{v\mid\infty}d_v e^{2z_v/d_v}|x_v|^2,\quad\sum_vz_v=0"
+式（26.3）,99,范数平方、迹对偶与整阶的函数方程,可逆理想的计数与局部多项式,zz:frequency,4769,,,"[t^n]Z_{R,p}(t)=p^n\alpha_n/\alpha_0."
+式（26.4）,100,范数平方、迹对偶与整阶的函数方程,有限傅里叶反射,zz:local,4783,,,Q_R(t)=p^\delta t^{2\delta}Q_{R^\#}(1/(pt)).
+式（26.5）,100,范数平方、迹对偶与整阶的函数方程,对偶反射与自身反射,zz:pair,4817,,,\Lambda_R^{\rm inv}(s)=\Lambda_{R^\#}^{\rm inv}(1-s).
+式（26.6）,100,范数平方、迹对偶与整阶的函数方程,对偶反射与自身反射,zz:self,4821,对偶反射,整阶的可逆理想计数何时满足自身函数方程。,"\boxed{\begin{aligned}
+ \frac{D_{\min}}{|\disc O|\,[O:\mathfrak f]}=\prod_p p^{G_p}=1
+ &\ \Longleftrightarrow\ R^\#\text{ 是可逆分式 }R\text{ 理想}\\
+ &\ \Longleftrightarrow\
+ \Lambda_R^{\rm inv}(s)=\Lambda_R^{\rm inv}(1-s).
+ \end{aligned}}"
+式（27.1）,102,同一二次域的两种读数,只给真假答案，怎样得到二次关系,ex:word,4876,,,"I=(t^2-2),\qquad R=\Z[t]/I,\qquad
+ K=\Q\otimes R,\qquad \lambda_0(a+bt)=a ."
+式（27.2）,103,同一二次域的两种读数,秩、分裂与局部长度,ex:layer,4907,,,"J^j/J^{j+1}\simeq R/(2t),\qquad
+ \#(J^j/J^{j+1})=8,\qquad j\ge1."

@@ -1,0 +1,399 @@
+% !TeX program = xelatex
+% UTF-8. Compile with XeLaTeX. Fonts: Noto Serif/Sans CJK SC or Fandol.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=16mm,bottom=17mm]{geometry}
+\usepackage{amsmath,xcolor,fontspec,unicode-math}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{172E41}
+\definecolor{accent}{HTML}{00685D}
+\definecolor{muted}{HTML}{465F72}
+\definecolor{mist}{HTML}{EAF6F4}
+\definecolor{rulec}{HTML}{B8CFD1}
+\definecolor{rust}{HTML}{995223}
+\setlength\parindent{0pt}\setlength\parskip{3.3pt}
+\pagestyle{empty}\raggedbottom\linespread{1.31}\setlength{\emergencystretch}{1.7em}
+\newcommand{\start}[2]{\par{\sffamily\bfseries\small\color{accent}算术高度几何\quad / \quad 从判零关系到局部重数\hfill #1}\par
+\vspace{-7pt}{\color{rulec}\rule{\linewidth}{0.6pt}}\par
+\vspace{1pt}{\sffamily\bfseries\fontsize{21pt}{28pt}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\topic}[1]{\par\vspace{5pt}{\color{accent}\sffamily\bfseries\large #1\par}\nobreak}
+\newcommand{\lab}[1]{\par{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\caution}[1]{{\sffamily\bfseries\color{rust}#1}\enspace}
+\newcommand{\eqbox}[1]{\par\begingroup\setlength\fboxsep{8pt}\colorbox{mist}{\makebox[\dimexpr\linewidth-2\fboxsep\relax]{\color{accent}\(\displaystyle #1\)}}\par\endgroup}
+\newcommand{\foot}[1]{\par\vfill{\color{rulec}\rule{\linewidth}{0.5pt}}\par\vspace{-4pt}
+{\color{muted}\sffamily\fontsize{8.5pt}{11pt}\selectfont #1\hfill \thepage\quad / \quad 15\par}\newpage}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\End}{\operatorname{End}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}\newcommand{\Nm}{\mathrm N}
+\newcommand{\spn}{\operatorname{span}}\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\op}{\mathrm{op}}\newcommand{\bip}[2]{\langle #1,#2\rangle}
+\newcommand{\nd}[1]{\lVert #1\rVert}\newcommand{\subt}[1]{\text{\normalfont #1}}
+\newcommand{\eend}{\hfill{\color{accent}\rule{5pt}{5pt}}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+
+
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\low}[2]{(#1)_{\underline{#2}}}
+\newcommand{\src}[1]{\par{\small\color{muted}原稿\quad #1}\par}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\rd}{\mathrm{rd}}
+\newcommand{\bk}{\overline K}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\fD}{\mathfrak D}
+\newcommand{\eb}{\mathbf 1}
+\newcommand{\ot}{\otimes}
+\newcommand{\wt}{\widetilde}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\bH}{\mathcal H}
+\start{01\quad 总览}{五种操作能恢复多少数学结构}
+只记录表达式能否通过判零。表达式允许重复、相加、作差与复合。本稿分开处理两类原始输入。第一类是可复合的符号及其有限整数和的判零结果。第二类是加法群上混合差分的判零结果。二者都不预给数值刻度、坐标或微分表，条件满足时都进入同一个带泛函的交换代数。
+
+\topic{结果一　从判零到标量、方向与高度}
+第 2–3 页从空词和字母出发。在一条秩一条件下，标量可以先是整环，再由分式得到域。单个形式标量级数决定全部乘法矩和归一化高度。第 4–5 页给出更少输入的多项式情形。有效维数至少为二时，仅用最高次混合差分是否为零就能找回原标量域与归一化多项式。
+
+\topic{结果二　一个数列检测整个有限维理想}
+令 \(X,Y\) 是同一生成空间内两组独立形式方向。对任意 \(a\)，只将总字长相同的观测相加，
+\[
+ c_n(a)=\sum_{i=0}^n\lambda(aX^iY^{n-i}).
+\]
+得到不需要预设有理函数的判据
+\eqbox{\dim_K Aa<\infty\quad\Longleftrightarrow\quad
+ \rank_{K(X,Y)}(c_{i+j}(a))_{i,j\ge0}<\infty .}
+第 6–8 页证明有限时的精确秩、恢复 \(\dim Aa\) 的截断阶数及单方向误判的反例。若原标量场是有理函数，这个判据也给出对数留数所遗漏的理想。
+
+\topic{结果三　重复同一代数，分量长度变成幂矩}
+第 9–12 页把有限表的线性秩换成不同加法和的计数。对 \(r\) 份代数取相同位置之间的差，由一个增长极限得到
+\eqbox{M_r=\sum_{\dim A/\pp=d}\deg_W(A/\pp)\,
+   \len(A_{\pp})^r,\qquad d=\dim A.}
+求和限于顶维极小素点。先不分解也能读出长度的次数加权分布。逐点版本还给出全部局部层。第 13–14 页讨论如何用有限个固定方向读数筛选有理标架，以及何时出现整阶。
+\foot{研究稿　·　2026 年 12 月 20 日　·　确切的全体关系是数学输入。不将无限量词当成有限算法。}
+
+\start{02\quad 从词到域}{先恢复什么叫相同，再恢复标量}
+给定字母集合 \(\mathcal X\) 和空词 \(1\)。允许拼接、重复、作和与差。形式表达式组成 \(R=\Z\langle\mathcal X\rangle\)，整数只记录有符号的重复次数。给定判零子集 \(Z\subset R\)。先检验 \(Z\) 是加法子群且 \(1\notin Z\)。定义
+\eqbox{ I=\{p:upv\in Z\ \text{对所有词 }u,v\},\qquad B=R/I. }
+\(I\) 是包含于 \(Z\) 的最大双边理想。若每个交换子 \(xy-yx\) 都在 \(I\) 中，\(B\) 交换。以下采用此项检验。若失败，交换代数不能保持这套复合和所有判零结果。记 \(Z'=Z/I\)、\(G=B/Z'\)，后者只取加法商，写 \([b]\in G\)。由构造，\([bB]=0\Rightarrow b=0\)。
+
+\topic{定理一　标量不必预先能除}
+在 \(B\) 内计算
+\[
+ C=\{c\in B:cZ'\subseteq Z'\},\qquad c[b]=[cb].
+\]
+它是忠实作用于 \(G\) 的交换含幺环。以下三项均由相同的表达式及判零关系定义。
+
+\lab{条件} \(C\) 无零因子且 \(1\) 有无限加法阶。每个 \(0\ne c\in C\) 在 \(G\) 上单射。对每个 \(b\in B\)，存在 \(u,v\in C,\ v\ne0\)，使 \(vb-u\in Z'\)。
+
+\lab{结论} 令 \(K=\Frac C,\ A=(C\setminus0)^{-1}B\)，则 \(B\hookrightarrow A\)，并存在唯一归一化的 \(K\) 线性读数
+\eqbox{\lambda(b/c)=\frac{u}{vc}\quad(vb-u\in Z'),\qquad
+ \lambda(1)=1,\qquad \lambda(aA)=0\ \Rightarrow\ a=0 .}
+证明如下。若 \(cb=0\)，则 \(c[bx]=0\) 对所有 \(x\)，由单射性和分离性有 \(b=0\)。比较 \(v[b]=u[1]\) 与另一组比值，交叉相乘即得相等。由此定义的读数可加、与 \(C\) 作用相容，核在 \(B\) 上恰为 \(Z'\)。清分母给出分离性和唯一性。\eend
+
+\lab{范围} 这三个条件正刻画 \(C\) 是特征零整环且 \(G\) 为无挠秩一 \(C\) 模的情形。这里恢复的是该标量作用的分式域。若原先给出的数据覆盖整个域上的代数且读数为分离的线性泛函，则 \(C\) 就是原域。事实上 \(\lambda(cx)=\lambda(c)\lambda(x)\) 由 \(x-\lambda(x)1\in Z'\) 得出，分离性使 \(c=\lambda(c)1\)。若只给整数词，不能指定一个从未被使用的更大背景域。
+\foot{保留 \(C\) 及 \(B\) 后再取分式。只看分式域会遗失初始加法格。若空词读数为零，本页的归一化需要更换尺度。}
+
+\start{03\quad 从域到高度}{无需先给任何一阶微分}
+取 \(W\subseteq A\) 为 \(1\) 与所有字母像的 \(K\) 线性张成，\(e=1\)。这是带标记的方向空间。先检验 \(\dim_KW<\infty\)，也可用第 9 页的计数上确界来检验。若维数无限，下面的形式等式对每一有限组变量仍成立，有限型几何结论另需有限生成。由定义 \(A=K[W]\)。
+
+\topic{定理二　单个标量级数与形式高度}
+用 \(X\) 表示 \(W\) 中坐标为独立不定元的通用向量，令 \(m_n(X)=\lambda(X^n)\)。只用重复复合即能确定
+\[
+ U(X)=\sum_{n\ge0}m_n(X),\qquad
+ f(e+X)=\sum_{n\ge1}\frac{(-1)^{n-1}}n m_n(X),\qquad H=\exp f .
+\]
+\(f\) 在基点常数项为零，形式上 \(f(t(e+X))=f(e+X)+\log t\)（在 \(t=1\) 展开）。这由交换环中的形式对数乘法公式及 \(\lambda(1)=1\) 给出。逐项比较系数，
+\eqbox{ \frac{(-1)^{n-1}}{(n-1)!}D^n f_e[v_1,\ldots,v_n]=\lambda(v_1\cdots v_n),\quad
+ D_e f(e-X)=U(X).}
+这里微分仅为系数提取。若只给 \(U\)，取 \(m_n\) 的 \(n\) 重加法差分并除以 \(n!\) 即得所有混合读数。令 \(S=\Sym_K W/(e-1)\)，将读数延拓为 \(l:S\to K\)，有
+\eqbox{ A\simeq S/\{p:l(pq)=0\text{ 对所有 }q\in S\}. }
+因为 \(S\to A\) 满射且乘法配对分离。故两个构造互逆，保留的是 \(A,W,\lambda\) 三者。
+
+\topic{何时是真实函数，何时是多项式}
+在实数情形，若一组基的长度 \(n\) 单项式读数绝对值不超过 \(CR^n\)，级数在小邻域绝对收敛，给出解析高度。没有增长条件时只声称形式实现。例如 \(\lambda(t^n)=n!\) 在 \(\Q[t]\) 上分离乘法，因为 \(\sum c_i(n+i)!/n!\) 是首项不抵消的多项式，但沿方向 \(t\) 得到的对数级数收敛半径为零。
+\par 对 \(d\ge1\)，只需验 \([H(e+X)^d]_j=0\) 对每个 \(j>d\) 成立，便得到一个归一化 \(d\) 次齐次多项式。齐次性由形式缩放给出。若两次数可行，相应多项式互为等幂意义下的同一模型。唯一分解给出最小可行次数，其余都是它的正整数倍。
+\foot{方向的选择来自原字母。内部乘法从拼接在判零商上的作用得到。无法从完全没有标记的环认出某一组原始字母。}
+
+\start{04\quad 只有差分时}{最高阶混合差分的零集确定标量域}
+再给一个独立入口，连词的乘法表也不需要。方向只给阿贝尔群 \(V\) 与点 \(e\)。若要构造加法群，可先把原子符号的整数和按已知的方向相等关系取商。对某个 \(d\ge2\) 只知
+\eqbox{ Z(v_1,\ldots,v_d)\quad\Longleftrightarrow\quad
+ \Delta_{v_1}\cdots\Delta_{v_d}P(0)=0 .}
+\(\Delta_vP(x)=P(x+v)-P(x)\)。此处只问整个混合差分是否为零。若有全部阶的差分测试，最高非零阶给出 \(d\)。先商去在第一槽与全部其他槽配合都为零的方向，以下仍记为 \(V\)。
+
+\topic{定理三　不可见的特征零域是唯一的}
+假设数据确实来自某个未知特征零域 \(K\) 上的有限维方向空间和一个 \(d\) 次齐次多项式，\(P(e)\ne0\)，有效维数至少二。设 \(L_{\bf v}=\{u:Z(u,v_2,\ldots,v_d)\}\)。则
+\eqbox{ K\,\id_V=\{T\in\End_{\rm add}V:T(L_{\bf v})\subseteq L_{\bf v}
+                       \ \text{对每个 }{\bf v}\}. }
+\lab{证明} 把最高差分除以 \(d!\) 得对称多线性型 \(B\)。每个非零收缩 \(\ell=B(-,{\bf v})\) 都满射到 \(K\)。故 \(\ell T=\sigma_\ell\ell\)，其中 \(\sigma_\ell\) 是加性自同态，不假定连续。
+\par 若两个线性无关收缩 \(\ell,m\) 的参数只差一槽，则每个 \(\ell+c m\) 仍是收缩。给定 \(t,c\in K\)，取 \((\ell(u),m(u))=(-ct,t)\)。保核给出
+\[
+ \sigma_\ell(ct)=c\,\sigma_m(t).
+\]
+先令 \(c=1\)，再令 \(t=1\)，得二者同为一个标量乘法。
+\par 所有非零收缩可通过逐槽改变参数的路径相连。对任意两组参数，选一组中间参数，使两端逐槽换到中间的各收缩均非零。每步只排除一个真代数闭集，取中间参数为相应端点可证该步条件非空。无限域上有限个非空开条件可同时满足。收缩张成整个对偶，故至少有一对相邻收缩线性无关。沿路径传播，相比例的收缩也保持同一个标量。于是 \(T\) 就是该标量乘法。\eend
+\par \lab{一维边界} 若只有一维，所有非零收缩的核均为零。一般只能得到 \(\End_{\rm add}(K)\)。允许比较两组最高差分是否相等时，可由 \(B(Tu,{\bf v})\) 只依赖 \(B(u,{\bf v})\) 来定义同一加性映射，改变另一槽的倍数即迫使它是标量。
+\foot{输入覆盖所有混合方向。未要求连续性、正定性或有序域。下页给出可实现性的内在检验。}
+
+\start{05\quad 存在性与唯一性}{从真假表恢复归一化多项式}
+即使事先不知道表从何而来，以下仍给出内部判据。先检验零表对各槽置换不变，共同不可见方向构成子群，且表下降到商。计算上页的保核环 \(K_0\)，检验它是特征零域且商群在其上维数有限、至少二。以下记 \(K=K_0\)。这一步只用加性自映射的加法、复合与相等。
+
+\topic{定理四　由零张量生成的子空间}
+在 \(\Sym^d_K V\) 内构造
+\[
+ L=\Span_K\{v_1\cdots v_d: Z(v_1,\ldots,v_d)\}.
+\]
+存在上述模型，当且仅当 \(e^d\notin L\)、\(L\) 的余维为一，且每个未标零的纯乘积都不在 \(L\)。此时归一化 \(P(e)=1\) 后
+\eqbox{P(x)=c\quad\Longleftrightarrow\quad x^d-ce^d\in L .}
+\lab{必要性} 若 \(B\) 是最高差分除以 \(d!\)，则 \(L\subseteq\ker B\)。考察任意消去 \(L\) 的对称多线性型 \(B'\)。固定除一槽外的参数，\(B'\) 的该收缩消去 \(B\) 相应收缩的核，故与它成比例。于 \(B\ne0\) 的参数组上，\(B'/B\) 逐槽不变。上页的中间参数法对非零读数同样适用，故这个比值到处相同。在 \(B=0\) 的点本来就有 \(B'=0\)，因此余维为一。
+\par \lab{充分性} 取唯一的商坐标令 \(e^d\mapsto1\)，复合对角幂得到 \(P\)。它的最高差分为 \(d!\) 倍对应多线性型，逐项恰好给出原表。若另有完整的低阶读数关系要解释，须再检验那些关系。最高差分本身会消掉低次项。\eend
+
+\topic{回到统一代数}
+用 \(f(e+X)=d^{-1}\log P(e+X)\) 在 \(e\) 展开，按第 3 页取 \(l\) 和分离商。也可完全不写对数。记 \(p(t)=P(e+tX)=\sum p_jt^j\)，\(p_0=1\)。单方向矩 \(m_n\) 满足
+\eqbox{ \sum_{i=0}^{n-1}p_i(-1)^{n-1-i}m_{n-i}=\frac{n}{d}p_n,\qquad n\ge1 .}
+这是 \(p'(t)=d\,p(t)\sum_{j\ge1}(-1)^{j-1}m_jt^{j-1}\) 的系数式。递推加极化便恢复所有乘法读数。各阶张量、解析微分和数值对数均可在原输入中省去。
+\foot{若用的是最高混合差分，阶数可以观测。若只保留第 13 页的核族，高度的整体幂次会消失。}
+
+\start{06\quad 两个形式方向}{一个总字长数列检测有限维理想}
+以下 \(A=K[W]\)，\(K\) 特征零，\(W\) 有限维含 \(1\)，交换含幺，且 \(\lambda:A\to K\) 分离乘法。取同一组基 \(w_1,\ldots,w_b\)，令 \(X=\sum X_iw_i,\ Y=\sum Y_iw_i\) 具有两组独立不定元，不是两个已代入数值的方向。对 \(a\in A\) 置
+\[
+ c_n=\sum_{i=0}^n\lambda(aX^i Y^{n-i}),\qquad
+ \mathcal H_a=(c_{i+j})_{i,j\ge0},\qquad
+ J=\{a:\dim_K Aa<\infty\}.
+\]
+\topic{定理五　两组方向的有理性与有限性}
+\eqbox{a\in J\iff\rank_{K(X,Y)}\mathcal H_a<\infty
+ \iff F_a(x,y)=\lambda\!\left(\frac{a}{xy}\right)\text{ 是有理函数}.}
+最后的分式在 \(x=y=1\) 用几何级数定义。没有预设任何场是有理函数。\(J\) 为理想，且 \(A\) 为诺特环，故 \(J\) 有限生成，从而在 \(K\) 上有限维。
+\par \lab{数列与有理函数} 序列 Hankel 矩阵秩有限等价于生成函数有理。列的移位生成有限维空间就有线性递推，反向由递推控制所有尾列。直接求和得
+\[
+ \sum_{n\ge0}c_n t^n=F_a(1-tX,1-tY).
+\]
+若右边关于 \(t\) 有理，清分母后得多项式等式 \(D\sum c_nt^n=N\)。按 \(X,Y\) 的单项式比较，每个系数都是 \(t\) 的多项式，故可代入使 \(D\) 不恒零的非零 \(t_0\) 并缩放。由此得二元组有理性。反向由下述正则性及代入即得。
+
+\topic{核心一步　分母不能混合两个方向}
+若 \(F_a\ne0\) 有理，其既约分母在 \((1,1)\) 非零。确实若既约分式 \(N/D\) 在该点是形式级数，则截断给出 \(N\in(D)+\mm^j\) 对每个 \(j\) 成立。在该点的多项式局部环模 \(D\) 用 Krull 交定理，可知 \(D\) 在局部整除 \(N\)，故既约分母为单位。
+\par 假设有同时依赖 \(x,y\) 的不可约分母因子 \(p\)。形式微分给出
+\eqbox{ y\cdot\partial_y F_a=-F_a,\qquad
+          x\cdot\partial_y F_a=-F_a(y,y). }
+沿 \(p\) 比较最高一阶极点，两个导子都必须把 \(p\) 送到 \((p)\)。右边第二项与 \(x\) 无关。第一式令 \(p\) 关于 \(y\) 齐次且次数为正，第二式因降低 \(y\) 次数而给出 \(x\cdot\partial_y p=0\)。故 \(p(x,y+tx)=p(x,y)\)，从而 \(p(x,x)=p(x,0)=0\)，与基点正则矛盾。
+\foot{在特征零下，导子若不保持素因子，其作用使极点阶严格增加。这里的两个形式导子也可逐项用差分提取。}
+
+\start{07\quad 有限情形的精确秩}{递推长度与局部极大理想}
+\lab{完成定理五} 由上页可写 \(F_a=N(x,y)/(Q(x)R(y))\)。展开分子得有限和 \(\sum f_i(x)g_i(y)\)。在 \(x=1-X,y=1-Y\) 展开，其系数矩阵与
+\[
+ \big(\lambda(a\,w^\alpha w^\beta)\big)_{\alpha,\beta}
+\]
+相差左右两侧的可逆对角因子（各单项式的多项式展开系数）。故后者秩有限。因 \(w^\alpha\) 张成 \(A\)，乘法配对分离，此秩恰为 \(\dim_K Aa\)。反向若 \(Aa\) 有限维，在该空间以矩阵表示乘法，则
+\(F_a(x,y)=\lambda(L_x^{-1}L_y^{-1}a)\)
+为有理函数。零元情形直接成立。\eend
+
+\topic{定理六　有限秩总是偶数}
+若 \(0\ne a\in J\)，写 \(B=A/\Ann(a)\)。在代数闭包上将 \(B\) 分为局部 Artin 块 \(B_\gamma\)，记各剩余特征为 \(\chi_\gamma\)，\(h_\gamma=\min\{h\ge1:\mm_\gamma^h=0\}\)，置 \(r=\sum_\gamma h_\gamma\)。有
+\eqbox{\rank\mathcal H_a=2r,\qquad
+ \dim_K Aa=\rank_K\big(\lambda(a\,w^\alpha w^\beta)\big)_{|\alpha|,|\beta|\le r-1}.}
+\lab{极点} 在块上写 \(X=\chi_\gamma(X)+N_X\)。\(W\) 生成代数，故各生成元减去自身剩余值后生成该块的极大理想。由极化，\(N_X^{h_\gamma-1}\) 泛非零，并被极大理想消去。配对 \(\lambda_a(b)=\lambda(ab)\) 在 \(B\) 上分离，故此底层上的任一非零元素有非零读数。\(h_\gamma=1\) 时用该块单位。
+\par 现在将 \((1-tX)^{-1}\) 展开为
+\[
+ \sum_{j=0}^{h_\gamma-1}\frac{t^jN_X^j}{(1-t\chi_\gamma(X))^{j+1}} .
+\]
+另一因子作用在最高项上只乘一个在该极点非零的标量。不同块的特征在 \(W\) 上不同，且 \(X,Y\) 独立，故无极点相消。生成函数在无穷处为 \(O(t^{-2})\)，既约分母次数为 \(2r\)。真分式的最短递推阶数正是分母次数，由此得第一式。
+\par \lab{截断} 乘 \(Q(X)Q(Y)\)，其中 \(Q(X)=\prod_\gamma(1-\chi_\gamma(X))^{h_\gamma}\)。上面的有限展开表明所得分子两侧总次数各不超过 \(r-1\)。乘常数项为一的单槽级数在系数矩阵上是可逆三角变换，所有秩遂由左上这块读出。截断在 \(K[z]/z^r,\ W=\langle1,z\rangle\) 取到。\eend
+\par \lab{一个区别} 取 \(B=K[u,v]/(u^2,v^2)\)，\(\lambda\) 读常数项加 \(uv\) 系数，\(W=\langle1,u,v\rangle\)。局部长度为四，极大理想幂零指数为三。数列秩为六，两侧字长均不超过二的配对矩阵秩为四。这两张表分别读出不同的局部信息。
+\foot{多项式系数矩阵测量真实维数。单个 Hankel 秩只给极大理想幂零指数之和，通常不等于真实维数的两倍。}
+
+\start{08\quad 对数项与反例}{一组方向为何不够}
+\topic{从总字长数列回到纯对数部分}
+令 \(S_a(x)=F_a(x,x)=\lambda(a/x^2)\)。在基点附近形式地有
+\eqbox{ t F_a(x,x+th)=\int_0^t S_a(x+uh)\,du . }
+可比较两边形式导数及常数项得到。若 \(S_a\) 有理，则下列三件事等价。
+\[
+ \begin{aligned}
+ &a\in J,\\
+ &\text{一般直线上的有理微分 } S_a(x+th)\,dt\text{ 的全部留数为零},\\
+ &\text{一般直线上的上式原函数在 }K(x,h)(t)\text{ 上代数}.
+ \end{aligned}
+\]
+若留数全为零，部分分式积分给出有理原函数，令零点取值为零后唯一，可下降到系数域。代数原函数也必有有理原函数，因取有限可分扩张的归一化迹与求导交换。反向有理导数无留数。用 \(t\ne0,\ h=(y-x)/t\) 代回即得 \(F_a(x,y)\) 有理，也可像第 6 页那样取非零常数 \(t\) 后代回。
+\par 对 \(f=d^{-1}\log P\)，\(S_1=-D_e^2 f\)。对于一般 \(a=p(w)\) 用 \(e\) 补为 \(q\) 次齐次式，微分实际给出
+\[
+ G_a(x)=\frac{(-1)^q}{(q+1)!}p(\partial)S_1(x)=\lambda(a/x^{q+2}).
+\]
+必须区分 \(G_a\) 和 \(S_a\)。此时 \(G_a\) 有理，\(S_a\) 未必有理。前稿的移动留数判据给出 \(G_a\) 沿一般直线无留数当且仅当 \(a\in J\)，因而与本稿的数列判据一致。具体地，有限情形在各块展开逆幂后无一阶主部。反向用前稿的切向最高项排除非线性极点，线性极点处的主部系数均为有界次多项式，各阶微分的函数秩一致有界，即 \(\dim aW^n\) 一致有界。
+
+\topic{单方向检验会误判的三元例子}
+取 \(P=x^2+y^2+z^2,\ f=\tfrac12\log P,\ e=(1,0,0)\)。对通用方向 \(X\)，有
+\[
+ \sum_{n\ge0}\lambda(X^n)t^n
+ =\frac{1-tX_1}{(1-tX_1)^2+t^2(X_2^2+X_3^2)} .
+\]
+单方向秩为二。可是 \(S_1(1,t,1)=-t^2/(t^2+2)^2\) 有非零留数，故 \(A\) 无限维。这里也可在直线 \((1,t,b)\) 上令 \(b\) 任意小且非零，直接排除混合原函数有理性。第 6 页的两方向数列会测出无限秩。
+\foot{本页沿用 Transcendental-Recovery 第 3–5 页及 Unified-Growth 第 17 页。实数的近似值无法替代精确的判零。}
+
+\start{09\quad 不先挑基}{从不同加法和直接读出线性秩}
+过去的重复计数要先取一组线性无关的观测。这里保留所有冗余列。取 \(K\) 向量空间中有限表 \(U=(u_1,\ldots,u_b)\)。每个有限标量表 \(S\subset K,\ |S|>1\) 给出一个数
+\[
+ N_S(U)=\#\{s_1u_1+\cdots+s_bu_b:s_i\in S\}.
+\]
+相等由差的判零给出。系数作用已从第 2 或第 4 页恢复。取下确界
+\eqbox{ \rho(U)=\inf_S\frac{\log N_S(U)}{\log|S|}
+       =\dim_K\Span_K U . }
+\topic{定理七　证明及取样范围}
+记右边为 \(r\)。内部任取 \(r\) 个无关项，固定其他系数，得 \(N_S\ge|S|^r\)。若 \(r=0\) 即得结论。把全表在这些无关项上的有限个坐标记为 \(c_i\)。令 \(E_j\) 是 \(1\) 与所有长度不超过 \(j\) 的 \(c_i\) 乘积的有理张成，\(b_j=\dim_{\Q} E_j\)。它至多按多项式增长，故有子列 \(b_{j+1}/b_j\to1\)，否则最终至少指数增长。
+\par 在 \(E_j\) 的有理基上取边长 \(L+1\) 的整数盒 \(S\)。因 \(c_iE_j\subseteq E_{j+1}\)，每个输出坐标在 \(E_{j+1}\) 基下经固定整数清分母后，各分量绝对值均为 \(O_j(L)\)。所以
+\[
+ |S|=(L+1)^{b_j},\qquad N_S(U)\le(C_j(L+1))^{r b_{j+1}}.
+\]
+先令 \(L\) 增长，再沿该子列取极限即得上界。证明选取的无关项仅用于论证，定义本身没有选择。\eend
+
+\topic{两种增长之间的差正好检验有理性}
+把系数限定为 \(S=\{0,1,\ldots,L\}\) 并令 \(L\) 趋于无穷，同一清分母论证得到 \(\rho_{\Z}(U)=\dim_{\Q}\Span_{\Q} U\)。因此 \(\rho_{\Z}(U)\ge\rho(U)\)。在商空间内只需把差的判零改为差属于指定子空间。
+\par 对 \(U=(1,c,\ldots,c^m)\)，整数增长为 \(\min(m+1,[\Q(c):\Q])\)。对 \(U\) 取长度不超过 \(N\) 的全部方向单项式，\(\rho(U)\) 给出 \(W^N\) 的维数。若 \(A\ne0\)，令 \(h(N)=\rho(U)\)，由标准分次代数 \(\bigoplus_N W^N t^N\) 的 Hilbert 多项式，
+\eqbox{ d=\dim A=\lim_N\frac{\log h(N)}{\log N},\qquad
+      \deg_W A=\lim_N\frac{d!\,h(N)}{N^d}.}
+\foot{次数随生成空间 \(W\) 改变。下确界是精确刻画，不提供对未知输入和误差的统一停止规则。}
+
+\start{10\quad 有标记的局部层}{用同一份代数的任意次重复读取局部}
+取素理想 \(\pp\subset A\)，令 \(B=A/\pp,\ L=\Frac B,\ s=\dim B,\ R=A_{\pp}\)。记
+\(h_j=\dim_L\pp^jR/\pp^{j+1}R\)，其生成函数为 \(H(z)=\sum_{j\ge0}h_jz^j\)。对 \(r\ge2\)，在 \(B\otimes A^{\otimes(r-1)}\) 中将第 \(i\) 槽的 \(w\) 减去第一槽的 \(\bar w\)，全部差生成 \(\Delta\)。张量积一律在 \(K\) 上取。
+\par 将总字长不超过 \(N\) 的全部单项式模 \(\Delta^n\)，用第 9 页的 \(\rho\) 计其秩 \(H_{\pp,r}(N,n)\)。令
+\[
+ L_{\pp,r}(n)=\lim_{N\to\infty}
+ \frac{H_{\pp,r}(N,n)}{\dim_K\bar W^N}.
+\]
+\topic{定理八　局部各阶的精确乘法公式}
+\eqbox{\sum_{n\ge1}L_{\pp,r}(n)z^{n-1}
+    =\frac{1}{1-z}\left(\frac{H(z)}{(1-z)^s}\right)^{r-1}.}
+\lab{证明} 模 \(\Delta^n\) 后，把每个字母写成其第一槽像加一个差。剩下至多 \(n-1\) 个差的乘积，故这是有限 \(B\) 模。固定 \(n\)，选择泛点基、清除有限个分母，字长滤过的首项等于该模的 \(B\) 秩乘 \(\dim\bar W^N\)。具体地，泛点基给出下界，对生成元的关系取泛点独立组给出上界，字长平移均为 \(O_n(1)\)。故极限是第一槽换成 \(L\) 后的维数。
+\par 在单个其余槽，\(L\otimes A\) 取点 \(b\otimes a\mapsto b\bar a\) 并完备化，得 \(\widehat R[[z_1,\ldots,z_s]]\)。取 \(L/K\) 的分离超越基 \(t_i\)，在 \(R\) 中取提升 \(x_i\)。左边的 \(t_i\) 送到 \(x_i+z_i\)，再由 Hensel 引理依指定剩余值唯一提升有限可分扩张。逆向把 \(z_i\) 送到两槽的差，唯一性说明互逆。故该槽的伴随分次维数级数是 \(H(z)/(1-z)^s\)。其余各槽在域 \(L\) 上独立，和理想的伴随分次取各槽的张量积（对各级取向量空间补即可）。累计到 \(n-1\) 阶即得公式。\eend
+\par \lab{读出局部量} 在 \(r=2\) 取 \(s\) 次后向差分，约定非正下标为零，即得 \(\len_R(R/\pp^nR)\)。令 \(t=\dim R,\ b=(r-1)(s+t)\)，则
+\eqbox{ b=\lim_n\frac{\log L_{\pp,r}(n)}{\log n},\qquad
+     \lim_n\frac{b!\,L_{\pp,r}(n)}{n^b}=e(R)^{\,r-1}.}
+这来自局部 Hilbert–Samuel 级数在 \(z=1\) 的首项。极小素点处 \(t=0\)，此时 \(e(R)=\len R\)。
+\foot{两份代数的差分修正见 Diagonal-Layers 第 6 页。此处取任意份，局部层按生成函数相乘。}
+
+\start{11\quad 未标记的分量}{不知道分量方程时如何读出重数}
+现在第一槽也取完整的 \(A\)。在 \(A^{\otimes r}\) 中令 \(\Delta_r\) 由各槽相对第一槽的差生成。记
+\[
+ H_r(N,n)=\rho\big(\text{总字长}\le N\text{ 的全部单项式模 }\Delta_r^n\big).
+\]
+对 \(r=1\) 取 \(\Delta_1=0\)。设 \(d=\dim A\)，令 \(s=(r-1)d\)。仅在证明和解释中，记顶维极小素点为 \(\pp_i\)，\(\delta_i=\deg_W(A/\pp_i),\ \ell_i=\len A_{\pp_i}\)。
+\topic{定理九　一次极限产生全部重数幂矩}
+\eqbox{\frac{d!\,s!}{n^{(r+1)d}}H_r(n^2,n)
+          =\sum_i\delta_i\ell_i^r+O_{A,W,r}(1/n).}
+固定 \(r\) 后只增加同一个整数 \(n\)。取一次拷贝得到总次数，取两次及更多拷贝检验厚度。下面分两步证明，第二步给出统一的字长控制。
+
+\topic{第一步　固定差分阶数，计算泛点长度}
+模 \(\Delta_r^n\) 的环在第一槽上有限，约化支撑就是对角。对顶维 \(\pp=\pp_i\)，局部化各槽得 \(R=A_{\pp}\)，它是长度 \(\ell_i\) 的局部 Artin 环，剩余域 \(L=\kappa(\pp)\)。各槽在该点应取逆的元素在对角上同为单位，故可先局部化各槽再在对角素点局部化。
+\par 在 \(R\) 中选择剩余域截面，方法同第 10 页，先提升超越基再提升可分根。设 \(D=(L^{\otimes r})_{\ker(\mathrm{mult})}\)，其极大理想为 \(\mathfrak n\)。此环正则，维数为 \(s\)。事实上以第一槽为系数域，每一其余槽的超越基差给出 \(d\) 个形式参数，可分剩余部分按指定根唯一提升，因此其完备化是 \(L\) 上的 \(s\) 元幂级数环。
+\par 所得局部环 \(E=R^{\otimes r}\otimes_{L^{\otimes r}}D\) 是秩 \(\ell_i^r\) 的自由 \(D\) 模。它模去各槽极大理想之和 \(U\) 后就是 \(D\)，且 \(U^c=0\) 对固定 \(c\) 成立，故 \(E\) 局部。由剩余域截面与各槽取相同提升，
+\[
+ \mathfrak n^n E\subseteq\Delta_r^n E
+       \subseteq(\mathfrak n E+U)^n\subseteq\mathfrak n^{n-c+1}E
+       \quad(n\ge c).
+\]
+各环的剩余域相同。比较长度，得
+\(\len(E/\Delta_r^n E)=\ell_i^r n^s/s!+O(n^{s-1})\)。
+当 \(s=0\) 时最终精确等于 \(\ell_i^r\)。\eend
+\foot{不用把域截面作为观测输入。它只用来证明差分层的长度。非顶维分量和嵌入点用第 10 页逐点读取。}
+
+\start{12\quad 统一误差与反演}{为何字长 \(n^2\) 足够}
+\topic{第二步　把两个极限合为一个}
+对 \(\gr_W A\) 取一次齐次的 Noether 归一化并提升，得到 \(T=K[t_1,\ldots,t_d]\subset A\)，其中 \(t_j\in W\)。无限域上可逐次用一般线性形式降维，最终商有限维。提升一组有限齐次模生成元为 \(b_1,\ldots,b_m\)，逐次消去最高项可知，字长 \(\le N\) 的元素可用次数 \(\le N\) 的 \(T\) 系数表示。此法在每个 \(A/\pp_i\) 上也给出有限模，故其 \(T\) 秩为 \(\delta_i\)（固定次数平移不改变首项）。
+\par 在 \(T^{\otimes r}\) 中以第一槽和其余槽相对第一槽的 \(s\) 个差 \(z\) 为坐标。先模 \((z)^n\) 后再模 \(\Delta_r^n\)。作为第一槽 \(T\) 模，取生成元
+\(z^\alpha b_{j_1}\otimes\cdots\otimes b_{j_r}\)，\(|\alpha|<n\)，共 \(\mu_n=m^r\binom{n+s-1}{s}\) 个。它们字长 \(\le n+C\)，而字长 \(\le N\) 的元素都有次数 \(\le N\) 的系数表示。
+\par 关系可由各槽的固定有限模关系乘 \(z^\alpha\) 和其余槽生成元，再加上 \(n\) 个字母差的乘积作用于上述生成元给出。前者先在 \(T^{\otimes r}\) 上作张量展示再截断，后者可先把 \(n\) 个差乘纯 \(b\) 张量按字长 \(n+C\) 展开，代入 \(t_i=t_1+z_i\) 后再乘 \(z^\alpha\) 截断。故所有关系生成向量在第一槽的系数次数均 \(\le n+C\)。
+\par 令该模的 \(T\) 秩为 \(c_n\)，\(B(N)=\binom{N+d}{d}\)。分别选 \(c_n\) 个泛点独立生成元和 \(\mu_n-c_n\) 个泛点独立关系，乘到次数 \(N-n-C\)，得到
+\[
+ c_nB(N-n-C)\le H_r(N,n)
+ \le\mu_n B(N)-(\mu_n-c_n)B(N-n-C).
+\]
+对 \(d>0\)，中项与 \(c_n N^d/d!\) 相差 \(O(n^{s+1}N^{d-1})\)。对 \(d=0\) 上下界最终相等。换至 \(\Frac T\)，有限代数按顶维素点分块，故 \(c_n\) 是上页局部长度乘 \(\delta_i\) 的和。代入 \(N=n^2\) 即得定理九。\eend
+
+\topic{怎样取回未知长度分布}
+令 \(D_j=\sum_{\ell_i=j}\delta_i\)，则 \(M_r=\sum_{j\ge1}D_jj^r\)。\(M_2-M_1=0\) 当且仅当顶维分量泛点全约化。因 \(1\le j\le M_1\)，取前 \(M_1\) 个矩解可逆 Vandermonde 系统即可得到所有 \(D_j\)。例如 \(M_1=5,M_2=13,M_3=35\) 对应一份厚度二和一份厚度三，各次数一。相同厚度的分量在这里合计。
+\par \lab{有限精度} 由于每个 \(M_r\) 都是整数，左边准确值在充分大 \(n\) 时四舍五入即可得到 \(M_r\)。证明中的误差常数依赖模型，未给出仅凭一段数据即可认证的统一阈值。
+\foot{已知前两个矩 \(5,13\) 时，正整数分拆中只有 \(2+3\) 满足给定平方和。一般使用上述完整反演。}
+
+\start{13\quad 有理下降}{一个固定方向怎样筛选有理标架}
+回到次数 \(d\) 的齐次多项式，\(P(e)=1\)，候选标架为 \(e,v_1,\ldots,v_s\)。在 \(P(y)\ne0\) 处，令 \(L_y\) 是第 4 页收缩 \(B(-,y,\ldots,y)\) 的核，\(h(y)\) 是唯一满足
+\[
+ e-h(y)y\in L_y
+ \quad\text{的标量，即}\quad h(y)=D_eP(y)/(dP(y)).
+\]
+若只保留这族核并已恢复标量域，则 \(P\) 与 \(P^j\) 具有相同 \(h\)。以下使用实际次数或已选定的本原次数。
+
+\topic{定理十　系数域就是最少一组固定方向读数生成的域}
+令 \(\mathcal B=\{\beta\in\mathbb N^s:1\le|\beta|\le d\}\)，\(N=\binom{s+d}{d}-1\)。取非零有理数 \(\epsilon\)，置
+\(y_\beta=e+\epsilon\sum_i\beta_i v_i,\ h_\beta=h(y_\beta)\)。
+除有限多个 \(\epsilon\) 外，所有点均正则且
+\eqbox{\Q(\text{该标架内 }P\text{ 的全部系数})=\Q(h_\beta:\beta\in\mathcal B).}
+写 \(P(e+\sum z_i v_i)=1+\sum_{\alpha\in\mathcal B}c_\alpha z^\alpha\)。Euler 恒等式给出 \(\tau_\beta=d(1-h_\beta)\) 及
+\[
+ \sum_\alpha (|\alpha|-\tau_\beta)\,\beta^\alpha
+                 \epsilon^{|\alpha|}c_\alpha=\tau_\beta .
+\]
+每列除去 \(\epsilon^{|\alpha|}\) 后在 \(\epsilon=0\) 得到矩阵 \((|\alpha|\beta^\alpha)\)。这是可逆的。把零点与常数补回后，在整数单纯形网格上对基 \(\prod_i\binom{z_i}{\alpha_i}\) 求值，按总次数得到单位三角阵。去掉零点与常数保留可逆性。故原方程一般唯一，反向读数显然在系数域内。\eend
+\par 每个固定方向的标量只提供一个关于 \(c_\alpha\) 的线性方程。若少于 \(N\) 个，在已知正则的样本点上沿非零齐次解扰动，避开有限个参数仍使所有读数不变。故在整个归一化 \(d\) 次模型上，这个标量数最优。它不限制一次可以观察整张核或多个方向的模型。
+\topic{用重复与判零检验}
+\eqbox{ P\text{ 的系数全有理}\ \iff\
+ \forall\beta\ \exists m,n\in\Z,\ n\ne0:\quad n e-m y_\beta\in L_{y_\beta}. }
+须检验方程组非奇异，失败时另选有理步长。有限个标量足以唯一确定系数，不保证用有限个真假问题能判定任意标量有理。已有有理模型时，各阶归一化矩也全有理，下一页的下降判据适用。
+\foot{取 \(s=2,d=3\)，只需九个固定方向的准确标量。整个公式在任意特征零域成立，无需“小步长”的拓扑假设。}
+
+\start{14\quad 整数结构}{什么时候应当保留原来的整数重复}
+对第 3 页的任意形式高度，取一组候选方向基 \(1,v_1,\ldots,v_s\)，把全部基单项式的有理张成记为 \(A_0\subset A\)。令 \(U_n\) 为长度不超过 \(n\) 的单项式表。无需先挑另一个格。
+\topic{带读数的有理模型}
+\eqbox{ K\otimes_{\Q} A_0\xrightarrow{\sim}A,\quad\lambda(A_0)\subseteq\Q
+ \quad\Longleftrightarrow\quad
+ \rho_{\Z}(\{\lambda(u):u\in U_n\})=1\quad\forall n. }
+右边的表含 \(\lambda(1)=1\)，故等价于全部读数有理。对任意有限组 \(K\) 无关单项式，分离性允许选择同样多个背景单项式使配对方阵可逆。其他落在其张成内的单项式坐标由有理线性方程求得，故扩域无额外核。也有 \(\rho_{\Z}(U_n)=\rho(U_n)\)。若忘记泛函，仅要求关系环下降，后一个等式对所有 \(n\) 成立即为充要条件。
+
+\topic{整数重复的第二层信息}
+对 \(a\in A_0\)，取 \(L_n=\sum_{i=0}^n\Z a^i\)，\(n\ge1\)。用最小正重复次数测量 \(a^n\) 何时落在 \(L_{n-1}\) 中。若 \(a\) 代数且本原整系数极小多项式首项系数为正整数 \(b\)，次数为 \(D\)，则
+\eqbox{ [L_n:L_{n-1}]=
+ \begin{cases}\infty&n<D,\\ b&n\ge D.\end{cases} }
+超越时永远为无穷。由 Gauss 引理所有整系数关系都是本原多项式的整系数倍，且增乘单项式即可达到 \(b\)。于是首次有限阶给出代数次数，平台为一等价于整性。
+
+\topic{有限代数中更强的整阶检验}
+若 \(A_0\) 有限维，\(R=\Z[v_1,\ldots,v_s]\) 且 \(\lambda(R)\subseteq\Z\)，则 \(R\) 自动为满秩整阶。取 \(R\) 内有理基 \(b_i\)，映射 \(a\mapsto(\lambda(ab_i))_i\) 在 \(A_0\) 上单射，且把 \(R\) 嵌入 \(\Z^{\dim A_0}\)，故为有限生成加法群。若仅要求生成整阶，不强求读数整值，则充要条件为 \(\Z U_n=\Z U_{n+1}\) 对某个 \(n\) 成立。此时乘每个生成元均保持该格，反向由升链条件。
+\par 若 \(A_0=\Q[t]\)，取 \(\lambda(t^j)\) 为 \(j\) 是否完全平方的指示（含零）。它有任意长的零段又不最终为零，故无常系数递推，配对分离。全部读数为整数但 \(t\) 超越，说明有限维条件确有作用。
+\foot{整元判据适用于含幂零元的代数。存在整阶、给定读数在某阶上整值、以及选定极大整阶是不同要求。}
+
+\start{15\quad 复算与边界}{同一组观测何时容许多个算术模型}
+\topic{一个贯穿全部步骤的反例}
+取实方向上的 \(P(x,y)=xy\)，\(e=(1,1)\)。最高差分为 \(u_1v_2+u_2v_1\)。仅保留其判零关系可恢复实标量及归一化 \(P\)。第 3 页给出的代数为 \(A=\R^2\) 逐坐标相乘，\(W=A,\ \lambda(x,y)=(x+y)/2\)，因为每个归一化矩就是坐标乘积的平均。
+\par 对任意正整数 \(D\)，取 \(z_D=(\sqrt D,-\sqrt D)\)。直接有
+\[
+ P(te+u z_D)=t^2-Du^2,\qquad z_D^2=De,\qquad
+ \lambda(z_D)=0 .
+\]
+故每个标架 \((e,z_D)\) 都通过第 13 页，\(\Z[e,z_D]\) 也都通过第 14 页。可是 \(D=1\) 给 \(\Q\times\Q\)，\(D=2\) 给 \(\Q(\sqrt2)\)。这个实模型的所有差分、复合与判零结果固定，维数为零、次数为二，所有 \(M_r\) 都等于二。故仅靠这些数据无法指定历史上选用的有理结构。
+
+\lab{何时可以选定} 若 \(\lambda(uv)|_W\) 非退化，在任一基下取其逆矩阵 \(g^{ij}\)，置 \(b=\sum g^{ij}w_iw_j\)，由 \(\lambda(h_j w)=\lambda(b^jw)\) 唯一确定 \(h_j\in W\)。若 \(h_j\) 张满 \(W\)，每个有理模型都必须含这些向量，它们的一组基就给出唯一候选。用第 14 页再验其存在性。反例中 \(b=2e\)，张成条件失败。
+
+\topic{精确核验与文献范围}
+\lab{算例} 配套脚本以有理运算复算混合差分判零、两个方向的递推及截断、三次式九点反演、单方向反例、整数指数和截断多项式环的多份差分。对 \(A=\Q[t,z]/(z^\ell)\)，\(\ell=1,2,3\)，\(r=1,2,3\)，九组极限首项均等于 \(\ell^r\)。有限核验用于检错，一般结论依赖证明。
+\par \lab{前稿} Scalar-Reconstruction（单标量场），Transcendental-Recovery（移动留数与保核映射），Height-Equivalence（基点矩与代数），Height-Frontier（停止律），Unified-Growth（整数重复和标架），Diagonal-Layers（两槽主部）。
+\par \lab{经典工具} B. Mourrain，Polynomial-exponential decomposition from moments，arXiv:1609.05720，讨论多变量 Hankel 秩。The Stacks Project，Tags 00K1、00P6、00KD，涉及 Hilbert 多项式与维数，另见第 10.133 节的主部模。本稿不主张这些工具为新结果。两组通用方向的总字长数列和未标记重数幂矩须另行查新。
+\foot{本稿给定可复核的数学推导，未完成全面文献查新、独立同行评审或形式化验证。}
+\end{document}

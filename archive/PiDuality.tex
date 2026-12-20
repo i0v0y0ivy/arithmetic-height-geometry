@@ -1,0 +1,491 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Companion program: PiDuality.py
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=22mm,bottom=22mm,headheight=25pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,booktabs,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{122B44}\definecolor{green}{HTML}{006B62}
+\definecolor{light}{HTML}{EAF5F2}\definecolor{muted}{HTML}{445C72}\definecolor{line}{HTML}{99BEB9}
+\usepackage[colorlinks=true,urlcolor=green,linkcolor=green,unicode,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={从局部对偶到圆周率加速公式},pdfsubject={四组参数、代数变换、单一收敛因子的反演},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{green}\bfseries 算术高度几何\quad / \quad 圆周率}
+\fancyhead[R]{\small\sffamily\color{muted}研究札记四\qquad 2026 年 12 月 20 日}
+\fancyfoot[L]{\small\sffamily\color{muted}判定、配对与超几何变换}
+\fancyfoot[R]{\small\sffamily\color{green}\thepage\enspace / \enspace\pageref*{endpg}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
+\newcommand{\hd}[2]{\pdfbookmark[1]{#2}{s#1}\noindent{\sffamily\bfseries\color{green}#1\quad}\textcolor{ink}{\sffamily\bfseries\fontsize{19pt}{24pt}\selectfont #2}\par\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\color{green}\bfseries #1}\par\nobreak}
+\newcommand{\key}[1]{{\sffamily\color{green}\bfseries #1}\enspace}
+\newcommand{\boxeq}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{7pt}\noindent\colorbox{light}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\color{ink}$\displaystyle #1$}}\par\endgroup\smallskip}
+\newcommand{\note}[1]{\par\vfill{\color{line}\hrule height .6pt}\par{\small\color{muted}#1}\par}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Prb}{\mathbb P}\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}\newcommand{\tht}{\vartheta}\newcommand{\coef}[1]{[z^{#1}]}
+\newcommand{\ind}{\mathbf1}\newcommand{\hf}{{}_2F_1}\newcommand{\hg}{{}_3F_2}
+\newcommand{\pp}{\mathcal P}\newcommand{\oo}{\mathcal O}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.32}\raggedbottom\renewcommand{\arraystretch}{1.22}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\hd{01}{从局部对偶到圆周率加速公式}
+{\sffamily\color{muted}四组参数的筛选 \quad / \quad 模变换的识别 \quad / \quad 一个速度反演多个比例}
+
+给定可重复的真假判定，怎样得到一个既能快速计算 \(1/\pi\)，又保留原判定信息的正项级数？下面给出两种离散识别法、一类有理换元的完整分类和一个可反演的加速公式族。
+\sub{一个可以立即试算的例子}
+取整除行 \(2\mid x\)，比例为 \(1/2\)。令 \(C_0=1\)，对 \(n\ge1\) 置
+\[
+ C_n=\sum_{k=1}^n\binom{n-1}{k-1}32^{n-k}\frac{(4k)!}{(k!)^4}.
+\]
+\boxeq{\frac1\pi=\frac{3\sqrt3}{49}
+ \sum_{n=0}^{\infty}\left(3+40\,\frac{19208}{19209}n\right)\frac{C_n}{614688^n}.}
+\(C_n\) 从 \(1,24,3288,555456,107072472\) 开始。保留 \(n=0,\ldots,20\) 时，\(1/\pi\) 的截断误差小于 \(1.1\cdot10^{-68}\)。第 11 至 12 页给出一般公式与误差界。
+\sub{三步各自需要什么}
+\key{参数}均衡计数中，检查一个足够大素数的整除层数沿重复次数非降、终值为 2，恰好筛出 \(1/2,1/3,1/4,1/6\)。另一条证明去掉阶乘比模型，改用跨层提升条件。
+\par\key{变换}要求有理函数有两个零点和一个极点，在正轴到达互补对称的端点。再要求交换零点时，两维解空间相容。此类内只有三种可能。由它们直接算出
+\[
+                    \frac2{27},\qquad \frac1{2401},\qquad \frac8{1331}.
+\]
+\key{反演}在可用平方根重复加速的一支中，第 \(j\) 层的参数代数次数恰为 \(2^j\)。已知该层和事件个数时，一个精确收敛因子能唯一恢复至多 \(2^j\) 条有理比例组成的多重集。
+\sub{四轮加速后，四项误差严格小于十的负 193 次方}
+{\small 对第 15 页 \(r=3,j=4\) 的空事件例，用第 13 页递推的有理上界 \(V_0=1/2,\ V_{i+1}=V_i^2/(16+12V_i)\)。右端递增，故 \(v_i\le V_i,\ v_i<1/80\ (i\ge1)\)。令
+\[
+ X_*=\frac{27V_4^2}{64}>x_4,\qquad
+ B_*=\frac{20}{9}\left[\frac{2(1+1/80)^2}{1-2/80}\right]^4>B_4.
+\]
+第二个不等式由第 10 页逐项放宽得到。用 \(A_4<1/\pi<1\)，单列第 4 阶，再用第 12 页上界控制其后各项。代入有理数通分即得
+\[
+ R_3\le(1+4B_*)B_{3,4}\left(\frac{X_*}{108}\right)^4+
+ X_*^5\left(\frac{1+5B_*}{1-X_*}+\frac{B_*X_*}{(1-X_*)^2}\right)<10^{-193}.
+\]}
+\note{全文把允许采用的计数规则、附加条件和经典背景分开。原始真假关系本身没有指定唯一的解析函数。本文不主张经典公式的优先权，也不把每项位数当作计算复杂度。}
+
+\clearpage
+\hd{02}{重复判定产生哪一种计数}
+\sub{固定一个最小的计数问题}
+一块试验有 \(k\ge2\) 类可区分结果，规定 \(mn\) 次中各类分别出现 \(b_1n,\ldots,b_kn\) 次，\(b_i>0,\ \sum_i b_i=m\)。只数结果标签的有序排列，标签内部不再分辨。任取有限个独立块，计数为
+\[
+ H_n=\prod_b\frac{(m_b n)!}{\prod_i(b_{bi}n)!},\qquad
+ h=\sum_b(k_b-1),\qquad M_0=\max_b m_b .
+\]
+当各类概率取 \(b_{bi}/m_b\) 时，恰好达到指定次数的概率为 \(H_n/C^n\)，其中
+\[
+ C=\frac{\prod_b m_b^{m_b}}{\prod_{b,i}b_{bi}^{b_{bi}}}.
+\]
+若概率与指定比例不同，排列计数仍是 \(H_n\)，概率还要乘上对应的指数权。判定可用同余类、互斥的赋值层，也可用几行判定的联合标签。
+\sub{一个大素数足够}
+取任意素数 \(p>M_0^2\)，令 \(v_n=v_p(H_n)\)，\(0\le n<p\)。该读数可用能否将 \(H_n\) 个词分成 \(p^j\) 个等大组来确定。令
+\[
+ L(x)=\sum_b\lfloor m_b x\rfloor-\sum_{b,i}\lfloor b_{bi}x\rfloor,\quad
+ \delta_d=\#\{b:d\mid m_b\}-\#\{(b,i):d\mid b_{bi}\}.
+\]
+阶乘中分别数 \(p,p^2,\ldots\) 的倍数得 \(v_p(H_n)=\sum_{\ell\ge1} L(\{n/p^\ell\})\)。在上述窗口内只剩第一层，故
+\boxeq{v_n=L(n/p),\qquad v_{p-1}=h,\qquad v_n+v_{p-n}=h\quad(0<n<p).}
+末式来自 \(\lfloor ax\rfloor+\lfloor a(1-x)\rfloor=a-1\) 在 \(ax\notin\Z\) 时成立。
+\sub{为何必须增加一项条件}
+块 \((1,1,3)\) 满足非负性、对偶及终值 2，但 \(L(x)=\lfloor5x\rfloor-\lfloor3x\rfloor\) 在 \(1/3\) 从 1 降到 0。选 \(p=101\)，有 \(v_{33}=1,v_{34}=0\)。反例可用模 5 的五个类按 \(1,1,3\) 分组实现。
+\sub{怎样从判断造出标签}
+以 \(F(x)=x\) 为例，奇数、偶数且不被 3 整除、被 6 整除的比例为 \(1/2,1/3,1/6\)。以 \(F(x)=x^2+4\) 为例，奇数赋值为 0，模 4 为 0 和 2 的整数赋值分别为 2 和 3，比例为 \(1/2,1/4,1/4\)。在后一例中，若只记首次判定深度，最后两类会合并。
+\note{这里读的是重复计数的整除性。未知多项式的整除表不会自动给出这个读数。计数和等分是明确允许的操作。}
+
+\clearpage
+\hd{03}{四组超几何参数的充要判据}
+记约分后 \(H_{n+1}/H_n\) 的分子次数为 \(D\)。令 \(x_+=\max(x,0)\)，\(\varphi\) 为欧拉函数。第 2 页的窗口给出精确的非负分解
+\boxeq{D-h=\sum_{n=0}^{p-2}(v_n-v_{n+1})_+
+             =\sum_{d\ge2}\varphi(d)(-\delta_d)_+.}
+\key{证明}在既约分数 \(j/d\in(0,1)\) 处，\(L\) 的跳幅是 \(\delta_d\)。分母不超过 \(M_0\) 的不同分数相距至少 \(1/M_0^2\)，故每一步至多跨一个跳点且全部被扫描。另一方面
+\[
+ \frac{H_{n+1}}{C H_n}
+   =\prod_{d\ge1}\prod_{\substack{1\le j\le d\\(j,d)=1}}(n+j/d)^{\delta_d}.
+\]
+这里 \(d=1\) 贡献 \((n+1)^{-h}\)，分子分母总次数相等。比较约分后的分母次数即得。
+\sub{定理一\quad 两项自由计数约束}
+若 \(h=2\)，则 \(v_n\) 非降当且仅当 \(H_n\) 恰为下表一行。事实上非降性等价于每个 \(d\ge2\) 的 \(\delta_d\ge0\)。故 \(\sum_{d\ge2}\varphi(d)\delta_d=2\)。由欧拉函数的乘积公式，\(\varphi(d)=1\) 只允许 2，等于 2 只允许 \(3,4,6\)。因而只有两份 \(1/2\) 或一对 \(1/r,1-1/r\)。首项 \(H_0=1\)，而 \(\delta_d\) 按倍数从大到小相减能唯一恢复各阶乘的净重数，故指数尺度 \(C\) 也确定。
+\begin{center}
+\begin{tabular}{@{}cccc@{}}\toprule
+\(r\)&一个实现&\(H_n\)&\(C_r\)\\\midrule
+2 & \((1,1)\) 两块 & \(\binom{2n}{n}^2\)&16\\
+3 & \((1,1,1)\)&\((3n)!/(n!)^3\)&27\\
+4 & \((1,1,2)\)&\((4n)!/[(2n)!(n!)^2]\)&64\\
+6 & \((1,2,3)\)&\((6n)!/[(3n)!(2n)!n!]\)&432\\\bottomrule
+\end{tabular}
+\end{center}
+\key{三项约束}若 \(h=3\) 且仍非降，由 \(\varphi(d)\) 在 \(d>2\) 时为偶数，必多出一份 \(1/2\)。四行计数统一变成 \(B_{r,n}=\binom{2n}{n}H_n\)，新尺度为 \(L_r=4C_r\)。
+\sub{参数可以直接读回}
+由表中各行的跳幅，\(L(x)=\ind_{x\ge 1/r}+\ind_{x\ge1-1/r}\) 在 \([0,1)\) 上成立。设首次被 \(p\) 整除的计数下标为 \(j\)，则 \(j=\lceil p/r\rceil\)。可选 \(p>36\) 使四个候选下标显然分离，直接读回 \(r\)。
+\note{非降性等价于在固定 \(h\) 下没有多余的相邻比次数。四组分类与已有的 Landau 阶梯函数、圆分因子理论相接，见第 15 页。}
+
+\clearpage
+\hd{04}{去掉阶乘比预设的一条途径}
+\key{定理二}设 \(H_0=1\)，\(H_n\) 为正整数。只假设每个素数共享如下分层规律
+\[
+ v_p(H_n)=\sum_{\ell\ge1}L(\{n/p^\ell\}),
+\]
+其中 \(L\) 在 \([0,1)\) 上右连续、整数值、非降、在零附近为 0，在 \(x,1-x\) 均为连续点时 \(L(x)+L(1-x)=2\)。令 \(W_n=(n+1)^2H_{n+1}/H_n\)。再要求对每个充分大的素数 \(p\)，
+\boxeq{\limsup_{k\to\infty}\ \frac1k\max_{0\le n<p^k}v_p(W_n)>\frac12.}
+则 \(H_n\) 恰为第 3 页的四行之一。所有四行均满足此条件。不预设跳点有理性、相邻比或微分方程。
+\sub{证明\quad 对偶与跨层重复}
+对偶和非降性迫使 \(L\) 有两个单位跳点 \(\alpha,1-\alpha\)，允许在 \(1/2\) 重合。重合时直接对照第 3 页与阶乘赋值公式。否则 \(0<\alpha<1/2\)。记 \(e_{\ell,s}=\lceil p^\ell s\rceil-1\)。每逢整数重置的下降由 \((n+1)^2\) 抵消，故
+\[
+ v_p(W_n)=\sum_{\ell\ge1}\sum_{s\in\{\alpha,1-\alpha\}}
+   \ind_{\{n\equiv e_{\ell,s}\pmod {p^\ell}\}}.
+\]
+取 \(p>\max(1/\alpha,1/(1-2\alpha))\)。当 \(n<p^k\) 时只有前 \(k\) 层能命中，每层至多命中一次。若没有任意高的相邻两层同时命中，命中数至多 \(k/2+O(1)\)。由假设，存在固定 \(s,t\) 和无穷多 \(\ell\) 使
+\[
+ e_{\ell+1,s}\equiv e_{\ell,t}\pmod {p^\ell}.
+\]
+两边相减除以 \(p^\ell\) 是整数，极限 \(ps-t\) 仍为整数。于是 \(p\alpha\equiv\pm\alpha\pmod1\)，首先推出 \(\alpha\) 有理。
+\par 设其既约分母为 \(d\)。所有充分大的素数都为 \(\pm1\bmod d\)。任一模 \(d\) 单位类可用中国剩余定理选取正代表，避开有限个不整除 \(d\) 的小素数，分解后该类也为 \(\pm1\)。所以 \(\varphi(d)\le2\)，四行尽出。所有素数的赋值唯一确定 \(H_n\)。
+\sub{为何需要提升}
+任取无理数 \(0<\alpha<1/2\)，用对称的两个单位跳点定义 \(L\)，再令 \(H_n\) 为局部公式指定的各素数幂之积。由于 \(p>n/\alpha\) 时贡献全为零，这总给出正整数。它保留非降和互补对偶，却没有上述提升性。这也解释了仅有两层对偶还缺少什么。
+\note{反向对四行取足够大的 \(p\)，乘 \(p\) 置换两个跳点。取 \(n=e_{k,\alpha}\) 即逐层命中，重合时每层两次。这里的分层规律是实质条件，不能从任意一列真假值直接推断。}
+
+
+\clearpage
+\hd{05}{由相邻计数得到互补对偶与圆周率}
+固定 \(r\in\{2,3,4,6\}\)，置 \(a=1/r,\ k=a(1-a)\)，\(s_r=\sin(\pi/r)\) 依次是 \(1,\sqrt3/2,\sqrt2/2,1/2\)。从第 3 页计数定义
+\[
+ F_r(x)=\sum_{n\ge0}\frac{H_n}{C_r^n}x^n=\hf(a,1-a;1;x),\qquad
+ G_r(z)=\sum_{n\ge0}\frac{B_{r,n}}{L_r^n}z^n=\hg(\tfrac12,a,1-a;1,1;z).
+\]
+\sub{两个方程和一次折叠}
+对 \(F=F_r\)，相邻比给出 \((x(1-x)F')'=kF\)。引入在零点取 1 的解析解 \(f=f_r\)
+\[
+ z(1-z)f''+(1-3z/2)f'-kf/4=0.
+\]
+代 \(z=4x(1-x)\) 得 \(f(4x(1-x))=F_r(x)\)，先在零附近成立。对一般方程 \(f''+P f'+V f=0\)，求导消去 \(f''\) 给出 \(g=f^2\) 的方程
+\[
+ g'''+3Pg''+(P'+2P^2+4V)g'+(2V'+4PV)g=0.
+\]
+代回即 \([\tht^3-z(\tht+\tfrac12)(\tht+a)(\tht+1-a)]g=0,\ \tht=z\dd/\dd z\)。相邻比与常数项唯一，故
+\boxeq{G_r(z)=f_r(z)^2,\qquad G_r(4x(1-x))=F_r(x)^2,\quad 0\le x<1/2.}
+\sub{对偶确定常数}
+第 3 页四行用 Stirling 公式得 \(nH_n/C_r^n\to s_r/\pi\)。互补解 \(F_r(1-x)\) 满足同一方程，因而
+\[
+ x(1-x)\big[F'_r(x)F_r(1-x)+F_r(x)F'_r(1-x)\big]=s_r/\pi.
+\]
+左边导数为 0。在 \(x\downarrow0\) 时第一项为 \(O(x\log(1/x))\)，第二项由几何加权平均趋于所示极限。代 \(x=1/2\) 得 \((F_r^2)'(1/2)=4s_r/\pi\)。因此
+\boxeq{\lim_{z\uparrow1}\sqrt{1-z}\,G'_r(z)=s_r/\pi.}
+\sub{局部对偶何时变成解析对偶}
+离散跳点 \(a,1-a\) 使递推中的两因子之和具有固定的一次项，因而微分方程中 \(F'\) 的系数恰为 \(1-2x\)。这正是 \(x\leftrightarrow 1-x\) 保持方程的原因。再取两个解的比，得到严格单调的参数
+\[
+ \left(\frac{F_r(1-x)}{F_r(x)}\right)'=
+ -\frac{s_r}{\pi x(1-x) F_r(x)^2}<0.
+\]
+\note{折叠在 \(x=1/2\) 处导数为零，所以必须取单侧极限。这里用经典 Stirling 常数完成欧氏圆周率的归一化。也可用 Wallis 极限先确定中心二项式的常数。}
+
+\clearpage
+\hd{06}{用局部指数筛选有理变换}
+\sub{在哪个范围内可以分类}
+取有理函数 \(X\)，只有两个零点，阶数为 \(1,m\) 且 \(m\ge2\)，只有一个极点。用坐标将它们分别放在 \(0,\infty,-1\)。要求在正轴最大值为 1，故
+\[
+ X=\frac{cu}{(1+u)^{m+1}},\qquad
+ c=\frac{(m+1)^{m+1}}{m^m},\qquad u_*=\frac1m .
+\]
+交换两个零点的正实分式线性对合必为 \(\sigma(u)=1/(du)\)，\(d>0\)。写
+\[
+ Y=X(\sigma(u))=\frac{c d^m u^m}{(1+du)^{m+1}}.
+\]
+要求第 5 页 \(f_r\) 方程分别经 \(X,Y\) 换元后的两个解空间相差同一个标量函数。这里允许在局部选取分支。这个条件可通过微分方程系数直接检验。
+\sub{必要性\quad 看解之比的局部指数}
+在 \(0,1,\infty\) 代入幂函数取最低阶，指数差依次为 \(0,1/2,\epsilon=1/2-1/r\)。方程的两个解同乘一个函数不改变指数差。具体地，消去一阶导数后，势函数 \(V-P'/2-P^2/4\) 在局部坐标的二阶极点系数为 \((1-\epsilon^2)/4\)，换元分歧阶 \(e\) 把指数差变成 \(e\epsilon\)。因此只需比较指数差不等于 1 的点。
+\par 除两端外，\(X=1\) 在 \(u_*\) 有二重根，其余 \(m-1\) 个单根的集合 \(S\) 由下式给出
+\[
+ P_m(u)=\frac{(1+u)^{m+1}-cu}{(u-1/m)^2}.
+\]
+\(P_m\) 首一且常数项为 \(m^2\)。在 \(S\) 上指数差为 \(1/2\)，在 \(-1\) 为 \((m+1)\epsilon\)，其余为 1。若后者不属于 \(\{1/2,1\}\)，\(-1\) 必固定，故 \(d=1\)。此时 \(S\) 在取倒数下不变，与根的绝对值之积为 \(m^2>1\) 矛盾。
+\boxeq{(m+1)\left(\tfrac12-\tfrac1r\right)\in\{\tfrac12,1\}.}
+\sub{为什么考察这样的有理函数}
+若一次二元判定的成功与失败比为 \(u:1\)，在 \(m+1\) 次中恰成功一次的概率为 \((m+1)u/(1+u)^{m+1}\)。把它除以其最大值，正好得到 \(X\)。故这一类来自一种可操作的计数选择。它仍允许正、反方向交换时有未知的比例因子 \(d\)。
+\note{正轴最大值为 1 是让自对偶端点参与的归一化。单极点和两零点是假设，本文的分类范围不包含任意多极点覆盖。指数差为 1 的点即使有其他问题，也不影响这里的必要条件。}
+
+\clearpage
+\hd{07}{三种相容情形及其乘子}
+余下 \((r,m)\) 只有 \((3,2),(3,5),(4,3),(6,2)\)。若 \((m+1)\epsilon=1\)，集合 \(S\) 在 \(\sigma\) 下不变，由根的绝对值之积得 \(d^{m-1}=m^{-4}\)。若指数差为 \(1/2\)，用 \(S\cup\{-1\}\) 代替 \(S\)，得 \(d^m=m^{-4}\)。
+\par 对 \((3,5)\)，\(d=1/5\)，应在 \(u\mapsto5/u\) 下保持根集。实际
+\[
+ P_5(u)=u^4+\frac{32}5u^3+\frac{438}{25}u^2+\frac{3344}{125}u+25.
+\]
+保持根集要求一次系数等于三次系数的 5 倍，矛盾。
+\sub{定理三\quad 余下三行全部成立}
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+\(r\)&\(m\)&\(c\)&\(d\)&\(e\)\\\midrule
+3&2&\(27/4\)&\(1/4\)&1\\
+4&3&\(256/27\)&\(1/9\)&1\\
+6&2&\(27/4\)&\(1/16\)&\(1/2\)\\\bottomrule
+\end{tabular}
+\end{center}
+\boxeq{G_r(X)=R\,G_r(Y),\qquad R=\left(\frac{1+u}{1+du}\right)^e,\quad 0\le u\le1/m.}
+\key{充分性与乘子的求法}令 \(T=X,Y\)，拉回 \(f_r(T)\) 的方程系数为
+\[
+ P_T=\frac{(1-3T/2)T'}{T(1-T)}-\frac{T''}{T'},\qquad
+ V_T=-\frac{k(T')^2}{4T(1-T)}.
+\]
+设 \(f_r(X)=g f_r(Y)\)。比较系数，必须有
+\[
+ b=\frac{g'}g=\frac{P_Y-P_X}{2},\qquad
+ V_Y=V_X+P_X b+b'+b^2.
+\]
+代入三行有理函数，第一式化为 \(b=e(1-d)/[2(1+u)(1+du)]\)，第二式清分母后恒为零。程序逐行检验。积分并用 \(g(0)=1\) 得 \(g=\sqrt R\)。两边解析解在零点归一且唯一，沿实区间延拓并取极限，证毕。
+\sub{为何称为模变换}取对数型第二解除以解析解，归一到 \(\log z+O(z)\)，记为 \(q_*(z)\)。两空间相容且 \(X\sim cu,\ Y\sim c d^m u^m\)，故 \(q_*(Y)=m q_*(X)+\log(c^{1-m}d^m)\)。由此存在实常数 \(b_0=\log(c^{1-m}d^m)/(m-1)\)，使 \(q(z)=\exp(q_*(z)+b_0)\) 满足
+\[
+                         q(Y)=q(X)^m .
+\]
+\note{在此用周期比的幂变换表述模关系。这个结论来自方程及零点附近的对数解，未额外假设原始多项式具有模性。}
+
+\clearpage
+\hd{08}{把四组参数接到同一条方程}
+\sub{不同参数之间也有精确换元}
+令 \(x\) 从零开始，取 \(J_r(x)\) 第一次达到 1 之前的实分支。以下三式同时把第 3 页的前三组接到第六分之一组。
+\boxeq{F_r(x)^2=\frac{G_6(J_r(x))}{\sqrt{D_r(x)}}.}
+\begin{center}
+\begin{tabular}{@{}ccc@{}}\toprule
+\(r\)&\(D_r(x)\)&\(J_r(x)\)\\\midrule
+2&\(1-x+x^2\)&\(\displaystyle\frac{27x^2(1-x)^2}{4(1-x+x^2)^3}\)\\[6pt]
+3&\(1+8x\)&\(\displaystyle\frac{64x(1-x)^3}{(1+8x)^3}\)\\[6pt]
+4&\(1+3x\)&\(\displaystyle\frac{27x(1-x)^2}{(1+3x)^3}\)\\[6pt]\bottomrule
+\end{tabular}
+\end{center}
+\key{验证}把第 7 页的 \(P_X,V_X\) 改成 \(F_r\) 的系数 \((1-2x)/(x(1-x)),-k/(x(1-x))\)，\(P_Y,V_Y\) 取 \(r=6,T=J_r\)。两式中 \(b=-D'_r/(4D_r)\)，代入约分均为恒等式，常数项给出结论。代码给出独立符号核验。
+\sub{二次与三次按乘法相容}
+对 \(r=2,3\) 定义
+\[
+ x=1-\left(\frac{1-v}{1+(r-1)v}\right)^r,\qquad T_r(x)=v^r,\quad 0<v<1 .
+\]
+将两式都代入 \(F_r\) 方程，按第 7 页检验，\(g=1+(r-1)v\)，得
+\[
+ F_r(x)=(1+(r-1)v)F_r(v^r).
+\]
+再将 \(v\) 换成 \((1-v)/(1+(r-1)v)\)。置 \(\tau_r(x)=F_r(1-x)/F_r(x)\)，即得 \(\tau_r(T_r x)=r\tau_r(x)\)。
+\par 在第 7 页 \(r=3\) 一行，令 \(z=4x(1-x)\)。第 5 页给出 \(\tau_3(x)\) 是该方程的解之比。在 \(z\) 坐标中，第 7 页变换使此比值变成 \(2\tau_3+\text{常数}\)。第 9 页确定常数为零，故同一坐标下可以交换两种下降的次序。
+\note{这三条跨参数换元是显式构造，未宣称唯一。第 6 至 7 页对指定的单极点类别给了必要性和充分性。参数 1/2 在那一类别中无解，它仍有此页的 Landen 变换。}
+
+\clearpage
+\hd{09}{从四类配对看二次与三次的交换}
+\sub{互补比的零点常数}
+令 \(a=1/3\)。对 \(F_3(1-x)\) 使用逐项积分得到的 Euler 积分，分拆 \(t^{-a}=(t^{-a}-1)+1\)。第一项取极限，第二项置 \(s=(1-t)/(1-t+xt)\)，得
+\[
+ \frac{\pi}{s_3}F_3(1-x)=\log(1/x)
+ +\int_0^1\frac{t^{-a}+t^{a-1}-2}{1-t}\,\dd t+o(1).
+\]
+其中第一项用可积函数 \((t^{-a}-1)/(1-t)\) 控制，第二项分出 \(\int_0^1[1-(1-x)s]^{-1}\dd s\)。积分常数由 \(t=w^3\) 化为 \(3\int_0^1(1+2w)/(1+w+w^2)\dd w=\log27\)。归一化用 \(B(a,1-a)=\pi/s_3\)，亦可由第 5 页对数项系数确定。
+\par 因 \(x=(1-\sqrt{1-z})/2\sim z/4\)，\(\tau_3(x)=(s_3/\pi)\log(108/z)+o(1)\)。第 7 页 \(Y\sim X^2/108\)，故加法常数为零。\(\tau_3\) 严格递减，由此二、三次变换在小分支上交换，并给出 \(2^i3^j\) 倍的变换。
+\sub{同一条二次变换的组合来源}
+取两批各 \(n\) 个四类标签，要求两批每类次数相同。将四类分成两对并用二项卷积，得 Domb 数
+\[
+ D_n=\sum_{i_1+\cdots+i_4=n}\binom{n}{i_1,i_2,i_3,i_4}^2
+ =\sum_{k=0}^n\underbrace{\binom nk^2\binom{2k}k\binom{2n-2k}{n-k}}_{T(n,k)} .
+\]
+两次独立的等概率二元判定便给出四类。写 \(D(t)=\sum D_nt^n\)，有
+\boxeq{D(-u/16)=\frac{G_3(X)}{1+u}=\frac{G_3(Y)}{1+u/4}.}
+\key{递推证明}记 \(\ell=n-k\)，\(T\) 越界记零。置 \(W(n,k)=k^3 T(n,k)[n^2+n(3-2n)\ell+6(1-n)\ell^2-4\ell^3]/[n^2(2\ell-1)]\)。直接约分得
+\[
+ n^3T(n,k)-2(2n-1)(5n^2-5n+2)T(n-1,k)+64(n-1)^3T(n-2,k)
+ =\Delta_k W(n,k).
+\]
+\(W(n,0)=W(n,n+1)=0\)，故求和得递推。将 \(f_3(X)/\sqrt{1+u}\) 代入第 5 页的平方方程，令 \(t=-u/16\)，系数满足同一递推，首两项 \(1,4\)，故相等。
+换元后的方程具体为 \(\theta=t\,\dd/\dd t\) 时
+\[
+ [\theta^3-2t(2\theta+1)(5\theta^2+5\theta+2)+64t^2(\theta+1)^3]D(t)=0.
+\]
+所以两种表示的相等也能从同一批配对计数的递推读出。
+\note{第 7 页的端点对应 \(u=1/2\)。原始配对级数在此绝对收敛，因为 \(D_n\le16^n\)。此处 \(D_n\) 与前页的多项式 \(D_r(x)\) 记号按自变量区分。}
+
+\clearpage
+\hd{10}{从端点计算三组初值和全部后续项}
+\sub{自对偶极限给出初值}
+用 \((x,A,B)\) 表示 \(1/\pi=(A+B\tht)G_r(x)\)。在第 7 页恒等式中对 \(u\) 求导。由 \(X(u_*)=1\) 与 \(X''(u_*)=-m^3/(m+1)\)，第 5 页的极限给出
+\[
+ K=\frac1{s_r}\sqrt{\frac{m+1}{2m^3}},\qquad
+ (x_0,A_0,B_0)=\left.(Y,\ K R',\ K R\,Y'/Y)\right|_{u=1/m}.
+\]
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+\(r\)&\(x_0\)&\(A_0\)&\(B_0\)&\(L_r/x_0\)\\\midrule
+3&\(2/27\)&\(8/27\)&\(20/9\)&1458\\
+4&\(1/2401\)&\(9\sqrt3/49\)&\(120\sqrt3/49\)&\(28^4\)\\
+6&\(8/1331\)&\(20\sqrt{33}/363\)&\(84\sqrt{33}/121\)&\(66^3\)\\\bottomrule
+\end{tabular}
+\end{center}
+例如最后一行给出
+\[
+ \frac1\pi=\frac{4\sqrt{33}}{363}
+ \sum_{n=0}^\infty (5+63n)\frac{(6n)!}{(3n)!(n!)^3}\frac1{66^{3n}}.
+\]
+\sub{同一套正项递推}
+给定 \(x=x_j\)，解 \(X(u)=x\) 在 \(0<u<1/m\) 的唯一根。记 \(K_u=(1-mu)(1+du)\)，则
+\boxeq{\begin{aligned}
+ x_{j+1}&=Y(u),\\
+ A_{j+1}&=R\left(A_j+\frac{e(1-d)u}{K_u}B_j\right),\\
+ B_{j+1}&=R\,B_j\,\frac{(1+u)(m-du)}{K_u}.
+\end{aligned}}
+这是对 \(G_r(X)=R G_r(Y)\) 使用链式法则。三行均有 \(Y<X\)，因为在正分支 \(R>1\)，而 \(G_r\) 严格递增。故 \(x_j\) 下降到 0，且
+\[
+ x_{j+1}\sim d^m c^{1-m}x_j^m.
+\]
+所有权重为正。用 \(r=3\) 可只开平方根，第 13 页给出稳定的显式形式。
+\par\key{参数 \(1/2\) 的入口}取第 8 页 \(r=2\) 的 \(x=4v/(1+v)^2\)，记 \(w=4v^2(1-v^2)\)。在 \(x=1/2\) 取 \(v=3-2\sqrt2\)。由 \(F_2(x)^2=(1+v)^2G_2(w)\) 对 \(x\) 求导，得到初值 \(A=\tfrac14((1+v)^2)'\)，\(B=\tfrac14(1+v)^2w'/w\)。再做二次下降即可继续加速。
+\note{先变换求值点，再按新变量展开。若仍按旧变量展开同一解析函数，原有系数不会变化。初值和递推均不用输入圆周率。}
+
+\clearpage
+\hd{11}{把任意多条判定写进同一条级数}
+取有限个带标签的事件，正有理比例为 \(u_1,\ldots,u_b\le1\)。例如可以取扩张整数盒内 \(F(x)\mid F(z)\) 的成立比例，固定 \(x\) 且 \(F(x)\ne0\) 时它由有限个同余类给出。以下各次抽取独立，同一输入上的多项条件先作为一个联合事件。
+\sub{延续前稿的配对约定}
+在一个周期内，每个样本留一份，成立样本再留一份。未成立样本在新集合的比例是 \((1-u_i)/(1+u_i)\)。独立抽两次，均未成立的概率为
+\[
+ \lambda_i=\left(\frac{1-u_i}{1+u_i}\right)^2,\quad
+ D(z)=\prod_{i=1}^b(1-\lambda_i z),\quad h_0=D(1),\quad U(z)=\frac{h_0 z}{D(z)}.
+\]
+每个事件独立重复这种配对，直到首次出现不全失败，统计之前全失败的次数。把各次数相加后加 1，所得正整数的概率生成函数恰为 \(U\)。两事件时就是前稿的有理换元。空事件列表取 \(U=z\)。
+\sub{定理四\quad 可同时加速和反演的正项公式}
+任选第 10 页的 \((r,x,A,B)\)。取最小正整数 \(M\) 使所有 \(M\lambda_i\) 和 \(Mh_0/L_r\) 都是整数。令
+\[
+ U(\rho)=x,\quad 0<\rho<1,\qquad
+ E=\frac{\rho U'(\rho)}{U(\rho)}
+  =1+\sum_i\frac{\lambda_i\rho}{1-\lambda_i\rho}.
+\]
+\(U\) 严格递增且 \(U(0)=0,U(1)=1\)，故根唯一。定义
+\boxeq{C_n=\coef n G_r(U(Mz))=
+ \sum_{k=0}^n B_{r,k}\left(\frac{Mh_0}{L_r}\right)^k
+ [z^{n-k}]\prod_i(1-M\lambda_i z)^{-k}.}
+每项是非负整数，\(k=n\) 给出严格正性。在 \(z=\rho\) 对 \(G_r(U(z))\) 用链式法则即得
+\boxeq{\frac1\pi=\sum_{n\ge0}\left(A+\frac{B}{E}n\right) C_n\left(\frac{\rho}{M}\right)^n.}
+\sub{一次读出与多次读出的区别}
+对给定的 \(z\in(0,1)\)，每个非恒真事件贡献因子 \((1-\lambda_i)/(1-\lambda_i z)<1\)，故 \(U(z)\le z\)。固定 \(x\) 时，加入事件使 \(\rho\) 增大。固定事件时，递归下降 \(x\) 才会把 \(\rho\) 压向零。
+\note{同一组事件在固定 \(r\) 下的整数 \(C_n\) 与变换层数 \(j\) 无关。增加层数时只更新求值点和两个权重。这条推广保留了原始事件的统计信息，增加事件本身通常会减慢收敛。}
+
+\clearpage
+\hd{12}{严格余项与一个纯整数系数实例}
+\sub{速度和误差}
+令 \(c_n=C_n/M^n\)。\(B_{r,k}/L_r^k\le1\)，因为它是均衡事件的概率。令 \(S_k\) 为前 \(k\) 个独立正整数步长的和，步长生成函数为 \(U\)。同一路径上，\(S_k=n\) 对不同 \(k\) 互斥，故
+\[
+ 0<c_n=\sum_{k=0}^n\frac{B_{r,k}}{L_r^k}\Prb(S_k=n)\le1.
+\]
+以 \(b_*=B/E\)，第 11 页级数求和至 \(n=N\) 后的余项满足
+\boxeq{0<R_N\le
+ \rho^{N+1}\left(\frac{A+b_*(N+1)}{1-\rho}+
+ \frac{b_*\rho}{(1-\rho)^2}\right).}
+第 5 页的极限说明 \(G_r'\) 在 1 发散，\(0<U'(1)<\infty\)，故 \(G_r(U(z))\) 的收敛半径恰为 1。上界和 \(R_N\) 至少包含下一项共同给出
+\[
+ \limsup_{n\to\infty}\big((A+b_*n)c_n\rho^n\big)^{1/n}
+ =\limsup_{N\to\infty}R_N^{1/N}=\rho.
+\]
+固定事件列表时 \(\rho_j\sim x_j/h_0\)，仍有 \(\rho_{j+1}\sim d^m c^{1-m}h_0^{m-1}\rho_j^m\)。
+\sub{回到第 1 页的整数公式}
+取 \(r=4,j=0,u_1=1/2\)，得到
+\[
+ U(z)=\frac{8z}{9-z},\qquad M=288,\qquad
+ \rho=\frac9{19209},\qquad E=\frac{19209}{19208}.
+\]
+因为 \(U(288z)/256=z/(1-32z)\)，系数化为
+\[
+ C_n=\sum_{k=1}^n\binom{n-1}{k-1}32^{n-k}\frac{(4k)!}{(k!)^4}\quad(n>0).
+\]
+代回得到第 1 页的式子，其中 \(M/\rho=614688\)。上框取 \(N=20\) 即得所报误差界。也可全程用有理数验算，只需用 \(\sqrt3<1.733\) 向上取界。
+\sub{若要计算圆周率本身}
+设对 \(1/\pi\) 的部分和为 \(S_N\)，上框右端为 \(T_N\)。因正项级数取倒数会反向，
+\[
+ \frac1{S_N+T_N}\le\pi<\frac1{S_N},\qquad
+ \frac1{S_N}-\pi\le\frac{T_N}{S_N(S_N+T_N)}.
+\]
+这给出无需预知圆周率的停止准则。
+\note{底数大不保证收敛快。该例的精确根收敛因子是 \(9/19209\)，并非 \(1/614688\)。与初始未加入事件的 \(1/2401\) 相比，保留判定信息有小幅速度成本。}
+
+\clearpage
+\hd{13}{平方根迭代的代数次数恰好翻倍}
+固定 \(r=3\)，写
+\[
+ X(v)=\frac{27v}{4(1+v)^3},\qquad
+ Y(v)=\frac{27v^2}{(4+v)^3}=X(4/v),\qquad v_0=\tfrac12,\quad x_j=Y(v_j).
+\]
+\sub{不解三次方程}
+要解 \(X(u)=x_j\)，已知一个大根 \(4/v_j\)。除去它，余下方程为
+\[
+ u^2+(3+4/v_j)u-v_j/4=0.
+\]
+唯一正根落在 \(0<u<1/2\)。用不相减的形式写成
+\boxeq{v_{j+1}=\frac{v_j^2}{2\left(\sqrt{(4+3v_j)^2+v_j^3}+4+3v_j\right)}.}
+例如 \(v_1=(9\sqrt6-22)/4\)，\(x_1\simeq5.390514391\cdot10^{-5}\)。
+\sub{定理五\quad 实数收缩与局部赋值同步}
+在任一延拓到代数闭包的 2 进赋值下取 \(\nu(2)=1\)。有
+\boxeq{\nu(v_j)=-2+2^{-j},\qquad
+ \nu(x_j)=2-2^{-j},\qquad [\Q(x_j):\Q]=2^j.}
+\key{证明}初始 \(\nu(v_0)=-1\)。若 \(\nu(v_j)<0\)，则 \(3+4/v_j\) 是单位，常数项的赋值为 \(\nu(v_j)-2<0\)。根的赋值必须为负，否则常数项唯一最低。二次项低于一次项，因此它和常数项必须同值。得到
+\[
+ 2\nu(v_{j+1})=\nu(v_j)-2,\qquad
+ \nu(Y(v_j))=2\nu(v_j)-3\nu(v_j).
+\]
+归纳得到前两式。每轮至多加一个平方根，故次数至多 \(2^j\)。另一方面 \(1,x_j,\ldots,x_j^{2^j-1}\) 的赋值小数部分互异。若出现非平凡有理线性关系，最小赋值项唯一，不可能相消。故次数至少为 \(2^j\)。
+\sub{速度与次数的定量关系}
+记 \(c_*=-\log x_0+\sum_{i\ge0}2^{-i-1}\log(x_i^2/x_{i+1})\)。由第 10 页 \(x_{i+1}/x_i^2\to1/108\)，级数收敛。把起点移到比值小于 1 的尾段可知 \(c_*>0\)。精确求尾给出
+\[
+ -\log x_j=c_*[\Q(x_j):\Q]-\log108+o(1).
+\]
+这将每项的渐近精度与代数次数直接联系起来。
+\note{这是同一步骤在两个地方的不同表现。实数一侧的级数参数近似平方缩小，2 进一侧的赋值分母精确翻倍。次数下界不依赖浮点拟合。}
+
+\clearpage
+\hd{14}{从一次精确读数恢复多个判定}
+\sub{定理六\quad 多重集反演}
+在第 13 页的第 \(j\) 层，已知非恒真事件数至多 \(2^j\)。若给出第 11 页的精确代数收敛因子 \(\rho\) 和层数 \(j\)，则所有非恒真事件比例的多重集可唯一恢复。若总条数已知，再补上恒真事件即可。
+\par\key{证明}令 \(b\) 为非恒真事件数。因 \(x_j=U(\rho)\)，有 \(\Q(x_j)\subseteq\Q(\rho)\)。构造
+\[
+ P(z)=\frac{D(z)}{D(1)},\qquad T(z)=\frac{P(z)-1}{1-z}.
+\]
+若 \(b=0\)，约定 \(T=0\)。因 \(P(1)=1\)，\(T\) 是次数不超过 \(b-1\) 的有理系数多项式。读数给出
+\boxeq{T(\rho)=\frac{\rho/x_j-1}{1-\rho},\qquad
+       \deg T<2^j\le [\Q(\rho):\Q].}
+在幂基里展开右侧得到唯一的 \(T\)。从 \(P(z)=1+(1-z)T(z)\) 的根按重数取倒数，即得各 \(\lambda_i\)。逐个返回
+\[
+                  u_i=\frac{1-\sqrt{\lambda_i}}{1+\sqrt{\lambda_i}}.
+\]
+这里用到了 \(u_i\in(0,1]\)，它排除倒数歧义。不同事件的标签次序不包含在对称乘积中。
+\sub{二事件的精确回算}
+取 \(j=1\)，故 \(x_1=Y((9\sqrt6-22)/4)\)。设读到的 \(\rho\) 是
+\[
+ x_1 z^2-(13x_1+24)z+36x_1=0
+\]
+的小正根，约为 \(0.00008085535501527\)。在 \(\Q(\rho)\) 中计算得
+\[
+ T(\rho)=\frac12-\frac{\rho}{24},\qquad
+ P(z)=1+(1-z)(1/2-z/24)=\frac{(9-z)(4-z)}{24}.
+\]
+因此 \(\lambda_i=1/9,1/4\)，恢复 \(u_i=1/2,1/3\)。程序以根式和数域幂基精确核对。
+\sub{保留哪些信息}
+若另有一张逐行对应表，对固定的同一批带标签判断分别读取，可逐个对应原行。将全部事件一次性合并只能保留比例和重数，不能把它们归属到指定的行。例如交换 \(1/2,1/3\) 的标签，级数完全相同。恒真行对应因子 1，故不可由一个读数统计其个数。
+\note{该上限是可保证的恢复条数，未证明它是信息量的最优上界。若只给小数近似且不限制有理数分母，连续性使任意精度附近均有其他候选。}
+
+\clearpage
+\linespread{1.21}\selectfont\hd{15}{计算复核与研究边界}\label{endpg}
+\sub{加速后四项的误差}
+下表取 \(r=3\) 和空事件列表，使用 \(n=0,1,2,3\) 四项。以 240 位十进制工作精度计算；独立参照为 \(16\arctan(1/5)-4\arctan(1/239)\) 的倒数。误差均针对 \(1/\pi\)。
+\begin{center}
+\begin{tabular}{@{}rccc@{}}\toprule
+层 \(j\)&\(x_j\)&代数次数&四项实测绝对误差\\\midrule
+0 & \(2/27\)&1&\(5.28\cdot10^{-6}\)\\
+1 & \(5.390514391\cdot10^{-5}\)&2&\(2.83\cdot10^{-18}\)\\
+2 & \(2.690635530\cdot10^{-11}\)&4&\(3.48\cdot10^{-43}\)\\
+3 & \(6.703258849\cdot10^{-24}\)&8&\(2.67\cdot10^{-93}\)\\
+4 & \(4.160525851\cdot10^{-49}\)&16&\(7.91\cdot10^{-194}\)\\\bottomrule
+\end{tabular}
+\end{center}
+在第 4 层加入 \(1/2,1/3,2/5,11/125\) 四条判定。此时 \(\rho\simeq2.570932651\cdot10^{-48}\)，四项实测误差 \(1.28\cdot10^{-190}\)，第 12 页上界约 \(6.47\cdot10^{-189}\)。浮点核验不承担证明，严格控制舍入还需区间运算。
+\sub{复现与解释}
+运行 \texttt{python PiDuality.py --symbolic}，需 Python 3.10 或以上、mpmath 和 SymPy。调用 \texttt{paired(3,4,("1/2","1/3","2/5","11/125"),3)} 前先设 \texttt{mp.dps=240}。返回部分和、截断上界、收敛因子和整数系数。前置的代数参数和权重也需要高精度计算，不能据此宣称速度纪录。
+\sub{可核对的经典背景}
+{\small
+{}[1] J. Bober, \href{https://arxiv.org/abs/0709.1977}{Factorial ratios, hypergeometric series, and a family of step functions}, §4。阶乘比与圆分因子。\\
+{}[2] C. Krattenthaler 与 T. Rivoal，\href{https://rivoal.perso.math.cnrs.fr/articles/mirrormaps.pdf}{On the integrality of the Taylor coefficients of mirror maps}，§1.5。Landau 函数非降性的已有背景。\\
+{}[3] S. Cooper 与 W. Zudilin，\href{https://arxiv.org/abs/1609.07276}{Hypergeometric modular equations}，§2、例 8.4。四组核及配对换元。\\
+{}[4] R. S. Maier，\href{https://arxiv.org/abs/math/0611041}{On Rationally Parametrized Modular Equations}。不同参数的模解释。\\
+{}[5] H. H. Chan、S. H. Chan 与 Z.-G. Liu，\href{https://doi.org/10.1016/j.aim.2003.07.012}{Domb's numbers and Ramanujan--Sato type series for \(1/\pi\)}。\\
+{}[6] NIST DLMF，\href{https://dlmf.nist.gov/15.8.E33}{15.8.33}、\href{https://dlmf.nist.gov/16.12.E2}{16.12.2}、\href{https://dlmf.nist.gov/19.8.ii}{19.8(ii)}。三次、Clausen 与 Landen 变换。
+}
+\note{建议另行检索第 4、6 至 7、13 至 14 页的精确命题。本文给出独立可检查的推导，尚未完成这些命题的文献优先权调查。}
+\end{document}

@@ -1,0 +1,354 @@
+% !TeX program = xelatex
+% UTF-8. Compile with XeLaTeX. Fonts: Noto Serif/Sans CJK SC or Fandol.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=16mm,bottom=17mm]{geometry}
+\usepackage{amsmath,xcolor,fontspec,unicode-math}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{172E41}
+\definecolor{accent}{HTML}{00685D}
+\definecolor{muted}{HTML}{465F72}
+\definecolor{mist}{HTML}{EAF6F4}
+\definecolor{rulec}{HTML}{B8CFD1}
+\definecolor{rust}{HTML}{995223}
+\setlength\parindent{0pt}\setlength\parskip{4.2pt}
+\pagestyle{empty}\raggedbottom\linespread{1.32}
+\newcommand{\start}[2]{\par{\sffamily\bfseries\small\color{accent}算术高度几何\quad / \quad 四阶微分与独立变量分解\hfill #1}\par
+\vspace{-7pt}{\color{rulec}\rule{\linewidth}{0.6pt}}\par
+\vspace{1pt}{\sffamily\bfseries\fontsize{21pt}{28pt}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\topic}[1]{\par\vspace{5pt}{\color{accent}\sffamily\bfseries\large #1\par}\nobreak}
+\newcommand{\lab}[1]{\par{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\caution}[1]{{\sffamily\bfseries\color{rust}#1}\enspace}
+\newcommand{\eqbox}[1]{\par\begingroup\setlength\fboxsep{8pt}\colorbox{mist}{\makebox[\dimexpr\linewidth-2\fboxsep\relax]{\color{accent}\(\displaystyle #1\)}}\par\endgroup}
+\newcommand{\foot}[1]{\par\vfill{\color{rulec}\rule{\linewidth}{0.5pt}}\par\vspace{-4pt}
+{\color{muted}\sffamily\fontsize{8.5pt}{11pt}\selectfont #1\hfill \thepage\quad / \quad 11\par}\newpage}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\End}{\operatorname{End}}\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}\newcommand{\Nm}{\mathrm N}
+\newcommand{\spn}{\operatorname{span}}\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\op}{\mathrm{op}}\newcommand{\bip}[2]{\langle #1,#2\rangle}
+\newcommand{\nd}[1]{\lVert #1\rVert}\newcommand{\subt}[1]{\text{\normalfont #1}}
+\newcommand{\eend}{\hfill{\color{accent}\rule{5pt}{5pt}}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\start{01\quad 研究结论}{一个点的四阶微分能识别多少算术结构}
+原稿用四阶恒等式识别数域范数的幂积。这里追问更一般的情形。即使恒等式只有部分方向成立，能否准确找出所有可以分离的变量，以及这些变量共同携带的数域？
+\topic{从一个等式取出一个矩阵}
+设 \(H\) 是 \(n\) 维实空间 \(V\) 上的 \(d\) 次齐次多项式，\(H(e)\ne0\)。设对每个 \(v\)，多项式 \(H(te-v)\) 的根全实，称 \(H\) 关于 \(e\) 双曲。记
+\[
+ f=\log|H|,\qquad B_x=-D^2 f_x,\qquad
+ L_u=-\tfrac12B_e^{-1}(D_u B)_e,\qquad G_e=\tfrac12D^2\log|\det B|_e .
+\]
+假设 \(B=B_e\) 非退化，双曲性使它正定。所有微分都相对于原来的仿射坐标。以下双线性型只使用 \(e\) 点至多四阶的数据。
+\eqbox{\boxed{\quad\cD_e(u,v)=G_e(u,v)-\tr_V(L_uL_v)\quad}}
+\topic{主定理　零空间恰好给出最细分解}
+设 \(V=\bigoplus_{j=1}^{s}V_j\)，\(e=\sum_j e_j\)，且 \(H(x)/H(e)=\prod_j h_j(x_j)\)，其中 \(h_j(e_j)=1\)。要求每个 \(h_j\) 都非恒定，且不能再写成两组独立变量上的非恒定因子之积。这样的最细分解存在，除排列外唯一，且
+\eqbox{\cD_e\succeq0,\qquad \ker\cD_e=\bigoplus_{j=1}^{s}\R e_j,\qquad
+             s=n-\rank\cD_e .}
+对 \(u=\sum c_je_j\)，有 \(L_u|_{V_j}=c_j I\)。取系数互异的一个 \(u\)，其特征空间就是全部 \(V_j\)。因此单点数据决定分块。要写出块内多项式，还要将原来的 \(H\) 限制到对应的仿射切片。
+\topic{原来的数域公式位于哪个位置}
+若 \(H,e\) 有理，核上自然产生全实数域的直积。一般情形给出多项式值的数域范数之积。若 \(\cD_e=0\)，每个实块都是一维，便回到原稿的标量范数幂积。若只关心是否分成独立的一维块，只需检验下面这个非负数是否为零。右式的范数平方是在 \(B\) 标准正交基中将全部张量分量平方求和。
+\[
+ \tr(B^{-1}\cD_e)=\tr(B^{-1}G_e)-\tfrac14\nd{D^3f_e}_{B^{-1}}^2\ge0 .
+\]
+
+\lab{六变量算例} 第 6 页的四次式只留下二维的核。以 \(e,\alpha\) 为基，核上乘法识别出 \(\Q(\sqrt 2)\)，而两种迹的权重分别是 2 和 3，说明每个实块是三维空间上的二次式。
+\[
+ n=6,\quad \rank\cD_e=4
+ \quad\Longrightarrow\quad \dim\cA=2,\qquad L_\alpha\alpha=2e\quad\Longrightarrow\quad \cA\simeq\Q(\sqrt2).
+\]
+\caution{适用边界} 双曲性是本稿单点结论的先验条件。原稿对一般有理齐次式的开集判据仍然适用。第 10 页说明，即使 \(B_e>0\) 也不能任意删除这个条件。
+\foot{研究稿　2026 年 12 月 20 日　·　证明见第 2 至 9 页，反例与文献见第 10、11 页。}
+
+\start{02\quad 四阶收缩}{为什么两种迹的差总是非负}
+用 \(B\) 识别向量和余向量。记 \(C=\tfrac12D^3f_e\)，\(Q=-\tfrac16D^4f_e\)，\(u\circ v=L_uv\)。三阶对称性给出
+\[
+ B(L_uv,w)=C(u,v,w),\quad L_uv=L_vu,\quad L_u^*=L_u,\quad L_e=I .
+\]
+最后一式来自 \(B_{te}=t^{-2}B_e\)。原稿对邻域内各点要求所有方向都满足 \(Q(u,v,w,z)=B(L_uv,L_wz)\)。先在一组 \(B\) 标准正交基 \((b_j)\) 上收缩。
+\topic{一次行列式微分}
+由 \(D_uB=-2BL_u\)，\(D^2_{u,v}B=6Q(u,v,\cdot,\cdot)\) 和对数行列式的二阶公式，在 \(e\) 点有
+\[
+ G_e(u,v)=3\sum_jQ(u,v,b_j,b_j)-2\tr_V(L_uL_v).
+\]
+故
+\eqbox{\cD_e(u,u)=3\sum_{j=1}^n\big[Q(u,u,b_j,b_j)-\nd{L_u b_j}_B^2\big].}
+\topic{固定一个方向，只需三元行列式表示}
+固定 \(u\)，取上面的基为 \(L_u\) 的特征基，\(L_u b_j=c_jb_j\)。对每一个 \(j\)，由三元双曲多项式的行列式表示定理 [1]，存在实对称 \(d\) 阶矩阵 \(U,V_j\)，使
+\[
+ H(te+su+rb_j)/H(e)=\det(tI+sU+rV_j).
+\]
+只在这三个方向上使用表示。可分别正交共轭，使 \(U\) 都是同一有序对角阵。不同的 \(V_j\) 不要求来自同一个线性矩阵映射。展开 \(\log\det\) 得
+\[
+ B(b_j,b_j)=\tr V_j^2=1,\quad C(u,b_j,b_j)=\tr(UV_j^2)=c_j,\quad
+ 3Q(u,u,b_j,b_j)=2\tr(U^2V_j^2)+\tr(UV_jUV_j).
+\]
+令 \(U\) 的对角元为 \(\lambda_\alpha\)。把最后一式的 \(U\) 换成 \(U-c_jI\)，恰好减去 \(3c_j^2\)。展开矩阵元并对称化，得到精确平方和
+\eqbox{\cD_e(u,u)=\sum_{j,\alpha,\beta}
+ \left[3\left(\frac{\lambda_\alpha+\lambda_\beta}{2}-c_j\right)^2+
+ \frac{(\lambda_\alpha-\lambda_\beta)^2}{4}\right]|(V_j)_{\alpha\beta}|^2 .}
+特别地，等号成立当且仅当每个 \(V_j\) 只支撑在 \(U\) 的 \(c_j\) 特征块内。每个 \(V_j\) 非零，所以此时 \(c_j\) 必为 \(H(te-u)\) 的根。
+\lab{谱下界} 
+每个 \(c_j=\sum_{\alpha,\beta}\lambda_\alpha |(V_j)_{\alpha\beta}|^2\) 是根的加权平均。平方和中的权重至少为 \(((\lambda_\alpha-c_j)^2+(\lambda_\beta-c_j)^2)/2\)，因而
+\[
+ \cD_e(u,u)\ge\sum_j\min_{\alpha}(c_j-\lambda_\alpha)^2 .
+\]
+
+\foot{这里收缩的是原四阶式的两个自由指标。仅将四个方向全部取成同一个向量，会损失信息。}
+
+\start{03\quad 从局部到整体}{零空间为何能排除所有高阶混合项}
+固定 \(u\in\ker\cD_e\)。记 \(a\) 遍历 \(H(te-u)\) 的不同实根，重数为 \(m_a\)，记 \(P_a\) 为 \(L_u\) 的 \(a\) 特征空间的正交投影，允许暂时为零。第 2 页说明 \(\sum_a P_a=I\)。
+\topic{第一步　在每个重根处保留最低次项}
+用 \([t^m]\) 提取系数，定义 \(m_a\) 次齐次式
+\[
+ h_a(v)=
+ \frac{[t^{m_a}]H(u-ae+tv)}
+      {[t^{m_a}]H(u-ae+te)} .
+\]
+分母为 \(H(e)\prod_{b\ne a}(b-a)^{m_b}\)。用 [1] 表示任意三元切片 \((e,u,v)\)，此时 \(v\) 对应的矩阵记为 \(W\)。在 \(U\) 的特征块中展开 \(\det(U-aI+tW)\)，低于 \(m_a\) 的系数消失，且
+\[
+ h_a(se+rv)=\det(sI_{m_a}+rW_{aa}).
+\]
+所以 \(h_a\) 关于 \(e\) 双曲。令 \(B^a=-D^2\log|h_a|_e\)，则 \(B^a(v,v)=\nd{W_{aa}}_F^2\)。这里 \(\nd{\cdot}_F\) 为 Frobenius 范数。
+\topic{第二步　从一组基推广到每个方向}
+定义两个半正定二次型
+\[
+ A(v)=B(v,v)-\sum_a B^a(v,v)=\sum_{a\ne b}\nd{W_{ab}}_F^2,\qquad
+ S(v)=\sum_a B^a((I-P_a)v,(I-P_a)v).
+\]
+第 2 页的支撑结论给出 \(A(b_j)=S(b_j)=0\)。半正定型在一组基上取零，故 \(A=S=0\)。于是任意切片中的 \(W\) 都是分块对角阵，且 \(h_a(v)=h_a(P_av)\)。后者使用一个简单事实，若 \(B^a(z,z)=0\)，在 \(h_a\) 的三元表示 \((e,z,v)\) 中表示 \(z\) 的对称矩阵平方迹为零，因而矩阵本身为零。
+\eqbox{\frac{H(v)}{H(e)}=\prod_a\det W_{aa}=\prod_a h_a(P_av).}
+因为 \(h_a(e)=1\) 且 \(m_a>0\)，没有一个 \(P_a\) 可以为零。
+\topic{第三步　最细分解与唯一性}
+不断细分至不可再分。对独立乘积，\(B,C\) 和 \(\cD_e\) 按块直和。各块仍双曲，且由齐次性 \(Q(e_j,e_j,v,v)=B(v,v)\)（\(v\in V_j\)），故径向 \(e_j\) 在核中。若某块还有非径向核向量 \(u\)，则 \(L_ue_j=u\) 使 \(L_u\) 非标量，由上式继续分裂，矛盾。故核恰为各 \(e_j\) 张成的空间。在任意两种最细分解中同时选取块标量两两不同的 \(u\)，只需避开有限个超平面。两种分解都等于同一个 \(L_u\) 的特征空间分解。\eend
+\foot{独立变量分解比通常的多项式因式分解更严格。即便有很多代数因子，也可能只有一个独立块。}
+
+\start{04\quad 一般齐次式}{把全局二阶条件压缩到单点四阶}
+原稿从所有正则点的 Hessian 提取共同的标量作用。以下先不要求双曲性，在特征零域上讨论，保留 \(H(e)\ne0\) 和 \(B_e\) 非退化。所有涉及对数的导数都解释为从 \(dH/H\) 得到的有理函数。
+\topic{全局标量代数}
+定义
+\[
+ \cE_H=\{T\in\End(V): B_y(Tv,w)=B_y(v,Tw)\ \text{对所有正则点 }y\text{ 和任意 }v,w\}.
+\]
+此处只要求 \(H(y)\ne0\)。在 \(e\) 点微分上式并用三阶张量对称性，可在 \(C\) 的任意两槽间移动 \(T\)。由 \(L_e=I\) 和 \(B\) 非退化得
+\[
+ T=L_{Te},\qquad TL_v=L_vT\quad(\forall v).
+\]
+因此 \(\cE_H\) 中算子彼此交换，乘积仍在其中。若 \(T^2=0\)，则 \(B_y(Tv,Tv)=0\)。令 \(q(t)=H(y+tTv)\)，得 \(q q''-(q')^2=0\)。比较首项知 \(q\) 常数。于是 \(Tv\) 是平移不变方向，落在 \(\ker B_e\) 中，只能为零。任意非零幂零元的适当幂都会给出非零平方零元，故代数约化。
+\lab{结论} \(\cE_H\) 是有限 étale 代数，即可分域扩张的有限直积。分裂域上的本原幂等元给出互补投影。它们关于所有 \(B_y\) 自伴，故不同块间的混合二阶导数恒零。沿各块积分或比较对数的形式幂级数，得
+\[
+ H(e+z)/H(e)=\prod_j H(e+P_jz)/H(e).
+\]
+各因子改写成 \(x_j=P_j(e+z)\) 的多项式后必齐次，因为独立变量乘积的最高次与最低次之差等于各因子相应差之和。反向，独立块的投影显然属于 \(\cE_H\)。这也证明分裂域上最细分块的唯一性。
+\topic{双曲性带来的精确压缩}
+在实双曲情形，\(\cE_H\) 中的所有算子关于正定 \(B_e\) 自伴，因而在实数上同时对角化。与第 3 页比较得到
+\eqbox{\ker\cD_e=\cE_H e,\qquad
+ \cE_H=\{L_u:u\in\ker\cD_e\}.}
+也可以直接检验原四阶等式在一个固定方向上的情形。若 \(u\) 在核中，它在每个独立块上是径向的倍数，齐次性给出 \(Q(u,v,w,z)=B(L_uv,L_wz)\)。反向取 \(v=b_j,w=u,z=b_j\) 后求和，即得 \(\cD_e(u,u)=0\)。
+\topic{原四阶式如何回到一般数域}
+若原四阶等式在邻域内成立，交换四阶张量的槽得左乘两两交换。对随基点变化的乘法求导得 \((D_w L)_v=-L_wL_v\)。沿线段积分，记 \(M_v=L_{e,v}\)，则 \(L_{y,v}=M_vM_y^{-1}\)，\(B_y=M_y^{-\top}B_eM_y^{-1}\)。故每个 \(M_v\) 都属于 \(\cE_H\)，有 \(\dim\cE_H=n\)。分裂后每块只有一维，按 Galois 轨道合并即得数域范数幂积。反向对线性坐标的对数逐项微分即可。
+\foot{共同自伴条件是关于所有点的二阶检验。双曲性使这一整族条件等价于一个点的矩阵核。}
+
+\start{05\quad 算术下降}{当核只有部分维数，数域依然存在}
+现在假设 \(H,e\) 有理且 \(H\) 关于 \(e\) 双曲。所有线性方程都可在有理数上求解。设
+\[
+ \cA=\ker_{\Q}\cD_e,\qquad a b=L_a b,\qquad a\cdot x=L_a x\quad (a,b\in\cA,\ x\in V_{\Q}).
+\]
+实数上，第 3 页给出了逐坐标乘法，故结合律、单位元 \(e\) 以及 \(L_{ab}=L_aL_b\) 都成立。有理数上也成立。由于 \(\cA\otimes_{\Q}\R\simeq\R^s\)，存在全实数域 \(K_i\) 使
+\[
+ \cA\simeq\prod_i K_i,\qquad V_{\Q}=\bigoplus_i W_i,\qquad n_i=\dim_{K_i} W_i .
+\]
+\topic{范数的输入可以是一个多项式}
+把 \(e\) 在 \(W_i\) 的投影记成 \(e_i'\)。存在 \(K_i\) 上的 \(d_i\) 次齐次式 \(F_i\)，满足 \(F_i(e_i')=1\)，并且
+\eqbox{\frac{H(x)}{H(e)}=\prod_i \Nm_{K_i/\Q}\!\big(F_i(x_i)\big),\qquad x_i\in W_i .}
+这里范数作用于多项式的值，等价于把系数与坐标按各个嵌入展开后取乘积。在分裂域中，每个嵌入 \(\sigma\) 对应一个投影 \(P_\sigma\)，其归一化因子是 \(z\mapsto H(e-P_\sigma e+z)/H(e)\)，定义在 \(P_\sigma V\) 上。选取 \(W_i\) 的 \(K_i\) 基。固定 \(\sigma(K_i)\) 的 Galois 自同构同时固定投影、投影后的基及该式的系数，故系数属于 \(\sigma(K_i)\)。其余嵌入给出共轭式。相乘即得上式。
+\topic{次数和维数分别由哪个迹读出}
+记 \(T(a,b)=\tr_{\cA}(L_aL_b|_{\cA})\)，记 \(T_i(a,b)=\Tr_{K_i/\Q}(a_i b_i)\)。在每个实块上沿 \(e_j\) 作缩放，直接得到
+\eqbox{T=\sum_i T_i,\qquad B_e|_{\cA}=\sum_i d_i T_i,\qquad
+ G_e|_{\cA}=\sum_i n_i T_i .}
+前一个权重来自 \(h_j(t e_j)=t^{d_i}\)，后一个来自 \(L_a\) 在对应块上的标量作用。用 \(T\) 分别升起 \(B_e|_{\cA}\)、\(G_e|_{\cA}\) 的一个指标，便得到两个乘法算子。它们在各域上的特征值分别为 \(d_i,n_i\)。相同特征值无法区分数域，仍须使用整个核上的乘法。
+
+\lab{在核上恢复无权范数} 令 \(N_{\cA}(a)=\det_{\cA}(L_a|_{\cA})\)。记 \(a=(a_i)\)，则
+\[
+ N_{\cA}(a)=\prod_i\Nm_{K_i/\Q}(a_i),\quad
+ \frac{H(a)}{H(e)}=\prod_i\Nm_{K_i/\Q}(a_i)^{d_i},\quad
+ \frac{\det B_e}{\det B_a}=\prod_i\Nm_{K_i/\Q}(a_i)^{2n_i}.
+\]
+末式要求 \(a\) 可逆，来自每块的 Hessian 在标量缩放下次数为 \(-2\)。
+\par\lab{非全实情形} 若仅知在复数上线性换坐标后，\(e\) 和归一化的 \(H\) 能化为上述实双曲模型，则核等式也随张量换基与标量扩张成立。此时有理代数仍有限 étale，但各域可有复嵌入，原实坐标上也不主张半正定性。
+\foot{核与乘法来自单点数据。归一化的多项式因子的具体表达式还需要原多项式，或等价的更高阶信息。}
+
+\start{06\quad 完整算例}{六个变量中怎样读出一个二次数域}
+从一个有理四次式出发。在变量 \((a,b,c,d,s,t)\) 中取 \(e=(1,0,1,0,0,0)\)，令
+\[
+ H=(ac+2bd-s^2-2t^2)^2-2(ad+bc-2st)^2 .
+\]
+\lab{检验假设} 在两个实嵌入下令
+\[
+ X_\pm=\begin{pmatrix}a\pm\sqrt2 b&s\pm\sqrt2 t\\
+                         s\pm\sqrt2 t&c\pm\sqrt2 d\end{pmatrix}.
+\]
+这给出六维空间到两份实对称二阶矩阵空间的线性同构，\(e\) 对应 \((I,I)\)，且 \(H=\det X_+\det X_-\)。因此 \(H\) 双曲，\(B_e>0\)。以下计算可直接从展开的有理式进行。
+\topic{把两个迹相减}
+对单个实对称二阶矩阵 \(X\)，记方向为 \(U\)。在 \(I\) 点有 \(B(U,U)=\tr U^2\)，\(L_U V=(UV+VU)/2\)。若 \(U\) 的特征值为 \(r_1,r_2\)，则 \(L_U\) 的特征值为 \(r_1,r_2,(r_1+r_2)/2\)。又 \(\det B_X\) 正比于 \((\det X)^{-3}\)，故
+\[
+ G(U,U)-\tr(L_U^2)=\tfrac12\tr U^2-\tfrac14(\tr U)^2 .
+\]
+两部分相加，回到原有理坐标便得到
+\eqbox{\cD_e(v,v)=\tfrac12(a-c)^2+(b-d)^2+2s^2+4t^2 .}
+它的秩为 \(4\)，因此有 \(6-4=2\) 个独立实块。核是 \(a=c,b=d,s=t=0\)，基为 \(e\) 与 \(\alpha=(0,1,0,1,0,0)\)。三阶微分给出
+\eqbox{L_\alpha|_{\cA}=\begin{pmatrix}0&2\\1&0\end{pmatrix},\qquad
+ \alpha^2=2e,\qquad\cA\simeq\Q(\sqrt2).}
+\topic{三个不同的读数}
+在核的基 \((e,\alpha)\) 中，\(T=\diag(2,4)\)，\(B_e|_{\cA}=2T\)，\(G_e|_{\cA}=3T\)。它们分别给出域迹、块次数 \(2\)、块维数 \(3\)。对 \(z=u e+v\alpha\) 还有
+\[
+ \det\nolimits_{\cA} L_z=u^2-2v^2,\quad
+ H(z)=(u^2-2v^2)^2,\quad \det\nolimits_V L_z=(u^2-2v^2)^3 .
+\]
+同一数域在原多项式和全空间行列式中有不同重数。限制到核再取正则表示的行列式，两种重数都被去掉。
+\topic{为何不能把四个槽全部合并}
+在单位阵处，对每个方向都满足 \(Q(U,U,U,U)=\tr(U^4)=B(U^2,U^2)\)。取具体的对角方向 \(U=\diag(1,-1)\)，却有 \(\cD(U,U)=1\)。因此只对角取值会把这个不可再分的三维块误判为全部线性分裂。原式右端没有预先对四槽作完全对称化，这一点至关重要。
+\foot{精确计算还给出原有理坐标中的 \(\det B_x=2048/H(x)^3\)。附件从展开式重新计算上述矩阵。}
+
+\start{07\quad 定量结果一}{四阶差值小，谱能否近似分开}
+回到实双曲情形。用 \(\lambda_{H,e}(v)\) 表示 \(H(te-v)\) 的根按降序排成的向量，重根重复列出。令 \(\nd{v}=\sqrt{B(v,v)}=\nd{\lambda_{H,e}(v)}_2\)。固定 \(u\)，取其不同根之间的最小距离 \(\gamma>0\)，假设至少有两个不同根。设
+\[
+ \delta=\cD_e(u,u),\qquad \rho=\frac{2\sqrt\delta}{\gamma}.
+\]
+用第 3 页的 \(h_a\)，但现在 \(u\) 不必在核中。将 \(L_u\) 的每个特征值 \(c_j\) 分给最近的根 \(a\)，距离相同则固定选一个。令 \(P_a\) 为分到 \(a\) 的特征空间之和的正交投影。
+\topic{谱误差界}
+以下 \(\Lambda(v)\) 表示把各个 \(\lambda_{h_a,e}(P_av)\) 合并后整体降序排列。对任意 \(v\) 有
+\eqbox{\nd{\lambda_{H,e}(v)-\Lambda(v)}_2\ \le\ \rho\nd{v}.}
+\lab{证明} 第 3 页的 \(A,S\) 仍然半正定。第 2 页的平方和中，不同根之间的非对角块的权重至少为 \(\gamma^2/4\)。落在未分配给 \(c_j\) 的对角块中的权重为 \(3(a-c_j)^2\ge 3\gamma^2/4\)。两类矩阵元互不重叠。故
+\[
+ \tr_B(A+S)=\sum_j\big(A(b_j)+S(b_j)\big)\le 4\delta/\gamma^2=\rho^2.
+\]
+取 \(v\) 的三元表示 \(W\)。构造分块对角阵 \(Z\)，令 \(Z_{aa}\) 沿用 \(W_{aa}\) 的有序特征基，特征值改为 \(\lambda_{h_a,e}(P_av)\)。对 \(h_a\) 在 \((e,v,P_av)\) 上单独应用 [1]，再用对称矩阵的 Hoffman--Wielandt 不等式 [2]，得
+\[
+ \nd{W_{aa}-Z_{aa}}_F^2\le B^a((I-P_a)v,(I-P_a)v).
+\]
+再对 \(W,Z\) 用一次 [2]，误差平方至多 \(\nd{W-Z}_F^2\le A(v)+S(v)\le\rho^2\nd{v}^2\)。\eend
+\topic{将各块换到同一个基点}
+若 \(\eta=\rho\sqrt d<1\)，则 \(\widehat H(v)=\prod_a h_a(P_av)\) 是在 \(e\) 双曲的独立乘积，且
+\[
+ \nd{\lambda_{H,e}(v)-\lambda_{\widehat H,e}(v)}_2
+ \le\left(\rho+\frac{\eta}{1-\eta}\right)\nd{v}.
+\]
+事实上令 \(v=e\)，各 \(P_ae\) 对 \(h_a\) 的根均在 \([1-\eta,1+\eta]\) 中。在 \(h_a\) 的 \((e,P_ae,P_av)\) 表示中，换基点将方向矩阵 \(Y\) 变成 \(E^{-1/2}YE^{-1/2}\)，其中 \(E\) 表示 \(P_ae\)。对角化 \(E\) 可知差的 Frobenius 范数至多 \(\eta\nd{Y}_F/(1-\eta)\)。求平方和，使用 \(\sum_a B^a(P_av,P_av)\le\sum_a\nd{P_av}^2=\nd{v}^2\)，再按序配对即得。
+\lab{何时真正得到分块} \(\eta<1\) 蕴含每个投影都非零，因为 \(P_ae=0\) 会使该组根全为零。若最小根间距很小，\(\rho\) 可能很大，此时结论不保证近似精度。
+\foot{这一界使用 \(H(te-u)\) 的根和各根处的最低次项。下两页的估计只需单点微分数据。}
+
+\start{08\quad 定量结果二　引理}{从四阶误差控制任意阶的混合项}
+第 7 页依赖 \(H\) 的根间距，遇到重根分裂时可能很弱。现在只看 \(L_u\) 的两个特征值群之间的距离。先建立一条能传到任意阶的估计。沿用 \(B\) 内积和范数。
+\topic{把各阶导数写成同一个正测度的矩}
+令 \(\lambda_i=\lambda_{H,e}(x)_i\)，\(p_k(x)=\sum_i\lambda_i^k\)。由 Newton 恒等式知 \(p_k\) 是齐次多项式。对 \(m\ge0\)，定义自伴算子 \(E_m(x)\)，使
+\[
+ B(E_m(x)v,w)=\frac{D^2p_{m+2}(x)[v,w]}{(m+1)(m+2)}.
+\]
+由 \(H(e+tx)/H(e)=\prod_i(1+t\lambda_i)\) 展开并极化可得
+\[
+ E_0=I,\qquad E_1=L_x,\qquad B(E_2(x)v,w)=Q(x,x,v,w).
+\]
+在不同根数目最大的稠密开集上，根按固定重数局部解析。这可由去重后的一元多项式的隐函数定理得到，或对每个分离的根簇用围道积分取平均。记 \(J_i=D\lambda_i\)，\(S_k=\sum_{i\le k}\lambda_i\)。由有序前 \(k\) 根之和的凸性 [3]，\(D^2S_k\succeq0\)。又 \(S_d\) 线性。将 \(p_{m+2}\) 微分两次并对 \(\lambda_i^{m+1}D^2\lambda_i\) 求和分部，得到
+\[
+ BE_m(x)=\int t^m\,dM_x(t),\qquad
+ dM_x=\sum_i J_i\otimes J_i\,\delta_{\lambda_i}
+ +\sum_{k<d}D^2S_k\,{\bf1}_{[\lambda_{k+1},\lambda_k]}(t)\,dt .
+\]
+这里 \(M_x\) 取值于半正定双线性型，总质量为 \(B\)，支撑在 \([-\nd{x},\nd{x}]\) 内。随后的不等式由连续性延伸到所有 \(x\)。
+\topic{一个方向的误差控制整列矩}
+对向量函数 \((tI-L_x)u\) 的平方用 \(M_x\) 积分，得
+\eqbox{P(x,u)=Q(x,x,u,u)-\nd{L_x u}^2\ \ge0,\qquad
+ \sum_j P(b_j,u)=\tfrac13\cD_e(u,u).}
+因此令 \(\varepsilon=\sqrt{\cD_e(u,u)/3}\)，有 \(P(x,u)\le\varepsilon^2\nd{x}^2\)。将 \((L_x-tI)u\) 与 \(t^mv\) 在同一测度下配对，应用 Cauchy--Schwarz 不等式并对单位 \(v\) 取上确界，得到
+\eqbox{F_m(x)=E_m(x)L_u x-E_{m+1}(x)u,\qquad
+ \nd{F_m(x)}\le\varepsilon\nd{x}^{m+1}.}
+这一步用到 \(L_ux=L_xu\)。它使单个方向上的四阶差值控制所有阶数，常数与维数和次数无关。
+\lab{对低阶的检验} 取 \(m=1\) 得 \(F_1(x)=(L_x^2-E_2(x))u\)。此时 \(-B(F_1(x),u)=P(x,u)\)。若 \(P(x,u)=0\)，则对固定的 \(x,u\)，每一个 \(F_m(x)\) 都为零，因为上述 Cauchy--Schwarz 界的第一项在取迹之前已经为零。
+\lab{测度公式中的区间项} 分部求和时，连续两项权重相减得到
+\[
+ \frac{\lambda_k^{m+1}-\lambda_{k+1}^{m+1}}{m+1}
+ =\int_{\lambda_{k+1}}^{\lambda_k}t^m\,dt .
+\]
+\foot{若 \(u\) 恰在核中，所有 \(F_m\) 同时为零。下页给出不借助三元行列式表示的另一条证明。}
+
+\start{09\quad 定量结果二　定理}{只用单点数据估计乘积分解误差}
+将 \(L_u\) 的谱分为两组，第一组所有值不大于 \(\alpha\)，第二组所有值不小于 \(\alpha+g\)，其中 \(g>0\)。令 \(x,y\) 分属两个相应特征子空间之和，\(r=\sqrt{\nd{x}^2+\nd{y}^2}<1\)。令 \(\varepsilon=\sqrt{\cD_e(u,u)/3}\)。则
+\eqbox{\left|\log\left|\frac{H(e+x+y)H(e)}{H(e+x)H(e+y)}\right|\right|
+ \le\frac{2\varepsilon}{g}\left(\frac{1+r}{(1-r)^3}-1\right)\nd{x}\nd{y}.}
+右边全部来自 \(e\) 点的二至四阶数据和给定方向。这里控制的是单位球内的对数相对误差。
+\topic{第一步　微分后取反对称部分}
+因为 \(BE_m\) 是 Hessian 的常数倍，\(DE_m\) 降下指标后全对称。因此 \(DF_m(x)\) 中对 \(E_m,E_{m+1}\) 的微分皆自伴，剩余部分给出
+\[
+ DF_m-DF_m^*=[E_m,L_u],\qquad
+ \nd{[E_m(x),L_u]}_{\op}\le 2(m+1)\varepsilon\nd{x}^m.
+\]
+\lab{常数的证明} 实欧氏空间上对称多线性型在单位向量组上的绝对最大值能在对角线上取得。事实上，在所有取到绝对最大值的组中选向量和的范数最大者。任取一对 \(v,w\)，不可能 \(v=-w\)，否则改变一个符号可增大向量和的范数。固定其余槽，将双线性部分写为单位和向量及单位差向量上两个对角值的带符号加权平均，权重为 \(\nd{v\pm w}^2/4\)。若 \(v\ne w\)，用两个单位和向量代替这一对仍取到绝对最大值。因同时反号不能增加原和的范数，原来这一对的和与其余向量和内积非负，替换会严格增大总范数，矛盾。对 \(B(F_m,\xi)\) 逐个单位 \(\xi\) 应用此结论，即得上述导数界。
+\topic{第二步　求和、分块和积分}
+对 \(\nd z<1\)，由对数幂级数及第 8 页的矩表示有
+\[
+ T(z)=B^{-1}B_{e-z}=\sum_{m\ge0}(m+1)E_m(z),\qquad
+ \nd{[T(z),L_u]}_{\op}\le 2\varepsilon\left(\frac{1+\nd z}{(1-\nd z)^3}-1\right).
+\]
+常数项的交换子为零。级数在较小闭球上一致收敛。若 \(Z\) 是 \(T\) 的非对角块，\(A,D\) 是 \(L_u\) 两块，置 \(Y=ZD-AZ\)。则
+\[
+ Z=\int_0^\infty \exp(tA)\,Y\,\exp(-tD)\,dt,\qquad
+ \nd Z_{\op}\le\nd Y_{\op}/g .
+\]
+在 \(z=-sx-ty\)，\(0\le s,t\le1\) 上积分混合二阶导数便得所述界。若 \(\varepsilon=0\)，全部相异特征空间间的混合项在邻域恒零，故多项式恒等地独立分解。\eend
+\topic{一个可代入数字的界}
+取 \(H(x,y)=xy[(x+y)^2-k^2(x-y)^2]/4\)，\(e=(1,1)\)，\(u=(1,-1)\)，\(a=(1+k^2)/2\)。在 \((e,u)\) 基中 \(B=\diag(4,4a)\)，\(L_uu=ae\)，故 \(g=2\sqrt a\)，\(\varepsilon/g=(1-k^2)/(4a)\)（\(0<k<1\)）。取 \(k=0.99\)，两条特征线上的增量范数都为 \(1/(4\sqrt2)\)，则 \(r=1/4\)，上式给出对数误差小于 \(0.000617\)。
+\foot{谱隙很小时界可能变松。近似分离不保证能精确恢复某个有理数域或整数环。}
+
+\start{10\quad 必要条件}{四阶何时不可少，何时三阶就够}
+\topic{一般次数下，三阶信息有严格反例}
+在 \(e=(1,1)\) 比较两个齐次四次式
+\[
+ H_0=x^2y^2,\qquad H_1=x^2y^2-\frac{36}{625}(x-y)^4
+    =\frac{(6x-y)(6y-x)(3x+2y)(2x+3y)}{625}.
+\]
+二者都是实线性形式之积，关于 \(e\) 双曲。它们在 \(e\) 处直到三阶的全部微分相同，故乘法也相同。但 \(H_1\) 有四个不同线性因子，无法变成两条独立直线的幂积。计算得
+\eqbox{\cD^{H_0}_e=0,\qquad \cD^{H_1}_e(v,v)=\frac{432}{625}(v_1-v_2)^2 .}
+这排除了只使用单点三阶数据、对任意次数总能判别最细分块的方法。仅检验乘法结合性也不充分，任意二维含单位的交换代数均结合，取基 \(e,v\) 后只需检验 \((v^2)v=v(v^2)\)。
+\topic{若次数等于维数，结合性已经充分}
+仍假设双曲且 \(B_e>0\)，现在设 \(d=n\)。若 \(L_u\) 两两交换，它们可同时正交对角化。每个共同特征空间至多一维，因为 \(L_u e=u\) 对所有 \(u\) 成立。将 \(e\) 投影到各条特征线得到非零向量 \(p_i\)，由交换乘法可知 \(p_i\circ p_j=0\)（\(i\ne j\)），\(p_i^2=p_i\)。令 \(b_i=B(p_i,p_i)>0\)，则
+\[
+ b_i=\sum_j\lambda_j(p_i)^2=C(p_i,p_i,p_i)
+     =\sum_j\lambda_j(p_i)^3\le b_i^{3/2}.
+\]
+故 \(b_i\ge1\)。又 \(\sum_i b_i=d=n\)，只可能全为 \(1\)，取等要求每个 \(p_i\) 的谱都只有一个 \(1\)，其余均为零。对任意 \(v\) 将 \(H\) 限制于 \((e,p_i,v)\) 的三元表示，代表 \(p_i\) 的矩阵秩为一，所以 \(H(v+t p_i)\) 对 \(t\) 至多一次。总次数为 \(n\)，故 \(H(\sum_i x_i p_i)/H(e)=\prod_i x_i\)。反向直接成立。
+\topic{一般齐次式的单点四阶陷阱}
+取 \(e=(1,0)\)，\(P=(x^2-y^2)^3\)，\(\widetilde P=P+y^6\)。二者在该点至五阶的微分相同，且 \(B_e=6I\)，完整四阶等式都成立。但 \(\widetilde P(x,1)=x^2(x^4-3x^2+3)\) 有五个不同复根，不能写成两个独立线性形式的幂积。更一般地，提高 \(P\) 的幂次并加上同次数的 \(y\) 纯幂可隐去任意预定有限阶的差异。
+\lab{数域的范围} 一般数域的范数可能含有非实嵌入。例如 \(x^2+y^2\) 是 \(\Q(i)\) 的范数，在 \((1,0)\) 点有 \(B=\diag(2,-2)\)。它满足原稿的开集判据，却不满足本稿的实双曲假设。若用复坐标 \(x+iy,x-iy\)，则得到两个独立坐标的乘积，适用第 5 页的复换基说明。
+\foot{这个例子也说明，只检验某一点的 Hessian 正定性无法代替关于该点的双曲性。}
+
+\start{11\quad 应用与文献}{一个可检验的几何应用与研究边界}
+\topic{双曲锥的不可分解性}
+设 \(H(e)>0\)，\(K\) 为 \(\{H>0\}\) 中含 \(e\) 的连通分支的闭包。若 \(H\) 是定义 \(K\) 的最低次数双曲多项式，且 \(B_e>0\)，则
+\eqbox{K\ \subt{不可分解为非平凡直积}\quad\Longleftrightarrow\quad
+ \ker\cD_e=\R e .}
+独立多项式乘积显然给出锥的直积。反过来，若 \(K=K_1\oplus K_2\)，各块的正缩放都是锥自同构。由 [4] 的最小性和唯一性，\(H\) 在缩放下仅差常数，故它分块齐次，设次数为 \(d_1,d_2\)。取 \(e=e_1+e_2\)，则
+\[
+ H(te-(x,0))=t^{d_2}H(te_1-x,e_2).
+\]
+故切片 \(H(x,e_2)\) 定义 \(K_1\)，另一切片同理。两式之积定义同一个锥并且总次数仍然最小，归一化后只能等于原式。由第 1 页主定理即得。
+\lab{为什么要最低次数} \(xy\) 与 \(xy(x+y)\) 在 \((1,1)\) 给出同一个正象限。前者的 \(\cD_e=0\)，后者为 \((v_1-v_2)^2/4\)，核只有一维。一般的核首先识别所给多项式本身的独立分块。
+\topic{相邻研究与本稿定位}
+Hildebrand [5] 研究 Hessian 度量下平行三阶张量与 Jordan 代数的联系。Wei [6] 的第二版摘要已报告一种单点四阶差值的消失与欧氏 Jordan 行列式幂积的等价性。此处要检验的对象是两个不同方向间的收缩，重点是非零差值的核、数域下降及误差控制。第 6 页的对称行列式在所有同向槽上都取等，但本稿的矩阵仍有正秩。尚未逐条核对 [6] 第二版全文，不能据此断言优先权。
+\topic{参考资料}
+{\small
+[1] A. S. Lewis, P. A. Parrilo and M. V. Ramana. The Lax Conjecture Is True. Proc. Amer. Math. Soc. 133 (2005), 2495–2499. arXiv:math/0304104. 三元表示基于 Helton 与 Vinnikov 的结果。\par
+[2] A. J. Hoffman and H. W. Wielandt. The variation of the spectrum of a normal matrix. Duke Math. J. 20 (1953), 37–39. 实对称情形按序配对。\par
+[3] H. H. Bauschke, O. Güler, A. S. Lewis and H. S. Sendov. Hyperbolic Polynomials and Convex Analysis. Canad. J. Math. 53 (2001), 470–488. 定理 3.9、4.2。\par
+[4] M. Ito and B. F. Lourenço. Automorphisms of Rank-One Generated Hyperbolicity Cones and Their Derivative Relaxations. arXiv:2207.11986，命题 2.5、2.6。\par
+[5] R. Hildebrand. Hessian potentials with parallel derivatives. arXiv:1303.7366，式 (3) 与定理 3.9。\par
+[6] D. Wei. Riesz kernels of hyperbolic polynomials: positivity, admissible exponents and Jordan rigidity. arXiv:2609.31592v2，摘要。\par}
+\foot{原稿　Gauss-Arithmetic.tex，第 8、9 页。本文为独立推导的研究稿，未经同行评审或形式化验证。}
+\end{document}

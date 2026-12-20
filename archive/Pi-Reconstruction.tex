@@ -1,0 +1,436 @@
+% Build twice with XeLaTeX (UTF-8).
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=25pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,booktabs,unicode-math,xcolor,fancyhdr,tikz}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{122B44}\definecolor{green}{HTML}{006B62}
+\definecolor{light}{HTML}{EAF5F2}\definecolor{muted}{HTML}{445C72}
+\definecolor{line}{HTML}{99BEB9}
+\usepackage[colorlinks=true,urlcolor=green,linkcolor=green,unicode,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={从单向整除到乘法与圆周率},pdfsubject={带标签的反演、非负分解与两组重复的解析恒等式},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{green}\bfseries 算术高度几何\quad / \quad 圆周率}
+\fancyhead[R]{\small\sffamily\color{muted}研究札记\qquad 2026 年 12 月 20 日}
+\fancyfoot[L]{\small\sffamily\color{muted}单向整除、乘法与圆周率}
+\fancyfoot[R]{\small\sffamily\color{green}\thepage\enspace / \enspace\pageref*{last}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
+\newcommand{\hd}[2]{\pdfbookmark[1]{#2}{s#1}\noindent{\sffamily\bfseries\color{green}#1\quad}\textcolor{ink}{\sffamily\bfseries\fontsize{20pt}{26pt}\selectfont #2}\par\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\color{green}\bfseries #1}\par\nobreak}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{green}#1}\enspace}
+\newcommand{\boxeq}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{7pt}\noindent\colorbox{light}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\color{ink}$\displaystyle #1$}}\par\endgroup\smallskip}
+\newcommand{\note}[1]{\par\vfill{\color{line}\hrule height .6pt}\par{\small\color{muted}#1}\par}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\Th}{\Theta}\newcommand{\G}{\mathcal G}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\ee}{\mathrm e}
+\newcommand{\ds}{\displaystyle}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\linespread{1.24}\raggedbottom\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathcal P}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ct}{\operatorname{CT}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\dd}{\mathrm d}
+\hd{01}{从单向整除到乘法与圆周率}
+{\sffamily\color{muted}研究札记第三篇\quad 带标签的反演、非负分解与两组重复的解析恒等式}
+
+设 \(F\in\Z[X_1,\ldots,X_d]\) 非常数。输入为带坐标的整数格、判零及真假关系
+\[
+ R_F(x,y)=[F(x)\mid F(y)],\qquad x,y\in\Z^d.
+\]
+约定 \(0\mid0\)，且 \(0\) 不整除非零数。不把系数、次数、赋值、因子、齐次性或乘法表列为输入。所有恢复均指从完整的精确数据唯一确定。
+\sub{结论一\quad 单向保持已足以确定全部整除关系}
+对同一整数格上的两个非常数多项式，记 \(F_*\) 为去掉内容、再把不可约重数除以最大公约数的本原多项式，忽略整体符号。则
+\boxeq{R_F\ \subseteq\ R_G\quad\Longleftrightarrow\quad
+ F_*=\pm G_*\quad\Longleftrightarrow\quad R_F=R_G.}
+这里的包含只要求每个原先成立的判断继续成立。第 3 页还把这个条件减弱为几乎所有素数上局部等值关系的单向保持。
+\sub{结论二\quad 从右乘保持整除推出乘法公式}
+若一个双线性运算有左单位元，且对稠密的一族整数右乘保持上述单向关系，则 \(F\) 必齐次且 \(F(x*y)F(e)=F(x)F(y)\)。标出双侧单位元后，对数的二、三阶微分决定商空间上的对称乘法。更强的是，若相容的格乘法恰好只有一个，它必交换、结合，第 8 页给出完整判据。
+\sub{结论三\quad 同一批重复既产生圆周率，也保留算术信息}
+取任意一个带标签的整除事件，成立比例为 \(u=A/B\in(0,1]\)，已约分。将它与一个恒真事件配对，得到正整数 \(C_n\)，并有
+\boxeq{\frac1\pi=(1-\rho)\sum_{n\ge1}\frac{n C_n}{[4(A^2+6AB+B^2)]^n},
+ \qquad \rho=\frac{(A+B)^2}{A^2+6AB+B^2}.}
+\(\rho\) 是精确收敛因子，可单独反解 \(u\)。把恒真事件换成另一方向、另一素数的任意正比例事件，仍有通式。第 9 至 14 页从重复计数逐步证明。
+\note{前稿只保留首次判定深度。本篇保留所问整除行的标签和成立比例。这个信息差异是恢复重数的关键。解析推导还明确采用一种计数规则及通常的圆面积定义。}
+
+\clearpage
+\hd{02}{保留哪一条判断，才能反演}
+\sub{只知何时可判定，重数可能全部消失}
+令 \(F=XY,\ G=X^2Y\)。作任意整数仿射代换，在任意 \(p\) 进同余球上，两个坐标的像分别是单点或球。若有一项恒为零，两个积都恒为零。若两者均避开零，各自赋值均恒定。其余情形下积既能取零，也能取非零值，因为两个非恒零仿射式的零集不能覆盖开球。整数点稠密，赋值的变化在整数点上也能看见。
+\par 因而所有这些方向上，判断“赋值是否已经恒定”所得的首次深度逐点相同，再做任意次相同的重复仍相同。可是 \(x=(p,1),y=(1,p)\) 时，\(R_F(x,y)=1\)，\(R_G(x,y)=0\)。
+\sub{从原始整除表恢复每个素数的次序}
+用重复加法构造 \(p^j w\)。记 \(v_p(0)=+\infty\)。则
+\boxeq{x\preceq_p z\ \Longleftrightarrow\
+ \forall j\ge1\ \exists w\in\Z^d:\ R_F(x,z+p^jw)=1
+ \ \Longleftrightarrow\ v_pF(x)\le v_pF(z).}
+若 \(F(x)\ne0\)，写 \(|F(x)|=p^a b\)，\(p\nmid b\)。必要性取 \(j\ge a\)。充分性令新点在模 \(p^{\max(j,a)}\) 下同余于 \(z\)，在模 \(b\) 下同余于 \(x\)，用中国剩余定理。若 \(F(x)=0\)，左式迫使 \(p^j\mid F(z)\) 对每个 \(j\) 成立，反向取 \(w=0\)。
+\sub{每一行只保留一个成立比例}
+令 \(u_p(x)\) 为满足 \(x\preceq_p z\) 的整数点 \(z\) 在扩张立方体中的自然密度。有限阈值时只是有限同余类计数，亦等于 \(\Z_p^d\) 上的归一化测度。零点行的比例为零，因为非零多项式的零集测度为零，可按变量数归纳并逐层积分。有限的已取到的赋值层包含开球，故
+\boxeq{x\preceq_p y\ \Longleftrightarrow\ u_p(x)\ge u_p(y),
+ \qquad R_F(x,y)=1\ \Longleftrightarrow\ \forall p,\ x\preceq_p y.}
+\note{根行用判零标记。即使不另给判零，也可由“能被每一个值整除”识别根行，因为非常数整数多项式的值无界。}
+
+\clearpage
+\hd{03}{单向整除刚性定理}
+\sub{只保持局部相等就够了}
+写 \(F=c\prod_{i=1}^s f_i^{m_i},\ G=c'\prod_{i=1}^s f_i^{n_i}\)，用两者所有互异的有理不可约本原因子，故 \(m_i,n_i\ge0\)。假设对除有限多个以外的每个 \(p\) 和所有整数点都有
+\[
+ u_{F,p}(x)=u_{F,p}(y)\quad\Longrightarrow\quad u_{G,p}(x)=u_{G,p}(y).
+\]
+第 2 页的存在量词公式说明 \(R_F\subseteq R_G\) 蕴含这个假设。下面证明它已经迫使两个重数向量成正比例。
+\sub{第一步\quad 让所有因子在同一素数上各有独立的测试点}
+对每个 \(f_i\)，可在 \(\overline{\QQ}\) 上选一个光滑零点，避开其余所有因子。理由是特征零下 \(f_i\) 几何约化，互异有理不可约因子没有公共几何分支。取一个几何分支上的非空开集，应用零点定理。还可同时避开任何不被 \(f_i\) 整除的给定有理多项式。
+\par 把有限个点的坐标置于一个数域 \(\QQ(\theta)\)，取整本原元。把坐标以及须保持非零的值的逆都写成 \(\theta\) 的有理系数多项式。排除分母涉及的有限个素数。由 Schur 定理 [1]，\(\theta\) 的极小多项式模无穷多个 \(p\) 有根。代入该根即可同时约化全部点，保留每个所需的非零偏导和避开条件。
+\sub{第二步\quad 沿坐标方向提升，比较不同的重复次数}
+选上述一枚素数，再排除 \(cc'\) 的素因子和假设的例外。在第 \(i\) 个点沿偏导非零的坐标逐位提升到模 \(p^k\)，再选一个不提升到模 \(p^{k+1}\) 的数字。所得整数点 \(x_i(k)\) 满足
+\[
+ (v_pF(x_i(k)),v_pG(x_i(k)))=(k m_i,k n_i),\qquad k\ge1.
+\]
+若 \(m_i=0\)，比较 \(k=1,2\) 得 \(n_i=0\)。若 \(m_i m_j>0\)，比较 \(x_i(m_j)\) 和 \(x_j(m_i)\) 得
+\boxeq{m_j n_i=m_i n_j\qquad\Longrightarrow\qquad (n_i)_i=t(m_i)_i,\quad t\in\QQ_{>0}.}
+\(G\) 非常数保证 \(t>0\)。约去共同重数即得第 1 页定理。反向由非零常数倍和公共正幂不改变整除关系立即得到。
+\note{同一素数上的相等把不同因子连接起来。不同素数的作用是保证能找到这样的共同测试环境。只知道有限个任意素数的结果通常不够。}
+
+\clearpage
+\hd{04}{直接读出因子、次数和重数}
+\sub{一条由真假条件刻画的主理想}
+对 \(H\in\QQ[X_1,\ldots,X_d]\)，约化时排除分母涉及的素数。用 \(\forall' p\) 表示除有限个例外的所有素数。定义
+\boxeq{\begin{aligned}
+ I&=\{H:\ \forall' p,\ \forall x\in\Z^d,\quad
+ u_p(x)<1\ \Longrightarrow\ H(x)\equiv0\pmod p\}\\
+  &=\left(\prod_{m_i>0} f_i\right).
+\end{aligned}}
+取一个 \(F(x_0)\ne0\) 的点。排除其素因子后，\(u_p(x)<1\) 当且仅当 \(p\mid F(x)\)，故右边包含于左边。若某个 \(f_i\nmid H\)，第 3 页第一步可避开 \(H\)，在无穷多个素数上给出反例。因此最小次数的非零元素在有理常数倍意义下唯一，取本原代表并作有理因式分解，即读出因子个数与各次数。
+\sub{单个合适素数也可以恢复这个理想}
+取第 3 页有分离光滑点的共同素数。由 \(u_p\) 恢复 \(Y_p=\{\alpha\in\Z_p^d:\lim_{x\in\Z^d,\ x\to\alpha}u_p(x)=0\}\)。它正是 \(F\) 的 \(p\) 进零集，因为非零点附近赋值恒定，而赋值尾集的测度趋零。
+\par 有 \(I_{\QQ}(Y_p)=I\)。否则设 \(H\) 在 \(Y_p\) 上消失而 \(f_i\nmid H\)。选择光滑点处偏导非零的变量 \(X_d\)（重排后），在其余变量的有理函数域上作 Bézout 恒等式，清分母得 \(U f_i+VH=D(X_1,\ldots,X_{d-1})\ne0\)。Hensel 提升使其余坐标的一个开集都能补成 \(f_i\) 的零点，迫使 \(D\) 在开集上消失，矛盾。
+\sub{重数比有精确的取整公式}
+用已恢复的因子作第 3 页的提升，置 \(u_i(k)=u_p(x_i(k))\)。由赋值次序，
+\boxeq{\#\{\ell\ge1:u_j(\ell)\ge u_i(k)\}
+ =\left\lfloor\frac{k m_i}{m_j}\right\rfloor,\qquad
+ u_i(k)=u_j(\ell)\ \Longleftrightarrow\ k m_i=\ell m_j.}
+第一次正整数相等就给出最简比 \(m_i/m_j=\ell/k\)。令 \(g=\gcd_i m_i\)（只取正重数），得到 \(F_*=\prod f_i^{m_i/g}\)。
+\note{任意素数的 \(I_{\QQ}(Y_p)\) 都包含 \(I\)，故最小非零次数的最大值就是 \(\deg\rad F\)。这里给出的是识别定理。若没有先验次数界，不保证有限次查询即可完成。}
+
+\clearpage
+\hd{05}{跨素数的非负分解与全局乘法}
+记 \(A_x=\{z:R_F(x,z)=1\}\)，\(u(I)\) 为同时满足有限组 \(I\) 中每一行的点的自然密度，\(u(\varnothing)=1\)。同一素数上的条件按强弱全序排列，不同素数的有限条件由中国剩余定理分离。对非空 \(I\) 有
+\boxeq{u(I)=\prod_p\min_{x\in I} u_p(x).}
+无根行时仅有限个因子不等于 1，有根行时两边都为零。对任意有限 \(I,J\)，在同一个 \(z\) 上同时读取，容斥给出
+\boxeq{\sum_{L\subseteq J}(-1)^{|L|}u(I\cup L)
+ =\operatorname{dens}\{z:z\in A_x\ (x\in I),\ z\notin A_y\ (y\in J)\}\ge0.}
+特别地，写 \(u(x)=u(\{x\})\)。下式只用一行和两行的比例即可反演全局关系。
+\[
+ R_F(x,y)=1\quad\Longleftrightarrow\quad u(y)-u(\{x,y\})=0.
+\]
+确实，整除成立时 \(A_y\subseteq A_x\)。若不成立，\(F(y)\ne0\)，点 \(y\) 所在的某个完整同余类见证失败。若 \(F(x)=0\)，只须从 \(A_y\) 扣除测度为零的根集。
+\sub{无须预设隐藏乘法，就能恢复的两种代数}
+取 \(E_I=\prod_{x\in I}{\bf1}_{A_x}\)。以自然密度积分定义内积，有限线性组合的平方均值非负，且
+\[
+ \langle E_I,E_J\rangle=u(I\cup J),\qquad E_I E_J=E_{I\cup J}.
+\]
+因每个有限线性组合有界，零范数空间是理想。取商即由这些数构造出观测函数代数。另由第 4 页直接得到带坐标的整数系数商代数 \(\Z[X_1,\ldots,X_d]/(F_*)\)，连相对重数也保留。此商可以有零因子。
+\sub{全局差异等于局部差异之和}
+当 \(u(x)u(y)>0\) 时，对乘积逐项取对数得
+\boxeq{\log\frac{u(x)u(y)}{u(\{x,y\})^2}
+ =\sum_p |\log u_p(x)-\log u_p(y)|.}
+\note{第 5 页在同一个测试点比较多行。第 9 页对同一行作独立重复。两者不能直接混用。按照密度取商会把根行的指示函数变成零，根行的标签由判零另行保存。}
+
+\clearpage
+\hd{06}{不用假设多项式有乘法性}
+\sub{只要求右乘把真判断送到真判断}
+设 \(*\) 是格 \(\Z^d\) 上一个可能的双线性乘法，延拓至 \(V=\QQ^d\)，具有左单位元 \(e\in V\)。设对 Zariski 稠密的一族整数点 \(y\) 成立
+\[
+ F(x)\mid F(z)\quad\Longrightarrow\quad F(x*y)\mid F(z*y)
+ \qquad (x,z\in\Z^d).
+\]
+这里“稠密”只指不能被一个非零多项式全部消去。无需预设结合、交换、右乘可逆、反向保持或多项式齐次。则
+\boxeq{F(e)\ne0,\qquad F\ \text{齐次},\qquad F(x*y)F(e)=F(x)F(y).}
+\sub{证明\quad 单向刚性先给出幂次关系}
+设 \(d_0=\deg F\)，\(s\) 为 \(F(x*y)\) 关于 \(x\) 的一般次数。因为取 \(x=0,e\) 分别给出 \(F(0),F(y)\)，有 \(1\le s\le d_0\)。去掉次数下降和 \(F(y)=0\) 的闭集后，原来的一族仍稠密。对这些 \(y\)，将第 3 页应用于 \(F\) 和 \(G_y(x)=F(x*y)\)。重数向量成比例，次数比即为 \(s/d_0\)，所以
+\[
+ F(x*y)^{d_0}=c_y F(x)^s,\qquad c_y\in\QQ^\times.
+\]
+取 \(x=e\) 得 \(F(e)\ne0\)。消去 \(c_y\)，由稠密性把下式延拓到全部 \(x,y\)，得到
+\[
+ F(x*y)^{d_0}F(e)^s=F(y)^{d_0}F(x)^s .
+\]
+\sub{双线性把多余的幂次全部消掉}
+分别代入 \((tx,y)\) 和 \((x,ty)\)，左侧相同，右侧关于 \(t\) 的一般次数分别为 \(sd_0,d_0^2\)，故 \(s=d_0\)。此时两边是同次幂，因式相除只能相差常数单位根，取 \(x=e\) 消去它，得到所求乘法公式。
+\par 再用 \((tx)*y=x*(ty)\)，得 \(F(tx)F(y)=F(x)F(ty)\)。取 \(y=e\) 比较 \(t\) 的系数，每个非零齐次部分均与 \(F\) 成比例，故只有一个。对 \(F_*\) 同样成立，因为它的整除表与 \(F\) 相同。
+\note{这是从关系推导乘法性的条件定理。它没有宣称任意整数多项式的格上都存在这样的乘法。第 7 页给出重要一类乘法的存在判据。}
+
+\clearpage
+\hd{07}{何时可以唯一写出原始乘法}
+沿用第 6 页的相容乘法，现标出双侧单位元 \(e\)。令 \(N=F_*/F_*(e)\)，在 \(e\) 处用形式幂级数定义
+\[
+ B=-D^2\log N|_e,\quad T=D^3\log N|_e,\quad
+ \tau=D\log N|_e,\qquad u\circ v=(u*v+v*u)/2.
+\]
+对乘法恒等式取对数，代入 \(x=e+su,y=e+tv\) 比较 \(st\) 系数得 \(B(u,v)=\tau(u*v)\)。再在 \((e,e)\) 处对一边求一次、对另一边求两次混合微分，分别有
+\[
+ T(u,v,w)=B(u*v,w)+B(v,u*w)=B(v*u,w)+B(v,w*u).
+\]
+平均两式并循环置换。三项 \(B(u\circ v,w)\) 及其循环置换两两之和均为 \(T(u,v,w)\)，故
+\boxeq{B(u\circ v,w)=\tfrac12T(u,v,w),\qquad
+ (u\circ v)^k=\tfrac12\sum_j(B^{-1})^{kj}T(u,v,e_j)\quad(\det B\ne0).}
+若 \(w\in\ker B\)，第一式使 \(T(u,v,w)=0\)，再由上方混合微分式可知 \(u*w,w*u\in\ker B\)。故退化时在商空间上仍恢复对称乘法。交换且非退化时原乘法唯一。
+\sub{有限维交换结合情形的存在判据}
+给定 \(F_*(e)\ne0\)。在 \(\QQ^d\) 上存在非退化、交换、结合、有单位的归一化乘法模型，当且仅当 \(F_*\) 在代数闭包上是恰好 \(d\) 个线性无关齐次线性式的正幂之积乘常数。
+\par 必要性如下。若 \(n\) 幂零，\(e+tn\) 的逆也是多项式，乘法性迫使 \(N(e+tn)=1\)。对每个 \(v\)，\(n*v\) 也幂零，故 \(B(n,v)=0\)。非退化排除非零幂零元。有限维约化交换有理代数是数域的直积，扩到代数闭包后为坐标乘法。比较 \(N(xy)=N(x)N(y)\) 的系数，\(N\) 只能是单项式，且非退化要求各指数为正。
+\par 反之，把每个线性式归一到在 \(e\) 处为 1，拉回坐标乘法。Galois 作用只置换线性式，故乘法有理。各轨道大小是数域次数，也是相应有理因子次数。再检查结构常数是否全为整数，即知原格是否封闭。
+\note{没有标记单位元时，在上述模型中可任选 \(N(a)\ne0\) 的有理点，以 \(a^{-1}xy\) 为新积。所得有理代数同构，具体乘法表和格的封闭性可能改变。}
+
+\clearpage
+\hd{08}{唯一性本身强制交换和结合}
+固定非零 \(e\in\Z^d\)。称双线性格乘法相容，若 \(e\) 是双侧单位元且满足第 6 页的单向保持条件。下述判据对候选乘法不预设交换与结合。
+\sub{充要条件}
+恰有一种相容乘法，当且仅当 \(F_*(e)\ne0\)，且存在正整数 \(a_i\) 和代数闭包上 \(d\) 个线性无关的齐次线性式，使
+\boxeq{N=\prod_{i=1}^d\ell_i^{a_i},\qquad \ell_i(e)=1,\qquad
+ (\ell_i(x)\ell_i(y))_{i=1}^d\in\ell(\Z^d)\quad(x,y\in\Z^d).}
+这里 \(\ell=(\ell_1,\ldots,\ell_d)\)，最后一项只需检查格基的两两配对。
+\sub{必要性一\quad 唯一性排除非交换和退化}
+由第 6 页，任何相容乘法都满足 \(N(x*y)=N(x)N(y)\)，因此反向乘法也相容。唯一性强制交换。令 \(K_0=\ker B\)。第 7 页已知它是理想，且 \(\tau(K_0)=0\)，因为 \(B(e,v)=\tau(v)\)。
+\par 对一般的 \(x\)，右乘 \(R_x\) 可逆且保持 \(K_0\)，因为 \(R_e=1\)。于是 \(D\log N|_x(R_xv)=\tau(v)\) 表明 \(N\) 沿 \(K_0\) 的所有方向导数恒零，所以 \(N(x+z)=N(x)\) 对每个 \(z\in K_0\) 成立。若 \(K_0\ne0\)，因 \(B(e,e)=\deg N>0\)，有 \(d\ge2\)。取满足 \(h(e)=0\) 的非零整数线性式 \(h\) 和 \(0\ne z\in K_0\cap\Z^d\)。将乘法改为 \(x*y+h(x)h(y)z\) 仍相容，矛盾。
+\sub{必要性二\quad 交换和非退化强制结合}
+写 \(L_v x=v*x,\ B_x=-D^2\log N|_x\)。乘法性给出 \(B_x(u*x,v*x)=B(u,v)\)。沿 \(u*x\) 微分 \(D\log N|_x(v*x)=\tau(v)\)，得到
+\[
+ D\log N|_x(Ax)=0,\qquad A=L_vL_u-L_{u*v}.
+\]
+因 \(Ae=0\)，代 \(x=e+tw\) 比较二次项得 \(B(w,Aw)=0\)，故 \(A\) 反自伴。由第 7 页各 \(L_u\) 自伴，故 \(2L_{u*v}=L_uL_v+L_vL_u\)。作用于 \(w\) 并循环置换，三种括号次序相等。再用第 7 页判据即得必要性。
+\sub{充分性}
+坐标乘法拉回即为相容乘法。对任意候选者，\(\ell_i(x*y)\) 整除 \(N(x)N(y)\)，双次数为 \((1,1)\)。唯一分解迫使它是一个 \(x\) 线性因子与一个 \(y\) 线性因子的乘积再乘常数。分别代入 \(x=e,y=e\) 即得 \(\ell_i(x*y)=\ell_i(x)\ell_i(y)\)，故唯一。
+\note{若仅要求多项式形式的乘法性，则在有理向量空间上去掉格封闭条件即可得到对应判据。这里的唯一性均相对于固定坐标与固定单位元。}
+
+\clearpage
+\hd{09}{同一个非负分解，产生两种反演}
+取任意一行或有限交的正比例 \(u=A/B\le1\)，其中 \(A,B\) 互素。可来自任意素数、任意整数仿射方向或全局。取一个完整有限周期，每个测试结果保留一次，成立的再多保留一次。均匀抽取时，取得额外副本的概率为
+\[
+ q=\frac{u}{1+u}=\frac{A}{A+B}\le\tfrac12.
+\]
+此规则区分 \(q\) 与 \(1-q\)，是统一的观测约定。根行另记。设抽得额外副本时记 \(J=1\)，否则 \(J=2\)，令 \(M_k\) 为 \(k\) 次独立试验的 \(J\) 最大值的期望，特约 \(M_0=1\)。记前向差分为 \(\Delta\)，则 \(M_k=2-q^k\)。
+\sub{第一种反演\quad 从串行速度或并行差分读回概率}
+沿用前稿的串行速度 \(\sigma_m\)，以 \(P(z)=qz+(1-q)z^2\) 代入 \(P(\sigma_m^{-1})=2^{1/m}\)，得 \(q=(1-2^{1/m}\sigma_m^2)/(1-\sigma_m)\)。并行试验则给出
+\boxeq{d_{n,k}=(-1)^{n-k}\Delta^{n-k}(2-M)_k
+ =q^k(1-q)^{n-k}\ge0,\qquad 0\le k\le n.}
+\sub{第二种反演\quad 把相等的概率变成圆周率级数}
+令 \(S_n,S_n'\) 分别是两组独立试验各 \(n\) 次中取得额外副本的次数。按次数分层可得
+\boxeq{b_n(q)=\Prob(S_n=S_n')=\sum_{k=0}^{n}\binom nk^2 d_{n,k}^2.}
+同一个量也能由最大值直接得到。因 \(\max(i+1,j)-\max(i,j)={\bf1}_{i\ge j}\)，对称性给出
+\[
+ b_n(q)=2\big(\E\max(S_n+1,S_n')-\E\max(S_n,S_n')\big)-1.
+\]
+第 10 至 14 页由这些相等概率推出新级数及速度 \(\rho\)，再由 \(\rho\) 反解原始比例。这里的试验用同一条判断独立重复，并未要求不同素数上的原始值彼此独立。
+\note{在整数仿射方向上若限制多项式恒零，按事件本身取恒真或恒假比例。本页的 \(\sigma_m\) 对应前稿的两级特例。下文的 \(\rho\) 来自相等概率的级数，两者有不同定义。}
+
+\clearpage
+\hd{10}{从两组计数相等，推出圆面积}
+记 \(\lambda=(1-2q)^2,\ a=1-\lambda=4q(1-q)>0\)。用 \(\ct_y\) 表示 Laurent 多项式中 \(y^0\) 的系数。两列次数之差为零，故
+\[
+ b_n=\ct_y[(1-q+qy)(1-q+qy^{-1})]^n
+ =\ct_y(1-aX)^n,\qquad X=\frac{2-y-y^{-1}}4.
+\]
+由 \(4X=(1-y)(1-y^{-1})\) 得 \(\ct_y X^k=\binom{2k}k/4^k\)。先把下面的积分总量作为未知常数，
+\[
+ \cB=\int_0^1\frac{\dd x}{\sqrt{x(1-x)}},\qquad
+ \cL f=\frac1{\cB}\int_0^1\frac{f(x)\,\dd x}{\sqrt{x(1-x)}} .
+\]
+对 \(x^{k+1/2}(1-x)^{1/2}\) 的导数积分，得到相邻矩之比为 \((2k+1)/(2k+2)\)，且零阶矩为 1。于是 \(\cL x^k=\ct_y X^k\)，故 \(b_n=\cL(1-ax)^n\)。
+\sub{极限常数由同一积分确定}
+在 \(x\ge1/2\) 部分被积的幂至多为 \((1-a/2)^n\)。另一半令 \(t=anx\)，缩放后的被积函数受 \(\sqrt2\,\ee^{-t}/\sqrt{t}\) 控制。由控制收敛，
+\[
+ \lim_{n\to\infty}\sqrt{an}\,b_n
+ =\frac1{\cB}\int_0^\infty\ee^{-t}\frac{\dd t}{\sqrt{t}}.
+\]
+将右边积分的分子平方，在双积分中取 \(r=t+v,\ x=t/(t+v)\)。雅可比为 \(r\)，故积分平方恰为 \(\int_0^\infty\ee^{-r}\dd r\cdot\cB=\cB\)。未调用高斯积分值。
+\sub{圆周率在哪里出现}
+令 \(x=s^2\)，再对 \(s\sqrt{1-s^2}\) 求导积分，得到
+\[
+ \cB=2\int_0^1\frac{\dd s}{\sqrt{1-s^2}}
+ =4\int_0^1\sqrt{1-s^2}\,\dd s=\pi .
+\]
+最后一步使用单位圆面积。由此已经有一条只用计数和极限的公式，
+\boxeq{\frac1\pi=\lim_{n\to\infty}
+ 4q(1-q)n\left[\sum_{k=0}^n\binom nk^2 d_{n,k}^{\,2}\right]^2 .}
+\note{计数关系确定归一化积分的矩，再借助通常的实分析和欧氏面积识别常数。以下将这个极限提升为指数收敛的正项级数。}
+
+\clearpage
+\hd{11}{两条方向的解析恒等式}
+取任意两条正比例事件，其参数分别为 \(q,w\)。它们可以来自不同素数、不同方向，也可以相同。保留 \(\lambda=(1-2q)^2\)，记
+\[
+ \eta=(1-2w)^2,\quad H=(1-\lambda)(1-\eta),\quad
+ D(z)=(1-\lambda z)(1-\eta z),\qquad r(z)=\frac{Hz}{D(z)}.
+\]
+以相同重复次数配对，置 \(Y(z)=\sum_{n\ge0} b_n(q)b_n(w)z^n\)。对于 \(0\le z<1\)，有
+\boxeq{\sqrt{D(z)}\,Y(z)=K(r(z)),\qquad
+ K(h)=\sum_{k\ge0}\binom{2k}k^2\left(\frac{h}{16}\right)^k.}
+\sub{证明\quad 先对其中一组求和}
+由第 10 页的矩公式，将几何级数积分，或在零附近作二项展开，得
+\[
+ \sum_{n\ge0} b_n(w)t^n
+ =\cL\frac1{1-t+(1-\eta)tx}
+ =\frac1{\sqrt{(1-t)(1-\eta t)}}.
+\]
+置 \(U=1-(1-\lambda)x\)，则 \(Y(z)=\cL\big[((1-zU)(1-\eta z U))^{-1/2}\big]\)。在积分中代入 \(x=t^2/(1+t^2)\)，得到
+\[
+ \frac{2}{\cB}\int_0^\infty
+ \frac{\dd t}{\sqrt{(1-z+(1-\lambda z)t^2)(1-\eta z+(1-\lambda\eta z)t^2)}}.
+\]
+再代 \(t=\sqrt{(1-z)/(1-\lambda z)}\,v\)。注意
+\[
+ D(z)-(1-z)(1-\lambda\eta z)=Hz .
+\]
+于是乘以 \(\sqrt{D(z)}\) 后，积分恰为
+\[
+ \frac2{\cB}\int_0^\infty
+ \frac{\dd v}{\sqrt{(1+v^2)(1+(1-r(z))v^2)}}
+ =\cL\big[(1-r(z)x)^{-1/2}\big].
+\]
+对最后一式展开，利用第 10 页的矩再得一个中心二项系数，从而得到 \(K\)。等式也在零附近作为幂级数恒等式成立。
+\note{这里的 \(K(h)\) 按参数 \(h\) 展开并归一到 \(K(0)=1\)。它与使用模数的完全椭圆积分记号不同。相关的正交多项式双线性生成函数可参看 [2]。}
+
+\clearpage
+\hd{12}{由系数递推，推出微分恒等式}
+写 \(k_n=[h^n]K(h)=\binom{2n}n^2/16^n\)。相邻系数满足
+\[
+ (n+1)^2 k_{n+1}=(n+\tfrac12)^2 k_n,
+ \qquad (h(1-h)K'(h))'=\tfrac14 K(h).
+\]
+方程在 \(h\mapsto1-h\) 下不变。取两解的朗斯基行列式，或直接求导，可知下式在 \(0<h<1\) 上恒定，
+\[
+ W(h)=h(1-h)\big[K'(h)K(1-h)+K(h)K'(1-h)\big].
+\]
+这里 \(K'(1-h)\) 指先对自变量求导，再代 \(1-h\)。
+\sub{常数不必另行假设}
+取恒真行，\(q=1/2\)，则 \(b_n(1/2)=\binom{2n}n/4^n\)。因此第 10 页已给出 \(n k_n\to1/\pi\)。由 \(k_n=O(1/n)\)，有 \(K(1-h)=O(1+|\log h|)\)。同时
+\[
+ hK'(1-h)=\sum_{n\ge1}h(1-h)^{n-1}nk_n\longrightarrow1/\pi
+ \quad(h\downarrow0).
+\]
+权重总和为 1，任意固定的有限段权重趋零，这就证明了极限。故
+\boxeq{W(h)=\frac1\pi,\qquad
+ \left.\frac{\dd}{\dd h}K(h)^2\right|_{h=1/2}=\frac4\pi .}
+\sub{把导数拉回两组重复的变量}
+\(r\) 在 \([0,1]\) 从 0 严格递增到 1。令 \(r(\rho)=1/2\)，写 \(J=\lambda+\eta+2H\)。有
+\[
+ \rho=\frac{2}{J+\sqrt{J^2-4\lambda\eta}},\qquad
+ \frac{zr'(z)}{r(z)}=\frac{1-\lambda\eta z^2}{D(z)} .
+\]
+由第 11 页和链式法则，得到双方向通式的微分形式
+\boxeq{\frac1\pi=\alpha\,\rho\,\left.\frac{\dd}{\dd z}\big[D(z)Y(z)^2\big]\right|_{z=\rho},
+ \qquad \alpha=\frac{D(\rho)}{2(1-\lambda\eta\rho^2)}.}
+\note{互补参数的关系与经典 Legendre 关系相通 [3,4]。这里从相等事件的系数比和极限证明所需归一化，未假定原多项式具有模性。}
+
+\clearpage
+\hd{13}{整数系数、非负分解与精确余项}
+两行比例为 \(A/B,E/F_0\)，各自已约分。置 \(M=(A+B)^2(E+F_0)^2\)，\(l=M\lambda,\ g=M\eta,\ P=ABEF_0\)，它们都是整数。定义
+\[
+ V_n(A,B)=\sum_{j=0}^n\binom nj^2 A^{2j}B^{2(n-j)},\quad
+ T_n=V_n(A,B)V_n(E,F_0),\quad U_n=\sum_{i=0}^nT_i T_{n-i}.
+\]
+取 \(U_{-1}=U_{-2}=0\)。令 \(C_n=U_n-(l+g)U_{n-1}+lgU_{n-2}\)。由 \(T_n=M^n b_n(q)b_n(w)\)，第 12 页给出
+\boxeq{\frac1\pi=\alpha\sum_{n\ge1}\frac{n C_n}{(M/\rho)^n}.}
+\sub{看似有减法的系数实为正整数}
+把第 11 页的恒等式平方后置 \(z=Mt\)，且 \(MH=16P\)。记 \(e_k=\sum_{i=0}^k\binom{2i}i^2\binom{2k-2i}{k-i}^2\)，即有
+\boxeq{\sum_{n\ge0} C_nt^n
+ =\sum_{k\ge0}e_k\left(\frac{Pt}{(1-lt)(1-gt)}\right)^k.}
+故每个 \(C_n\) 是正整数，仅 \(k=n\) 一项就已严格为正。
+\sub{收敛速度连首项常数也能确定}
+第 10 页给出 \(T_n/M^n\sim1/(\pi\sqrt H\,n)\)。若 \(a_n\sim c/n\) 且 \(c>0\)，则卷积 \(\sum_{i=0}^n a_i a_{n-i}\sim 2c^2\log n/n\)。证明只需去掉两端固定长度的 \(O(1/n)\) 项，对其余项用 \((c\pm\varepsilon)/i\) 夹逼，再用 \(\sum_{i=1}^{n-1}1/(i(n-i))\sim 2\log n/n\)。
+\par 三项有限差分使主项乘上 \(1-\lambda-\eta+\lambda\eta=H\)。记 \(R_N\) 为上方 \(1/\pi\) 级数截至 \(N\) 项后的余量，于是
+\boxeq{\frac{C_n}{M^n}\sim\frac{2\log n}{\pi^2 n},\qquad
+ R_N\sim\frac{2\alpha}{\pi^2(1-\rho)}\,\rho^{N+1}\log N.}
+最后一步对几何尾和应用控制收敛，因 \(\log(N+1+j)/\log N\) 可用常数倍的 \(1+j\) 控制。故项和余项的相邻比均趋于 \(\rho\)。
+\note{两行比例可以不同。归一化系数的首项与两行都无关，行数据则留在指数因子和前因子中。}
+
+\clearpage
+\hd{14}{从圆周率级数速度反向恢复算术}
+\sub{配上恒真事件，所有常数成为有理数}
+第二个事件取空条件，比例为 1，即 \(E=F_0=1,\eta=0\)。写
+\[
+ L=A^2+6AB+B^2,\qquad \rho=\frac{(A+B)^2}{L},
+ \qquad \alpha=1-\rho=\frac{4AB}{L}.
+\]
+对 \(n\ge1\)，展开第 13 页正系数式得
+\boxeq{\begin{aligned}
+ C_n&=\sum_{k=1}^n\binom{n-1}{k-1}e_k(AB)^k
+        \big[4(B-A)^2\big]^{n-k},\\
+ \frac1\pi&=(1-\rho)\sum_{n\ge1}\frac{nC_n}{(4L)^n},
+ & R_N&\sim\frac{2}{\pi^2}\rho^{N+1}\log N .
+\end{aligned}}
+按多项式约定零次幂为 1。此时 \(\rho=1/(2-\lambda)\)，在 \(0<u\le1\) 上严格递减，值域为 \([1/2,1)\)，因此精确反演为
+\boxeq{u=\frac{1-\sqrt{2-1/\rho}}{1+\sqrt{2-1/\rho}},\qquad
+ R_F(x,y)=1\quad\Longleftrightarrow\quad \forall p,\ \rho_p(x)\le\rho_p(y).}
+根行单独赋标记 \(\rho=1\)，不代入级数。由第 4 页，重数比满足 \(\#\{\ell\ge1:\rho_j(\ell)\le\rho_i(k)\}=\lfloor km_i/m_j\rfloor\)。不需要预先给定分布的有理函数次数界。这里每行一个速度，全体标签仍须保留。
+\sub{不手选任何方向时，可以由整除表选出一个公式}
+令 \(u_F=\max\{u(x):0<u(x)<1\}\)。此最大值存在。事实上，当 \(|F(x)|\to\infty\) 时，若有任意大的素因子 \(p\)，排除有限个内容素数后，由有限域多项式零点上界得 \(u(x)\le\deg F/p\)。若素因子均有界，则某个素数的指数必变大，其赋值尾概率趋零。
+\par 更确切地，对每个 \(\varepsilon>0\)，\(u(x)\ge\varepsilon\) 强制全部素因子及各自指数有界，故只剩有限种 \(|F(x)|\)。非常数多项式无界，故存在正比例的非恒真行，而且最大比例可取到。它给出此类全局非恒真单行公式中最小的 \(\rho\)。
+\note{这是按每一项的指数衰减比较，没有比较计算一项的成本。单个最大值不能代替整张带标签的速度表。}
+
+\clearpage
+\hd{15}{一个非齐次多项式贯穿两端}
+取 \(F(X)=(X-1)^2(X^2+1)^3\)。第 4 页主理想的本原生成元可取 \((X-1)(X^2+1)\)，故有理因子次数为 1 和 2。现在只用模 5 的三条简单根 \(1,2,3\)。第一条属于一次因子，另两条属于二次因子。由逐位唯一提升，对任意 \(t\ge1\)，
+\[
+ \Prob(v_5F(z)\ge t)=5^{-\lceil t/2\rceil}+2\cdot 5^{-\lceil t/3\rceil}.
+\]
+一次因子的第 \(k\) 层和二次因子的第 \(\ell\) 层首次等值发生在 \(k=3,\ell=2\)。例如 \(126-1=5^3,\ 7^2+1=2\cdot5^2\)，故
+\[
+ u_5(126)=u_5(7)=\frac{11}{125},\qquad
+ \rho_5(126)=\rho_5(7)=\frac{4624}{5999}.
+\]
+由等值读出重数比 \(2:3\)。整除表同样允许 \(4:6\) 等同比例重数，不能排除公共幂。
+\sub{全局最大比例如何选出一条具体公式}
+\(F(-1)=32\)，且 \(32\mid F(z)\) 当且仅当 \(z\) 为奇数，故 \(u(-1)=1/2\)。只需证明没有更大的非恒真行。若 \(F(x)\) 含素因子 2，比例至多 \(1/2\)。含 3 时，模 3 只有根 1，故至多 \(1/3\)。含 \(p\ge7\) 时模 \(p\) 至多三个根，故至多 \(3/7\)。
+\par 只剩 \(|F(x)|=5^t>1\)。此时 \(x^2+1>1\) 必为 5 的正幂，故 \(t\ge3\)，相应比例至多 \(1/25+2/5=11/25\)。于是 \(u_F=1/2\)。代入第 14 页，得到
+\boxeq{\frac1\pi=\frac{8}{17}\sum_{n\ge1}\frac{nC_n}{68^n},\qquad
+ C_n=\sum_{k=1}^{n}\binom{n-1}{k-1}e_k\,2^k\,4^{n-k}.}
+前五个 \(C_n\) 为 \(16,416,11776,351104,10829824\)，且
+\[
+ R_N\sim\frac{2}{\pi^2}\left(\frac9{17}\right)^{N+1}\log N .
+\]
+\note{这个例子能同时展示重数恢复和级数选择。由第 6 页，其非齐次性又排除了满足该单向保持条件的有左单位双线性乘法。}
+
+\clearpage
+\hd{16}{乘法例子、复核与研究边界}\label{last}
+\sub{能恢复与不能恢复的乘法}
+取 \(F=X^2+2Y^2\)，单位元 \(e=(1,0)\)。在标准基 \(e,j\) 上，
+\(B=\operatorname{diag}(2,-4)\)，\(T_{111}=4,\ T_{122}=-8\)，其余独立分量为零。第 7 页给出 \(j^2=-2e\)，从而
+\[
+ (a,b)*(c,d)=(ac-2bd,ad+bc).
+\]
+这是 \(\Z[\sqrt{-2}]\) 的整乘法。另一方面，取 \(F(a,b)=a\)，两个乘法 \(j^2=0\) 和 \(j^2=j\) 都满足乘法性，单位元相同，前者有非零幂零元而后者没有。又如矩阵行列式同时允许 \(XY\) 与 \(YX\)，故无额外定向信息时一般不能辨认非交换部分。
+\sub{六组独立数值复核}
+代码用整数递推和二项和分别计算 \(V_n\)，再将卷积差分与第 13 页正系数展开逐项核对至 15 阶。对六组参数求和至 300 阶，以 160 位十进制精度用 Machin 公式独立比较。下列为 \(1/\pi\) 的实测绝对误差，均作舍入。
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+两行比例 & 30 项 & 100 项 & 300 项\\\midrule
+\(1,\ 1\)&\(6.35\cdot10^{-10}\)&\(6.35\cdot10^{-31}\)&\(4.50\cdot10^{-91}\)\\
+\(1/2,\ 1\)&\(3.66\cdot10^{-9}\)&\(2.01\cdot10^{-28}\)&\(1.32\cdot10^{-83}\)\\
+\(1/2,\ 1/2\)&\(1.73\cdot10^{-8}\)&\(3.29\cdot10^{-26}\)&\(5.42\cdot10^{-77}\)\\
+\(1/2,\ 1/3\)&\(1.37\cdot10^{-7}\)&\(3.03\cdot10^{-23}\)&\(3.87\cdot10^{-68}\)\\
+\(2/5,\ 1\)&\(1.22\cdot10^{-8}\)&\(1.04\cdot10^{-26}\)&\(1.72\cdot10^{-78}\)\\
+\(11/125,\ 1\)&\(3.42\cdot10^{-4}\)&\(5.16\cdot10^{-12}\)&\(1.47\cdot10^{-34}\)\\\bottomrule
+\end{tabular}\end{center}
+\sub{相关工作与优先权}
+{\small
+[1] P. Pollack, \href{https://www.pollack-math.net/NABDofficial.pdf}{Not Always Buried Deep}, Theorem 1.21，Schur 定理。\par
+[2] W. N. Bailey, J. London Math. Soc. 13 (1938), 8--12。参见 \href{https://mathoverflow.net/a/415912}{Jacobi 多项式双线性生成函数的相关讨论}。\par
+[3] NIST DLMF, \href{https://dlmf.nist.gov/19.7}{§19.7}，Legendre 关系。\quad
+[4] J. G. Wan, \href{https://arxiv.org/abs/1302.5984}{Series for \(1/\pi\) Using Legendre's Relation}。\par
+[5] K. McCrimmon, \href{https://msp.org/pjm/1965/15-3/pjm-v15-n3-p.pdf}{Norms and Noncommutative Jordan Algebras}, Pacific J. Math. 15 (1965)。}
+\note{已有的生成函数、椭圆积分和范数代数理论提供了直接背景。本文给出从带标签的整除关系到反演和解析公式的证明，尚未确立单向刚性或整个组合的文献优先权。}
+\end{document}

@@ -1,0 +1,319 @@
+% Build twice with XeLaTeX (UTF-8).
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=25pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,booktabs,unicode-math,xcolor,fancyhdr,tikz}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{122B44}\definecolor{green}{HTML}{006B62}
+\definecolor{light}{HTML}{EAF5F2}\definecolor{muted}{HTML}{445C72}
+\definecolor{line}{HTML}{99BEB9}
+\usepackage[colorlinks=true,urlcolor=green,linkcolor=green,unicode,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={从三次式判零到圆周率},pdfsubject={23 级模形式的收敛展开与精确收敛因子},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{green}\bfseries 算术高度几何\quad / \quad 圆周率}
+\fancyhead[R]{\small\sffamily\color{muted}研究札记\qquad 2026 年 12 月 20 日}
+\fancyfoot[L]{\small\sffamily\color{muted}三次式判零与 23 级模形式}
+\fancyfoot[R]{\small\sffamily\color{green}\thepage\enspace / \enspace\pageref*{last}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
+\newcommand{\hd}[2]{\pdfbookmark[1]{#2}{s#1}\noindent{\sffamily\bfseries\color{green}#1\quad}\textcolor{ink}{\sffamily\bfseries\fontsize{20pt}{26pt}\selectfont #2}\par\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\color{green}\bfseries #1}\par\nobreak}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{green}#1}\enspace}
+\newcommand{\boxeq}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{7pt}\noindent\colorbox{light}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\color{ink}$\displaystyle #1$}}\par\endgroup\smallskip}
+\newcommand{\note}[1]{\par\vfill{\color{line}\hrule height .6pt}\par{\small\color{muted}#1}\par}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\Th}{\Theta}\newcommand{\G}{\mathcal G}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\ee}{\mathrm e}
+\newcommand{\ds}{\displaystyle}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\linespread{1.24}\raggedbottom\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\hd{01}{从三次式判零到圆周率}
+三次式 \(X^3-XY^2-Y^3\) 的模素数零点可以用来生成一列整数。这列整数给出一个只含 \(n\) 权重的圆周率级数。原三次式的实根还精确决定了级数的收敛速度。
+\boxeq{\frac1\pi=\frac{\sqrt{23}}{36}\sum_{n=1}^{\infty}\frac{nC_n}{6^n}}
+\sub{怎样得到整数系数}
+把 \(q\) 看成形式变量，先定义
+\[
+ A(q)=q\prod_{j\ge1}(1-q^j)(1-q^{23j}),\qquad
+ \Th(q)=\sum_{m,k\in\Z} q^{m^2+mk+6k^2}.
+\]
+第 2 页给出只用判零数据和整数运算的等价定义。取常数项为零的唯一形式解 \(t=t(q)\)，按下式定义 \(C_n\)。
+\boxeq{t=-\frac{A}{\Th}(1-2t)(1-3t),\qquad
+ \G(t)=\sum_{n\ge0}C_nt^n=\frac{A(q)^2}{t^2}}
+因为 \(t=-q+O(q^2)\)，逐项比较就能唯一求出所有整数系数。前几项为
+\[
+ 1,\ 6,\ 19,\ 36,\ 13,\ -186,\ -749,\ -1332,\ 1237,\ 18342,\ 75667,\ldots
+\]
+\sub{用前若干项计算圆周率}
+令 \(\pi_N=36/(\sqrt{23}\sum_{n=1}^N nC_n/6^n)\)。下表先按公分母精确累加，再与独立的 Machin 公式比较。
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+\(N\)&\(\pi_N\)（小数点后 22 位）&实测绝对误差\\\midrule
+20&3.1416288508991401365365&\(3.62\times10^{-5}\)\\
+50&3.1415926536050780837926&\(1.53\times10^{-11}\)\\
+100&3.1415926535897932384630&\(3.82\times10^{-22}\)\\
+200&3.1415926535897932384626&\(3.22\times10^{-43}\)\\
+600&3.1415926535897932384626&\(3.57\times10^{-127}\)\\\bottomrule
+\end{tabular}
+\end{center}
+\note{第 3 至 7 页给出证明。已有文献含有同一特殊点及不同参数下的发散展开。本稿提出一个绝对收敛的展开，并给出精确收敛因子。具体形式的发表优先权仍待核查。}
+
+\clearpage
+\hd{02}{每个素数只问一个真假问题}
+设 \(F(X,Y)=X^3-XY^2-Y^3\)。对素数 \(p\)，在 \(\F_p^2\) 内询问
+\boxeq{s_p=\mathbf1\{\exists u,v:\ F(u)=F(v)=0,\ F(u-v)\ne0\}.}
+这正是前稿两点整除极值在第一层能否取零的判定。已知素数本身时，再算一次 \(p\) 模 23 的二次特征 \(\chi(p)=(\frac p{23})\)。定义
+\[
+ a(p)=\begin{cases}
+ 1 & p=23,\\
+ 0 & \chi(p)=-1,\\
+ 3s_p-1 & \chi(p)=1.
+ \end{cases}
+\]
+\key{理由}令 \(N_p\) 为 \(x^3-x-1\) 模 \(p\) 的不同根数。每个根对应一条过原点的零直线。若只有一条或没有这样的直线，差仍是零点。若有三条，取两条上的非零向量，固定第一个并缩放第二个，至多一种非零倍数会使差落到第三条上。三根情形下 \(p>2\)，故可以避开它。
+\par 除 \(23\) 外，判别式 \(-23\) 的二次特征为 \(\chi(p)\)，决定根置换的奇偶性。\(p=2\) 可直接检验无根。故 \(\chi(p)=1\) 时有零个或三个根，\(\chi(p)=-1\) 时有一个根。\(p=23\) 时有两个不同根。综上 \(a(p)=N_p-1\)。
+\sub{由局部数据恢复两条级数}
+令 \(a(1)=1\)，按互素乘法延拓，并用下式处理素数幂。
+\[
+ \sum_{j\ge0}a(p^j)T^j=(1-a(p)T+\chi(p)T^2)^{-1}.
+\]
+由 Serre 介绍的权一模形式对应 [1] 和 van der Blij 的恒等式 [2]，
+\boxeq{\begin{aligned}
+ A(q)&=\sum_{n\ge1}a(n)q^n,\\
+ \Th(q)&=1+\frac23\sum_{n\ge1}\left(\sum_{d\mid n}\chi(d)+2a(n)\right)q^n .
+\end{aligned}}
+例如 \(p=2,5,23,59\) 时，\(a(p)\) 依次为 \(-1,0,1,2\)。若沿用前稿的深度四极值 \(d_p\)，也可用 \(a(p)=2-\min(3,d_p)\) 和 \(\chi(p)=1-(d_p\bmod6)\)。
+\sub{两点极值怎样压缩为一位}
+定义 \(D_p(N)\) 为两个整向量 \(u,v\) 满足 \(p^N\mid F(u),F(v)\) 时 \(v_p(F(u-v))\) 的最小值，取 \(v_p(0)=+\infty\)。则 \(s_p=\mathbf1_{D_p(1)=0}\)。第 1 页的输入只需这一位配合 \(\chi(p)\)，无需计算全部极值。
+\note{这里的一次真假查询指给定素数后，对三次式所需的信息。仍须知道素数的标签及它模 23 的二次特征。只计算系数时，第 1 页的乘积和二次型更直接。}
+
+\clearpage
+\hd{03}{同一三次式为何再次出现}
+以下令 \(q=\ee^{2\pi i\tau}\)，\(\im\tau>0\)，\(D=q\,d/dq=(2\pi i)^{-1}d/d\tau\)。设
+\[
+ w=\Th/A=q^{-1}+3+4q+7q^2+\cdots,\qquad
+ W=\begin{pmatrix}0&-1\\23&0\end{pmatrix}.
+\]
+\key{模曲线坐标}由经典的权一变换律 [1–3]，\(A=\eta(\tau)\eta(23\tau)\) 与 \(\Th\) 在 \(\Gamma_0(23)\) 上具有相同特征，且在 \(\tau\mapsto W\tau\) 下均乘以 \(-i\sqrt{23}\,\tau\)。所以 \(w\) 在加入 \(W\) 的群 \(\Gamma_0(23)^+\) 下不变。两个尖点由 \(W\) 交换。因 \(A\) 在上半平面无零点，商曲线上 \(w\) 只有尖点处的一个一阶极点。故它给出到黎曼球面的一次映射，可作为全局坐标。
+\sub{微分方程与六个分支值}
+\((Dw)^2/A^4\) 在该群下不变，除尖点外无极点，尖点处极点阶数为六。因此它是 \(w\) 的六次多项式。用上页或第 1 页的级数比较 \(q^{-6}\) 至 \(q^0\) 七项即得
+\boxeq{\begin{aligned}
+ (Dw)^2&=A^4P(w),\\
+ P(X)&=(X^3-11X^2+22X-19)(X^3-3X^2+2X+1).
+\end{aligned}}
+这一微分关系也可由 [3] 换元得到。将以下两个表达式分别代入两个三次因子，用 \(u^3=u+1\) 化简即可验证
+\boxeq{\{r:P(r)=0\}=\{3+3u+u^2,\ 1-u : u^3-u-1=0\}.}
+两个三次因子各有一个实根，且六个根互异。记 \(\rho\) 为 \(u^3-u-1=0\) 的实根，\(1.324<\rho<1.325\)。写
+\[
+ \alpha=3+3\rho+\rho^2=8.7290315\ldots,\quad
+ \beta=1-\rho=-0.3247179\ldots .
+\]
+其余四根满足 \(1<\re r<2,\ |\im r|<1\)。事实上，两对非实根的实部分别为 \((11-\alpha)/2,(3-\beta)/2\)，模平方为 \(19/\alpha,-1/\beta\)，代入上述区间即可。
+\par\medskip
+\noindent\begin{minipage}[c]{.53\linewidth}\centering
+\begin{tikzpicture}[x=0.525cm,y=0.525cm,font=\footnotesize]
+\fill[light] (5,0) ellipse [x radius=7,y radius=5];
+\draw[green,thick] (5,0) ellipse [x radius=7,y radius=5];
+\draw[muted,dashed] (5,0) ellipse [x radius=5.32472,y radius=2.08629];
+\draw[line] (-2.7,0)--(12.45,0);
+\foreach \x/\y in {-0.32472/0,8.72903/0,1.13548/0.94198,1.13548/-0.94198,1.66236/0.56228,1.66236/-0.56228}
+ {\fill[ink] (\x,\y) circle[radius=2.15pt];}
+\node[above right,inner sep=2pt] at (8.72903,0){\(\alpha\)};
+\node[below left,inner sep=2pt] at (-0.32472,0){\(\beta\)};
+\fill[green] (-2,0) circle[radius=2.55pt];
+\node[left,green,inner sep=3pt] at (-2,0){\(-2\)};
+\node[above,green] at (5,2.75){\( |t|=1/6 \)};
+\node[above,muted] at (5,.32){\( |t|=R \)};
+\end{tikzpicture}
+\end{minipage}\hfill\begin{minipage}[c]{.45\linewidth}
+\key{六个分支值在何处}\\[3pt]
+\small 黑点表示六个根。实线是第 6 页主公式的求值圆在 \(w\) 平面上的像，绿点是求值位置。随着 \(|t|\) 增大，椭圆缩小。虚线在 \(\beta\) 处首次碰到分支值，此时的半径 \(R\) 就是收敛半径。
+\end{minipage}
+\note{局部系数来自三次式在有限域上的分解。控制解析延拓的六个分支值，则由同一三次式的三个复根经两个固定多项式给出。}
+
+\clearpage
+\hd{04}{用五次模方程确定特殊点}
+令 \(h=\sqrt{5/23}\)，\(\tau_0=(1+ih)/2\)，\(q_0=-\ee^{-\pi h}\)。本页给出 \(w(\tau_0)=-2\) 的代数验证，并保留下一页需要的二阶信息。
+\sub{构造模方程}
+令 \(\Phi(w(\tau),Y)\) 为首一多项式，其六个根为
+\[
+ w(5\tau),\qquad w((\tau+j)/5)\quad (0\le j<5).
+\]
+这些变换矩阵是行列式为 5、左下元被 23 整除的整矩阵按左乘 \(\Gamma_0(23)\) 分类的代表。用整数行变换化成上三角标准形即可，因为首列的最大公因数为 1 或 5，消元行的首项仍被 23 整除。右乘 \(\Gamma_0(23)\) 或以 \(W\) 共轭都置换这六类，所以各系数是 \(w\) 的多项式。
+\par 六个根在尖点的极点阶分别为 \(5,1/5,\ldots,1/5\)。故除常数项外系数次数至多五，常数项首项为 \(w^6\)。取伴随矩阵可逆转每一对相关点，六根在一般点互异，故 \(\Phi(X,Y)=\Phi(Y,X)\)。令 \(\Phi=\sum a_{ij}X^iY^j\)，按 \(i,j=0,\ldots,6\) 排列，有
+\[
+ (a_{ij})=\begin{pmatrix}
+0&0&480&-760&360&0&1\\
+0&864&-1360&1040&-310&-90&0\\
+480&-1360&1240&-460&-10&125&0\\
+-760&1040&-460&-110&140&-70&0\\
+360&-310&-10&140&-60&15&0\\
+0&-90&125&-70&15&-1&0\\
+1&0&0&0&0&0&0
+\end{pmatrix}.
+\]
+验证方法是先置入 \(X^6+Y^6\)，再用 \(X=w(\tau),Y=w(5\tau)\) 依次消去各对称单项式的首项。对 \(0\le i\le j\le5\)，首项次数 \(-i-5j\) 互异，故到常数项为止就唯一确定矩阵。
+\sub{选出对应根}
+取 \(M=\left(\begin{smallmatrix}23&-14\\46&-23\end{smallmatrix}\right)\)。它固定 \(\tau_0\)，且 \(W^{-1}M=\left(\begin{smallmatrix}2&-1\\-23&14\end{smallmatrix}\right)\) 属于上述六类之一。因而 \(w(\tau_0)\) 是下式的根。
+\[
+ \Phi(X,X)=-X^2(X-2)^2(X+2)(X^2-2X+2)(X^3-26X^2+94X-114).
+\]
+沿 \(q=-r,\ 0<r\le|q_0|<1/4\)，有 \(A<0,\ \Th>0\)（下页给出界），故只能取唯一负根 \(-2\)。
+\note{这里用整系数矩阵确定特殊值和导数，不需从浮点数猜测代数关系。}
+
+\clearpage
+\hd{05}{圆周率怎样进入一阶导数}
+沿 \(q=-r\)，\(0<r\le |q_0|<1/4\)。在 \(\Th\) 的和式中，奇数 \(k\) 的项全为正，偶数 \(k=2l\) 的和配方后为 \((\sum_j(-1)^jr^{j^2})(\sum_l(-1)^lr^{23l^2})\)。由交错级数估计和乘积界，
+\[
+ \Th\ge (1-2r)(1-2r^{23})>0.49,\quad
+ |A|\le r\exp\left(\frac{r}{1-r}+\frac{r^{23}}{1-r^{23}}\right)<0.36 .
+\]
+所以 \(w<-1\)。由第 3 页，\(Dw\) 沿此路无零点，在起点附近为正。由 \(P(-2)=2645\) 得
+\boxeq{ w(\tau_0)=-2,\qquad Dw(\tau_0)=23\sqrt5\,A(\tau_0)^2.}
+\sub{二阶接触给出精确的有理数}
+在 \(X=-2\) 的邻域定义 \(T(w(\tau))=w(M\tau)\)。上一页矩阵在 \((-2,-2)\) 给出
+\[
+ \Phi_Y=132480,\quad \Phi_{XX}=\Phi_{YY}=-312000,\quad \Phi_{XY}=-378816.
+\]
+因 \(\Phi_Y\ne0\)，隐函数定理可用。微分 \(\Phi(X,T(X))=0\) 两次，得到
+\[
+ T'(-2)=-1,\quad T''(-2)=\frac{2(\Phi_{XY}-\Phi_{XX})}{\Phi_Y}=-\frac{116}{115},
+ \qquad \frac{P'(-2)}{P(-2)}=-\frac{208}{115}.
+\]
+\sub{链式法则}
+这里的普通撇号表示对自变量求导。\(M'(\tau_0)=-1\)，\(M''(\tau_0)=2/(i\im\tau_0)\)。对 \(w(M\tau)=T(w(\tau))\) 求两次导数，得 \(2w''+w'M''=T''(w')^2\)。在特殊点改用 \(D\)，再对第 3 页微分方程取对数导数，有
+\[
+ \frac{D^2 w}{Dw}=\frac12 T'' Dw+\frac{1}{2\pi\im\tau_0}
+ =2\frac{DA}{A}+\frac12\frac{P'}P Dw.
+\]
+由于 \((T''-P'/P)/4=1/5\)，而 \(2\im\tau_0=h\)，最终得到
+\boxeq{\left.\frac{DA}{A}\right|_{\tau_0}
+ =\left.\frac15 Dw\right|_{\tau_0}+\frac{1}{2\pi h}.}
+\sub{为什么要求 t 乘以导数等于 5}
+将 \(w\) 视作新变量 \(t\) 的函数，并把 \(A^2/t^2\) 展开为 \(G(t)\)。在特殊点记 \(\delta=t\,dw/dt\)。那么
+\[
+ t\frac{d}{dt}\log G=-2+\frac{2\delta}{5}+\frac{\delta}{\pi h\,Dw}.
+\]
+只有 \(\delta=5\) 时，前两项才恰好抵消。这样对 \(G\) 仅取一次对数变量下的导数，就能得到只含 \(n\) 权重的展开。下一页将这一条件转成整数方程。
+\note{有理项来自模方程与微分方程的系数之差。含圆周率的项来自将普通导数转换为 \(q\) 的对数导数。}
+
+\clearpage
+\hd{06}{一族等式与只含 n 的权重}
+取实数 \(b>d\ge0\)，置 \(c=b+d-2,\ k=bd,\ \delta=b-d\)。从尖点取 \(t\sim-q\)，令
+\[
+ w=c-1/t-kt,\qquad G_{c,k}(t)=A^2/t^2=\sum_{n\ge0}C_n(c,k)t^n .
+\]
+等价地，\(t=-(A/\Th)(1-ct+kt^2)\)。当 \(c,k\) 为整数时，逐次代入得到整系数 \(t(q)\)，其线性项为 \(-q\)，故反演及 \(G_{c,k}\) 仍为整系数。
+\sub{充分收敛条件}
+假定每个 \(P(r)=0\) 的根都满足
+\[
+ \left(\frac{\re r-c}{b+d}\right)^2+\left(\frac{\im r}{b-d}\right)^2<1. \tag{E}
+\]
+那么下式绝对收敛。
+\boxeq{\sum_{n\ge0}\frac{(5n+10-2\delta)\,C_n(c,k)}{b^n}
+ =\frac{\delta b^2}{\sqrt{23}\,\pi}.}
+\key{证明}在 \(|t|=s\le1/b\) 上，\(w\) 描出中心 \(c\)、半轴 \(s^{-1}\pm ks\) 的椭圆。半径越小，椭圆越大。由 (E) 和严格不等式，在略大于 \(1/b\) 的去心圆盘中，\(w(t)\) 仍避开全部分支值。
+\par 第 3 页的全局坐标在去掉分支值和尖点后可以沿路提升至上半平面。绕原点一圈由局部 \(q\) 展开知 \(A^2\) 单值，去心圆盘中一切闭路均为此圈的幂，故 \(G_{c,k}\) 在整个圆盘上全纯。沿正实线，\(w\) 从 \(-\infty\) 增至 \(-2\)，与第 5 页为同一分支。
+\par 在 \(t_0=1/b\) 处，\(t_0w'(t_0)=\delta\)。第 5 页给出
+\[
+ \frac{t_0G_{c,k}'(t_0)}{G_{c,k}(t_0)}=-2+
+ 2\delta\frac{DA/A}{Dw}=-2+\frac{2\delta}{5}+\frac{\delta}{\pi h\,Dw}.
+\]
+代入 \(G_{c,k}(t_0)=b^2 A^2\) 与 \(hDw=5\sqrt{23}A^2\) 即得。
+\sub{使权重中的常数项消失}
+取 \(b=6,d=1\)，则 \(\delta=5,c=5,k=6\)，因而 \(1-ct+kt^2=(1-2t)(1-3t)\)。六根都满足 \(|\re r-5|<5.5, |\im r|<1\)，而 \((5.5/7)^2+(1/5)^2<1\)。约去 5 后正是第 1 页主公式。
+\sub{为何恰好是 2 和 3}
+在上述参数族中，再要求 \(1-ct+kt^2=(1-ut)(1-vt)\)，其中 \(u,v\) 为非负整数。消去常数权重的条件 \(\delta=5\) 等价于
+\[
+ (u-v)^2+4(u+v)=21 .
+\]
+因此 \(|u-v|=1\) 或 3。无序解仅有 \(\{2,3\},\{0,3\}\)。后者对应 \(c=3,k=0\)，下一页算得收敛因子大于 1。故只有前者给出收敛的纯 \(n\) 权级数。
+\note{取 \(d=0\) 则得到另一族，权重为 \(5n+6-2c\)，分母为 \((c+2)^n\)。下一页比较两种展开。}
+
+\clearpage
+\hd{07}{三次实根精确决定收敛速度}
+以 \(\limsup_{n\to\infty}|u_n|^{1/n}\) 衡量级数 \(\sum u_n\) 的几何收敛因子。乘上关于 \(n\) 的非零一次多项式不改变此值。
+\sub{为什么分支值构成真正的奇点}
+若 \(w(\tau_e)=r\) 且 \(P(r)=0\)，则由 \((Dw)^2=A^4P(w)\) 和单根性，比较消失阶得 \(w-r\) 在 \(\tau_e\) 处恰为二阶。故商映射在此有二阶稳定子。取其行列式归一化为 1 的代表 \(\gamma\)，下行为 \((l,m)\)。它满足 \(\gamma'(\tau_e)=-1\)，且
+\[
+ A(\gamma\tau)^2=\varepsilon(l\tau+m)^2 A(\tau)^2 .
+\]
+取对数导数得 \((A^2)'/A^2=-l/(l\tau_e+m)\ne0\)。故把 \(A^2\) 写成 \(w\) 的局部函数时，平方根项系数非零。只要 \(w'(t)\ne0\) 且 \(t\ne0\)，除以 \(t^2\) 也不会消去这一项。
+\sub{主公式的精确因子}
+令 \(L=5-\beta=4+\rho\)，\(R=(L-\sqrt{L^2-24})/12\)。第 6 页椭圆在 \(s=R\) 时的半轴为 \(L,\sqrt{L^2-24}\)，最左端恰为 \(\beta\)。另一个实根 \(\alpha\) 在内部，四个非实根满足
+\[
+ \left(\frac{\re r-5}{L}\right)^2+\frac{(\im r)^2}{L^2-24}
+ <\frac{16}{25}+\frac14<1 .
+\]
+这里用到 \(L>5.324\)。因此在 \(|t|<R\) 上可解析延拓，而 \(t=R\) 是真奇点，因 \(R<1/\sqrt6\)。由柯西–阿达马公式，
+\boxeq{\limsup_{n\to\infty}\left|\frac{nC_n}{6^n}\right|^{1/n}
+ =\frac1{6R}=\frac{4+\rho+\sqrt{(4+\rho)^2-24}}{12}=0.61758430\ldots}
+\sub{与单纯平移的比较}
+若 \(d=0\)，令 \(B_n(c)=C_n(c,0)\)。所有根均落在以 \([\beta,\alpha]\) 为直径的闭圆盘内，因非实根满足 \((\re r-\beta)(\alpha-\re r)>(\im r)^2\)。所以对实数 \(c>-2\)，收敛因子就是 \(\max(\alpha-c,c-\beta)/(c+2)\)。它在 \(c=(\alpha+\beta)/2\) 处取最小值 \(0.729887\ldots\)。在整数中比较 4 和 5，最优为 5，因子 \(0.760674\ldots\)。
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}\toprule
+展开方式 & 求值点 & 几何收敛因子 & 结论\\\midrule
+平移 \(c=3\) & \(1/5\) & \(1.145806\ldots\) & 发散\\
+平移 \(c=4\) & \(1/6\) & \(0.788172\ldots\) & 绝对收敛\\
+平移 \(c=5\) & \(1/7\) & \(0.760674\ldots\) & 绝对收敛\\
+二次换元 \(c=5,k=6\)& \(1/6\) & \(0.617584\ldots\) & 绝对收敛\\\bottomrule
+\end{tabular}
+\end{center}
+\note{这里的最优性限于实平移 \(w=c-1/t\)。主公式使用二次关系，收敛因子更小。没有对全部圆周率算法作最优性断言。}
+
+\clearpage
+\hd{08}{从同一列整数反向读回素数计数}
+\sub{再给出两条圆周率公式}
+令 \(V_j\) 由 \(\Th^2=\sum_{j\ge0}V_j(A/\Th)^j\) 定义，即文献 [3] 定理 4.7 的 23 级系数。两次换元用二项式展开给出
+\[
+ \begin{aligned}
+ B_n(c)&=\sum_{j=0}^n(-1)^j\binom{n+1}{j+1}c^{n-j}V_j,\\
+ C_n&=\sum_{j=0}^{\lfloor n/2\rfloor}(-6)^j\binom{n+1-j}{j} B_{n-2j}(5).
+ \end{aligned}
+\]
+第一式用 \(y=1/(c-w)\)，则 \(A/\Th=-y/(1-cy)\)。第二式代入 \(y=t/(1+6t^2)\)，并将生成函数乘 \((1+6t^2)^{-2}\)。由第 6 页，
+\boxeq{\frac{1}{\pi}=\frac{\sqrt{23}}{216}\sum_{n\ge0}\frac{(5n-2)B_n(4)}{6^n}
+ =\frac{\sqrt{23}}{343}\sum_{n\ge0}\frac{(5n-4)B_n(5)}{7^n}.}
+\(B_n(4)\) 从 \(1,4,16,52,184,568\) 开始。\(B_n(5)\) 从 \(1,6,31,144,649,2838\) 开始。
+\sub{反演只需已知系数与固定的多项式}
+给定 \(\G(t)=\sum C_nt^n\) 和第 3 页的 \(P\)，设
+\[
+ J(t)=t^6 P(5-t^{-1}-6t),\qquad J(0)=1.
+\]
+由 \((Dw)^2=A^4P(w)\) 与 \(w=5-t^{-1}-6t\) 得
+\boxeq{Dt=t\,\G(t)\,\frac{\sqrt{J(t)}}{1-6t^2},\quad
+ t=-q+O(q^2),\qquad A(q)=-t\sqrt{\G(t)}.}
+平方根均取常数项 1。求 \([q^m]t\) 时，左边贡献 \(m[q^m]t\)，右边含一份 \([q^m]t\)，其余只依赖更低阶，故从 \(m=2\) 起逐项唯一确定。
+\par 令 \(h_n=-[q^n]D\log(A/q)\)。由乘积展开，\(h_n=\sigma_1(n)+23\mathbf1_{23\mid n}\sigma_1(n/23)\)，约定非整数处的约数和为零。合数有额外正约数，故对 \(x\ge2\)，
+\boxeq{\pi(x)=\mathbf1_{x\ge23}+\sum_{2\le n\le x}\mathbf1_{h_n=n+1}.}
+\note{圆周率取自整列系数的一个加权和。素数计数则从整列系数和固定多项式反演。单独知道圆周率的数值不能据此解出原序列。这里没有得到更快的素数计数算法。}
+
+\clearpage
+\hd{09}{文献对照与独立复核}\label{last}
+\sub{同一特殊点，不同的收敛性}
+Cooper、Ge、Ye [3] 在文末指出 \(q_0=-\exp(-\pi\sqrt{5/23})\) 处 \(A/\Th=-1/2\)，相应的展开发散。Campbell、Cooper、Ye [4] 讨论了主模函数的选择如何影响收敛性，表 32 将同一点的 \(X=-1/3\) 展开标为发散。第 7 页公式在 \(c=0,1\) 时给出的因子均大于 1，证实这两项判断。
+\par 本稿给出的具体结果是第 1 页的整数系数级数、第 6 页的椭圆条件以及第 7 页由三次根表示的精确收敛因子。所核对的文献中未见三者以相同形式出现。主模函数换元、模方程和特殊点本身均有经典来源。
+\sub{对预印本表 32 的一项复核}
+按 [4] 第 1 版表 2 至 4 的记号，令
+\[
+ X=\frac1{w-1},\qquad Z=(\Th-A)^2,\qquad
+ G(X)=(1-X^2+X^3)(1-8X+3X^2-7X^3).
+\]
+采用该文定理 2.4 的负 \(q\) 公式和第 4.7 节的导数解释，在 \(q_0\) 处沿负实轴取 \(\sqrt G=23\sqrt5/27\)。应满足
+\[
+ \frac{D Z}{D X/X}+\lambda Z=\frac{\sqrt{23/5}}{\pi\sqrt G}.
+\]
+由第 5 页或第 6 页的局部导数计算（取 \(b=3,d=0,t=-X\)，无需级数收敛），左边所需的参数是 \(\lambda=4/5\)。该版表 32 印为 \(41/87\)，两者相差 \(143/435\)。直接用 \(q\) 级数复算也得到 \(4/5\)。这一差异仅针对上述版本和定义，本稿证明不依赖表中的参数。
+\sub{复核范围与引用}
+配套脚本从模素数根数与乘积两路核对至 \(q^{1024}\)，精确重算模方程，独立代入主公式至 \(q^{120}\)，反演到 \(\pi(200)=46\)，并计算三种公式各至第 600 阶。
+\par\small
+[1] J.-P. Serre, \href{https://www.math.mcgill.ca/goren/SeminarOnCohomology/Serre.pdf}{On a theorem of Jordan}, Bull. Amer. Math. Soc. 40 (2003), 429–440，见第 434 页。\par
+[2] H. H. Chan, S. Cooper, \href{https://msp.org/pjm/2008/235-1/pjm-v235-n1-p01-p.pdf}{Powers of theta functions}, Pacific J. Math. 235 (2008)，见定理 1.2 后的 23 级公式。\par
+[3] S. Cooper, J. Ge, D. Ye, \href{https://doi.org/10.1016/j.jmaa.2014.07.061}{Hypergeometric transformation formulas of degrees 3, 7, 11 and 23}, J. Math. Anal. Appl. 421 (2015)，见定理 4.7 和第 6 节。\par
+[4] J. M. Campbell, S. Cooper, D. Ye, \href{https://arxiv.org/abs/2602.09352v1}{Quadratic irrational analogues of Ramanujan’s series for \(1/\pi\)}, arXiv:2602.09352v1 (2026)，第 3、4.7、6 节与表 2–4、32。
+\end{document}

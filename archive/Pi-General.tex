@@ -1,0 +1,355 @@
+% Build twice with XeLaTeX (UTF-8).
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=25pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,booktabs,unicode-math,xcolor,fancyhdr,tikz}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{122B44}\definecolor{green}{HTML}{006B62}
+\definecolor{light}{HTML}{EAF5F2}\definecolor{muted}{HTML}{445C72}
+\definecolor{line}{HTML}{99BEB9}
+\usepackage[colorlinks=true,urlcolor=green,linkcolor=green,unicode,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={从整除关系到圆周率},pdfsubject={首次判定分布、整数系数级数与速度反演},pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{green}\bfseries 算术高度几何\quad / \quad 圆周率}
+\fancyhead[R]{\small\sffamily\color{muted}研究札记\qquad 2026 年 12 月 20 日}
+\fancyfoot[L]{\small\sffamily\color{muted}整除关系、圆周率与速度反演}
+\fancyfoot[R]{\small\sffamily\color{green}\thepage\enspace / \enspace\pageref*{last}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
+\newcommand{\hd}[2]{\pdfbookmark[1]{#2}{s#1}\noindent{\sffamily\bfseries\color{green}#1\quad}\textcolor{ink}{\sffamily\bfseries\fontsize{20pt}{26pt}\selectfont #2}\par\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\color{green}\bfseries #1}\par\nobreak}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{green}#1}\enspace}
+\newcommand{\boxeq}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{7pt}\noindent\colorbox{light}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\color{ink}$\displaystyle #1$}}\par\endgroup\smallskip}
+\newcommand{\note}[1]{\par\vfill{\color{line}\hrule height .6pt}\par{\small\color{muted}#1}\par}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\Th}{\Theta}\newcommand{\G}{\mathcal G}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\ee}{\mathrm e}
+\newcommand{\ds}{\displaystyle}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\linespread{1.24}\raggedbottom\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathcal P}
+\newcommand{\KK}{\mathcal K}
+\hd{01}{从整除关系到圆周率}
+给定非恒定多项式 \(F\in\Z[X_1,\ldots,X_d]\)。观测只报告判零和整除的真假。逐层读入同余信息，统计一项局部比较第一次能够确定的深度 \(J\)。这一分布给出一条绝对收敛的圆周率级数，重复这项试验又能从收敛速度反推分布。
+\sub{统一公式}
+设 \(d_j=\Prob(J=j)\)，\(P(z)=\sum_{j\ge1}d_jz^j\)，\(\mu=P'(1)\)。第 2 至 4 页说明如何只由关系确定 \(P\)。取使每个 \(Q^j d_j\) 都是整数的最小正整数 \(Q\)，令
+\[
+ \beta=32Q,\qquad
+ H(u)=\sum_{k\ge0}\binom{2k}{k}^{\!2}u^k,\qquad
+ \sum_{n\ge0} C_n t^n=H\!\left(\frac{P(\beta t)}{32}\right)^2.
+\]
+\boxeq{\frac{1}{\pi}=\frac{1}{2\mu}\sum_{n\ge1}\frac{n C_n}{\beta^n},
+ \qquad C_n\in\Z_{\ge0},\quad \mu\in\QQ_{>0}}
+令 \(s>1\) 为 \(P(s)=2\) 在其收敛区间内的唯一解。则 \(s\) 是代数数，并且
+\boxeq{\lim_{n\to\infty}\left(\frac{nC_n}{\beta^n}\right)^{1/n}=\frac1s,
+ \qquad \frac{nC_n}{\beta^n}\sim\frac{2\log n}{\pi^2 s^n}.}
+\sub{两种输入，适用同一个结论}
+\key{整格版本}可以取 \(x+p^j y\)，利用整个 \(\Z^d\) 的同余类。任意次数、非齐次、重因子和奇异零点均允许。证明有理性使用 Denef 定理。\par
+\key{纯重复版本}只允许对同一对象取正整数倍。第 4 页给出无须预选方向的规则，只用一元多项式的局部性质。此时可能丢失不同方向之间的几何信息。
+\sub{反向结论}
+若约分后 \(P\) 的分子、分母次数至多 \(h\)，则重复 \(m\ge2h-1\) 次所得到的一个精确代数收敛因子，足以唯一恢复 \(P\)。未给次数界时，全部重复速度仍确定 \(P\)。
+\sub{一个简单的例子}
+\(F(X)=X\) 时，每多读一个二进制位就有一半的剩余输入得到确定。于是 \(P(z)=z/(2-z)\)，\(Q=2\)，\(\mu=2\)。这给出
+\[
+ \frac{1}{\pi}=\frac14\sum_{n\ge1}\frac{n}{64^n}
+ [t^n]H\!\left(\frac{t}{1-32t}\right)^2,\qquad \rho=\frac34.
+\]
+\note{采用了一套固定的解析构造。局部数据决定算术参数，圆周率的归一化来自经典 Wallis 极限。本文没有假定一般多项式自身具有模性，也未证明这种解析构造唯一。}
+
+\clearpage
+\hd{02}{把一次整除判断分解到各个素数}
+写 \(x\preceq y\) 表示 \(F(x)\mid F(y)\)，约定 \(0\mid0\)。首先使用整数格的加法与重复。对于素数 \(p\)，定义
+\boxeq{x\preceq_p y\quad\Longleftrightarrow\quad
+ \forall k\ge1\ \exists z\in\Z^d:\ x\preceq y+p^kz.}
+\key{局部比较引理}置 \(v_p(0)=+\infty\)，则
+\[
+ x\preceq_p y\iff v_pF(x)\le v_pF(y),\qquad
+ x\preceq y\iff\forall p:\ x\preceq_p y.
+\]
+若 \(F(x)\ne0\)，写 \(|F(x)|=p^a b\)，\(p\nmid b\)。必要性取 \(k\ge\max(1,a)\) 即得。充分性由中国剩余定理，选 \(y'\equiv y\pmod{p^{\max(k,a)}}\) 且 \(y'\equiv x\pmod b\)，于是 \(F(x)\mid F(y')\)。若 \(F(x)=0\)，每一层都能找到零值点逼近 \(y\) 将迫使 \(F(y)=0\)，反向取 \(y'=y\) 即可。
+\sub{哪些同余类还需要继续读取}
+若同一个模 \(p^j\) 类里能找到 \(x,y\)，使 \(x\preceq_p y\) 与 \(y\preceq_p x\) 恰有一个成立，称此类在第 \(j\) 层仍未确定。记这种类的数目为 \(U_j\)，比例为
+\[
+ S_j=U_j/p^{dj}.
+\]
+一旦确定，所有子类都已确定。等价地，未确定恰好表示 \(v_pF\) 在该类上并非常数。这个检验不需要知道具体赋值。沿用前稿的齐次情形时，若 \(F(x)F(y)\ne0\)，还可用更短的检验
+\[
+ x\preceq_p y\iff \exists k\ge1:\ p\nmid k,\ x\preceq ky.
+\]
+这由 \(F(ky)=k^{\deg F}F(y)\) 直接得到。
+\sub{固定一个不依赖人为挑选的读法}
+本文取满足 \(0<U_1<p^d\) 的最小素数。也可以对每个合格素数分别使用定理。存在性如下。选整数方向 \(v\) 使 \(f(t)=F(tv)\) 非恒定。由 Schur 定理 [1]，去重后的 \(f\) 在无穷多个素数处有模根。排除有限个坏素数后可取单根并用 Hensel 引理提升。含此根的格子未确定。另有一个固定非零函数值在这些素数中除有限个外均为单位，给出已确定的格子。
+\sub{例　哪一类需要再读一位}
+\begin{minipage}[c]{.53\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\tikzset{live/.style={draw=green,rounded corners=2pt,fill=light,text=green,minimum width=1.22cm,minimum height=.62cm},done/.style={draw=line,text=muted,rounded corners=2pt,minimum width=1.22cm,minimum height=.62cm}}
+\draw[line,thick] (0,0)--(-1.55,-1.15) (0,0)--(1.55,-1.15) (-1.55,-1.15)--(-2.43,-2.3) (-1.55,-1.15)--(-.67,-2.3) (1.55,-1.15)--(.67,-2.3) (1.55,-1.15)--(2.43,-2.3);
+\node[live] at (0,0){所有整数};
+\node[live] at (-1.55,-1.15){偶数};
+\node[done] at (1.55,-1.15){奇数};
+\node[live] at (-2.43,-2.3){\(4k\)};
+\node[done] at (-.67,-2.3){\(4k+2\)};
+\node[done] at (.67,-2.3){\(4k+1\)};
+\node[done] at (2.43,-2.3){\(4k+3\)};
+\end{tikzpicture}
+\end{minipage}\hfill\begin{minipage}[c]{.43\linewidth}\small
+取 \(F(X)=X\) 和 \(p=2\)。绿色格子还需细分。奇数的赋值恒为零，形如 \(4k+2\) 的数赋值恒为一。只有 \(4k\) 这一类在第二层仍未确定，因此 \(S_2=1/4\)。
+\end{minipage}
+\note{这里允许查看完整真假关系。全称量词不是有限次查询。第 10 页给出无法消除这一差异的反例。}
+
+\clearpage
+\hd{03}{首次判定深度的有理生成函数}
+将 \(\Z_p^d\) 上的 Haar 测度归一为一。随机点在第 \(j\) 层落入每个同余类的概率相等。取最早使该点所在类确定的正层数为 \(J\)。第 2 页的选法给出 \(S_0=1\) 与 \(0<S_1<1\)。
+\boxeq{\Prob(J>j)=S_j,\quad d_j=S_{j-1}-S_j,\quad
+ P(z)=1+(z-1)\sum_{j\ge0} S_jz^j.}
+\sub{为什么几乎处处有限}
+在 \(F(x)\ne0\) 处，当 \(j>v_pF(x)\) 时，同一类上的值具有相同赋值。非零多项式的零集测度为零。一元情形由根数有限可知，多元情形视最后一个变量为主变量，排除其各系数共同为零的集合，再用归纳与 Fubini 定理。因此 \(S_j\downarrow0\) 且 \(P(1)=1\)。
+\sub{为什么常数可以取有理数}
+第 \(j\) 层未确定的点构成可定义集合
+\[
+ \{x\in\Z_p^d:\ \exists y,z\equiv x\pmod{p^j},\ v_pF(y)<v_pF(z)\}.
+\]
+此处 \(y,z\in\Z_p^d\)，零值按无穷赋值分情况即可。严格不等式若成立，可取足够近的整数点保持该不等式，故此处的测度恰为 \(S_j\)。由 Denef 的定理 1.5 与 1.6.1 [2]，\(S(z)=\sum S_jz^j\in\QQ(z)\)。
+\par 因 \(S_j\to0\)，此有理函数的收敛半径严格大于 1。事实上，单位圆上的极点会在系数里产生单位模指数乘多项式的有限和。取最高次项后以平方均值检验，不同频率无法相消到趋零。因此
+\boxeq{\mu=\E J=\sum_{j\ge0}S_j=S(1)=P'(1)\in\QQ_{>0}.}
+\sub{去掉无关变量带来的倍数}
+\(p^{dj}d_j\) 是整数。最小 \(Q\) 可取为 \(p^e\)，其中
+\[
+ e=\max_{d_j>0}\left\lceil-\frac{v_p(d_j)}{j}\right\rceil\le d.
+\]
+等价地，要求 \(Q^j S_j\) 全是整数，因 \(S_j=1-\sum_{k\le j}d_k\)。添加无关变量不改变 \(S_j\)，故也不改变 \(Q\)。
+\sub{对输入表示的独立性}
+若把 \(F\) 换成 \(cF^a\)，其中 \(c\) 为非零整数、\(a\) 为正整数，原始真假表不变，所有比例与系数不变。仿射整可逆换元只置换每层的同余类，也不改变结果。
+\note{有理性用于保证常数的算术性质。只要一列概率满足 \(P(1)=1\)、有限均值与相应分母界，第 5 页的圆周率等式本身就成立。}
+
+\clearpage
+\hd{04}{只有重复操作时仍能构造}
+现在只给出对象 \(v\)、正整数倍 \(nv\)、判零与整除表。假定它们来自整数格上的某个非恒定多项式，但无需知道格坐标。以下构造不对两个不同对象作加法。
+\sub{对同一对象反复询问}
+对固定 \(v\) 令 \(f_v(n)=F(nv)\)。正整数之间有
+\boxeq{i\preceq_{p,v}j\iff
+ \forall k\ge1\ \exists n\ge1:\ n\equiv j\pmod {p^k},\quad iv\preceq nv.}
+第 2 页的中国剩余定理论证在重复次数上成立，从而得到 \(v_pf_v(i)\le v_pf_v(j)\)。按次数模 \(p^j\) 分组，记未确定类数为 \(U_j(v)\)。此处用 \(p^j\) 作分母。若有指定方向且 \(f_v\) 非恒定，可以直接采用它。
+\sub{不指定方向也能选出唯一序列}
+先取使某个方向满足 \(0<U_1(v)<p\) 的最小素数，存在性同第 2 页。在这些方向中，先使 \(U_1\) 最大，再在这个条件下使 \(U_2\) 最大，依次类推。每一步的候选整数有界。每个有限前缀均由某个方向实现，极限序列不一定由同一整数方向实现。
+\par 设真实次数为 \(D\)，仅在证明中使用。取实现前 \(N\) 项的 \(f_{v_N}\)，除去系数公有的 \(p\) 幂，不改变比较。系数列在紧集 \(\Z_p^{D+1}\setminus p\Z_p^{D+1}\) 中有收敛子列，极限给出非零多项式 \(g\)。对任一固定格子，若 \(v_pg\) 恒为有限值，系数足够接近时仍恒定。若不恒定，可取两个赋值不同且有限的见证点，接近时仍不同。故极限序列恰为 \(g\) 的序列。
+\sub{一元情形无需有理性大定理}
+在每个 \(p\) 进整数根 \(a\) 附近，写 \(g(t)=(t-a)^e h(t)\)，缩小邻域至 \(v_ph\) 恒定。每一足够深的层，邻域内只有含 \(a\) 的那一个格子未确定。各根邻域外由紧性得到统一的判定层。因此 \(U_j\) 最终等于不同 \(p\) 进整数根数，\(S(z)\) 有理，且 \(Q=p\)。
+\sub{纯重复究竟看到了什么}
+对 \(f_v(t)=t^2\) 和 \(g_v(t)=t(t-8)\)，在 \(p=2\) 时前者每层都有一个未确定类。后者的两个根在模 8 之前及模 8 时均未分开，模 16 起分别占一个类。因此
+\[
+ S_j(g_v)-S_j(f_v)=\begin{cases}0&0\le j\le3,\\2^{-j}&j\ge4.\end{cases}
+\]
+这一差异仅靠同一方向的重复就能读出。两式的均值分别为 \(2\) 和 \(17/8\)。
+\note{信息损失很具体。对正次齐次式，任一非零方向上 \(f_v(n)=n^D F(v)\)，本页的规则总给出 \(p=2,U_j=1\)。保留第 2 页的整格同余后，\(XY\) 与原三次式就会分开。}
+\clearpage
+\hd{05}{为什么求和得到圆周率}
+把各层首次判定数写成 \(a_j=Q^j d_j\)。若 \(Q=p^d\)，则 \(a_j=p^d U_{j-1}-U_j\)，即上一层未确定类的所有子类中本层刚好确定的数目。令
+\[
+ B(t)=\frac{P(\beta t)}{32}=\sum_{j\ge1}32^{j-1}a_j t^j,\qquad \beta=32Q.
+\]
+\key{整数系数}由于 \(B(0)=0\)，每个 \(C_n\) 只需有限次整数运算。显式公式为
+\boxeq{C_n=\sum_{k=0}^n 32^{n-k}
+ \left(\sum_{i=0}^k\binom{2i}{i}^{\!2}\binom{2k-2i}{k-i}^{\!2}\right)
+ \sum_{\substack{j_1+\cdots+j_k=n\\j_i\ge1}}a_{j_1}\cdots a_{j_k}.}
+空和指标在 \(n=k=0\) 时贡献 1。对 \(n\ge1\)，含 \(a_n\) 的唯一项为 \(8\cdot32^{n-1}a_n\)，因此反过来可由 \(C_n\) 逐层解出 \(a_n\)。
+\sub{一个与多项式无关的解析恒等式}
+记 \(K(u)=H(u/16)\)，此处使用参数 \(u\)，并把常数项归一为 1。比较相邻二项式系数有
+\[
+ (u(1-u)K'(u))'=\tfrac14K(u).
+\]
+\(K(1-u)\) 满足同一方程，故下式的导数为零。
+\[
+ W=u(1-u)\{K'(u)K(1-u)+K(u)K'(1-u)\}.
+\]
+由 Wallis 极限 \(k\binom{2k}{k}^2/16^k\to1/\pi\)，当 \(u\downarrow0\) 时，\(K(1-u)=O(\log(1/u))\)，且 \(uK'(1-u)\to1/\pi\)。后者即一个收敛数列的几何加权平均。因此 \(W=1/\pi\)。取 \(u=1/2\) 得 \((K^2)'(1/2)=4/\pi\)。这是经典 Legendre 关系的一种写法 [3]。
+\sub{把首次判定分布代回去}
+设 \(G(t)=H(B(t))^2=K(P(\beta t)/2)^2\)。在 \(t=1/\beta\)，自变量为 \(1/2\)，乘以 \(t\) 的导数为 \(\mu/2\)，故
+\boxeq{\sum_{n\ge1}\frac{nC_n}{\beta^n}=\left.tG'(t)\right|_{t=1/\beta}
+ =\frac{2\mu}{\pi}.}
+\sub{圆周率的归一化如何验证}
+令 \(I_j=\int_0^{\pi/2}\sin^j x\,dx\)。分部积分得 \(I_j=(j-1)I_{j-2}/j\)。置 \(b_k=\binom{2k}{k}/4^k\)，则 \(I_{2k}=\pi b_k/2\)，\(I_{2k+1}=1/((2k+1)b_k)\)。由 \(I_{2k+2}\le I_{2k+1}\le I_{2k}\) 得相邻比趋于 1，即 \(k b_k^2\to1/\pi\)。
+\note{若只有有限均值，从下方趋近求值点并用非负系数的单调收敛即可。常数 32 来自中心二项式平方的尺度 16 和对称点 \(1/2\)。}
+
+\clearpage
+\hd{06}{精确收敛因子与截断误差}
+\(P\) 是非负系数有理函数，\(P(1)=1\)。若为多项式，它沿正轴增至无穷。否则由非负系数幂级数的正轴奇点定理，其收敛半径处有极点。两种情形均有唯一 \(s>1\) 使 \(P(s)=2\)，且 \(s\) 在收敛半径内。此解为代数数。
+\sub{精确半径和第一项修正}
+置 \(L=sP'(s)/2\)，\(V(z)=P(sz)/2\)，于是 \(V(1)=1,V'(1)=L>0\)。在 \(|z|<1\) 有 \(|V(z)|<1\)。在单位圆上，若 \(V(z)=1\) 则所有有正权的 \(z^j\) 都等于 1，因 \(d_1>0\) 只能是 \(z=1\)。归一化椭圆积分 \(K\) 在去掉 \([1,\infty)\) 的平面上全纯。故 \(G(sz/\beta)=K(V(z))^2\) 在单位圆上仅有这一处奇点，且在其外侧除去指向正实轴的小扇区后仍可延拓。
+\par 由椭圆积分在 1 附近的标准展开 [3]，取 \(l=\log(1/(1-z))\)，有
+\[
+ K(V(z))^2=\frac{(l+\log(16/L))^2}{\pi^2}
+  +O\big(|1-z|(1+|l|^2)\big).
+\]
+用 \([z^n]l=1/n\)、\([z^n]l^2=2H_{n-1}/n\)，其中 \(H_k=\sum_{i=1}^k1/i\)，再对误差用奇点分析转移定理 [4]，得
+\boxeq{\frac{n C_n}{\beta^n}=\frac{2s^{-n}}{\pi^2}
+ \left(\log n+\gamma+\log\frac{16}{L}
+ +O\!\left(\frac{\log^2 n}{n}\right)\right).}
+\sub{近似圆周率本身的误差}
+记 \(\rho=1/s\)，\(\pi_N=2\mu/(\sum_{n=1}^N nC_n/\beta^n)\)。正项保证 \(\pi_N\) 从上方递减至 \(\pi\)。求尾和再取倒数得
+\boxeq{\pi_N-\pi\sim\frac{\rho^{N+1}\log N}{\mu(1-\rho)}.}
+\sub{不解代数方程也能估计速度}
+因为 \(J\ge1\)，且 \(\E s^J=2\ge s^{\E J}\)，故 \(1/2\le\rho\le2^{-1/\mu}<1\)。定义 \(q_j=d_js^j/2\)，还有精确的非负分解
+\[
+ \log2-\mu\log s=\sum_{d_j>0}d_j\log\frac{d_j}{q_j}\ge0 .
+\]
+\note{右边是两个概率分布的相对熵。它为零恰当 \(J\) 为常数。上式中的 \(\gamma\) 是欧拉常数。}
+
+\clearpage
+\hd{07}{一个精确速度能恢复多少信息}
+取 \(m\) 次独立的首次判定深度并作和。其生成函数为 \(P(z)^m\)，均值为 \(m\mu\)。沿用同一 \(\beta\) 定义
+\[
+ \sum_{n\ge0} C_{m,n}t^n=H\!\left(\frac{P(\beta t)^m}{32}\right)^2.
+\]
+因 \(P(\beta t)/32\) 有整系数，新系数仍是非负整数。第 5 页证明原样适用。正轴上的第一个奇点决定收敛半径，得到
+\boxeq{\begin{aligned}
+ \frac1\pi&=\frac{1}{2m\mu}\sum_{n\ge1}\frac{nC_{m,n}}{\beta^n},\\
+ \rho_m&=\limsup_{n\to\infty}\left(\frac{nC_{m,n}}{\beta^n}\right)^{1/n},
+ \qquad P(\rho_m^{-1})=2^{1/m}.
+\end{aligned}}
+这里允许系数按周期出现零项，故使用上极限。\(\rho_1=\rho\)。
+\sub{单个速度的反演定理}
+设已知约分后 \(P\) 的分子与分母次数均不超过 \(h\)。那么
+\boxeq{m\ge 2h-1\quad\Longrightarrow\quad
+ (m,h,\rho_m)\ \text{唯一决定}\ P(z).}
+\key{证明}令 \(x=\rho_m^{-1}>1\)。因 \(P(x)=2^{1/m}\)，数域 \(\QQ(x)\) 含有 \(2^{1/m}\)。由 \(T^m-2\) 的 Eisenstein 判据，\([\QQ(x):\QQ]\ge m\)。
+\par 假设有两个候选有理函数 \(A_i/B_i\)，其交叉相减 \(D=A_1B_2-A_2B_1\) 次数至多 \(2h\)。因共同满足 \(P(0)=0,P(1)=1\)，\(D\) 被 \(z(z-1)\) 整除。又有 \(D(x)=0\)，故还被与前两因子互素、次数至少 \(m\) 的极小多项式整除。因 \(m+2>2h\) 只能有 \(D=0\)。证毕。
+\sub{如何实际还原}
+令 \(B(0)=1\)。将 \(A(0)=0\)、\(A(1)=B(1)\) 与 \(A(x)=2^{1/m}B(x)\) 在代数数域的有理基中展开，解线性方程，选择 \(B(x)B(1)\ne0\) 的解并约分。再取 \(S(z)=(P(z)-1)/(z-1)\) 即得每层比例。
+\sub{精确反演一例}
+取 \(h=2,m=3\)，令 \(x\) 为 \((1,2)\) 内满足 \(x(x+2)=\sqrt[3]2(2-x)(4-x)\) 的根。只用这个代数数，置 \(P(z)=(a_1z+a_2z^2)/(1+b_1z+b_2z^2)\)，在 \(\QQ(\sqrt[3]2,x)\) 内解上述方程，得
+\[
+ (a_1,a_2,b_1,b_2)=(1/4,1/8,-3/4,1/8).
+\]
+这就从 \(\rho_3=1/x=0.9204077284\ldots\) 的精确表示恢复了第 10 页 \(XY\) 的分布。
+\note{这里的次数界属于分布的有理生成函数。它和原多项式的次数不同。反演需要精确代数数，仅凭有限位小数无法直接套用结论。}
+
+\clearpage
+\hd{08}{两种重复与两种反演}
+\sub{逐次完成，深度相加}
+不提供次数界时，全部 \(\rho_m\) 仍唯一确定 \(P\)。其倒数为一串互异的点，从右侧趋向 1，且对应函数值已知。有理函数在 1 邻域全纯，故由恒等定理即得。更精确地，令 \(t_m=-\log\rho_m\)，\(\sigma^2=\operatorname{Var}(J)\)。从
+\[
+ \log P(\ee^{t_m})=\frac{\log2}{m}
+ =\mu t_m+\tfrac12\sigma^2 t_m^2+O(t_m^3)
+\]
+逐项解出
+\boxeq{t_m=\frac{\log2}{m\mu}-\frac{\sigma^2(\log2)^2}{2m^2\mu^3}+O(m^{-3}).}
+同理，展开到任意阶可逐次解出所有累积量。均值和方差都体现在速度变化中。
+\sub{同时读取，深度取最大值}
+固定同一个素数。令 \(F(x)\) 与 \(G(y)\) 非零且变量分开。在乘积同余类上，\(v_p(FG)\) 恒定当且仅当各自恒定。证明只需固定一边取有限赋值，观察另一边。故
+\boxeq{S_j(FG)=S_j(F)+S_j(G)-S_j(F)S_j(G).}
+取 \(F^{[m]}=\prod_{i=1}^m F(x_i)\)，各组变量独立，定义 \(M_m\) 为其首次判定深度的均值，\(M_0=0\)。它等于该圆周率级数前因子倒数的一半。于是
+\[
+ M_m=\sum_{j\ge0}\big(1-(1-S_j)^m\big).
+\]
+令 \(\Delta M_m=M_{m+1}-M_m\)，对每个 \(k\ge1\) 有精确非负分解
+\boxeq{(-1)^{k-1}\Delta^k M_m=\sum_{j\ge0} S_j^k (1-S_j)^m\ge0.}
+特别地，取 \(m=0\) 即得全部幂和。\(S_j\) 非增且可求和，最大项等于各阶幂和的 \(k\) 次根极限。再将幂和除以最大项的 \(k\) 次幂并取极限，得到该值的出现次数。扣除这些项，反复进行即恢复整个正值序列，剩余补零。
+\note{独立变量乘积 \(F^{[m]}\) 与同一变量上的 \(F^m\) 不同，后者保持原整除表不变。由最大值期望恢复分布有经典概率论背景 [5]。}
+
+\clearpage
+\hd{09}{从重复常数恢复极点及其阶数}
+本页仍用第 8 页的独立变量乘积。若 \(S_j\) 最终为零，\(M_m\) 趋向 \(J\) 的最大可能值。以下考虑 \(S_j>0\) 对所有 \(j\) 成立的情形。
+\sub{两级增长公式}
+令 \(R>1\) 为有理函数 \(S(z)\) 的收敛半径，\(l\) 为模等于 \(R\) 的极点中最大的极点阶数。则
+\boxeq{M_m=\frac{\log m+(l-1)\log\log m}{\log R}+O(1).}
+因此，若独立乘积的前因子为 \(\alpha_m=1/(2M_m)\)，有
+\[
+ \log R=\lim_{m\to\infty}2\alpha_m\log m,\qquad
+ l-1=\lim_{m\to\infty}\frac{(\log R)/(2\alpha_m)-\log m}{\log\log m}.
+\]
+\sub{证明第一步　消除不同频率间的抵消}
+部分分式分解给出 \(S_j=O(j^{l-1}R^{-j})\)。反过来，写出最高阶极点的贡献
+\[
+ R^j S_j/j^{l-1}=\sum_{i=1}^a c_i\omega_i^j+o(1),
+ \qquad |\omega_i|=1,\quad c_i\ne0,
+\]
+其中 \(\omega_i\) 互异。任取连续 \(a\) 项，对应的范德蒙德矩阵可逆，且向量 \((c_i\omega_i^j)_i\) 的范数为常数。所以总有一项的绝对值有一致正下界。因 \(S_j\) 非负且非增，这个下界可传给窗口首项，遂有
+\[
+ S_j\asymp j^{l-1}R^{-j}.
+\]
+\sub{证明第二步　确定最大值所在的深度}
+令 \(b_m=\lfloor(\log m+(l-1)\log\log m)/\log R\rfloor\)，则 \(mS_{b_m}\asymp1\)。记最大深度为 \(Y_m\)。由并集界，
+\[
+ \Prob(Y_m>b_m+k)\le mS_{b_m+k}\ll (1+k)^{l-1}R^{-k}\quad(k\ge0).
+\]
+对 \(0\le k\le b_m/2\)，有 \(\Prob(Y_m\le b_m-k)\le\exp(-cR^k)\)，其中 \(c>0\) 与 \(m,k\) 无关。余下的左尾由单调性统一控制。两侧尾概率之和有界，所以 \(\E Y_m=b_m+O(1)\)。
+\sub{例　同一个素数处重复坐标}
+取 \(F=X,p=2\)，则 \(S_j=2^{-j}\)。由第 8 页直接展开
+\[
+ M_m=\sum_{k=1}^m(-1)^{k+1}\binom mk\frac{2^k}{2^k-1}
+      =\frac{\log m}{\log2}+O(1).
+\]
+前两个均值是 \(M_1=2\) 与 \(M_2=8/3\)，分别对应 \(X\) 和 \(XY\)。
+\note{这里的 \(R\) 是原始未确定比例序列的收敛半径，第 6 页的 \(s\) 是圆周率级数经缩放后的半径。两者满足 \(1<s<R\)。}
+
+\clearpage
+\hd{10}{例子与有限观测的界限}
+下表使用整格版本，均按第 2 页规则选素数。\(F_{23}=X^3-XY^2-Y^3\)，\(\alpha=1/(2\mu)\)。将表内的 \(P,\beta\) 代入第 1 页的定义即可生成所有整数系数。
+\begin{center}
+\small\renewcommand{\arraystretch}{1.51}
+\begin{tabular}{@{}lcrccc@{}}\toprule
+\(F\)&\(p\)&\(\beta\)&\(P(z)\)&\(\alpha\)&\(\rho\)\\\midrule
+\(X\)&2&64&\(\dfrac{z}{2-z}\)&\(1/4\)&\(3/4\)\\[2pt]
+\(XY\)&2&128&\(\dfrac{z(z+2)}{(2-z)(4-z)}\)&\(3/16\)&\(\dfrac{7+\sqrt{33}}{16}\)\\[2pt]
+\(F_{23}\)&2&128&\(\dfrac{3z}{4-z}\)&\(3/8\)&\(5/8\)\\[2pt]
+\(X(X-1)\)&3&96&\(\dfrac{z(z+1)}{3-z}\)&\(1/4\)&\(\dfrac{3+\sqrt{33}}{12}\)\\[2pt]
+\(X^2+1\)&5&160&\(\dfrac{z(z+3)}{5-z}\)&\(1/3\)&\(\dfrac{5+\sqrt{65}}{20}\)\\[2pt]
+\bottomrule\end{tabular}
+\end{center}
+对 \(X\) 只有零类未确定，\(XY\) 则是两坐标零类的并。原三次式模 2 仅原点为零，由齐次性得 \(v_2 F_{23}=3\min(v_2 X,v_2 Y)\)。后两例在所选素数上有两个不同的单根，故 \(U_j=2\) 对每个 \(j\ge1\) 成立。\(X(X-1)\) 模 2 两类都未确定，\(X^2+1\) 在 2 和 3 的第一层已全部确定。
+\sub{为什么不能保证只问有限次}
+任一只用有限次输入查询的算法，先在 \(F(X)=X^2\) 上运行。令 \(T\) 包含所有被查询过的非零整数，构造
+\[
+ G(X)=X\left(X+2\prod_{a\in T}(X-a)\right).
+\]
+在所有被问点上，两式连数值都相同。括号内多项式模 2 为 \(X\)，有唯一偶数方向的 2 进单根，且因常数项非零，根不为零。故 \(G\) 有两个不同的 2 进整数根。两式都取 \(p=2\)，\(X^2\) 总有 \(U_j=1\)，而 \(G\) 总有 \(U_j\ge1\) 且最终为 2。因此均值严格增大。由 \(P=1+(z-1)S\) 知 \(G\) 的收敛因子也严格增大。
+\sub{例　相隔很近的两个根}
+对 \(F=X(X-2^L)\)，\(L\ge1\)，复用第 4 页的计算可得
+\[
+ P(z)=\frac{z}{2-z}+(z-1)\frac{(z/2)^{L+1}}{1-z/2},\qquad
+ \mu=2+2^{-L}.
+\]
+分子在 \(z=2\) 处不为零，约分后的最高次数就是 \(L+2\)。
+\note{即使限定为二次式，\(X^2\) 和 \(X(X-2^L)\) 的前 \(L\) 层也完全相同，第 \(L+1\) 层才分开。此族的有理函数次数随 \(L\) 增长，原式的二次次数不足以界定它。}
+
+\clearpage
+\hd{11}{数值复核与结论边界}\label{last}
+\sub{原三次式得到的具体级数}
+按第 10 页第三行，
+\boxeq{\frac1\pi=\frac38\sum_{n\ge1}\frac{nC_n}{128^n},\qquad
+ \sum_{n\ge0}C_nt^n=
+ \left(\sum_{k\ge0}\binom{2k}{k}^2
+ \left(\frac{3t}{1-32t}\right)^k\right)^2.}
+系数从 \(1,24,1560,104640,7197528,505068864\) 开始。精确收敛因子为 \(5/8\)。前稿利用 23 级模方程得到的另一条公式因子约为 \(0.617584\)，略小。两种公式各自使用的算术信息不同。
+\sub{逐项核对}
+配套 Python 脚本使用整数和分数计算系数，并用 Machin 公式独立比较。检验了第 10 页的五例及 \(X(X-8)\)，各 270 阶。部分实测绝对误差如下。
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+\(F\)&70 阶&150 阶&270 阶\\\midrule
+\(XY\)&\(1.12\cdot10^{-6}\)&\(1.57\cdot10^{-14}\)&\(2.38\cdot10^{-26}\)\\
+\(F_{23}\)&\(4.54\cdot10^{-14}\)&\(2.36\cdot10^{-30}\)&\(8.13\cdot10^{-55}\)\\
+\(X^2+1\)&\(9.82\cdot10^{-13}\)&\(1.73\cdot10^{-27}\)&\(1.17\cdot10^{-49}\)\\\bottomrule
+\end{tabular}
+\end{center}
+对 \(XY\) 另取 \(m=3\)，从 \(P(1/\rho_3)=\sqrt[3]2\) 的精确代数关系，在线性方程中恢复约分后的四个系数。取 \(X\) 的独立乘积，核对前 12 阶差分与幂和。有限抽样只能核查未确定类的见证，类上恒定性依据前文证明。
+\sub{哪些信息没有恢复}
+每层比例丢失了格子的标签。例如 \(X\) 与 \(X-1\) 在每个素数上有相同的比例，但原点判零不同。公式刻画的是分布，不能由此唯一恢复原多项式。若 \(F\) 为常数，局部比较处处相同，无合格素数。可约定 \(P(z)=z\) 得到固定恒等式，未携带额外算术信息。
+\sub{相关文献}
+{\small
+[1] P. Pollack, \href{https://www.pollack-math.net/NABDofficial.pdf}{Not Always Buried Deep}, Theorem 1.21，Schur 定理。\par
+[2] J. Denef, \href{https://library.slmath.org/books/Book39/files/denef.pdf}{Arithmetic and Geometric Applications of Quantifier Elimination for Valued Fields}, Theorems 1.5, 1.6.1。\par
+[3] NIST DLMF, \href{https://dlmf.nist.gov/19.7}{§19.7} 与 \href{https://dlmf.nist.gov/19.12}{§19.12}，Legendre 关系与椭圆积分展开。\par
+[4] P. Flajolet, R. Sedgewick, \href{https://algo.inria.fr/flajolet/Publications/book.pdf}{Analytic Combinatorics}, Chapter VI。\par
+[5] N. Papadatos, \href{https://arxiv.org/abs/1610.06835}{On sequences of expected maxima and expected ranges}。\par}
+\end{document}

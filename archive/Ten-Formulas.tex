@@ -1,0 +1,330 @@
+% !TeX program = xelatex
+% UTF-8. XeLaTeX with Noto CJK or Fandol, Latin Modern Math.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=16mm,bottom=17mm]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,xcolor}
+\usepackage[hidelinks,pdftitle={从判零到算术的十条核心公式}]{hyperref}
+\IfFontExistsTF{Noto Serif CJK SC}{
+\setmainfont{Noto Serif CJK SC}[BoldFont=Noto Serif CJK SC Bold]
+\setsansfont{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC Bold]
+}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{navy}{HTML}{142F48}
+\definecolor{sea}{HTML}{006A73}
+\definecolor{faint}{HTML}{E8F5F6}
+\definecolor{steel}{HTML}{486378}
+\definecolor{linegray}{HTML}{BED4D6}
+\pagestyle{empty}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\linespread{1.38}\setlength{\emergencystretch}{2em}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{sea}算术高度几何　/　跨稿评议 \hfill #1}\par
+\vspace{-7pt}{\color{linegray}\rule{\linewidth}{0.6pt}}\par\vspace{1pt}
+{\sffamily\bfseries\fontsize{20pt}{26pt}\selectfont #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\color{sea}\sffamily\bfseries\large #1}\par\nobreak}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\focus}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\colorbox{faint}{\makebox[\dimexpr\linewidth-2\fboxsep\relax]{\color{sea}\(\displaystyle #1\)}}\endgroup\par}
+\newcommand{\foot}[1]{\par\vfill{\color{linegray}\rule{\linewidth}{0.5pt}}\par\vspace{-5pt}{\color{steel}\sffamily\fontsize{9pt}{12pt}\selectfont #1\hfill \thepage\enspace/\enspace 10\par}\newpage}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\overline{\mathbb Q}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\iota}
+\newcommand{\al}{\mathbb A}
+\newcommand{\dt}{\frac{\dd}{\dd t}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\nil}{\operatorname{Nil}}
+\begin{document}
+\color{navy}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\wt}{\widetilde}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Tor}{\operatorname{tors}}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\BB}{\mathscr B}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\frc}{\mathfrak c}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\soc}{\operatorname{Soc}}
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Om}{\Omega}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\pa}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\ch}{\chi}
+\newcommand{\inv}{^{-1}}
+\newcommand{\unit}{\mathbf 1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\imag}{\mathrm i}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\ab}{\widehat a}
+\newcommand{\sprod}{\mathbin{\star}}
+\newcommand{\const}{\mathrm{const}}
+
+\newcommand{\Tq}{\mathbb Q/\mathbb Z}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Ds}{\mathscr D}
+\newcommand{\lin}{\operatorname{span}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\imop}{\operatorname{im}}
+\newcommand{\la}{\lambda}
+\newcommand{\gN}{\mathbb N}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Op}{\operatorname{End}}
+
+\head{2026 年 12 月 20 日}{从判零到算术的十条核心公式}
+\key{评选范围}综合高度、张量、观测反演、局部对偶、算术几何及相关的 \(\zeta\) 函数研究稿。优先考虑能连接独立问题、有明确逆向判据、又能指出数据极限的结果。同一结论的不同写法合并计算。排名是研究判断，不涉及历史优先权。
+\sub{本次排序}
+\begingroup\renewcommand{\arraystretch}{1.5}\small
+\begin{tabular}{@{}r@{\hspace{12pt}}p{.37\linewidth}p{.46\linewidth}r@{}}
+\hline
+名次 & 核心问题 & 最重要的结论 & 页\\\hline
+1 & 整数整除与对数微分秩 & 三种读数相等，有限阶可判 & 2–4\\
+2 & 高度与带泛函的乘法代数 & 形式高度与全部混合矩互相恢复 & 5\\
+3 & 多重对角的几何与算术 & 同一组长度产生两列幂矩 & 5\\
+4 & 混合分母与移动留数 & 两种检验认出同一个有限维理想 & 6\\
+5 & 对角层长与判别式 & 分离分歧、整阶缺陷及高阶误差 & 6\\
+6 & 单泛函幂分离 & 给出任取幂次的有限样本上界 & 7\\
+7 & 整数重复和与全局高度 & 只数不同和即可恢复高度 & 8\\
+8 & 差分判零与标量域 & 保持全部核的加性算子给出标量 & 8\\
+9 & 有限观测的反演代价 & 精确区分逐阶有解与整体有解 & 9\\
+10 & 整阶的对偶反射 & 度量极值和导子检验自身反射 & 9\\\hline
+\end{tabular}\endgroup
+\sub{三个需要单独说明的判断}
+第一名具有最直接的跨稿联系。整数点上的整除问题、模素数的点集问题和特征零的微分问题，原本使用完全不同的数据。第 2–4 页给出它们共用的数值和证明。
+\par 第二名是整套研究的基础。若按写专著的逻辑顺序，应放在最前。第三名最适合继续研究分量与重数，因为两个不同来源的数列共享同一组未知数。
+\par 第 7 页的有限样本定理使用另选的实线性泛函。第 9 页将三篇稿的结论接到同一个数值判据。其余条目以原稿为依据，列出公式与使用范围。
+\foot{第 10 页列出原稿定位及未入榜项目。本文未作独立同行评审。}
+
+\head{第 1 名　 /　 三种读数}{整除、模素数零点和微分秩}
+取非零 \(m\) 次整系数齐次多项式 \(Q(x_1,\ldots,x_d)\)，\(m\ge1\)。允许有非零有理零点。结果对非零整系数倍不变。
+\par\key{整除}记 \(b(Q)\) 为满足下式的最小正整数 \(b\)。要求任意 \(b+1\) 个互异整数向量 \(x_i\) 且各 \(Q(x_i)\ne0\) 都有
+\[
+ \gcd_i |Q(x_i)|\ \mid\ \prod_{i<j}Q(x_i-x_j).
+\]
+无这样的 \(b\) 时记为 \(+\infty\)。若右边为零，整除自然成立。
+\par\key{模素数}在 \(\mathbb F_p^d\) 的零点中取尽量大的集合，使任意两个不同点的差都不是零点。最大基数记为 \(\alpha_p(Q)\)，允许单点集合 \(\{0\}\)。
+\par\key{微分}取 \(r_j=\dim_{\Q}\lin\{\partial^\beta\log|Q|:|\beta|=j\}\)，按有理函数恒等式计秩。下式的最后一个数取代数闭包上的因子。
+\focus{\boxed{\ b(Q)=\limsup_{p\to\infty}\alpha_p(Q)=\sup_{j\ge1}r_j\ }
+ =\begin{cases}
+ h,&\text{完全线性分裂，有 }h\text{ 个不同因子},\\
+ +\infty,&\text{有非线性不可约因子}.
+ \end{cases}}
+\sub{第一步　整除上界与模素数下界}
+若整除成立，而某素数下有超过 \(b\) 个候选点，从中任选 \(b+1\) 个点，可提升到 \(Q(x_i)\ne0\) 的整数点。因为每个剩余类的整数向量在代数意义下稠密。左侧被 \(p\) 整除，右侧不被整除，矛盾。故 \(\sup_p\alpha_p\le b(Q)\)。
+\par 若 \(Q\) 完全分裂，固定素数 \(p\)，在分裂域选延拓赋值 \(v\)。写 \(Q=c\prod_{k=1}^h L_k^{m_k}\)，将每个 \(L_k\) 除以赋值最小的非零系数。归一后各系数整，且约化非零。各约化式的乘积仍非零，因此 \(v(c)\) 等于 \(Q\) 的系数最小赋值，故 \(v(c)\ge0\)。
+\par 每个因子选取 \(v(L_k(x_i))\) 最大的一行。在 \(h+1\) 行中必有一行 \(i_*\) 未被选。它与各选中行的差，逐因子至少贡献 \(m_k v(L_k(x_{i_*}))\)。重复选中同一行时合并到同一条边。计入至少一次 \(v(c)\) 后，边的总赋值不小于 \(v(Q(x_{i_*}))\)。对每个素数成立，故 \(b(Q)\le h\)。这个证明对整系数式直接去掉了原稿的统一乘数。
+\foot{本页和下页把 Height-Divisibility 的整除证明与 Height-Geometry 第 8 节的秩二分结合。}
+
+\head{第 1 名　 /　 有限阶}{全称整除问题可以化成有限阶计算}
+\sub{第二步　在无穷多个素数上达到下界}
+完全分裂时，在每个不同超平面上取一个一般代数点。两不同超平面的差张满全空间，有限多个禁用等式可以同时避开，故这 \(h\) 个点的两两差都在零集外。
+\par 若有非线性绝对因子 \(F\)，令 \(Z=V(F)\)。若 \(Q(x-y)\) 在 \(Z\times Z\) 上恒零，不可约性迫使某个因子恒零。令 \(y=0\)，该因子即 \(F\) 的常数倍。于是锥 \(Z\) 对差封闭，必为线性空间，矛盾。因此在 \(Z^k\) 内对任意 \(k\) 都能同时避开全部禁用等式。
+\par 每组点的坐标及所有非零差值的逆都属于某个 \(\Z[\theta,1/M]\)，其中 \(\theta\) 为代数整数。其首一极小多项式 \(f\) 在无穷多个素数模下有根。事实上，若素因子只有有限多个，令 \(P\) 为其积，取 \(a=f(c)\ne0\)，则 \(f(c+aPt)/a\) 为非常数整系数多项式，恒为 \(1\bmod P\)，取绝对值大于 1 即矛盾。避开 \(M\) 后代入根即得所需约化。故 \(b(Q)=\sup_p\alpha_p=\limsup_p\alpha_p\)。即使在整除式右侧允许一个固定正整数乘数，避开其素因子后下界仍不变。
+\sub{第三步　把无穷阶变为有限阶}
+令 \(\rho=r_1,\ s=\max(2,m-\rho+1)\)。则
+\focus{b(Q)=\begin{cases}
+ r_s,&r_s\le m,\\+\infty,&r_s>m .
+ \end{cases}}
+完全分裂时，\(r_j\) 正是 \(j\) 次齐次式在 \(h\) 个对偶点的求值秩。各点张成的向量空间维数为 \(\rho\)。任取目标点，把它补成一组基。一个一次式就能消去另外 \(\rho-1\) 个基点，再逐点消去剩余的 \(h-\rho\) 个点。故 \(r_s=h\)。
+\par 未完全分裂时，原秩二分给出 \(r_j\ge\binom{j+2}{2}\)。微分关系商 \(R\) 中，正则方向 \(e\) 的乘法单射，故 \(a_j=r_j-r_{j-1}=\dim(R/eR)_j\)，取 \(r_0=1\)。这是一次生成的分次代数。若 \(a_2=1\)，取张成元 \(uv\)，则 \(uvw\in\lin\{uv^2\}\)，因 \(uw\) 是 \(uv\) 的倍数。重复可知以后各层至多一维，与二次增长矛盾。任何一层也不能为零。故 \(r_s\ge\rho+s>m\)。
+\foot{这里使用第一阶秩与第 \(s\) 阶秩。只判断完全分裂时还有另一条更小的通用阈值，见下页。}
+
+\head{第 1 名　 /　 锐性与例子}{能否只看更低阶，何时认出数域}
+\sub{刚好够用的阶数}
+若只问是否完全线性分裂，已知次数不超过 \(m\ge2\)，则
+\focus{q_m=\min\{j\ge1:\tbinom{j+2}{2}>m\},\qquad
+ b(Q)<\infty\iff r_{q_m}\le m.}
+原稿给出了仅使用关系空间时的最优性。若还要读出 \(b\) 的确切有限值，问题更难。固定 \(2\le\rho<m\)，取
+\[
+ Q_h=x_1^{m-h}\prod_{i=0}^{h-\rho+1}(x_1+i x_2)\prod_{k=3}^{\rho}x_k,
+ \quad h=m-1,\ m .
+\]
+二者同次且 \(r_1=\rho\)。其秩为 \(\rho-2+\min(j+1,h-\rho+2)\)。直到 \(j=m-\rho\)，二者的关系空间都相同，因为二元部分的点已足以检验全部 \(j\) 次二元式。它们的 \(b\) 却差一。因此在这组参数下，第 3 页的阶数无法再降。该例允许非零有理零点。
+\sub{无非零有理零点时}
+若 \(d\ge2\)，\(Q\) 在有理点上只于零向量消失，则 \(r_1=d\)。否则沿某条有理方向的导数恒零，取该方向本身就得到非零有理零点。取 \(Q(e)\ne0\)，令 \(\mu\) 是所有非零代数点处的最大消失阶。结合周期提升结论得到
+\focus{\begin{aligned}
+ r_2=d\ &\iff b(Q)=d\iff \mu=m(1-1/d)\\
+ &\iff Q(x)/Q(e)=N_{K/\Q}(\ell(x))^{m/d},\quad [K:\Q]=d .
+\end{aligned}}
+末项要求 \(d\mid m\)，\(\ell\) 为将 \(e\) 送至 1 的有理线性同构。首个等价因 \(r_2=r_1\) 使以后各阶秩稳定。恰有 \(d\) 个因子时，任一伽罗瓦轨道的公共核有理，故该轨道必须张满对偶空间。于是只有一个轨道，重数相同，得到单个域范数的幂。
+\sub{三个小例子}
+\((x^2+y^2)^2,\ x^4+y^4,\ (x^2+y^2+z^2)^2\) 同为四次。三次函数秩分别为 \(2,4,10\)，故 \(b\) 分别为 \(2,4,+\infty\)。第一个例子在素数 \(p\equiv1\bmod4\) 有 \(\alpha_p=2\)，在 \(p\equiv3\bmod4\) 只有 \(1\)。这解释了为何通常不存在普通极限。
+\par 按上面的顺序，取 \(p=3,5,17\) 逐点枚举，三行 \((\alpha_p)\) 分别为 \((1,2,2),(1,1,4),(4,6,18)\)。每条过原点的零直线至多取一个点。对这些素数，取首个非零坐标为 1 的代表已达到上界。若只有零点，则取 0。
+\foot{数域的识别仍不能确定输入的格恰好是全整数环。}
+
+
+\head{第 2、3 名　 /　 从运算到几何}{高度编码乘法，重复对角读出重数}
+\sub{2　高度与带泛函的代数双向重建}
+在特征零域上，设交换代数 \(A\) 由有限维方向 \(1\in W\subset A\) 生成。取 \(\lambda(1)=1\)，并要求 \(\lambda(aA)=0\) 推出 \(a=0\)。则
+\focus{\begin{aligned}
+ f(1+h)&=\sum_{n\ge1}\frac{(-1)^{n-1}}n\lambda(h^n),\\
+ \frac{(-1)^{n-1}}{(n-1)!}D^nf_1[v_1,\ldots,v_n]
+ &=\lambda(v_1\cdots v_n).
+\end{aligned}}
+把各阶矩扩到对称代数上，记读数为 \(L\)。将所有满足 \(L(PQ)=0\) 对每个 \(Q\) 成立的 \(P\) 商掉即可恢复 \(A\)。归一化形式对数高度满足 \(f(tx)=f(x)+\log t\)，它保证在张量里插入单位会回到上一阶。
+\par 这是 M-1 的双向版本。形式级数无需光滑先验。要得到收敛的解析芽还需要增长控制。对任意光滑函数，一个基点的全部导数并不确定整个函数。
+\sub{3　多重对角的几何次数和素数权重}
+取带生成元表的有限型有理代数，维数为 \(d\)。每个顶维分量的泛点长度、嵌入次数与素数 \(p\) 的竖直系数记为 \(\ell_i,\Delta_i,d_{p,i}\)。竖直系数指该约化分量在所选整数射影闭包的无穷远截面上，位于 \(p\) 上的顶维部分按长度加权的次数。
+\focus{(M_j,V_{p,j})=\sum_i\ell_i^{\,j}(\Delta_i,d_{p,i}),\qquad j\ge1.}
+读法为取 \(j\) 份张量积，模去各槽对应生成元之差所生理想的 \(n\) 次幂。令 \(L_q\) 为总字长至多 \(q\) 的单项式的整数张成群，\(s=(j-1)d\)。左侧是
+\[
+ \lim_{n\to\infty}\frac{s!}{n^s}\lim_{q\to\infty}
+ \frac{\big(\rk_{\Z} L_q,\ v_p(\#\Tor(L_q/L_{q-1}))\big)}
+ {\binom{q+d}{d}} .
+\]
+若按不同长度 \(t\) 合并，生成函数为 \(\sum_t (\Delta_t',d'_{p,t})\,t z/(1-tz)\)。第一坐标的系数为正，故极点读出所有不同长度。重数相同的分量只得到合计值，低维分量要另行局部化。
+\foot{本页区分形式高度和算术高度。后者由第 8 页的整数计数产生。}
+
+\head{第 4、5 名　 /　 两种分离}{挑出有限维部分，分开分歧与整阶缺陷}
+\sub{4　混合分母、Hankel 秩与移动留数}
+沿用第 5 页的第一组条件。取 \(W\) 中两组独立形式方向 \(X,Y\)，令 \(c_n=\sum_{i=0}^n\lambda(aX^iY^{n-i})\)。在 \(x=y=1\) 处用形式展开解释分母。则
+\focus{\dim Aa<\infty
+ \iff \rank_{K(X,Y)}(c_{i+j})_{i,j\ge0}<\infty
+ \iff \lambda\!\left(\frac a{xy}\right)\ \text{为有理函数}.}
+这里 \(K\) 是基域。有限秩对应线性递推。关键处是有理混合读数的既约分母可分离为只含 \(x\) 和只含 \(y\) 的两部分，从而全部混合矩的矩阵有有限秩。方向须保留为独立变量。
+\par 若 \(A\) 来自次数 \(-d\le-2\) 且在 \(e\) 正则的非零齐次有理场 \(S\) 的微分关系商，取 \(a=P/e^q\)，同一条件又等价于 \(P(\partial)S(x+th)\dd t\) 在所有一般直线上每一支的留数为零。故完整的移动留数关系可恢复 \(A/J\)，其中 \(J=\{a:\dim Aa<\infty\}\)。不能用一次超越与否的回答代替这些函数关系。
+\sub{5　对角长度的七项非负分解}
+在完备离散赋值环 \(R\) 上，设剩余域完美，\(A\) 有限自由、交换、泛纤维可分，秩为 \(d\ge2\)。令 \(I=\ker(A\otimes_R A\to A)\)，\(O\) 为正规化。当 \(n\ge\max(1,\binom d2-1)\) 时，
+\focus{\len_R(I^n/I^{n+1})=
+ \underbrace{T+W_{\rm ram}}_{v(\disc O)}
+ +\underbrace{C+G}_{2\len_R(O/A)}
+ +\underbrace{E_H+E_J+E_{>1}}_{\text{通用幂基的额外贡献}}.}
+首组是基础分歧项与野分歧修正。第二组中 \(C=\len_R(O/(A:O))\) 是导子余长，\(G\) 为典范模的缺陷。最后三项分别读出特殊纤维的分层、乘法的幂次秩差和高阶同余修正。
+\par 六次例给出 \(41=(5+6)+(10+2)+(12+2+4)\)。若直接把对角长度当作正规化的判别式赋值，便会把 \(11\) 算成 \(41\)。第 9 页用 \(G\) 检验整阶的函数方程。
+\foot{有限理想与正规化属于不同层次。后者要求先指定一个整阶。}
+
+\head{第 6 名　 /　 本次加强}{一次选定泛函，任取若干个幂次}
+原开凸锥模型里，前稿显式构造 \(\lambda_*\)，使任一非常数观测 \(u\) 满足 \(\lambda_*(au^n)=0\ (\forall n\ge0)\Rightarrow a=0\)。这里另给一个纯代数的定量版本。它允许幂次之间有任意大的空隙。
+\sub{命题　有限维子空间上的统一样本上界}
+设 \(A\) 是含幺交换实代数，作为向量空间有有限或可数基。预先标记至多可数多个有限维子空间。存在同一个实线性泛函 \(\lambda\)，满足 \(\lambda(1)=1\)。对任意两个标记空间 \(U,V\)，以及 \(a\in U,\ u\in V\)，只要 \(a,au,au^2,\ldots\) 线性无关，就有
+\focus{\boxed{\#\{n\ge0:\lambda(au^n)=0\}\le \dim U+\dim V-2.}}
+在实整域中，只要 \(a\ne0\) 且 \(u\) 在 \(\R\) 上超越，即满足独立性。因此任意 \(\dim U+\dim V-1\) 个互异幂次足以判别 \(a=0\)，无须预先选好 \(u\) 的方向。
+\sub{证明}
+选取 \(A\) 的一组基，并为各标记空间选基。将代数乘法结构常数、单位及各标记基向量的坐标加入 \(\Q\)，得到可数域 \(k\)。逐个选取在 \(k\) 上代数独立的实数 \(\xi_i\) 作为基向量上的读数。每步只需避开一个可数集合。所得泛函在单位上非零，最后统一除以这个值不改变零集。
+\par 各自用一个非零坐标将 \(a,u\) 归一化。将剩余坐标加入 \(k\) 得域 \(L\)，则 \(\trdeg_k L\le\dim U+\dim V-2\)。若有 \(r\) 个不同幂次为零，它们仅涉及有限个 \(\xi_i\)，设共 \(N\) 个。所对应的 \(r\) 个乘积独立，故在 \(L\) 上给出秩 \(r\) 的齐次线性方程。选取可逆子式，解出 \(r\) 个读数。因此
+\[
+ N=\trdeg_k k(\xi_1,\ldots,\xi_N)
+ \le\trdeg_k L+N-r .
+\]
+移项即证。这里的下标已对涉及的有限集合重新编号。
+\par 例如 \(A=\R[t]\)，\(\deg a\le2,\ \deg u\le1\) 且 \(u\) 非常数。四个互异幂次就够。这是存在性证明，未承诺任给的泛函、指定的有理值或原模型的连续性。
+\sub{与第 9 名合用}
+若 \(A\) 为整域，事先取一列有限维标记子空间穷尽 \(A\)。当存在超越元时，所得泛函分离乘法。对任一超越的 \(u\)，可只选任意一列严格递增的幂次 \(n_i\)。第 9 页将多项式换成前若干个 \(T^{n_i}\) 的整数线性组合，紧性论证不变。
+\foot{标记空间必须在选泛函前给出。可取一列穷尽代数的有限维空间。}
+
+
+\head{第 7、8 名　 /　 怎样减少输入}{从加法计数与判零恢复高度和标量}
+\sub{7　不同整数和的指数增长给出全局高度}
+取 \(n\) 维交换含幺有理代数 \(B\)，任意满格基 \(b_1,\ldots,b_n\) 及 \(s\) 个给定元素 \(\mathbf a=(a_1,\ldots,a_s)\)。令 \(H_q=(q+1)^{s+1}\)，只计算以下表达式得到的不同元素个数 \(N_q\)，
+\[
+ \sum_{|\alpha|\le q,\,1\le j\le n}d_{\alpha j}\mathbf a^\alpha b_j,
+ \qquad d_{\alpha j}\in\Z,\quad\sum_{\alpha,j}|d_{\alpha j}|\le H_q.
+\]
+\focus{h_B(1:\mathbf a)=\lim_{q\to\infty}\frac{\log N_q}{nq}.}
+数域情形得到绝对对数 Weil 高度。约化代数还有 \(\log N_q=nq h_B+n\log H_q+O(1)\)。例如取 \(B=\Q,\ a=2\)，二进制展开给出至少 \(2^q\) 个值，绝对值上界给出至多 \(2H_q 2^q+1\) 个，故极限是 \(\log 2\)。
+\par \key{反向的条件}若 \(B\) 约化，且另保留原完美配对的欧拉元 \(E\)，即 \(\lambda(Ex)=\Tr(m_x)\)，取 \(h(x)=h_B(1:x)\)，则
+\[
+ \lambda(w)=n\lim_{j\to\infty} j
+ \left[h\!\left(j!\left(1+\frac{w}{jE}\right)\right)-\log(j!)\right].
+\]
+已知乘法和 \(E\) 就已知道读数权重。这个附加量不能从上面的计数中无条件删去。
+\sub{8　最高混合差分的零集恢复标量}
+设数据来自未知特征零域 \(K\) 上的有限维方向空间和 \(m\) 次齐次多项式。取最高混合差分在后 \(m-1\) 个方向固定时的第一槽零集 \(L_{\mathbf v}\)。商去所有公共零方向，若有效维数至少二，则
+\focus{K\,\mathrm{id}=
+ \{T\in\End_{\rm add}(V):T(L_{\mathbf v})\subseteq L_{\mathbf v}
+                    \quad\forall\mathbf v\}.}
+这里起点是加法与多槽判零。只给单一核时需保留乘法，改用 \(\{c:cN\subseteq N\}\) 并检验其为域且读数群在其上是一维。两种输入都不能保证原有理标架与整数格唯一。
+\foot{第 7 名假定已有有理代数，第 8 名只识别标量。两个问题之间仍有有理下降这一步。}
+
+\head{第 9、10 名　 /　 反演和反射}{最小反演代价与整阶的函数方程}
+\sub{9　逐阶最小代价的极限等于全局最小代价}
+在有乘法分离泛函的实交换代数上，取一个满足幂分离的 \(u\)。设 \(D\) 是配对 \(\lambda(xb)\) 所定弱拓扑中的非空紧绝对凸集，\(\|y\|_D\) 为其规范泛函，在张成空间外取无穷。令
+\focus{\begin{aligned}
+ C_n&=\sup_{\substack{P\in\Z[T]\\\deg P\le n}}
+ \frac{|\lambda(pP(u))|}{\sup_{b\in D}|\lambda(dbP(u))|},\\
+ \lim_{n\to\infty}C_n&=\inf_{dy=p}\|y\|_D .
+\end{aligned}}
+取 \(0/0=0\)，正数除零及空集下确界为 \(+\infty\)。由有限维凸分离，\(C_n\) 正是前 \(n+1\) 个方程 \(\lambda((p-dy)u^k)=0\) 的最小代价。若代价一致有界，在同一紧集内取嵌套闭集的交，幂分离给出真解。取 \(p=1\)，存在一个这样的 \(D\) 使代价有界，恰好判定 \(d\) 可逆。这里仍有对集合和整数多项式的全称或存在量词。
+\sub{10　度量极值、导子与可逆理想的反射}
+令 \(R\) 为 \(d\) 次数域中的整阶，\(O\) 为全整数环，\(\frc=(R:O)\)，\(R^\#\) 为迹对偶。把对所有 \(x\in R\) 满足 \(g[x]\ge d|N(x)|^{2/d}\) 的正定二次型的 \(\det_R g\) 最小值记为 \(D_{\min}\)。对 \(M=R,R^\#\)，令
+\[
+ \Lambda_M^{\rm inv}(s)=|\disc R|^{s/2}\Gamma_{K,\infty}(s)
+ \sum_{I\subseteq M,\ I\ {\rm invertible}}[M:I]^{-s}.
+\]
+和只取满秩可逆分式 \(R\) 理想。由三篇稿件共同得到
+\focus{\begin{aligned}
+ \frac{D_{\min}}{|\disc O|\,[O:\frc]}&=\prod_p p^{G_p}\ge1,\\
+ \frac{D_{\min}}{|\disc O|\,[O:\frc]}=1
+ &\iff\Lambda_R^{\rm inv}(s)=\Lambda_R^{\rm inv}(1-s).
+\end{aligned}}
+度量极值等于 \(|\disc R|\)，第 6 页给出第一行。每个 \(G_p\) 都为零等价于 \(R^\#\) 可逆。成对反射把 \(R\) 换到 \(R^\#\)。可逆时乘 \(R^\#\) 保持指数，反向比较两个级数的指数 1 项即可。
+\par 因此只需判别一个非负缺陷是否为零。这里用的是 \(G_p=2v_p([O:R])-v_p([O:\frc])\)，不将它等同于原剩余域上最小可逆子理想的指数。
+\foot{这里研究特定的理想计数函数。自身反射并不推出零点全在临界线上。}
+
+\head{原稿索引　 /　 研究边界}{如何复核这次排名}
+\key{阅读建议}先读第 2–4 页的合并证明，再看第 5 页的基础构造。第 7 页的定量结论独立可读。下列稿名省略扩展名，章节按正文标号。
+\sub{逐条定位}
+{\small
+1　\textsf{Height-Divisibility} 第 1–4 节，\textsf{Height-Geometry} 第 8 节，\textsf{Rank-Growth} 第 2、4 页，\textsf{Period-to-Field} 第 3–6 节。允许有理零点的表述、模素数上极限、依赖 \(\rho\) 的计数界及其例子见本稿第 2–4 页。
+\par 2　\textsf{Height-Geometry} 第 3 节，\textsf{Height-Equivalence} 第 1–5 节。前者区分形式、解析与光滑输入，后者处理相对延拓和张量积。
+\par 3　\textsf{Zero-Arithmetic} 第 7–10 节，\textsf{Height-Geometry} 第 13 节。对角精度和字长的极限次序要保留。
+\par 4　\textsf{Zero-Geometry} 第 6–8 节，\textsf{Transcendental-Recovery} 第 2–6 页，\textsf{Unified-Growth} 第 17–19 页。
+\par 5　\textsf{Diagonal-Splitting} 第 6、13、18 节。七项各有独立的局部计算规则。
+\par 6、9　\textsf{Single-Observation} 第 9–14、17–19 页。第 7 页另给的证明使用可数基与代数独立读数，不要求解析芽。
+\par 7　\textsf{Height-Cycle} 第 13–19 页，\textsf{Height-Geometry} 第 15–16 节。
+\par 8　\textsf{Height-Geometry} 第 2 节，\textsf{Zero-Geometry} 第 4 节，\textsf{Single-Observation} 第 3 页。
+\par 10　\textsf{Height-Zeta-Duality} 第 3 页，\textsf{Diagonal-Splitting} 第 13 节及 \textsf{Wiring-Zeta} 第 14–16 页。第 9 页的比值将极值和反射连在一起。
+}
+\sub{为什么有些重要公式没有单列}
+四阶范数恒等式能给出实际乘法，判别部分与第一名有交集。曲率修正秩能恢复隐藏维数，对称行列式还能读到 Catalan 重数，但依赖更专门的几何输入。两项都值得另作专题。
+\par 算术 \(\zeta\) 与自守方向有精确的极点或零点读出公式。若把已知零点问题转为完全等价的增长界，还需要独立估计才能获得零点约束。本次选择能直接判定整阶性质的反射式。
+\foot{评议依据可核读的原稿及文中证明。没有把数值检验作为一般证明。}
+\end{document}
+

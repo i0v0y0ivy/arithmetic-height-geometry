@@ -1,0 +1,536 @@
+% !TeX program = xelatex
+% 请用 XeLaTeX 编译三遍。全文含书签与交叉引用，不需要外部输入文件。
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=26pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,fancyhdr,titlesec,enumitem,xcolor,fontspec,unicode-math}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{
+\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{sea}{HTML}{056C6A}\definecolor{ink}{HTML}{162E42}
+\definecolor{mute}{HTML}{4B6376}\definecolor{mist}{HTML}{E8F4F1}
+\definecolor{line}{HTML}{B8CCCF}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={从判零与重复到算术高度的双向重构},pdfsubject={算术高度几何续篇},pdfauthor={}}
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}算术高度几何　续篇}
+\fancyhead[R]{\small\sffamily\color{mute}\nouppercase{\rightmark}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enspace #1}}
+\renewcommand{\subsectionmark}[1]{}
+\fancyfoot[C]{\small\sffamily\color{mute}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .5pt\hfill}}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{sea}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus 1.3ex minus .5ex}{1.25ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus 1ex minus .3ex}{.65ex}
+\newtheoremstyle{paper}{7pt plus 2pt minus 2pt}{5pt plus 2pt minus 2pt}{\normalfont}{}{\sffamily\bfseries\color{ink}}{}{.7em}{\thmname{#1}\thmnumber{\,#2}\thmnote{（#3）}}
+\theoremstyle{paper}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\renewcommand{\qedsymbol}{\textcolor{sea}{\rule{4.5pt}{4.5pt}}}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont\topsep4pt plus 1pt\trivlist\item[\hskip\labelsep\sffamily\bfseries\color{sea}#1]\ignorespaces}{\popQED\endtrivlist\@endpefalse}
+\makeatother
+\setlist{leftmargin=2.1em,itemsep=2pt,topsep=3pt,parsep=1pt}
+\raggedbottom
+\setlength{\parindent}{2em}\setlength{\parskip}{2.3pt plus .8pt minus .6pt}
+\linespread{1.36}
+\setlength{\emergencystretch}{1.75em}
+\widowpenalty=8000\clubpenalty=8000\displaywidowpenalty=7000
+\newcommand{\N}{{\mathbb N}}\newcommand{\dd}{\mathrm{d}}\newcommand{\id}{\mathrm{id}}
+\newcommand{\Q}{{\mathbb Q}}\newcommand{\Z}{{\mathbb Z}}\newcommand{\R}{{\mathbb R}}\newcommand{\C}{{\mathbb C}}
+\newcommand{\F}{{\mathbb F}}\newcommand{\p}{{\mathfrak p}}\newcommand{\m}{{\mathfrak m}}\newcommand{\q}{{\mathfrak q}}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\len}{\operatorname{length}}
+\newcommand{\Spec}{\operatorname{Spec}}\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Frac}{\operatorname{Frac}}\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\trdeg}{\operatorname{trdeg}}\newcommand{\spn}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\aut}{\operatorname{Aut}}\newcommand{\red}{\mathrm{red}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\coker}{\operatorname{coker}}\newcommand{\Norm}{\operatorname{Norm}}
+\newcommand{\Der}{\operatorname{Der}}\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\Res}{\operatorname{Res}}\newcommand{\Nil}{\operatorname{Nil}}
+\errorcontextlines=12
+\usepackage{needspace}
+\newcommand{\pg}[2]{\clearpage\markright{#1\quad #2}\pdfbookmark[1]{#1　#2}{chapter#1}
+\noindent{\sffamily\bfseries\Large\color{sea}#1\hspace{1em}\color{ink}#2}\par\medskip}
+\newcommand{\subt}[1]{\par\medskip\noindent{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\lead}[1]{\par\noindent{\sffamily\bfseries\color{ink}#1}\quad}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\Ass}{\operatorname{Ass}}\newcommand{\pp}{{\mathfrak p}}
+\newcommand{\hs}{\mathscr H}\newcommand{\ds}{\displaystyle}
+\newcommand{\fin}{\hfill{\color{sea}\rule{4.5pt}{4.5pt}}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\thispagestyle{empty}\pdfbookmark[0]{从判零与重复到算术高度的双向重构}{cover}
+\noindent{\sffamily\bfseries\color{sea}算术高度几何　/　续篇\hfill 2026 年 12 月 20 日}
+\par\noindent{\color{sea}\rule{\linewidth}{1pt}}
+\vspace{10mm}
+
+\noindent{\sffamily\bfseries\fontsize{24pt}{32pt}\selectfont\color{ink}从判零与重复到算术高度的双向重构}\par
+\vspace{2mm}
+\noindent{\sffamily\color{mute}\large 有限关系、各维重数与带读数的算子高度}\par
+\vspace{5mm}
+\lead{摘要}给定有限个可复合的标记，考察两列重复实验的总读数是否相等。本文先给出不使用数值读数的有理代数构造，再考察哪些计数或高度能够恢复最初的答案。若只能把正重复与零相比，文中给出唯一补全所需的充要条件。对于能比较两列重复的情形，构造一族由有限词表定义的全局高度。每层只需原表、重复一项、并入两项之和这三类计数，便能恢复任意有符号关系。
+\panel{\centering
+{\sffamily\bfseries\color{sea}一个有限词表的全部关系}\par
+\(\displaystyle \exp\!\bigl(\mathcal G_S(v)-\mathcal G_S(0)\bigr)-1
+ =v^{\mathsf T}\Pi_Sv,\qquad \ker\Pi_S=Z_{S,\Q}.\)\par
+\small 左边由不同重复和的数量得到。右边的投影矩阵由单项和两项测试确定。}
+对有限型代数，以支撑维数分层并取一般线性投影，得到包含嵌入分量的重数矩。对有限维代数，普通全局高度足以恢复约化商上的乘法。把原始读数作为秩一算子加到乘法算子上，再对各读数取直和，所得单个实值高度函数能恢复全部乘法，允许存在非零幂零元。
+\subt{阅读索引}
+\noindent\begin{tabular}{@{}p{.145\linewidth}p{.44\linewidth}p{.35\linewidth}@{}}
+\toprule
+页码 & 从哪些数据出发 & 可恢复的内容\\\midrule
+2--3 & 正重复或两列重复的判零 & 关系商、内在标量与形式高度\\
+4--6 & 计数高度、有限词表 & 原零表与有限维的精确字长界\\
+7--9 & 所有背景下的零关系 & 维数、次数、重数与整数挠\\
+10--15 & 普通高度或带读数的算子高度 & 约化乘法与完整乘法的区别\\
+16--17 & 实算与可复核条件 & 反例、验证程序与文献\\
+\bottomrule
+\end{tabular}
+
+\subt{识别的边界}
+若只问正重复和能否为零，关键是有多少个词从未出现在任何零和里。在有归一化特征零实现时，至多一个这样的词就能唯一补全全部比较。另一个边界是字长。若可见代数的有理维数至多为 \(n\)，则最长用到 \(2n-1\) 个字母便足够，这一上界在一般情形下恰好达到。
+\vfill
+\noindent{\small\color{mute}研究稿。承接原专论第 105 页第 2、3、7、8 项。文中的定理为本稿所给论证，尚未经过同行评审，未作首创性认定。}
+
+\pg{01}{正重复能否补全为两列比较}
+\lead{输入的最小约定}固定有限字母和空词 \(1\)。实验可以首尾接续，也可以把若干次实验的结果并列。并列只记录各词出现的次数。这里使用的是可观察的实验标签，不要求事先知道对象的加法、乘法、域、维数或任何读数。没有接续标签时，相同的重复记录可以配上不同乘法，因而不能指定所要恢复的乘法。
+
+本稿研究交换模型。若交换次序在某个背景下改变答案，就不属于这一类。检验词的任意相邻交换不改变答案后，先将词记为单项式。记 \(P_+=\N[X_1,\ldots,X_m]\)，\(\N\) 含零。用 \(P=\Q[X_1,\ldots,X_m]\) 记录形式差及清分母后的关系。此处的 \(\Q\) 是重复次数比值的记法。以下分别允许只问一列是否为零，或问两列之差是否为零。
+\subt{定理 1　只给正重复时的精确边界}
+设 \(Z_+\subset P_+\) 为回答零的集合，\(U=\spn_{\Q}Z_+\)。存在特征零域上的归一化、乘法配对分离的交换实现，当且仅当
+\begin{equation}
+  1\notin Z_+,\qquad U\cap P_+=Z_+ . \label{pos}
+\end{equation}
+当条件成立时，记 \(\mathcal B\) 为没有在任何零和中出现过的单项式集合。则
+\begin{equation}
+ \boxed{\text{所有有符号零关系均唯一确定}\quad\Longleftrightarrow\quad
+               |\mathcal B|\le1.} \label{posunique}
+\end{equation}
+\lead{证明}任一实现的有符号核 \(Z\) 是有理子空间，包含 \(U\)，必要性成立。反过来，任取有理子空间 \(Z\supseteq U\) 满足 \(Z\cap P_+=Z_+\)，例如 \(Z=U\)。将 \(P/Z\) 有理线性单射到一个足够大的特征零域 \(K\)，且把 \(1\) 的类送至 \(1\)。可给其余基向量各配一个独立变元，取有理函数域。所得读数延拓为 \(K[X]\) 上的线性泛函 \(l\)。商去 \(\{p:l(pq)=0\ \forall q\}\) 后配对分离，原表保持。
+
+已出现的每个单项式 \(w\) 都有 \(w+b\in Z_+\)，其中 \(b\in P_+\)，故模 \(U\) 可用 \(b\) 替换 \(-w\)。若至多一个单项式未出现，清分母并视需要将整体反号，全部负项均可替换。于是属于 \(Z\) 等价于替换后属于 \(Z_+\)，从而 \(Z=U\)。若两个不同单项式 \(u,v\) 未出现，\(U\) 在这两坐标上均为零，故 \(U+\Q(u-v)\) 与 \(U\) 的正零表相同，但有符号核不同。\fin
+\lead{反例}把一个字母分别解释为 \(\Q\) 中的 \(1\)、\(\Q(\sqrt2)\) 中的 \(\sqrt2\)、\(\Q[t]\) 中的 \(t\)。分别用恒等读数、\(a+b\sqrt2\mapsto a+b\)、\(p\mapsto\int_0^1p(t)\,dt\)。三者非空正和都严格为正，配对均分离，几何维数与次数却可以不同。
+
+\subt{一个可直接操作的充分条件}
+若有一组正实验 \(b\) 使 \((1+b)w\) 对每个词 \(w\) 都判零，则不用预设减法。将两列 \(p,q\) 的比较改问 \(p+bq\) 是否判零即可。这里必须对全部背景检验。只知道 \(1+b\) 判零，一般不能推出把同一个词接在后面仍判零，因为读数核可以不是理想。
+
+\pg{02}{由真假关系构造乘法、标量与形式高度}
+现在设能比较两列重复，或已由定理 1 唯一补全。要求比较只依赖形式差，检验有符号整数零表为加法子群且饱和，即 \(nf\) 判零且 \(n\ne0\) 时 \(f\) 判零。这样可清分母，得到有理子空间 \(Z\subset P\)。要求 \(1\notin Z\)。
+\lead{定理 2　规范可见模型}定义
+\begin{equation}
+ I=\{a\in P:ab\in Z\ \forall b\in P\},\qquad A=P/I,\quad G=P/Z,\quad
+ \pi:A\longrightarrow G . \label{objects}
+\end{equation}
+\(I\) 是包含在 \(Z\) 内的最大理想。只在全部单项式背景下检验即可。\(A\) 有单位，\(G\) 只要求是向量空间。若 \(\pi(aA)=0\)，则 \(a=0\)。任何保留标记、读数商且由这些标记生成、读数映射满射的分离有理模型都与它唯一同构。事实上，其由 \(P\) 出发的映射之核，由分离性恰等于 \(I\)。这给出乘法的来源，同时保留 \(H=\ker\pi=Z/I\)，以免丢掉初始零表。
+\subt{何时可以确定一个内在域}
+\begin{equation}
+ C=\{c\in A:cH\subseteq H\},\qquad
+ \boxed{\text{内在域值实现存在}\iff C\text{ 为域且 }A=H\oplus C .} \label{field}
+\end{equation}
+这里要求域含于 \(A\)，读数对该域线性、归一且核恰为 \(H\)，直和指加法直和。若域为 \(K\)，则 \(K\subseteq C\)，且 \(A=H\oplus K\)。对 \(c\in C\) 写 \(c=h+k\)。有 \(h\in C\cap H\)，故 \(h(H+K)\subset H\)，分离性给出 \(h=0\)。所以 \(K=C\)。反向取沿 \(H\) 到 \(C\) 的投影即可。若条件失败，仍有 \(A,G,\pi\)，不可据此指定唯一外部数域。比如 \(A=\Q\times\Q,\ H=0\) 时 \(C=A\) 并非域。
+\subt{不先选数值刻度的高度}
+令 \(m_j(x)=\pi(x^j)\)，在单位 \(e\) 处定义 \(G\) 值形式对数高度
+\[
+ F(e+x)=\sum_{j\ge1}(-1)^{j-1}m_j(x)/j .
+\]
+这里的级数只作形式运算，不要求收敛。设 \(\Delta_v f(x)=f(x+v)-f(x)\)。逐阶作差分与形式微分，得到
+\begin{equation}
+ \boxed{\frac{\Delta_{v_1}\cdots\Delta_{v_j}m_j(0)}{j!}
+ =\pi(v_1\cdots v_j)=
+ \frac{(-1)^{j-1}}{(j-1)!}D^jF_e[v_1,\ldots,v_j].} \label{formal}
+\end{equation}
+差分展开后，只剩每个方向出现一次的 \(j!\) 项。取 \(B=-D^2F_e,\ T=D^3F_e/2\)，则 \(xy\) 是满足 \(B(w,z)=T(x,y,z)\) 对全部 \(z\) 成立的唯一 \(w\)。存在性来自原乘法，唯一性来自联合分离。此处使用全空间方向。若只标出生成方向，一般要保留全阶矩，见第 6 页。
+
+\pg{03}{重复和的数量怎样记录整张零表}
+取一张有限词表 \(S=(w_1,\ldots,w_N)\)，记 \(g_i=\pi(\bar w_i)\)。能判断两列是否相同就能数出不同的和。由饱和性，\(\Lambda=\sum_i\Z g_i\) 为自由阿贝尔群，秩记 \(r\)。暂选整基，把 \(g_i\) 写成 \(r\times N\) 矩阵 \(B\) 的各列。此处无需给 \(G\) 选实数嵌入。给定 \(v\in\Z^N\)，附加一项 \(g_v=\sum v_i g_i\)，令
+\[
+ B_v=[B\mid Bv],\quad D(v)=\det(B_vB_v^{\mathsf T}),
+\]
+\[
+ C_v(R)=\#\left\{\sum_{i=1}^N b_i g_i+b_{N+1}g_v:
+ b\in\Z^{N+1},\ \|b\|_2\le R\right\}.
+\]
+\(D(v)\) 是正整数，换整基不改变它。\(r=0\) 时约定空行列式与零维单位球体积均为一。以 \(\kappa_r\) 表示 \(r\) 维单位球体积。
+\subt{定理 3　由计数恢复正交投影}
+\begin{equation}
+ C_v(R)=\kappa_r\sqrt{D(v)}\,R^r+O_{S,v}(R^{r-1}).
+ \label{ball}
+\end{equation}
+因而 \(r=\lim \log C_0(R)/\log R\)。令 \(\mathcal G_S(v)=h_{\Q}(1:D(v))=\log D(v)\)，这里使用有理数的通常全局对数高度。若 \(Z_{S,\Q}=\{a:\sum a_iw_i\in Z\}\)，则
+\begin{equation}
+ \boxed{\begin{aligned}
+ L_S(v)&=\lim_{R\to\infty}\left(\frac{C_v(R)}{C_0(R)}\right)^2-1\\
+ &=\exp(\mathcal G_S(v)-\mathcal G_S(0))-1
+ =v^{\mathsf T}\Pi_Sv,\\
+ \Pi_S&=B^{\mathsf T}(BB^{\mathsf T})^{-1}B,\qquad
+ \ker_{\Q}\Pi_S=Z_{S,\Q}.
+ \end{aligned}}\label{proj}
+\end{equation}
+秩零时取 \(\Pi_S=0\)。每个 \(v\) 只需计不同元素，任何同一元素的多种表示只计一次。
+\lead{证明}令 \(E=B_v(\text{欧氏单位球})\)。像中的每个整数点都有整数原像，因为 \(B_v\) 的列生成整格。任一实原像与整数原像之差落在实核中。整核是实核的满格，取其覆盖半径 \(c\)，即可将任意实原像移至距离至多 \(c\) 的整数原像。因此 \(C_v(R)\) 介于 \((R-c)E\) 和 \(RE\) 中的格点数之间。以单位立方体填充，上下界只相差定厚边界层，其体积为 \(O(R^{r-1})\)。椭球体积为 \(\kappa_r\sqrt{\det B_vB_v^{\mathsf T}}\)，得到式 \eqref{ball}。最后对 \(BB^{\mathsf T}+(Bv)(Bv)^{\mathsf T}\) 应用秩一行列式公式。所得 \(\Pi_S\) 是行空间的正交投影，核为 \(\ker B\)。\fin
+
+\pg{04}{每层只需单项和两项测试}
+\lead{推论 3.1　计数高度的双向重构}令 \(e_i\) 为词表坐标向量。只保留 \(0,e_i,e_i+e_j\ (i<j)\) 对应的高度。由极化有
+\begin{equation}
+ (\Pi_S)_{ii}=L_S(e_i),\qquad
+ (\Pi_S)_{ij}=\frac{L_S(e_i+e_j)-L_S(e_i)-L_S(e_j)}2 .\label{pair}
+\end{equation}
+故一张 \(N\) 项词表，至多 \(1+N(N+1)/2\) 个精确高度值足以恢复全部有理关系。若词表按字长递增并穷尽所有词，关系的并给出 \(Z\)，再由式 \eqref{objects} 得到 \(A,G,\pi\)。反向由 \(Z_{S,\Q}\cap\Z^N\) 作整数商，取整基就能计算 \(D(v)\)。因此两种数据可以互相构造。
+\panel{\textbf{所保留的信息}\quad \(\mathcal G_S\) 是有标记关系的高度族。普通的 \(h_A(1:x)\) 仅由代数和元素决定。两种高度都可从重复和产生，后者不记录 \(\pi\) 的选择。即使 \(A\) 无限维，前者仍对每个有限词表有定义。}
+\subt{另一种反演　只用最大范数的射影高度}
+取 \(B_v\) 的全部满秩子式为齐次坐标。因 \(B\) 的列生成整格，这些子式的最大公因数为一。于是相应的 Plücker 高度 \(\mathcal P(v)\) 为最大绝对子式的对数。设 \(M=\exp\mathcal P(0)\)。由最后一列的线性性，
+\[
+ \exp\mathcal P(tv)=\max\{M,\ |t|\max_{|J|=r-1}|\det[B_J,Bv]|\}.
+\]
+若 \(r=0\)，把第二项记为零。若 \(Bv\ne0\)，就能从原列选 \(r-1\) 列与它构成一组基，非零子式的绝对值至少为一。因此
+\begin{equation}
+ \boxed{v\in Z_{S,\Q}\cap\Z^N\ \Longleftrightarrow\
+      \mathcal P((M+1)v)=\mathcal P(0).}\label{max}
+\end{equation}
+从 \(\|v\|_\infty\le M\) 的整数盒取出所有满足条件的向量，其有理张成已经是全部核。事实上，任选可逆的 \(r\) 列，对每个自由列用克拉默法构造关系，清分母后的各坐标都是带符号子式或零。满秩与零秩情形直接成立。
+\lead{精度边界}式 \eqref{pair} 中的 \(L_S(v)\) 是分母整除 \(D(0)\) 的有理数。已知 \(D(0)\) 时，绝对误差严格小于 \(1/(2D(0))\) 即可由舍入精确恢复。式 \eqref{ball} 的误差常数依赖词表，不能据此推出仅由 \(N\) 控制的统一计数半径。
+
+\pg{05}{已知维数上界时的最短通用字长}
+\lead{定理 4　有限词长重构}设可见有理代数的维数不超过 \(n\ge1\)，不预设约化、单生成或标量读数。保留字长至多 \(2n-1\) 的所有单项式组成的词表。定理 3 的高度数据唯一确定带标记的整个判零模型。对所有这类模型，字长上界 \(2n-1\) 不能统一减小。
+\subt{充分性}
+记 \(P_{\le d}\) 为次数至多 \(d\) 的多项式空间。从 \(1\) 开始，各阶像空间只要连续两阶相等，就已在每个生成元下稳定。故 \(P_{\le n-1}\) 的像张成 \(A\)。由已知零表在线性空间中计算
+\begin{equation}
+ K=\{p\in P_{\le n}:p\,w\in Z\ \text{对每个 }|w|\le n-1\}.
+ \label{sharp}
+\end{equation}
+因 \(w\) 张成全部背景，联合分离给出 \(K=I\cap P_{\le n}\)。在 \(P_{\le n-1}\) 中取商基，对每个基元乘一个生成元，再模 \(K\) 写回该基，便得到所有乘法矩阵。已知零表在基上的限制给出读数核。于是能对任意字长运算，且不需要猜测更高关系。
+\subt{必要性}
+只用一个字母 \(x\)。令 \(m_j=1/(j+1)\ (0\le j\le 2n-2)\)，把 \(m_{2n-1}=b\in\Q\) 留作参数。取
+\[
+ H_n=(m_{i+j})_{0\le i,j<n},\qquad
+ (c_0,\ldots,c_{n-1})^{\mathsf T}=-H_n^{-1}(m_n,\ldots,m_{2n-1})^{\mathsf T}.
+\]
+矩阵 \(H_n\) 是 \(1,t,\ldots,t^{n-1}\) 在区间 \([0,1]\) 上的积分 Gram 矩阵，正定。构造
+\[
+ A_b=\Q[x]/\left(x^n+\sum_{i<n}c_ix^i\right),\qquad
+ \lambda_b(x^i)=m_i\quad(0\le i<n).
+\]
+按首一关系逐阶递推，上述矩直至 \(2n-1\) 全部实现。配对矩阵恰为 \(H_n\)，所以分离。改变 \(b\)，所有次数至多 \(2n-2\) 的读数完全不变，但 \(x^{2n-1}-b\) 的零测试改变。于是所有低一阶的计数高度也相同。\fin
+
+\lead{量词}这里限制的是每个词的字长。允许任意整数重复，或直接提供精确高度。若没有维数上界，一张有限表不能排除以后出现新关系。比如截断次数不同的 \(\Q[t]/(t^k)\) 配以相同的低阶矩和非零最高阶矩，可在任意指定的有限字长内一致。
+
+\subt{为什么字长有界仍需精确数据}
+即使 \(n=1\)，有限次裸判零也未必足够。考虑单个标记在 \(\Q\) 中取未知值 \(a\)，读数为恒等。每次比较等价于问有理多项式 \(p(a)\) 是否为零。对任意固定次数上限的自适应询问，让零多项式回答是，其余回答否。沿这条路径只排除有限个有理数。至少两个余下的 \(a\) 产生相同记录，却会给一次线性测试不同的答案。精确高度值包含的信息可以远多于一个真假位。
+
+\pg{06}{维数、次数与各维支撑}
+回到任意有限型 \(A=P/I\)，生成元的像记 \(x_i\)。这里的几何维数是 Krull 维数，次数相对于指定生成元所给的嵌入。对 \(a\ne0\) 定义
+\begin{equation}
+ d(a)=\max\{|S|:(x_S^\alpha a)_{\alpha\in\N^S}
+                    \text{ 在 }\Q\text{ 上线性无关}\},\quad d(0)=-\infty .
+ \label{dim}
+\end{equation}
+线性无关可用清分母后的全背景关系检验。以 \(I_a=\Ann_A(a)\) 表示消去 \(a\) 的理想。式 \eqref{dim} 等于 \(\dim A/I_a\)。事实上无关恰指多项式子环到该商单射。若每个极小素对应的整域均有非零多项式关系，将这些关系相乘再取幂便在商中得到关系。反过来，在整域上可从给定生成元中选取超越基，再用有限型整域的维数定理。故 \(d(1)=\dim A\)，且 \(F_d=\{a:d(a)\le d\}\) 是理想，因为循环模之和的支撑包含和内任意元素的支撑。
+\subt{从秩读次数}
+令 \(H_a(q)\) 为字长至多 \(q\) 的 \(wa\) 在 \(A\) 中的张成维数，令 \(\nabla f(q)=f(q)-f(q-1)\)。齐次化字长过滤后得到标准分次环的 Hilbert 函数。若 \(a\ne0\)，Hilbert 多项式的首项给出
+\begin{equation}
+ d(a)=\lim_{q\to\infty}\frac{\log H_a(q)}{\log q},\qquad
+ \deg(A/I_a)=\lim_{q\to\infty}\nabla^{d(a)}H_a(q).
+\end{equation}
+次数依赖标记。例如 \(\Q[t]\) 用 \(t\) 和用 \(t,t^2\) 时，秩分别为 \(q+1\) 与 \(2q+1\)。同样的代数可以有不同的嵌入次数。
+\subt{从计数高度直接算上述秩}
+取代表多项式 \(f\) 表示 \(a\)，令 \(S_k\) 收录字长至多 \(k\) 的词，\(N=q+b+\deg f\)。对 \(w\in S_b\)，用 \(E_w\) 表示形式乘 \(fw\) 从 \(S_q\) 系数列到 \(S_N\) 系数列的矩阵。由式 \eqref{pair} 的投影直接得到
+\begin{equation}
+ \boxed{H_a(q)=\lim_{b\to\infty}\rk\left(\sum_{w\in S_b}E_w^{\mathsf T}\Pi_{S_N}E_w\right).}\label{ranks}
+\end{equation}
+括号内二次型在 \(p\) 上的值是 \(\sum_w\|\Pi_{S_N}E_wp\|^2\)。其核恰为 \(pfw\in Z\) 对这些 \(w\) 全部成立的空间。随 \(b\) 增大，核递减并最终稳定在 \(pf\in I\) 的空间，取余维即证。这里 \(a\ne0\)，而 \(a=0\) 时所有秩均为零。
+\subt{把嵌入分量也计入}
+对 \(\pp\in\Ass A\) 置 \(d_\pp=\dim A/\pp,\ \Delta_\pp=\deg(A/\pp)\)，并令
+\begin{equation}
+ \mu_\pp=\len_{A_\pp}\{a\in A_\pp:(\pp A_\pp)^r a=0
+                     \text{ 对某个 }r\ge1\}.
+\end{equation}
+在极小素处这是通常的泛点长度。在嵌入素处它是局部零次上同调的长度，须与任意局部环的 Hilbert--Samuel 重数区分。对 \(d_\pp=d\)，有 \((F_d)_\pp=H^0_{\pp A_\pp}(A_\pp)\)。严格小于 \(\pp\) 的素理想具有更大商维数，故左侧只支撑在局部闭点。反向对 \(\pp^r\) 的有限组生成元清除局部分母，得到被它消去的全局分子，属于 \(F_d\)。
+
+\pg{07}{将重数矩的两次极限改为有限张量商}
+取 \(d\) 个一般有理线性组合 \(u_i\) 作投影坐标，令 \(C_0=\Q[t_1,\ldots,t_d]\) 通过 \(t_i\mapsto u_i\) 作用，\(L=\Frac C_0\)。也可先给线性组合的系数加入独立不定元，同时扩大各基域。令
+\[
+ B=A\otimes_{C_0}L,\quad M=F_d\otimes_{C_0}L,\quad h=\dim_L M,\qquad
+ K_\pp=\Frac(A/\pp).
+\]
+当 \(d=0\) 时 \(L=\Q\)。只对 \(d_\pp=d\) 的伴随素求和。若 \(h=0\)，该层为空。\(B\) 本身可以无限维。对 \(h>0,\ j\ge1\)，在 \(B^{\otimes_L j}\) 中令 \(J_j\) 由各 \(x_i^{(b)}-x_i^{(1)}\ (b\ge2)\) 生成，设
+\[
+ V_j=M^{\otimes_L j}/J_j^{\,1+j(h-1)}M^{\otimes_L j},
+ \qquad T_j(a)=\Tr_L(a^{(1)}\mid V_j).
+\]
+\lead{定理 5　各维重数的有限公式} \(h\) 有限，并且
+\begin{equation}
+ \boxed{\begin{aligned}
+ T_j(a)&=\sum_{d_\pp=d}\mu_\pp^{\,j}\Tr_{K_\pp/L}(\bar a),\\
+ N_{d,j}:=\dim_L V_j&=\sum_{d_\pp=d}\Delta_\pp\,\mu_\pp^{\,j}.
+ \end{aligned}}\label{geom}
+\end{equation}
+\lead{证明}低维支撑张量到 \(L\) 后消失。每个留下的 \(d\) 维分量一般投影的域次数为 \(\Delta_\pp\)。在射影闭包上，\(X_0=0\) 部分的维数至多 \(d-1\)，故一般 \(d\) 个一次式与 \(X_0\) 无公共零点。由分次正规化，齐次坐标环在这些一次式生成的多项式环上有限。比较 Hilbert 首项得到秩，再在 \(X_0=1\) 取分式域即得所述次数。因此 \(M\) 为有限维空间，第 7 页的局部计算给出各点长度。
+
+扩到 \(L\) 的代数闭包，各剩余域扩张可分。一个素点分成 \(\Delta_\pp\) 个几何点，每点的广义特征空间维数为 \(\mu_\pp\)，可由局部组成列逐项扩域看出。若两个张量槽对应不同点，某个生成元的槽差为非零标量加幂零算子，因而可逆。若全部槽属于同一点，每槽极大理想的 \(h\) 次幂已消去对应空间。展开 \(1+j(h-1)\) 个槽差的乘积，至少一槽受到 \(h\) 次极大理想作用，故为零。商中恰保留各同点块。每块维数为 \(\mu_\pp^j\)，第一槽作用的迹为该维数乘相应特征值。对各嵌入求和即证。\fin
+
+这一截断界用于一般投影后的相对张量。原专论式（20.5）使用绝对张量中的全对角，仍需原来的极限。两种构造在顶维给出相同的几何矩。
+
+\pg{08}{区分同重分量，并把几何读数接回算术}
+\lead{推论 5.1　只知数量时} 所有 \(N_{d,j}\) 满足
+\begin{equation}
+ \prod_{d_\pp=d}(1-\mu_\pp z)^{\Delta_\pp}
+ =\exp\left(-\sum_{j\ge1}N_{d,j}\frac{z^j}j\right).
+\end{equation}
+逐因子取形式对数即得。左边次数至多 \(h=N_{d,1}\)，前 \(h\) 项足够。仅凭这组数字，重数相同的分量贡献合并。
+\subt{推论 5.2　保留第一槽乘子时}
+取 \(E=B/\{a:T_1(ab)=0\ \forall b\in B\}\)。由中国剩余定理、式 \eqref{geom} 和可分域的迹配对非退化，\(E=\prod_{d_\pp=d}K_\pp\)。在 \(E\) 中有唯一的 \(u\) 使
+\begin{equation}
+ \boxed{\Tr_L(m_{ua}\mid E)=T_1(a),\qquad
+ T_j(a)=T_1(u^{j-1}a)\quad(a\in E).}\label{weight}
+\end{equation}
+第一式逐因子给出 \(u=(\mu_\pp)_\pp\)，代入便得第二式。因此有乘子标记的第一阶迹已经决定所有高阶迹。由 \(E\) 的本原幂等元分别取各域，域次数给出 \(\Delta_\pp\)，\(A\to K_\pp\) 的核给出 \(\pp\)。若已给定 \(M\) 上的生成矩阵，在其像代数中只需取字长不超过 \(h^2-1\) 的张成表，因为其维数至多 \(h^2\)，一旦停止增长就已稳定。
+\subt{整数挠的读数}
+为避免投影消去整数资料，回到原整数词格 \(L_q=\sum_{|w|\le q}\Z\bar w\subset A\)。其关系从全背景的有理核与整数格相交得到。选 \(L_q\) 的整基，令 \(U_q\) 的列为上一层生成元在此基内的坐标，\(r=\rk L_{q-1}\)。整数正规形给出
+\begin{equation}
+ v_p\#(L_q/L_{q-1})_{\rm tors}
+ =v_p\gcd\{|\det U_q[J,K]|:|J|=|K|=r\}.
+\end{equation}
+空子式取一。这是因为满秩子式的最大公因数等于所有非零不变因子的乘积。换成原专论式（20.5）所用的张量及对角商时，先按其定义形成有理商，再在商中取标记词的整数张成，也能用同一办法读出各层格指数。本文的有限张量公式消去了几何侧的两次极限，尚未给出整数挠侧的同一有限截断公式。
+\lead{例}在 \(\Q\) 中标记 \(x=1/p\)，其中 \(p\) 为素数。此时 \(L_q=p^{-q}\Z\)，相邻层的挠群阶等于 \(p\)。改为标记 \(x=1\)，同一代数、同一次数、同一长度，挠群阶却恒为一。由此可见保留生成元位置的作用。
+
+
+\pg{09}{同一计数的两种尺度与全局高度}
+设 \(T\) 是 \(D\) 维有理向量空间上的任意线性算子。取满格基，在此基内令
+\[
+ W_q=[I,T,\ldots,T^q],\quad \Lambda_q=W_q\Z^{D(q+1)}.
+\]
+令 \(B_q\) 为 \(W_q\) 各列在 \(\Lambda_q\) 一组整基中的坐标矩阵，记 \(D_q=\det(B_q B_q^{\mathsf T})\)。令 \(C_q(R)\) 计 \(\|b\|_2\le R\) 的整数向量产生的不同 \(W_q b\)，\(N_q\) 则把条件改为 \(\|b\|_1\le(q+1)^2\)。在每个位置 \(v\) 的代数闭包中，令 \(\alpha_{v,i}\) 为 \(T\) 的全部特征根，按代数重数计，\(|p|_p=p^{-1}\)。
+\subt{定理 6　由重复和到算子高度}
+\begin{equation}
+ \boxed{\begin{aligned}
+ \hs(T)&:=\lim_{q\to\infty}\frac{\log N_q}{Dq}
+ =\lim_{q\to\infty}\frac{\log D_q}{2Dq}\\
+ &=\frac1D\sum_v\sum_{i=1}^D\log\max(1,|\alpha_{v,i}|_v).
+ \end{aligned}}\label{entropy}
+\end{equation}
+\(T=m_x\) 时得到原专论式（24.5）的单元素全局高度。一般 \(T\) 也可按有理标准形分块，在 \(\prod_j\Q[t]/(f_j)\) 中取乘以 \(t\) 的算子实现同一计数。
+\lead{证明第一步} \(W_q\) 中相邻两层的关系 \(T^{i+1}e_j=\sum_l T_{lj}T^i e_l\) 清去固定分母后给出 \(Dq\) 条长度一致有界的独立整数核向量。由最高层逐次消去可知它们张成实核。逐项取整，核格覆盖半径为 \(O_T(q)\)。像格在 \(W_q\) 的单位球像所定范数中的覆盖半径至多 \(D/2\)，因为可从 \(B_q\) 中任选一组实基列展开目标向量，再将每个系数取至最近整数。将第 4 页的夹逼用于 \(R\) 至少为固定正数乘 \(q^{3/2}\) 的情形，得
+\[
+ C_q(R)=\kappa_D\sqrt{D_q}\,R^D(1+O_T(q/R)).
+\]
+用 \(R=(q+1)^2/\sqrt{D(q+1)}\) 与 \(R=(q+1)^2\) 夹住 \(N_q\)，得 \(\log N_q=\tfrac12\log D_q+O_T(\log(q+2))\)。
+\lead{第二步} \(D_q=[\Lambda_q:\Z^D]^2\det(W_qW_q^{\mathsf T})\)。有限处指数的 \(p\) 部由最大绝对满阶子式给出，这是局部整数正规形。实处由 Cauchy--Binet 公式，平方根与最大绝对子式相差至多多项式倍。在各处作 Jordan 换基，左右是固定基变换及其分块重复，逐列展开子式只改变常数倍。每行的增长至多为多项式乘 \(\max(1,|\alpha|_v)^q\)，每个 Jordan 块选第 0 或第 \(q\) 次幂的列便达对应指数下界。只有有限多个素数有非整矩阵元。取对数除以 \(Dq\) 即证。\fin
+
+\pg{10}{从普通全局高度读回约化乘法}
+先取非零有限维交换有理代数 \(A\)，仅留加法坐标、单位 \(e\) 和函数 \(H(x)=\hs(m_x)\)。这里加法坐标指能取元素和与整数倍。作为有理向量空间，有理倍也由加法唯一确定。对 \(D\) 维有理算子 \(T\) 写
+\[
+ H_T(m)=\hs(mI+T),\qquad S_r(T)=D^{-1}\Tr(T^r).
+\]
+\lead{定理 7　两个平移尺度} 对正整数 \(m\) 足够大有收敛展开
+\begin{equation}
+ H_T(m)-H_T(2m)+\log 2
+ =\sum_{r\ge1}\frac{(-1)^{r-1}(1-2^{-r})}{r\,m^r}S_r(T).
+ \label{twoscale}
+\end{equation}
+在任一有限处，\(\max(1,|m+\alpha|_v)=\max(1,|\alpha|_v)\)，所以相减时分母项全部消失。实处 \(m>1+\max_i|\alpha_{\infty,i}|\) 时所有根都越过截断，展开 \(\log|1+\alpha/m|\)，共轭配对即得实迹。只取 \(m=2^a\) 也能先后求出每项系数，无需预知 \(D\)。
+\subt{在算术高度上直接取混合差分}
+令 \(\Delta_{\mathbf v}=\Delta_{v_1}\cdots\Delta_{v_j}\)，\(\tau(a)=\Tr(m_a)/\dim_\Q A\)。由式 \eqref{twoscale} 及式 \eqref{formal}，
+\begin{equation}
+ \boxed{\begin{aligned}
+ \tau(v_1\cdots v_j)
+ &=\frac{(-1)^{j-1}}{(j-1)!(1-2^{-j})}\\
+ &\quad\cdot\lim_{m\to\infty}m^j\bigl(
+ \Delta_{\mathbf v}H(me)-\Delta_{\mathbf v}H(2me)\bigr).
+ \end{aligned}}\label{traceLimit}
+\end{equation}
+差分展开只涉及有限多个方向和，所有低于 \(j\) 阶的项被消去。第 \(j\) 项恰给出 \(j!\) 倍乘积迹，余项乘 \(m^j\) 后趋零。此式与原式（1.1）的区别是这里读回规范迹 \(\tau\)。
+
+\lead{推论}令 \(B_2(x,y)=\tau(xy)\)，\(B_3(x,y,z)=\tau(xyz)\)。根基 \(\ker B_2=\Nil A\)。事实上，把 \(A\) 扩到代数闭包后，各局部块的迹均为块长度乘剩余值。权重在特征零下非零，约化商上的迹型非退化。故可由
+\[
+ B_2(w,z)=B_3(x,y,z)\quad\text{对所有 }z
+\]
+求出 \(w=xy\bmod\Nil A\)。当 \(A\) 约化时，原乘法完全确定。若还约定原始读数为归一化迹，则判零表也已恢复。
+
+\subt{两次取值便可判幂零}
+\begin{equation}
+ \boxed{x\in\Nil A\quad\Longleftrightarrow\quad H(x)=H(2x)=0.}\label{nilzero}
+\end{equation}
+幂零元的全部特征值为零。反过来，若 \(H(x)=0\)，任一非零特征值都是代数整数，且全部共轭的模至多为一。其范数为非零整数，迫使这些模全为一，因而 \(H(2x)>0\)。所以双零只能发生在幂零元上。更精确地，若 \(H(x)=0\)，则 \(H(2x)/\log 2\) 就是非零特征值按重数占的比例。
+
+\pg{11}{有限个平移值足够，但普通高度会丢掉什么}
+\lead{定理 8　固定节点的有限恢复}已知 \(D\) 时，不要求特征根大小或分母的先验界。取 \(4D+1\) 个整数平移 \(m=0,2,\ldots,8D\)，记
+\[
+ Y_m=\exp(2D H_T(m)),\qquad
+ c_T=\prod_{p<\infty}\prod_{i=1}^D\max(1,|\alpha_{p,i}|_p).
+\]
+则次数至多 \(2D\) 且在至少 \(3D+1\) 个节点取值为 \(Y_m\) 的多项式唯一，等于
+\begin{equation}
+ \boxed{P_T(z)=c_T^2\det(zI+T)^2.}\label{fixed}
+\end{equation}
+对每个无穷处的根，\(|m+\alpha|<1\) 最多发生在一个节点。故最多 \(D\) 个读数受截断影响。其余节点上根的绝对值之积即行列式的绝对值。两候选至少在 \(2D+1\) 点相同，故唯一。除以首项系数再取首一平方根，可由 Newton 恒等式获得全部幂和。
+
+可直接解齐次线性方程 \(R(m)=Y_mL(m)\)，其中 \(\deg R\le3D,\ \deg L\le D\)。取 \(L\) 消去例外节点即有非零解。任一非零解的 \(R-P_TL\) 至少有 \(3D+1\) 个根，故恒为零，且 \(L\ne0\)。这是精确读数的充分样本数，未断言最小。
+\subt{两类不可忽略的信息损失}
+\lead{一、读数权重}在 \(\Q[t]/(t^2-2)\) 上，\(\lambda_0(a+bt)=a\) 与 \(\lambda_1(a+bt)=a-b\) 均归一且分离。两者使用同一乘法，普通高度函数处处相同，却仅前者将 \(t\) 判零。
+
+\lead{二、幂零乘法}把同一有理空间的基记为 \(1,x,y,z\)。在下列两个代数中分别赋予它们表示
+\[
+ \Q[t]/(t^4):\ (1,t,t^2,t^3),\qquad
+ \Q[u,v]/(u^2,v^2):\ (1,u,v,uv).
+\]
+都取常数项加 \(z\) 系数为泛函。两配对均非退化，因为 \(1,z\) 与 \(x,y\) 分别配对，检查矩阵即得。两者任意元素的普通高度都是常数项的有理高度，但 \(x^2\) 分别为 \(y,0\)，\(x^3\) 的读数分别为 \(1,0\)。两者极大理想模平方的维数分别为一与二，因而连无标记代数也不同构。
+\panel{上面第二个例子甚至保留了相同的线性读数坐标。要看清幂零乘法，还需要让读数参与乘法后的下一次复合。}
+
+\pg{12}{把所有原始读数放入一张全局高度表}
+设 \(n=\dim_\Q A<\infty,\ g=\dim_\Q G\)。取 \(G^*\) 的一组基，与 \(\pi\) 复合得到 \(\lambda_i\)，可使每个 \(\lambda_i(e)=1\)。具体取 \(\pi(e)\) 为首基向量，再按字长、字典序依次加入独立的词像。若对偶基为 \(l_i\)，可用 \(l_1,l_1+l_2,\ldots,l_1+l_g\)。这样只涉及原始零关系与标记次序。它们满足
+\[
+ [\,\lambda_i(az)=0\ \forall i,z\,]\ \Longrightarrow\ a=0 .
+\]
+\lead{构造}记 \(P_i(z)=\lambda_i(z)e\)，把一次读数作为下一次输入的单位方向。取
+\begin{equation}
+ \boxed{\mathcal T_x=\bigoplus_{i=1}^g(m_x+iP_i),\qquad
+ H_*(x)=\hs(\mathcal T_x),\qquad D=ng.}\label{feedback}
+\end{equation}
+\(i\) 是通道的正整数编号。这里仍用式 \eqref{entropy} 的同一种整数计数。输入算子随 \(x\) 仿射变化，不要求不同算子彼此交换。用这一张函数表替代普通高度，不再另给各 \(\lambda_i\)。
+\subt{定理 9　有限维完整重构}
+\panel{已知有理加法坐标、单位 \(e\) 以及 \(x\mapsto H_*(x)\)，可唯一确定 \(g,n\)、选定的全部读数、乘法、读数核和式 \eqref{field} 的标量环。若还保留原生成元的位置，便恢复原始判零表。允许任意幂零根基，允许每个单独的配对都退化。}
+\lead{证明第一步　拆出大小}令 \(S_r(x)=\Tr(\mathcal T_x^r)/D\)。因为 \(\mathcal T_{x+me}=\mathcal T_x+mI\)，可由式 \eqref{twoscale} 求得 \(S_r(x)\)。每个 \(P_i\) 为秩一幂等元，故
+\[
+ S_1(0)=\frac{g+1}{2n},\qquad S_2(0)=\frac{(g+1)(2g+1)}{6n}.
+\]
+因而
+\begin{equation}
+ g=\frac{3S_2(0)/S_1(0)-1}{2},\qquad n=\frac{g+1}{2S_1(0)}.
+ \label{sizes}
+\end{equation}
+若给定坐标基，\(n\) 也可直接数出，且 \(1\le g\le n\)。已知 \(D\) 时每个方向用式 \eqref{fixed} 还原幂和。若只知 \(n\)，可在单位方向用 \(H_*(2e)\) 确定 \(g\)。事实上
+\[
+ n(H_*(2e)-\log2)=\frac1g\sum_{i=1}^g\log(1+i/2)
+\]
+是严格递增序列的前段平均，故逐个比较即得。
+
+\pg{13}{按次数分出每个通道，再解出乘法}
+\lead{证明第二步　矩的分离}记 \(a_{i,k}(x)=\lambda_i(x^k)\)，
+\(F_i(w)=\sum_{k\ge0}a_{i,k}(x)w^k\)，其中常数项为 1。对任意 \(k,s\ge1\)，有
+\begin{equation}
+ \boxed{\frac{D}{k+s}[t^k]S_{k+s}(tx)
+   =\sum_{i=1}^{g}\frac{i^s}{s}[w^k]F_i(w)^s.}\label{fusion}
+\end{equation}
+事实上，由秩一行列式恒等式，
+\[
+ \det(I-z\mathcal T_{tx})=\det(I-ztm_x)^g
+       \prod_{i=1}^{g}\left(1-iz\,\lambda_i((I-ztm_x)^{-1}e)\right).
+\]
+括号中的读数即 \(F_i(zt)\)。两边取负形式对数。左边是 \(\sum_{r\ge1}D S_r(tx)z^r/r\)，右边首因子的负对数只含两变元等次项，其余项为 \(\sum_{i=1}^g\sum_{s\ge1}i^s z^s F_i(zt)^s/s\)。比较 \(z^{k+s}t^k\) 的系数即得式 \eqref{fusion}。
+\[
+ \frac1s[w^k]F_i(w)^s
+ =a_{i,k}(x)+\frac1s[w^k]\left(1+\sum_{\ell=1}^{k-1}a_{i,\ell}(x)w^\ell\right)^s .
+\]
+逐阶扣去已知部分，令 \(s=1,\ldots,g\)，剩余线性方程的矩阵为 \((i^s)_{s,i=1}^g\)，即 Vandermonde 矩阵乘可逆对角阵。它的行列式为 \(g!\prod_{i<j}(j-i)\ne0\)。故只从一张实值函数表就能恢复所有 \(a_{i,k}\)。在 \(g=1\) 时直接化为
+\begin{equation}
+ \boxed{\lambda(x^k)=\frac n{k+1}[t^k]S_{k+1}(tx).}\label{one}
+\end{equation}
+\lead{第三步　只用前三阶}令 \(B_i,T_i\) 分别为 \(a_{i,2},a_{i,3}\) 的归一化极化形式，按式 \eqref{formal} 可用差分计算。那么
+\begin{equation}
+ \boxed{xy=w\quad\Longleftrightarrow\quad
+ B_i(w,z)=T_i(x,y,z)\quad(\forall i,z).}\label{product}
+\end{equation}
+存在性由构造保证，唯一性由联合分离保证。第一阶给出各 \(\lambda_i\) 和它们的共同核。至此定理 9 得证。\fin
+
+给定坐标基后，只需取至多三个基向量的和，允许重复。取 \(t=0,\ldots,g+3\) 足够插值，因为 \(S_r(tx)\) 的次数至多为 \(r\)。每个插值点最多使用 \(4ng+1\) 个平移值。这里只计精确读取次数，并未估计近似高度带来的误差。
+
+\pg{14}{双向定理的范围与普通高度的全部歧义}
+\lead{定理 10　带标记的双向重构}令词标记与次序固定，要求交换相容，比较仅依赖形式差，判零差构成饱和加法子群且不含单位。下列三类资料彼此确定。
+\begin{enumerate}[label=\arabic*.]
+\item 由两列重复给出的所有真假比较，或满足式 \eqref{pos}、\eqref{posunique} 的正零表经唯一补全所得的比较。
+\item 由这些标记生成、读数映射满射的分离有理模型 \((A,G,\pi)\)，按保留生成元、单位和读数映射的同构分类。采用正表输入时限制在可唯一补全的模型。
+\item 按字长递增的词表 \(S_q\) 上，式 \eqref{pair} 所需的标记高度族 \(\mathcal G_{S_q}\)。只取确由该类模型产生的高度族。
+\end{enumerate}
+在有限维时可以再加入第四类资料，即标记生成元、加法坐标、单位以及固定选基规则下的单个算子高度函数 \(H_*\)。上述对应均不要求先知道原输出属于哪个数域。
+
+\lead{证明}第 3 页完成第一类与第二类的互逆。式 \eqref{proj}、\eqref{pair} 从第三类恢复每一层的核，限制到整数点再取并即为第一类。第二类通过整数商基给出第三类。对第四类，式 \eqref{feedback} 为正向构造，定理 9 给出逆向。所有构造保留生成元的标签。恢复的最小模型中不存在额外不可见理想，允许任意加入这种理想时只能恢复商。\fin
+\subt{普通高度恢复后，还缺多少读数资料}
+现在假设 \(A\) 有限维且约化，乘法已由式 \eqref{traceLimit} 恢复。所有可能的有符号零表恰与下列有理子空间一一对应，
+\begin{equation}
+ \boxed{W\subset A,\quad \tau(W)\ne0,\quad AW=A,\qquad
+ H=W^\perp=\{x:\tau(wx)=0\ \forall w\in W\}.}\label{missing}
+\end{equation}
+这里 \(AW\) 指生成的理想。迹配对非退化，故取两次正交补恢复原空间。条件 \(e\notin H\) 等价于 \(\tau(W)\ne0\)。又 \(\{a:aA\subset H\}=\Ann(W)\)，在有限个域的直积上该消灭子为零等价于每支投影均非零，亦即 \(AW=A\)。这证明了分类。
+\lead{推论}若只需一个归一化有理读数，则 \(W=\Q c,\ \tau(c)=1\)，且 \(c\) 可逆。原读数为 \(\lambda(x)=\tau(cx)\)。约定 \(\lambda=\tau\) 即选定 \(c=1\)。若不给此约定，单靠普通高度只能确定式 \eqref{missing} 中所有读数核的候选范围。
+
+\subt{普通高度未标出单位时}
+只求约化代数的同构类时，单位也可省去。取任何满足 \(H(u)=0,\ H(2u)=\log2\) 的 \(u\)，原单位保证存在。由式 \eqref{nilzero} 后的比例公式，\(u\) 在所有剩余域上均非零，且在每处的绝对值都为一。故 \(H(u^{-1}x)=H(x)\)。在同一加法群上以 \(u\) 为单位，乘法改成 \(x\star y=u^{-1}xy\)，高度不变。以这个 \(u\) 代替 \(e\) 应用定理 7，便恢复该乘法模幂零根基。映射 \(x\mapsto u^{-1}x\) 给出到原约化代数的同构。若要求原坐标里的乘法，仍须区分 \(e\) 与 \(-e\)。
+
+\pg{15}{三组能直接核查的算例}
+\subt{一、仅凭计数高度读回一个二次关系}
+取 \(A=\Q[t]/(t^2-2)\)，\(\lambda(a+bt)=a\)。按 \(S=(1,t,t^2,t^3)\) 排列，\(B=(1,0,2,0)\)。\(D(0)=5\)，重复第一项、第三项，或并入两者之和，得到
+\[
+ D(e_1)=6,\qquad D(e_3)=9,\qquad D(e_1+e_3)=14.
+\]
+重复第二项或第四项不改变行列式。用式 \eqref{pair}，
+\[
+ \Pi_S=\frac15\begin{pmatrix}1&0&2&0\\0&0&0&0\\2&0&4&0\\0&0&0&0\end{pmatrix}.
+\]
+故 \(a+bt+ct^2+dt^3\) 判零恰当 \(a+2c=0\)。在二次以内再测试乘 \(t\) 后是否判零，得到 \(2b=0\)，于是全背景的二次关系由 \(t^2-2\) 张成。若已知维数上界二，定理 4 保证没有其他未检出的乘法关系。
+\subt{二、同一条直线上的嵌入分量}
+取 \(A=\Q[x,y]/(x^2,xy^2)\)，定义 \(\lambda(y^k)=k!,\ \lambda(x)=0,\ \lambda(xy)=1\)。这给出一张实际可分离的零表。若元素 \(f(y)+x(a+by)\) 的 \(f\ne0\)，用 \(y^N\) 作背景，\(N\ge2\) 时读数除以 \(N!\) 是关于 \(N\) 的非零多项式。若 \(f=0\)，用 \(1,y\) 分别读出 \(b,a\)。
+
+从式 \eqref{ranks} 可读出 \(H_1(q)=q+1+\min(q,2)\) 与 \(H_x(q)=\min(q+1,2)\)，因为标记词中仅保留 \(1,y,\ldots,y^q\) 与次数允许的 \(x,xy\)。前者最终一阶差分为一，后者稳定为二。
+
+顶维是一条重数一的直线。\(F_0=(x)\) 以 \(x,xy\) 为基，原点的嵌入长度为二。令 \(j=2\)，槽差作用的平方把 \(x\otimes x\) 送到 \(-2xy\otimes xy\)，三次为零，恰达式 \eqref{geom} 的截断界。若把关系改为 \(xy^2(y-1)^2=0\) 并保留 \(x^2=0\)，出现两个同重嵌入点。此时
+\[
+ N_{0,j}=2\cdot2^j,\qquad T_j(a)=2^j\big(a(0,0)+a(0,1)\big).
+\]
+分离两点可用 \(E\) 中的本原幂等元 \(1-y,y\)。
+\subt{三、普通高度看不见的平方零理想}
+取 \(A=\Q[u,v]/(u,v)^2\)，用基 \(1,u,v\) 上的两行 \((1,1,0),(1,0,1)\)。两行单独都退化，联合配对却能分离。取 \(x=-25/2+12u+24v\)。合并算子维数 \(D=6\)。在二十五个固定平移上，\(4,8,12,16,18\) 五处发生截断。没有输入这五个位置，按定理 8 解方程仍能得到首项系数 \(4096\) 及完整特征多项式。验算见随稿程序。
+
+\pg{16}{结论、验证与文献}
+\linespread{1.2}\selectfont\setlength{\parskip}{1pt}
+\noindent{\sffamily\bfseries\color{sea}四条原公式在本稿中的发展}\par
+\begingroup\renewcommand{\arraystretch}{1.18}\small
+\noindent\begin{tabular}{@{}p{.17\linewidth}p{.35\linewidth}p{.418\linewidth}@{}}
+\toprule
+原专论 & 本文增加的结论 & 仍须保留的条件\\\midrule
+第 2 项 & 式 \eqref{formal} 的向量值极化，式 \eqref{fusion} 的逆向抽取 & 单位、实验接续规则，或逆向时的加法坐标。\\
+第 3 项 & 式 \eqref{ranks} 由计数高度恢复秩，式 \eqref{geom} 与式 \eqref{weight} 读出重数 & 一般投影及第一槽乘子。无标记的总数只能合计。\\
+第 7 项 & 式 \eqref{proj} 保留计数比例，式 \eqref{entropy} 保留指数增长率 & 有限词表的高度族与单元素的高度不同。\\
+第 8 项 & 式 \eqref{field} 给出内在域的充要判据 & 要求标量含于可见代数。任意外部域未必唯一。\\
+\bottomrule
+\end{tabular}
+\endgroup
+\subt{复算说明}
+在同一目录中分别用 Python 3 和 SymPy 运行下列文件。检查采用整数或有理数运算。算术高度中的对数通过比较指数化之前的整数或代数恒等式处理。
+
+\lead{Relation-Checks.py}核对投影、关系核、最大子式、由计数高度恢复秩的直接公式、字长界与普通高度的反例。
+\lead{Geometry-Checks.py}直接对槽差作用取像，检查 \(j=1,2,3\) 时的商维、乘子迹以及同重分量的分离。
+\lead{Spectral-Checks.py}检验三种有限维代数的式 \eqref{fusion}、全部 29 个基向量乘积和含五个受截断节点的平移反演。
+\subt{结论的范围}
+定理 10 讨论数据对结构的确定性。一般无限表上仍有全称量词。没有从有限个裸真假问题推断任意未知维数的统一算法。近似高度的稳定性、平移取样的最小数目、整数挠的统一有限截断仍需研究。复算不覆盖全称断言。
+\subt{基础文献与依赖}
+\begingroup\small
+\noindent [1]《算术高度几何》，第一版，2026。第 2、4、20、24、25 节。本文的关系商、极化与高度记号据此统一。
+
+\noindent [2] B. Mourrain, \href{https://arxiv.org/abs/1609.05720}{Polynomial-exponential decomposition from moments}. 有限秩矩与商代数的背景。
+
+\noindent [3] C. Miyazaki and W. Vogel, \href{https://arxiv.org/abs/alg-geom/9602022}{Towards a theory of arithmetic degrees}. 嵌入分量的长度重数。
+
+\noindent [4] The Stacks Project, \href{https://stacks.math.columbia.edu/tag/00L9}{Associated primes}，\href{https://stacks.math.columbia.edu/tag/0BIL}{Trace pairing}。第 7--9 页与第 11 页所用的标准交换代数事实。
+
+\noindent [5] D. Eisenbud, Commutative Algebra with a View Toward Algebraic Geometry, Springer, 1995. 维数、正规化和 Hilbert 多项式。
+\endgroup
+\end{document}

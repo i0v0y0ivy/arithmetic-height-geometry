@@ -1,0 +1,254 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Chinese fonts: Noto CJK SC or Fandol.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=25pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,booktabs,unicode-math,xcolor,fancyhdr}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}}{\setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]\setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{132F43}
+\definecolor{teal}{HTML}{006961}
+\definecolor{tint}{HTML}{ECF6F4}
+\definecolor{mute}{HTML}{465F70}
+\definecolor{rulec}{HTML}{A3C9C5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,unicode,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={整除极值与模形式},pdfsubject={从二元三次型到 Hecke 迹与拉马努金卷积},pdfauthor={}}
+\parindent=0pt \parskip=4.5pt plus 1pt minus 1pt
+\linespread{1.29}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}\bfseries 算术高度几何\quad / \quad 模形式}
+\fancyhead[R]{\sffamily\small\color{mute}研究札记\qquad 2026 年 12 月 20 日}
+\fancyfoot[L]{\sffamily\small\color{mute}整除极值与模形式}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage\enspace / \enspace 7}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height .65pt\hfill}}
+\newcommand{\hd}[2]{\pdfbookmark[1]{#2}{sec#1}\noindent{\sffamily\bfseries\color{teal}#1\quad}\textcolor{ink}{\sffamily\bfseries\fontsize{20pt}{28pt}\selectfont #2}\par\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\key}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\boxeq}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{7pt}\noindent\colorbox{tint}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\color{ink}$\displaystyle #1$}}\par\endgroup\smallskip}
+\newcommand{\note}[1]{\par\vfill{\color{rulec}\hrule height .55pt}\par{\small\color{mute}#1}\par}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\rk}{\operatorname{rank}}\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\D}{\Delta}\newcommand{\HH}{\mathcal H}
+\renewcommand{\arraystretch}{1.19}
+\raggedbottom\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\hd{01}{整除极值与模形式}
+从拉马努金函数的加法卷积出发，可以看到两种规律。沿素数幂读取系数会产生互补的行列式。换成三次型的两点整除观测，又能逐项重建这条卷积所用的系数。以下给出推导，并标明所用的经典定理。
+\sub{一个可以直接检验的四次方}
+置 \(q=e^{2\pi iz}\)，\(\operatorname{Im}z>0\)。定义
+\[
+ \Delta(z)=q\prod_{m\ge1}(1-q^m)^{24}=\sum_{n\ge1}\tau(n)q^n,\qquad
+ B(n)=[q^n]\Delta^2=\sum_{j=1}^{n-1}\tau(j)\tau(n-j).
+\]
+固定任意素数 \(p\)，令 \(b_j=B(p^j)\)。将相邻的系数排成汉克尔矩阵
+\[
+ \HH_s(r)=(b_{r+i+j})_{0\le i,j<s},\qquad H_s(r)=\det\HH_s(r),\quad H_0(r)=1.
+\]
+\key{定理一}对每个整数 \(r\ge0\)，有
+\boxeq{\begin{aligned}
+ H_3(r)&=-p^{23(r+1)}B(p)^2 B(p^{r+2}),\\
+ H_4(r)&=\phantom{-}p^{46(r+2)}B(p)^4,\\
+ H_s(r)&=0\qquad(s\ge5).
+\end{aligned}}
+这里 \(B(1)=0\)。若 \(B(p)\ne0\)，任意起点的无限矩阵秩都恰为四。若 \(B(p)=0\)，整条素数幂子列为零。证明见第 2 页，两个情形均不需要预设非消失性。
+\sub{把 \(p=2\) 代进去}
+由乘积展开，\(b_0,\ldots,b_6\) 依次为
+\[
+ \begin{gathered}
+ 0,\quad 1,\quad 1080,\quad 4857920,\quad 18293091840,\\
+ -22894623780864,\quad 10816158495375360 .
+ \end{gathered}
+\]
+把这七个整数按下列方式排列，直接计算得
+\[
+ \begin{vmatrix}
+ b_0&b_1&b_2&b_3\\b_1&b_2&b_3&b_4\\b_2&b_3&b_4&b_5\\b_3&b_4&b_5&b_6
+ \end{vmatrix}=4951760157141521099596496896=2^{92}.
+\]
+更短的三阶式只用四个非平凡系数。将 \(r=0\) 展开得
+\[
+ b_1^2b_4-2b_1b_2b_3+b_2^3=p^{23}b_1^2b_2 .
+\]
+\note{第 2—3 页给出任意维数下的互补公式与秩公式。第 4—5 页计算局部整除极值并证明深度最优性。第 6 页从三次型返回 \(\tau(n)\)。第 7 页列出验算范围及文献。}
+
+\clearpage
+\hd{02}{为什么三阶与一阶、四阶与零阶成对}
+取 \(S_k(\Gamma_0(M))\) 中任意 \(d\ge1\) 维的 \(T_p\) 稳定子空间 \(V\)，\(p\nmid M\)，特征平凡。令 \(T=T_p|_V,\ c=p^{k-1}\)。对 \(f\in V\)，本页用 \(b_j=[q^{p^j}]f\) 定义上一页的矩阵。
+\sub{定理二　互补行列式}
+假设 \(b_0=\cdots=b_{d-2}=0\)（\(d=1\) 时为空条件），记 \(t=b_{d-1}\)。对 \(0\le a\le d\) 和 \(r\ge0\) 均有
+\boxeq{H_{d+a}(r)=(-1)^a c^{a(r+a)}t^{2a}H_{d-a}(r+2a).}
+当 \(a=0\) 时等式按恒等式理解。特别地，若 \(t\ne0\)，则 \(H_{2d}(r)\ne0\)。
+\sub{证明　先算生成函数的分子}
+令 \(\lambda(g)=[q]g\)。经典 Hecke 递推 [1] 给出 \(T_{p^j}=U_j(T)\)，其中 \(U_0=1,\ U_1=X,\ U_{j+2}=XU_{j+1}-cU_j\)。故
+\[
+ \sum_{j\ge0} b_j z^j=\lambda\big((I-zT+cz^2I)^{-1}f\big)
+ =\frac{t z^{d-1}}{P(z)},\qquad P(z)=\det(I-zT+cz^2I).
+\]
+最后一步来自伴随矩阵。分子是 \(z^i(1+cz^2)^{d-1-i}\)（\(0\le i<d\)）的线性组合。依次比较最低项，前 \(d-1\) 个系数为零，只留下所示一项。于是 \(t=0\) 时所有 \(b_j=0\)。分母次数为 \(2d\)，故序列秩至多 \(2d\)。
+\sub{证明　再用分母的对称性}
+写 \(P(z)=\sum_{j=0}^{2d}(-1)^je_j z^j\)，\(1/P(z)=\sum_{j\ge0}h_jz^j\)，越界系数置零。比较倒数多项式可得
+\[
+ P(z)=c^dz^{2d}P(1/(cz))\quad\Longrightarrow\quad e_{d+u}=c^u e_{d-u}.
+\]
+由 \(b_j=t h_{j-d+1}\)，令 \(L=d+a,\ m=r+a\)。反转行，再用矩形的 Jacobi–Trudi 公式及其对偶 [2]，
+\[
+ H_L(r)=(-1)^{\binom L2}t^L
+ \det(h_{m+j-i})_{i,j=1}^{L}
+ =(-1)^{\binom L2}t^L\det(e_{L+j-i})_{i,j=1}^{m}.
+\]
+将 \(e_{L+j-i}\) 代成 \(c^{a+j-i}e_{d-a+i-j}\)。行列因子共给出 \(c^{am}\)，转置后正是 \(d-a\) 阶、起点 \(r+2a\) 对应的行列式。反转行的符号比为 \((-1)^a\)。这就得到定理二。
+\sub{一个低维核对}
+当 \(d=1\) 时，公式直接化为 \(b_rb_{r+2}-b_{r+1}^2=-c^{r+1}b_0^2\)。这也可对二阶递推取相邻两列的行列式得到。
+\note{应用于 \(f=\Delta^2\) 时，一级权 24 的尖形式空间维数是 2 [3]，且 \(b_0=0\)。取 \(a=1,2\) 得定理一。整个证明不需要求 Hecke 特征值，也允许重根。}
+
+\clearpage
+\hd{03}{从算术秩读出 Hecke 迹矩阵}
+改为读取算子的迹，无需首项消失。沿用 \(V,T,c\)，假定 \(T\) 的特征多项式整系数，设
+\[
+ Q_p(X,Y)=\det(XI-YT),\quad u_n=\Tr(T_{p^n}|_V),\quad
+ \mathcal U_m(r)=(u_{r+i+j})_{0\le i,j<m}.
+\]
+有 \(s\) 个互异特征值 \(\lambda_i\)，重数为 \(m_i\)。在前稿 [甲] 中，\(b(Q)\) 为保证任取 \(b+1\) 个互异整数点时，若各函数值非零，其最大公因数整除所有点对的差向量函数值之积的最小正整数 \(b\)。令 \(r_j(Q)\) 为 \(j\) 阶常系数齐次微分作用于 \(\log Q\) 所得有理函数的张成维数。
+\sub{定理三　秩加倍，判别式平方}
+对每个 \(r\ge0\)，由 [甲] 的全线性分裂情形及下述计算，
+\boxeq{\frac12\rk_{\Q}(u_{r+i+j})_{i,j\ge0}=s=b(Q_p)=\sup_{j\ge1}r_j(Q_p).}
+令 \(P_0(X)=\prod_{i=1}^s(X-\lambda_i)\)。最大非零首部行列式精确为
+\boxeq{\det\mathcal U_{2s}(r)=(-1)^s c^{s(s+r)}
+ \left(\disc(P_0)\prod_{i=1}^s m_i\right)^2.}
+\key{证明}迹给出 \(u_n=\sum_i m_i U_n(\lambda_i)\)。每一项满足二阶递推，所以总秩至多 \(2s\)。先设 \(Z^2-\lambda_i Z+c\) 的两个根 \(\alpha_i,\beta_i\) 不同，则
+\[
+ U_n(\lambda_i)=\frac{\alpha_i^{n+1}-\beta_i^{n+1}}{\alpha_i-\beta_i}.
+\]
+按 [乙] 的带权幂和行列式，分解成范德蒙德矩阵、权对角阵与原矩阵转置。第 \(i\) 对根的权乘积乘上其内部差的平方是 \(-m_i^2 c^{r+1}\)。两对根之间的四个差之积是两二次式的结式 \(c(\lambda_i-\lambda_j)^2\)，在行列式中再平方。合并即得。两边均为 \(\lambda_i\) 的多项式，故允许每对内部重根。右端非零，秩的下界随即成立。
+\sub{只用迹，怎样找到 \(s\)}
+令 \(G=(\Tr(T^{i+j}))_{0\le i,j<d}\)，同理有 \(\rk G=s\)。因 \(U_j\) 首一，可由 \(u_0,\dots,u_{2d-2}\) 还原 \(G\)。
+\sub{整数层面的加强}
+对每个素数 \(\ell\ne p\)，\(\mathcal U_{2d}(r)\) 在 \(\Z_\ell\) 上与 \(G\oplus G\) 等价，故每个 Smith 不变量都重复两次，包括零项。事实上，取
+\[
+ A=\Z_\ell[X]/(\det(XI-T)),\quad C=A[z]/(z^2-Xz+c),\quad y=z-X.
+\]
+令 \(\Phi(a+yb)=\Tr_{A/\Z_\ell}(a)\)。乘 \(X\) 与 \(T\) 的特征多项式相同。由 \(y^2=-Xy-c\)，\(\Phi(uv)\) 在基 \(X^i,yX^i\)（\(0\le i<d\)）下给出 \(G\oplus(-cG)\)。又 \(z\) 是单位，\(X=z+c/z\)，由 \(z\) 的首一关系 \(z^d\det((z+c/z)I-T)=0\) 知其前 \(2d\) 个幂构成基。由递推 \(\Phi(z^j)=u_j\)，换至此基并在一侧乘 \(z^r\) 即证。
+\note{矩阵等价允许分别对行与列作可逆变换。这里用到 \(c\) 为单位，故未断言 \(\ell=p\) 时仍成立。}
+
+\clearpage
+\hd{04}{一个两点整除极值的全部取值}
+设 \(K\) 为三次域。取 Delone–Faddeev 对应下代表其整数环的不可约整二元三次型 \(F\)。这保证对应三次环在每个素数处极大。以下公式也逐素数适用于在该处极大的型。沿用 [甲] 第 13 节，置 \(v_p(0)=+\infty\)，并定义
+\[
+ D_p(N)=\min_{\substack{x,y\in\Z^2,\ x\ne y,\ F(x)F(y)\ne0\\
+                          p^N\mid F(x),\ p^N\mid F(y)}}v_p(F(x-y)),\qquad N\ge1 .
+\]
+因此 \(D_p(N)\) 是输入值都能被 \(p^N\) 整除时，差向量的函数值必有的最大整除深度。整可逆变换不改变该量。在 \(\Z_p\) 中构造的点可取充分精确的整数近似，保持所有有限整除条件并避开零值。
+\sub{定理四　五种分解类型的精确公式}
+记 \(\epsilon_p=\mathbf1_{p=2}\)。最后一列的最小值在整数中取。五行的几何线性因子数都是三，故全局 \(b(F)=3\)。不同的局部读数保留了这个全局数所忽略的分裂信息。
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+模 \(p\) 的分解 & 素数在 \(K\) 中的情形 & \(D_p(N)\)\\ \midrule
+\((111)\) & 完全分裂 & \(\epsilon_p\)\\
+\((12)\) & 一次与不可约二次 & \(\ceil{N/3}\)\\
+\((3)\) & 惰性 & \(3\ceil{N/3}\)\\
+\((1^2 1)\) & 部分分歧 & \(\ceil{(N-1)/3}\)\\
+\((1^3)\) & 全分歧 & \(\min\{j\ge N:j\equiv0,1\bmod 3\}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\key{未分歧三类}完全分裂时，三个单根可由 Hensel 引理提升。可经可逆坐标变换化为单位倍的 \(XY(X-Y)\)。奇素数时选 \((1,0),(0,1)\)，差值为单位。\(p=2\) 时所有向量的值均为偶数，同一对给出赋值一。取精确到 \(p^{\max(N,2)}\) 的非零值近似即可。
+\par\key{一次与二次}\((12)\) 型化为 \(XG(X,Y)\)，其中二次型 \(G\) 模 \(p\) 无非平凡零点。于是 \(v_p(F)=v_p(X)+2\min(v_p(X),v_p(Y))\le3v_p(X)\)。取 \(k=\ceil{N/3}\)，两点 \((p^k,0),(p^{N+1},1)\) 取等。
+\par\key{惰性}此时 \(v_p(F)=3\min(v_p(X),v_p(Y))\)，所有输入都在 \(p^k\Z_p^2\)。取 \((p^k,0),(p^{k+1},0)\) 取等。
+\note{这里使用的是三次环所对应的二元三次型。若把它换成三元整基范数型，局部公式会改变。模 \(p\) 分解与极大性的经典依据见 [4]。}
+
+\clearpage
+\hd{05}{为什么一次读取的最小深度是七}
+\key{分歧两类的证明}按极大性判据 [4]，重射影根下的本原向量的值恰好被 \(p\) 整除一次。若该值被 \(p^2\) 整除，就存在指数为 \(p\) 的扩环，违反极大性。
+\par\key{部分分歧}把提升的单根置于 \(X=0\)，重根方向置于 \(Y=0\bmod p\)。于是
+\[
+ F=X(AX^2+BXY+CY^2),\qquad v_p(A)=1,\quad p\mid B,\quad v_p(C)=0 .
+\]
+括号内赋值至多为 \(2\min(v_p(X),v_p(Y))+1\)，故 \(v_p(F)\le3v_p(X)+1\)。设 \(k=\ceil{(N-1)/3}\)，取 \((p^k,0),(p^{N+1},1)\) 恰给出下界 \(k\)。
+\par\key{全分歧}令模 \(p\) 三重根位于 \(X=0\)。本原向量的赋值为零或一，分别对应 \(X\) 为单位或非单位。由齐次性有
+\[
+ v_p(F(X,Y))=\min\{3v_p(X),3v_p(Y)+1\}.
+\]
+达到深度 \(N\) 的向量连同零构成一个格，对差封闭。最小可能的有限赋值就是表中数值。用相应坐标轴上的向量和它的 \(p\) 倍即可达到。
+\sub{推论　只凭 \(p\) 和一个统一深度的极值，恰需七层}
+固定深度 \(N=7\)，五类依次给出
+\boxeq{D_p(7)=\epsilon_p,\quad 3,\quad 9,\quad 2,\quad 7.}
+它们互不相同。只需看 \(p=2\)，就能证明所有更浅的统一深度都会失败。
+\par 下表按 \(X^3,X^2Y,XY^2,Y^3\) 顺序给出系数。最后七列为 \(D_2(N)\)。
+\begin{center}
+\begin{tabular}{@{}lrlccccccc@{}}
+\toprule
+系数 & 判别式 & 类型 & \(N=1\)& \(2\)& \(3\)& \(4\)& \(5\)& \(6\)& \(7\)\\ \midrule
+\((2,1,1,-2)\)&\(-503\)&\((111)\)&1&1&1&1&1&1&1\\
+\((1,1,1,-2)\)&\(-139\)&\((12)\)&1&1&1&2&2&2&3\\
+\((1,1,0,2)\)&\(-116\)&\((1^2 1)\)&0&1&1&1&2&2&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+有理根检验给出不可约性。前二判别式无平方因子，第三型在唯一重根 \((0,1)\) 上取值 2，故三型都极大。在深度 1 至 6，每一层至少发生一次重合，且对应的权 1 系数不同。\par\key{允许多次读取}按第 4 页的顺序，\((D_p(1),D_p(4))\) 依次是
+\[
+ (\epsilon_p,\epsilon_p),\quad(1,2),\quad(3,6),\quad(0,1),\quad(1,4).
+\]
+两次读取已足够，最大深度 4 也最优，因上表前两行在前三层全同。
+\note{最优性限于逐素数仅凭规定的极值解码，且不另给判别式或分解信息。若允许直接读取多项式系数并模 \(p\) 分解，深度要求当然不同。}
+
+\clearpage
+\hd{06}{由整除读数重建一条模形式}
+设 \(\disc K<0\)。经典三次域模性定理 [5] 给出归一化权 1 尖形式 \(f_K=\sum A(n)q^n\)，其 \(L\) 函数为 \(\zeta_K(s)/\zeta(s)\)。定义 \(R_d(T)\) 如下表。中列由定理四给出，右列来自经典的欧拉因子。
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+类型 & \(d=D_p(7)\) & \(R_d(T)\) & \(A(p)\)\\ \midrule
+\((111)\)&\(0\) 或 \(1\)& \((1-T)^{-2}\) & \(2\)\\
+\((12)\)&\(3\)& \((1-T^2)^{-1}\) & \(0\)\\
+\((3)\)&\(9\)& \((1+T+T^2)^{-1}\) & \(-1\)\\
+\((1^2 1)\)&\(2\)& \((1-T)^{-1}\) & \(1\)\\
+\((1^3)\)&\(7\)& \(1\) & \(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+若 \(p\) 上方各素理想的剩余次数为 \(f_i\)，右侧局部因子为 \((1-T)\prod_i(1-T^{f_i})^{-1}\)。逐项展开并用互素乘法性，得到
+\boxeq{f_K(z)=\sum_{n\ge1}q^n\prod_{p^e\parallel n}\big([T^e]R_{D_p(7)}(T)\big).}
+\sub{判别式 \(-23\) 的简化}
+取 \(F=X^3-XY^2-Y^3\)。它不可约且判别式为 \(-23\)。唯一分歧素数 23 处为一单一重，\(2\) 处惰性。因此 \(d_p=D_p(4)\) 只有 \(0,1,2,6\) 四个取值，依次对应完全分裂、部分分歧、\((12)\) 型与惰性。由 Serre 所述的经典对应 [6]，
+\[
+ A(q)=q\prod_{m\ge1}(1-q^m)(1-q^{23m})=\eta(z)\eta(23z)=\sum_{n\ge1}A(n)q^n.
+\]
+\boxeq{A(p)=2-\min(3,d_p),\quad
+ \sum_{e\ge0}A(p^e)T^e=\frac{1}{1-A(p)T+(1-(d_p\bmod6))T^2}.}
+\sub{精确恢复 \(\tau(n)\)}
+令 \(U(q)=A(q)/q,\ V(q)=\Delta(q)/q\)。乘积定义给出 \(U(q)^{24}=V(q)V(q^{23})\)。不断代入即得
+\boxeq{\sum_{n\ge1}\tau(n)q^n=q\prod_{j\ge0} U(q^{23^j})^{24(-1)^j}.}
+每一阶仅涉及有限多个非常数项，且 \(U(0)=1\)。又由 \((1-x)^{23}\equiv1-x^{23}\bmod23\)，有 \(\tau(n)\equiv A(n)\bmod23\)。上方乘积则在整数上精确成立。
+\note{例如 \(d_2=6,\ d_5=2,\ d_{23}=1,\ d_{59}=0\)，给出 \(A(2),A(5),A(23),A(59)=-1,0,1,2\)。}
+
+\clearpage
+\hd{07}{验证范围与文献依据}
+\sub{独立计算}
+随附的 Python 脚本只依赖标准库。以下计算用于排查指标、符号和小素数例外，普遍性由前文证明保证。
+\par\key{局部极值}直接枚举模 \(p^N\) 的可行点对，检查 39 组极值，含 \(p=2\) 的五种类型各七层。若最小值可能超过 \(N\)，则在每个候选差向量的提升格上取 \(4\times4\) 个点。三次多项式的逐变量牛顿差分保证整格上的值都由这十六个值作整数线性组合，故最小赋值可在其中读出。
+\par\key{模形式重建}按三次式的模 \(p\) 根数和第 6 页的表构造局部系数，与直接展开的 \(A(q)\) 比较。由 \(U^{24}=V(q)V(q^{23})\) 逐项解出 \(V\)，再与独立展开的 \(\Delta\) 比对。系数、模 23 同余、精确提升与加法卷积均核对至 \(q^{1024}\)。
+\par\key{行列式}用 Jacobi 三重积的推论
+\[
+ \prod_{m\ge1}(1-q^m)^3=\sum_{j\ge0}(-1)^j(2j+1)q^{j(j+1)/2}
+\]
+直接生成 \(\Delta^2\) 至 \(q^{16384}\)，检验 34 例互补等式与 8 例消失等式。另取 \(\Delta^3\in S_{36}\)，\(d=3,p=2\)，有 \(b_0=b_1=0,\ t=-72\)。展开至 \(q^{4096}\) 又检验 15 例互补与 1 例消失等式。另用 9 组代数样例检查迹行列式与 Smith 不变量的加倍规律。
+\sub{资料与归属}
+{\small
+[甲] 前稿《算术与微分的统一》，第 3、13 节。使用全线性分裂时的共同不变量及两点极值定义。\par
+[乙] 前稿《从判零与重复到因子、局部乘法和全局高度》，第 9 页。使用带权幂和与范德蒙德行列式分解。\par
+[1] K. Ribet 与 W. Stein，\href{https://wstein.org/books/ribet-stein/main.pdf}{《Lectures on Modular Forms and Hecke Operators》}，第 3、8 章。另见 \href{https://wstein.org/books/modform/modform/newforms.html}{Stein 的 Hecke 递推说明}。\par
+[2] I. G. Macdonald，《Symmetric Functions and Hall Polynomials》，第 I 章第 3 节。参见 \href{https://www.symmetricfunctions.com/schur.htm}{Jacobi–Trudi 及对偶公式}。\par
+[3] LMFDB，\href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/1/24/}{一级权 24 的模形式空间}。一级权 36 的维数见 [1] 第 3.7.5 节。\par
+[4] M. Bhargava、A. Shankar、J. Tsimerman，\href{https://www.math.toronto.edu/~ila/BST.pdf}{On the Davenport–Heilbronn theorems and second order terms}，定理 14、命题 16 及第 4 节。\par
+[5] A. Shankar、A. Södergren、N. Templier，\href{https://doi.org/10.1007/s00222-025-01373-6}{Central values of zeta functions of non-Galois cubic fields}，命题 3.1–3.2、式 (22)–(23)、推论 3.5。\par
+[6] J.-P. Serre，\href{https://www.college-de-france.fr/media/jean-pierre-serre/UPL9140953003901187132_14___Lectures_on_N_X.pdf}{Lectures on \(N_X(p)\)}，第 2.1.2 节，尤其第 17 页。\par}
+\note{本文给出可逐步核验的推导。检索未能确定这些具体表述的发表优先权，文中不作首创性主张。}
+\end{document}

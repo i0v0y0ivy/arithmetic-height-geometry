@@ -1,0 +1,763 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Self-contained Chinese research note.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=17mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amsthm,xcolor,fontspec,unicode-math}
+\IfFontExistsTF{Noto Serif CJK SC}{
+ \setmainfont{Noto Serif CJK SC}\setsansfont{Noto Sans CJK SC}
+}{
+ \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+ \setsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{182F44}
+\definecolor{navy}{HTML}{143451}
+\definecolor{sea}{HTML}{006C70}
+\definecolor{pale}{HTML}{E8F4F5}
+\definecolor{ash}{HTML}{506779}
+\definecolor{rulegray}{HTML}{BDCFD5}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.6pt}
+\linespread{1.25}\pagestyle{empty}\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\newtheoremstyle{research}{4pt}{2pt}{\normalfont}{}{\sffamily\bfseries\color{sea}}{}{.55em}{\thmname{#1}\thmnumber{ #2}\thmnote{　#3}}
+\theoremstyle{research}\newtheorem{theorem}{定理}
+\newcommand{\head}[2]{{\small\sffamily\bfseries\color{sea}算术高度几何　 /　 对角分层的非负分解\hfill #1}\par\vspace{-6pt}
+{\color{rulegray}\rule{\linewidth}{.55pt}}\par\vspace{2pt}
+{\sffamily\bfseries\fontsize{21pt}{27pt}\selectfont\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\sffamily\bfseries\large\color{navy}#1\par}\nobreak}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\focus}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\colorbox{pale}{\makebox[\dimexpr\linewidth-2\fboxsep\relax]{\color{sea}\(\displaystyle #1\)}}\par\endgroup}
+\newcommand{\foot}[1]{\par\vfill{\color{rulegray}\rule{\linewidth}{.5pt}}\par\vspace{-4pt}
+{\sffamily\fontsize{8.5pt}{11pt}\selectfont\color{ash}#1\hfill\thepage\enspace / \enspace 23\par}\newpage}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}\newcommand{\OO}{\mathcal O}
+\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Nil}{\operatorname{Nil}}\newcommand{\red}{\mathrm{red}}\newcommand{\lin}{\mathrm{lin}}
+\newcommand{\rad}{\operatorname{rad}}\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Res}{\operatorname{Res}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Nrm}{\operatorname{N}}\newcommand{\ord}{\operatorname{ord}}
+
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\kk}{\overline{\mathbb Q}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\soc}{\operatorname{Soc}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\vis}{\mathrm{vis}}
+\newcommand{\nl}{\mathrm{nl}}
+\newcommand{\cpt}{\mathrm{fin}}
+\newcommand{\geo}{\mathrm{geo}}
+\newcommand{\ann}{\mathrm{ann}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\supp}{\operatorname{Supp}}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\ch}{\operatorname{Char}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Specm}{\operatorname{Spec}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\socle}{\operatorname{Soc}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\HHH}{\mathbb H}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\ext}{\operatorname{Ext}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\Adele}{\mathbb A}
+\newcommand{\gt}{\operatorname{gr}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\ga}{\gamma}
+\newcommand{\ResF}{\operatorname{Res}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\Symm}{\operatorname{Sym}}
+\newcommand{\SpecZ}{\operatorname{Spec}}
+\newcommand{\op}{\operatorname}
+\newcommand{\bt}{\hbar}
+\newcommand{\bs}{\boxtimes}
+\newcommand{\sep}{\mathrm{sep}}
+\newcommand{\al}{\mathrm{alg}}
+\newcommand{\vex}{\vee_{\mathrm{exp}}}
+\newcommand{\socd}{\operatorname{type}}
+\newcommand{\Dif}{\mathfrak D}
+\newcommand{\fr}{\mathfrak f}
+\newcommand{\kkb}{\overline{\Q}}
+\newcommand{\Endo}{\operatorname{End}}
+\newcommand{\Intg}{\operatorname{Int}}
+\newcommand{\filt}{\mathcal F}
+\newcommand{\Te}{\mathbb T}
+\newcommand{\eva}{\operatorname{ev}}
+\newcommand{\muld}{\operatorname{mult}}
+\newcommand{\charac}{\operatorname{char}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\RH}{\mathbf R\operatorname{Hom}}
+\newcommand{\Fitt}{\operatorname{Fitt}}
+\newcommand{\ct}{\operatorname{cont}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Gr}{\operatorname{gr}}
+\newcommand{\edim}{\operatorname{edim}}
+\newcommand{\Dlt}{\nabla}
+\newcommand{\kbar}{\overline k}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\Kr}{\operatorname{Kry}}
+\newcommand{\Cent}{\operatorname{Cent}}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\tfr}{\mathfrak t}
+\newcommand{\GG}{\mathfrak G}
+\newcommand{\ellR}{\operatorname{length}_R}
+\newcommand{\Wild}{\operatorname{Wild}}
+\newcommand{\EndR}{\operatorname{End}_R}
+\newcommand{\vv}{\upsilon}
+\head{研究稿　 /　 2026 年 12 月 20 日}{对角分层的精确非负分解}
+\textbf{问题}　两份高度给出的乘法代数在对角上有一列整数微分层。上一稿把稳定层长与判别式之差估计到一个几何下界。这次逐一计算等号中缺少的量，并区分原整阶的缺陷与正规化后的真实分歧。
+
+\sub{一　局部恒等式}
+设 \(R\) 为离散赋值环，\(A\) 是秩 \(d\ge2\) 的有限自由交换含幺代数，泛纤维有限可分。令 \(I=\ker(A\otimes_R A\to A)\)，\(\ell_R\) 表示模长度，\(\Delta=v_R(\disc A)\)。记 \(N=\max(1,\binom d2-1)\)。对每个 \(n\ge N\) 有
+\focus{\gamma=\ell_R(I^n/I^{n+1})=\Delta+E_H+E_J+E_{>1}.}
+\(E_H\) 来自几何特殊纤维的 Hilbert 各层。\(E_J\) 测量通用乘法的幂次秩与这些层允许的最大秩之间的差。\(E_{>1}\) 记录交换子方程在模更高次幂时保留下来的额外解。三项非负、均为偶数，且可独立计算。
+
+\sub{二　再把判别式拆开}
+若基环完备、剩余域完美，取正规化 \(O\)，导子 \(\fr=(A:O)\)，令 \(\omega=A^\#\) 为迹对偶。存在下面的七项分解，符号详见第 14 页。
+\focus{\gamma=
+ \underbrace{T+W_{\rm ram}}_{\text{正规化的分歧}}
+ +\underbrace{C+G}_{\text{原整阶与正规化}}
+ +\underbrace{E_H+E_J+E_{>1}}_{\text{通用幂基的额外贡献}}.}
+在一个六次局部数域的单个局部整阶中，七项都严格为正。
+\focus{41=\underbrace{5+6}_{11}
+              +\underbrace{10+2}_{12}
+              +\underbrace{12+2+4}_{18}.}
+第 17–19 页给出整个例族。真实差指数是 \(11\)，原整阶的判别式赋值是 \(23\)，对角层的稳定长度是 \(41\)。
+
+\sub{三　还能恢复什么}
+保留乘法矩阵可以恢复差理想本身。仅保留无标号的长度会丢失信息。第 21 页给出两套所有主部 Smith 指数都相同、正规化后野分歧却不同的整阶。对已正规化的局部 Galois 输入，第 22 页用一个固定阶数的对角截断恢复全部下编号分歧群的阶。
+\foot{阅读顺序　/　第 7 页是主分解，第 11 页是差理想修正，第 14 页统合各项，第 19 页用具体数值交叉核验。}
+
+\head{01　 /　 两份高度与一个算子}{由差分得到一对相反方向的线性映射}
+对单点有理微分读数，设 \(f(e)=0\)，并满足 \(f(tx)=\log t+f(x)\) 的局部齐次关系。取
+\[
+ l(1)=1,\qquad l(v_1\cdots v_n)=(-1)^{n-1}D^nf_e[v_1,\ldots,v_n]/(n-1)! .
+\]
+Euler 关系给出 \(l(ep)=l(p)\)。在 \(\Sym_{\Q}(V)/(e-1)\) 上商去所有满足 \(l(pq)=0\) 对任意 \(q\) 成立的 \(p\)，得到有理乘法。有限可分部分的极大整数环由整性确定。若要分析其他整阶，须给出它在有理代数中的位置。本稿从已确定的整乘法表出发，不要求原高度为范数。
+
+\sub{基本对象}
+记 \(\pi\) 为 \(R\) 的均匀化参数，\(K\) 为分式域，\(k=R/\pi\)，\(v(\pi)=1\)。写 \(B=A\otimes_R A,\ \delta a=a\otimes1-1\otimes a\)。置
+\[
+ M=\EndR(A),\qquad P=M/m(A),\qquad U=IM ,
+ \qquad (a\otimes b)X=m_a X m_b .
+\]
+\(m_a\) 为乘 \(a\) 的矩阵，\((\delta a)X=[m_a,X]\)。\(X\mapsto X(1)\) 分裂乘法矩阵的包含。以矩阵迹 \(\tr(XY)\) 作完美配对，得到
+\focus{ U=m(A)^{\perp}=P^{\vee},\qquad M/U\simeq\Hom_R(A,R).}
+后一映射为 \(X\mapsto(a\mapsto\tr(m_aX))\)。因 \(M=A\otimes_R\Hom_R(A,R)\)，模去 \(IM\) 等于把两槽的 \(A\) 作用平衡掉，核恰为 \(U\)。这里上标 \(\vee\) 对自由模指 \(R\) 线性对偶。
+
+\sub{一张矩阵同时携带两种缺陷}
+对任意 \(\theta\in A\)，定义
+\focus{P\xrightarrow{\ \psi_{\theta}\ }U\xrightarrow{\ i\ }P,\quad
+ \psi_{\theta}[X]=[m_{\theta},X],\quad i(u)=[u],\quad C_{\theta}=i\psi_{\theta}.}
+因 \(\tr([m_{\theta},X]X)=0\)，第一箭头给出交替型。第二箭头的配对 \(\tr(uv)\) 对称。分别记这两个箭头的余核为 \(W\) 与 \(Q\)。于是
+\[
+ Q=M/(m(A)+IM)=\Hom_R(A,R)/\Tr(A\,\cdot).
+\]
+保留左乘作用时，\(Q\) 还是一个 \(A\) 模。泛可分时迹非退化，\(i\) 单射。此时 \(0\to W\xrightarrow{i}\coker C_{\theta}\to Q\to0\) 正合。
+\foot{\(P\) 在本稿表示矩阵商，主部环一律写成 \(B/I^{n+1}\)。这两个构造都由同一个对角理想作用得到。}
+
+\head{02　 /　 多项式恒等式}{交替型的 Pfaffian 直接等于幂基行列式}
+先不假定可分性。取任意交换基环上带基的秩 \(d\) 自由模，首向量为 \(e\)，\(X\) 为任意矩阵。在 \(\cH=\{S:Se=0\}\) 上定义
+\[
+ \Psi_X(S,T)=\tr(X[S,T]).
+\]
+用矩阵单位 \(E_{ij},j\ne1\) 排成一个固定次序。令 \(D_X=\det(e,Xe,\ldots,X^{d-1}e)\)。
+\begin{theorem}[循环向量与交替型]
+存在一个只依赖排序的符号，使得在整数多项式环中
+\end{theorem}
+\focus{\Pf(\Psi_X)=\pm D_X,\qquad \det(\Psi_X)=D_X^2.}
+\key{证明} 只须在特征零的通用矩阵上证明。对特征根互异且 \(e\) 循环的矩阵，选特征向量 \(w_i\) 使 \(e=\sum_i w_i\)。置 \(S_0=(w_1,\ldots,w_d)\) 和 \(\Lambda=\diag(\lambda_i)\)。变基 \(S\mapsto S_0^{-1}SS_0\) 在全矩阵空间的行列式为一，在由 \(S\mapsto Se\) 得到的商上行列式为 \((\det S_0)^{-1}\)。
+
+在新基中核为杀掉全一向量的矩阵，取基 \(E_{ij}-E_{ii}\ (i\ne j)\)。这套核基和对角矩阵单位构成全矩阵空间的整基，原来的核基与第一列矩阵单位亦然。故核上换基的行列式为 \(\pm\det S_0\)。对角矩阵代入后，每对反向坐标给出一个二阶交替块，系数为 \(\lambda_i-\lambda_j\)。所以
+\[
+ \Pf(\Psi_X)=\pm\det S_0\prod_{i<j}(\lambda_i-\lambda_j)
+ =\pm\det(e,Xe,\ldots,X^{d-1}e).
+\]
+该开集稠密，两端为整数系数多项式，故任意基环均成立，包括特征二。\hfill\qedsymbol
+
+\sub{回到乘法表}
+取 \(e=1,X=m_{\theta}\)。\(\cH\) 是 \(P\) 的规范代表空间。选以 \(1\) 开头的基，得
+\focus{\Pf(\psi_{\theta})=\pm\det_A(1,\theta,\ldots,\theta^{d-1}).}
+此处下标 \(A\) 表示在选定整基中取列坐标。若 \(A\) 为域上的有限维代数，交替型满秩等价于单个 \(\theta\) 生成全部代数。即使 \(\theta\) 幂零，此结论也适用。
+\foot{例如 \(k[t]/t^d\) 中取 \(\theta=t\)，幂基行列式为一。此时迹可以高度退化，交替型仍完美。}
+
+\head{03　 /　 高阶对角长度}{稳定值等于一个交换子的行列式赋值}
+回到有限自由、泛可分的情形。取基 \(b_i\)，引入独立变量，沿
+\(R\to R'=R[T_1,\ldots,T_d]_{(\pi)}\)
+平坦扩张。这仍为离散赋值环，有限长度数值不变，以下通用元均在此计算，记 \(\theta=\sum_i T_i b_i\)。令 \(c_v\) 为幂基行列式多项式的系数赋值最小值。
+\focus{\ell_R Q=\Delta,\qquad \ell_{R'}W=2c_v,\qquad
+ v\det C_{\theta}=\Delta+2c_v.}
+第一式来自迹矩阵，第二式由第 3 页，第三式由复合。泛纤维分裂后 \(P\) 是离对角矩阵，故 \(C_{\theta}\) 的特征值恰为 \(\sigma_i\theta-\sigma_j\theta\ (i\ne j)\)。取分裂域上的延伸赋值，并对变量取 Gauss 赋值。设
+\[
+ \beta_{ij}=\min_l v(\sigma_i b_l-\sigma_j b_l)
+           =v(\sigma_i\theta-\sigma_j\theta).
+\]
+于是 \(\gamma:=v\det C_{\theta}=\sum_{i\ne j}\beta_{ij}\)。
+
+\sub{全部正阶的修正式}
+令 \(u=\delta\theta\)，\(h_n^{\rm int}=\ell_R(I^n/I^{n+1})\)。泛纤维上 \(I^n\) 恰占全部离对角块，乘 \(u\) 在其上的行列式赋值也是 \(\gamma\)。由 \(uI^n\subseteq I^{n+1}\subseteq I^n\)，有
+\focus{ h_n^{\rm int}+\ell_{R'}(I^{n+1}/uI^n)=\gamma\qquad(n\ge1).}
+涉及 \(u\) 的模均已扩基。记 \(B_*\) 为 \(B\) 投到离对角块的像格，在这些块内定义 \(V=\sum_i R'(\delta b_i/u)\)。\(1\in V\)，各比值的全部坐标赋值非负。其首一消去式可取全部坐标给出的特征多项式，故 \(E=R'[V]\) 有限。比值在两槽交换下不变，所以 \(E\) 秩至多为 \(m=\binom d2\)。
+
+在 \(E/\pi E\) 中，\(1,V,V^2,\ldots\) 的像一旦停止增加就张满。由维数及 Nakayama 引理，\(V^{m-1}=E\)。因为 \(I^n=u^n V^n B_*\) 对 \(n\ge1\) 成立，可得
+\focus{ I^{n+1}=uI^n,\quad h_n^{\rm int}=\gamma
+ \qquad(n\ge N=\max(1,m-1)).}
+若提前出现一次 \(I^{n+1}=uI^n\)，乘 \(I\) 即得其后全部等式。前稿已给出使这一统一界达到等号的整阶。
+\foot{原环不必有幂基。使用独立变量避免有限剩余域中某些方向因点数不足而碰撞。长度及各阶通用秩不依赖所选基。}
+
+\head{04　 /　 提升过滤}{怎样用高阶同余的秩逐项计数}
+在 \(R'\) 上取通用 \(\theta\)，简记基环为 \(R\)。给定自由模 \(L\) 上的对称型或交替型 \(B_0\)，置
+\[
+ L_j=\{z:B_0(z,L)\subseteq\pi^jR\},\qquad
+ \bar L_j=(L_j+\pi L)/\pi L .
+\]
+这是模 \(\pi\) 的向量中可以提升至模 \(\pi^j\) 的零方向。若矩阵的 Smith 指数为 \(\alpha_i\)（零对角元记为无穷），则对 \(j\ge1\)
+\focus{\dim\bar L_j=\#\{i:\alpha_i\ge j\},\qquad
+ \ell_R\ker(B_0\bmod\pi^s)=\sum_{j=1}^s\dim\bar L_j.}
+在 Smith 坐标里，第 \(i\) 个方向需被 \(\pi^{\max(0,j-\alpha_i)}\) 整除，直接相加即得。对交替型，取最小赋值的非零配对，分裂出一个二阶块，再对正交补归纳。每个有限指数均成对出现，零空间在总维数为偶数时也为偶维。
+
+\sub{两列可独立观测的秩}
+对迹型 \(B_{\Tr}(a,b)=\Tr(ab)\) 记此维数为 \(t_j\)。对 \(\psi_{\theta}\) 记为 \(w_j\)。定义
+\[
+ A_j=\{a\in A:\Tr(aA)\subseteq\pi^j R\},\qquad
+ Z_j=\{X\in M:[m_{\theta},X]\in\pi^j M\}.
+\]
+\(U\) 在 \(M\) 中饱和，故
+\focus{ t_j=\dim\im(A_j\to A/\pi A),\qquad
+ w_j=\dim\im(Z_j\to M/\pi M)-d.}
+等价地，设 \(z_s=\ell_R\Cent_{M/\pi^s M}(m_{\theta})\)，并置 \(z_0=0\)。则 \(w_j=z_j-z_{j-1}-d\)。减去的 \(d\) 个方向正是全部乘法矩阵。
+
+\sub{每一层自带对偶}
+在 \(\bar L_j/\bar L_{j+1}\) 上取 \(x,y\) 的 \(L_j\) 提升，定义 \(\pi^{-j}B_0(x,y)\bmod\pi\)。不同提升相差 \(\pi L\)，另一槽属 \(L_j\)，故良定。其根恰为零。事实上，\(\pi^{-j}B_0(x,-)\bmod\pi\) 若消去 \(\bar L_j\)，则由 Smith 形它是某个 \(\pi^{1-j}B_0(z,-)\bmod\pi\) 且 \(z\in L_{j-1}\)。减去 \(\pi z\) 即得 \(L_{j+1}\) 提升。交替情形每个 \(w_j-w_{j+1}\) 因而也是偶数。
+\foot{只看模 \(\pi\) 的一次核会丢失深度。要先解高阶同余，再看其模 \(\pi\) 的像。非退化泛纤维保证两列秩最终归零。}
+
+\head{05　 /　 特殊纤维}{把第一层交换子核分成两个非负量}
+将几何特殊纤维分解成局部块 \(\prod_x D_x\)，在其极大理想处定义
+\[
+ F_{x,i}=\mm_x^i,\qquad h_{x,i}=\dim F_{x,i}/F_{x,i+1}.
+\]
+将 \(h\) 在每块内按降序重排为 \(a_{x,1},a_{x,2},\ldots\)，均补零。令 \(N_x\) 是乘 \(\bar\theta-\bar\theta(x)\) 的幂零算子，定义 Jordan 图的列长
+\focus{ b_{x,j}=\rk N_x^{j-1}-\rk N_x^j,\qquad
+ d_{x,s}=\sum_{j\le s}(b_{x,j}-a_{x,j}).}
+通用元在不同几何点取不同剩余值，故其中心化子按点直和。同一特征值下两个 Jordan 块之间的交织空间维数等于两块长度的较小者。逐对求和得到
+\[
+ w_1=\sum_{x,j}b_{x,j}^2-d.
+\]
+
+\sub{主序不等式及其秩证明}
+暂省略 \(x\)。任取 \(i_1<\cdots<i_s\)。从 \(D\) 分出 \(F_{i_1}\)，保留补空间的全部维数作上界。\(N\) 把 \(F_{i_1}\) 送入 \(F_{i_1+1}\)。再从后者分出 \(F_{i_2}\)，重复 \(s\) 次。最终余下空间的维数与全部补空间维数之和为 \(\dim D-\sum h_{i_j}\)。因此
+\[
+ \sum_{j=1}^s b_j=\dim D-\rk N^s\ \ge\sum_{j=1}^s h_{i_j}.
+\]
+取最大的 \(s\) 个层得 \(d_{x,s}\ge0\)。这里未使用 Hilbert 函数单峰性，也不要求环为分次环。
+
+\sub{精确差额}
+定义
+\focus{\begin{aligned}
+ E_H&=\sum_{x,i}h_{x,i}(h_{x,i}-1),\\
+ E_J&=\sum_{x,j}\Big[(b_{x,j}-a_{x,j})^2
+                +2(a_{x,j}-a_{x,j+1})d_{x,j}\Big].
+\end{aligned}}
+展开平方，再对 \(\sum_j a_j(b_j-a_j)\) 分部求和，即得
+\focus{E_J=\sum_{x,j}b_{x,j}^2-\sum_{x,i}h_{x,i}^2,\qquad w_1=E_H+E_J.}
+每一个方括号都非负。\(E_J=0\) 恰当每块 \(b=a\)。由于 \(u^2\equiv u\pmod2\)，两项均为偶数。
+\foot{Jordan 型和 Hilbert 函数的主序关系有经典研究。这里使用过滤乘法的直接秩证明，以便把主序余量进一步逐项计算。}
+
+\head{06　 /　 主定理}{把几何下界提升为精确的非负分解}
+\begin{theorem}[对角长度分解]
+\(A\) 有限自由于任意离散赋值环，秩 \(d\ge2\)，泛纤维有限可分。对第 4 页任意 \(n\ge N\)，有
+\end{theorem}
+\focus{\begin{aligned}
+ \gamma=\ell_R(I^n/I^{n+1})
+ &=\Delta+E_H+E_J+E_{>1},\\
+ \Delta&=\sum_{j\ge1}t_j,\qquad E_{>1}=\sum_{j\ge2}w_j\\
+ &=\sum_{j\ge2}(j-1)(w_j-w_{j+1}).
+\end{aligned}}
+\key{证明} 第 4 页把总长分成 \(Q\) 和 \(W\) 的长度。第 5 页将它们分别写成 \(\sum t_j\) 和 \(\sum w_j\)，第 6 页分解 \(w_1\)。因为两列最终归零，第二行的加权式由有限求和换序得到。\hfill\qedsymbol
+
+\sub{三类修正何时消失}
+\key{Hilbert 项} \(E_H=0\) 等价于每块的 \(\dim\mm_x/\mm_x^2\le1\)。此时由 Nakayama 引理，每块是一元截断环。为各块选取不同的剩余值即可同时单生成几何特殊纤维。通用幂基行列式模 \(\pi\) 非零，故此时另外两项也为零。
+
+\key{Jordan 项} \(E_J=0\) 等价于每个 \(x\) 的所有幂次同时具有最大允许秩，即 \(\rk N_x^s=\dim D_x-\sum_{j\le s}a_{x,j}\)。
+
+\key{高阶项} \(E_{>1}=0\iff w_2=0\iff\pi W=0\)。换言之，任何能提升至模 \(\pi^2\) 的交换矩阵在模 \(\pi\) 后都来自代数自身的乘法。由此
+\focus{\gamma-\Delta=E_H\iff
+ \bigl(\forall x,\ b_x=a_x\bigr)\ \text{且}\ \pi W=0.}
+
+\sub{一个直接的判别式反演式}
+\focus{\Delta=\ell_R(I^n/I^{n+1})-E_H-E_J-\sum_{j\ge2}w_j
+ \quad(n\ge N).}
+对于较小的 \(n\)，先加第 4 页的长度修正。因交替型的正指数成对出现，最深指数至多 \(c_v\)。一旦 \(w_j=0\)，就可停止。完全不需预给 \(\Delta\)，只用 \(c_v\le\gamma/2\) 也有有限上界。
+\foot{三项通过三个独立步骤计算。任何一项都不必由总长减掉未知的判别式来定义。}
+
+\head{07　 /　 有限精度与退化}{在任意同余精度下保留恒等式}
+第 5–6 页允许泛纤维带幂零元。设 \(g_s\) 为迹矩阵模 \(\pi^s\) 的核长，\(z_s\) 为模 \(\pi^s\) 的通用中心化子长度。对任何 \(s\ge1\)，有
+\focus{ g_s+z_s-sd
+       =\sum_{j=1}^s t_j+E_H+E_J+\sum_{j=2}^s w_j.}
+这是两种线性方程核长的恒等式。即使普通判别式为零，仍可在每个有限精度使用。若迹或交替型有泛核，右侧可能随 \(s\) 无界增长，此时不能把极限叫作有限对角层长。
+
+\sub{合并成一张矩阵时的额外修正}
+回到泛可分情形，设 \(D=\coker C_{\theta}\)，\(L_s(M')=\ell_R(M'/\pi^sM')\)。由第 2 页短正合列，模去 \(\pi^s\) 得到
+\[
+ Q[\pi^s]\xrightarrow{\partial_s}W/\pi^sW\longrightarrow
+ D/\pi^sD\longrightarrow Q/\pi^sQ\longrightarrow0.
+\]
+具体地，提升 \(q\) 到 \(D\) 后乘 \(\pi^s\)，得到属于 \(W\) 的元素，按 \(\pi^s W\) 取类。于是
+\focus{\ell_R\ker(C_{\theta}\bmod\pi^s)+\ell_R\im\partial_s
+       =g_s+z_s-sd.}
+这里用了方阵在有限长度自由商上核与余核等长。中间的像长度非负，最后会归零。即使总长度能够相加，也不能直接把两列 Smith 指数拼在一起。
+
+\sub{Jordan 项也可以拆到每次乘法}
+固定一块。选最大的 \(s\) 个 Hilbert 层，原次序为 \(i_1<\cdots<i_s\)。令 \(i_0=-1,\ p_t=s-t+1,\ R_{i,p}=\rk(N^p|_{F_i})\)。对第 6 页的主序差有
+\focus{\displaystyle d_s=\sum_{t=1}^s\left[
+ \sum_{i=i_{t-1}+1}^{i_t-1}(h_i-R_{i,p_t}+R_{i+1,p_t})
+ +R_{i_t+1,p_t-1}-R_{i_t,p_t}\right].}
+内和来自 \(\ker N^{p_t}\) 在各层的维数。末项来自 \(N^{p_t}F_{i_t}\subseteq N^{p_t-1}F_{i_t+1}\)。逐段相消只剩未选各层的总维数减 \(\rk N^s\)，恰为 \(d_s\)。选择仅限于非零层数，超过时主序差为零。
+\foot{核长按模长度计算。混合特征下，有限同余商一般没有剩余域的向量空间结构。}
+
+\head{08　 /　 局部对偶}{多出的长度等于一个自扩张模的长度}
+本页仅假设存在 \(\theta\in A\) 满足 \(K[\theta]=A_K\)，允许泛纤维有幂零元。置 \(S=R[\theta]\)、\(L=A/S\)、\(\omega=\Hom_R(A,R)\)。对有限长模用 \(D(-)=\Hom_R(-,K/R)\)。有如下 \(R\) 模同构。
+\focus{W\simeq L\otimes_S\omega
+       \simeq \Tor_1^S(L,DL)
+       \simeq D\bigl(\ext^1_S(L,L)\bigr).}
+
+\key{第一步} 在 \(M=A\otimes_R\omega\) 中，商去 \([m_{\theta},M]\) 正是施加 \(\theta\) 的两槽平衡关系，商为 \(A\otimes_S\omega\)。向 \(\omega\) 的作用映射由 \(\lambda\mapsto1\otimes\lambda\) 分裂，核为 \(W=U/[m_{\theta},M]\)。再商去分裂出的 \(\omega\)，得到 \(L\otimes_S\omega\)。
+
+\key{第二步} 令 \(\omega_S=\Hom_R(S,R)\)。对 \(S\subseteq A\) 取对偶给出
+\[
+ 0\longrightarrow\omega\longrightarrow\omega_S
+ \longrightarrow DL\longrightarrow0.
+\]
+这里用了 \(\ext_R^1(L,R)=DL\)。取幂基最高项的系数泛函 \(\lambda\)，配对 \(\lambda(xy)\) 在反对角线上为一，之前为零，故 \(\omega_S=S\lambda\)。由完美性，\(\lambda(xA)\subseteq R\) 等价于 \(xA\subseteq S\)，因为 \(SA=A\)。于是
+\[
+ \omega=(S:A)\lambda=(\Ann_S L)\lambda .
+\]
+上列张量 \(L\) 时，左边的包含诱导零映射，而中项为自由 \(S\) 模。由此得到第二个同构。最后在 \(L\) 的逐项有限自由分解上应用 \(D\) 的正合性和张量对偶，即得第三个同构。
+
+\sub{交替对偶与长度}
+第 3 页保证 \(\psi_{\theta}\) 在分式域上可逆。对 \(u,v\in U=P^{\vee}\) 定义
+\focus{\langle\bar u,\bar v\rangle=v(\psi_{\theta}^{-1}u)\bmod R,\qquad
+ \ell_R\ext^1_S(L,L)=\ell_R W=2\ell_R L.}
+改变任一提升只增加整值。逆型交替且 \(U^{\vee}=P\)，故配对完美。最后一式由 Pfaffian 恒等式得到。对通用元，右端正是 \(E_H+E_J+E_{>1}\)。
+\foot{这把余量解释为 \(L=A/S\) 的自扩张。长度只给总量，分层还给出这个有限模的全部初等因子。}
+
+\head{09　 /　 差理想}{由对角零化子和迹的最后一层恢复理想}
+回到泛可分情形。对满格 \(X\) 写 \(X^\#=\{y\in A_K:\Tr(yX)\subseteq R\}\)，以迹识别 \(\omega=A^\#\)。定义 Dedekind 差理想 \(\Dif_A=(A:A^\#)\)，冒号表示所有把右边乘入左边的泛纤维元素。这里 \(A\subseteq A^\#\)，故它确为 \(A\) 的理想。
+\focus{\begin{aligned}
+ \Dif_A&=\Ann_A Q
+       =\{a\in A:m_aM\subseteq m(A)+IM\}\\
+       &=\mu\bigl(\Ann_B I^r\bigr)\qquad(r\ge1).
+\end{aligned}}
+前两个等号由 \(Q=A^\#/A\) 与第 2 页得出。对最后一个等号，将 \(B\) 中的 \(a\otimes b\) 识别为 \(\lambda\mapsto a\lambda(b)\)，得到 \(B=\Hom_R(\omega,A)\)。被 \(I\) 零化即为 \(A\) 线性。每个这样的映射在泛纤维上是乘以某个 \(c\)，条件恰为 \(c\omega\subseteq A\)。在迹泛函处取值既等于 \(c\) 又等于乘法映射 \(\mu\)。泛纤维上各正幂 \(I^r\) 相同，且 \(B\) 无挠，所以各零化子相同。
+
+\sub{只需有限同余精度}
+令 \(m_0=\min\{j\ge0:t_{j+1}=0\}\)。这是迹矩阵最大的 Smith 指数。用第 5 页的 \(A_j=A\cap\pi^j A^\#\) 得
+\focus{ A^\#=\pi^{-m_0}A_{m_0},\qquad
+ \Dif_A=\{a\in A:aA_{m_0}\subseteq\pi^{m_0}A\}.}
+这里要保留同余核中向量的位置，单独记录其维数不能进行理想乘法。
+
+\sub{幂基导子提供另一种局部配对}
+设 \(S=R[\theta]\) 满秩，\(g\) 为 \(\theta\) 的首一特征多项式，\(u=g'(\theta)\)。由 Lagrange 插值，\(\Tr(x/u)\) 在幂基上读出最高项系数。第 9 页给出
+\focus{ S^\#=u^{-1}S,\quad \fr_{\theta}=(S:A)=uA^\#,\quad
+ \Dif_A=(uA:\fr_{\theta}).}
+在 \(A/\fr_{\theta}\) 上，\(\Tr(xy/u)\bmod R\) 给出完美配对，\(S/\fr_{\theta}\) 等于自身正交补。故 \(\ell_R(A/\fr_{\theta})=2\ell_R(A/S)\)，通用情形恰为 \(\gamma-\Delta\)。
+\foot{这里的差理想也等于 Noether 差理想。一般不将它直接等同于微分模的零阶 Fitting 理想。}
+
+\head{10　 /　 非正规整阶}{从整阶差理想扣除两种修正}
+令 \(O\) 为 \(A_K\) 中的整闭包。因为整元素乘以 \(A\) 后迹仍整，\(A\subseteq O\subseteq A^\#\)，故 \(O\) 有限。它是半局部 Dedekind 环的有限直积，各满分式理想可逆。置
+\[
+ \fr=(A:O),\qquad \tfr=\Dif_A A^\#\subseteq A .
+\]
+\(\fr\) 是导子，\(\tfr\) 是对偶模所有 \(A\) 线性映射到 \(A\) 的像之和。后者常称为典范模的迹理想，与数域迹的值域不同。
+
+\begin{theorem}[差理想的逐支修正]
+无需 \(A\) 为 Gorenstein 环，在正规化中有
+\end{theorem}
+\focus{ \Dif_A O=\Dif_O\,\fr\,(\tfr O).}
+\key{证明} 元素 \(z\) 属于 \((OA^\#)^\#\) 等价于对每个 \(b\in O\)，\(zb\in (A^\#)^\#=A\)。故
+\[
+ (OA^\#)^\#=\fr,\qquad OA^\#=\fr^{-1}O^\# .
+\]
+把第二式乘以 \(\Dif_A\) 得 \(\tfr O=\Dif_A O\,\fr^{-1}O^\#\)。利用 \(O^\#\) 的逆理想为 \(\Dif_O\) 即证。\hfill\qedsymbol
+
+\sub{逐支读出真实的差指数}
+对 \(O\) 各极大理想使用归一化赋值 \(v_i\)，令 \(d_i=v_i(\Dif_O)\)。则
+\focus{ d_i=v_i(\Dif_A O)-v_i(\fr)-v_i(\tfr O).}
+这给出整阶混入的两种影响。由 \(A\subseteq O\) 与 \(\fr\subseteq A\) 得
+\[
+ \fr^2\Dif_O\subseteq\Dif_A\subseteq\fr\Dif_O .
+\]
+确实，左边乘以 \(A^\#\) 落入 \(\fr\)，右边来自上面的乘积公式。
+
+\sub{第二个修正何时消失}
+\(\Dif_A O=\fr\Dif_O\) 当且仅当 \(\tfr O=O\)。由整扩张的素理想上覆定理，这等价于 \(\tfr=A\)，也等价于 \(A^\#\) 是可逆的 \(A\) 模。在各局部环内，若一组乘积之和为一，必有一个乘积为单位，其对偶因子便生成 \(A^\#\)。反向由可逆性直接得到。
+\foot{典范模可逆即此处的 Gorenstein 条件。两个修正先在 \(O\) 中相乘，无需假定差理想在原整阶中可逆。}
+
+\head{11　 /　 由秩得到正规化}{每一次扩阶都能在剩余域中计数}
+从 \(A^{(0)}=A\) 出发。对当前整阶 \(H=A^{(r)}\) 设 \(J=\sqrt{\pi H}\)，取 \(H'=(J:J)\) 为下一阶。因 \(J\) 为满格，\(H'\) 由格的自同态给出，有限且位于 \(O\) 中。由 \(\pi\in J\)，\(\pi H'\subseteq H\)。乘以 \(\pi\) 诱导
+\focus{ H'/H\simeq\ker\!\left(H/\pi H\longrightarrow
+           \End_k(J/\pi J)\right).}
+右端条件为 \(xJ\subseteq\pi J\)，即 \(x/\pi\in H'\)。每次扩大的长度只需一个剩余域上的乘法核。
+
+\sub{停止准则}
+在 \(H\) 各极大理想局部化后，\(J\) 成为极大理想 \(\mm\)。若局部环不正则，取 \(H/\pi H\) 的非零 socle 元的提升 \(b\)，则 \(y=b/\pi\notin H\)，但 \(y\mm\subseteq H\)。若某个 \(yz\) 为单位，\(z\in\mm\)，则任意 \(z'\in\mm\) 都满足 \(z'=z(yz')/(yz)\)，迫使一维局部环正则。因此 \(y\mm\subseteq\mm\)，扩阶严格。正则时局部环为离散赋值环，扩阶不变。有限余长保证终止于 \(O\)，并给出
+\focus{\delta=\ell_R(O/A)=\sum_r\dim_k\ker\!\left(
+ H/\pi H\longrightarrow\End_k(J/\pi J)\right).}
+
+\sub{把两倍扩阶长度再拆开}
+\(Q=A^\#/A\) 上的 \(\Tr(xy)\bmod R\) 完美，\(O/A\) 为全迷向子模，它的正交补为 \(O^\#/A\)。于是 \(\Delta=\Delta_O+2\delta\)，其中 \(\Delta_O=v(\disc O)\)。令 \(\omega=A^\#\)，取 \(w\in\omega\) 使 \(wO=\omega O\)。必要时取通用线性组合并沿第 4 页平坦扩基，各支同时取到最小赋值。定义
+\focus{ C=\ell_R(O/\fr),\qquad G=\ell_R(\omega/wA),\qquad
+             2\delta=C+G.}
+因为 \(\ell_R(\omega/O^\#)=\delta\)，而 \(\ell_R(wO/O^\#)=C\)，沿 \(O^\#\subseteq\omega\subseteq wO\) 相减，再用 \(\ell_R(wO/wA)=\delta\) 即证。\(G=0\) 恰当典范模可逆，可逆性由忠实平坦下降。
+\foot{必要时扩基后的长度使用新基环。\(O\) 的每个局部离散赋值环在该扩基后仍在对应素点处正规，均匀化参数不变。}
+
+
+\head{12　 /　 迹与分歧}{在正规化上，迹的高阶秩给出野分歧}
+先回到任意 \(R\)。设几何特殊纤维有 \(q\) 个点，令 \(n_x=\dim D_x\)，\(\epsilon\) 为 \(n_x\cdot1_k=0\) 的点数。因局部块上乘法矩阵是标量加幂零，约化迹配对为 \(\sum_x n_x a(x)b(x)\)，故
+\[
+ t_1=d-q+\epsilon .
+\]
+结合第 7 页与 \(h_{x,0}=1\)，在泛可分情形得到另一条全非负分解
+\focus{\gamma=\sum_x\sum_{i\ge1}h_{x,i}^2+\epsilon+E_J
+                 +\sum_{j\ge2}(t_j+w_j).}
+第一项从余切维数的平方开始，其后每一层都以平方进入。这个等式不要求剩余域完美。
+
+\sub{正规化上的逐支公式}
+以下设 \(R\) 完备，\(k\) 完美。写 \(O=\prod O_i\)，分支的分歧指数为 \(e_i\)，剩余次数为 \(f_i\)，差指数为 \(d_i\)，极大理想为 \(\pp_i\)。令 \(t_{j,i}(O)\) 是本支对迹提升秩的贡献。因 \(O_i^\#=\pp_i^{-d_i}\)，
+\[
+ (O_i)_j=\pp_i^{\max(0,je_i-d_i)} .
+\]
+在 \(O_i/\pp_i^{e_i}\) 中取像，再对每层乘以剩余次数，得到
+\focus{\begin{aligned}
+ t_{j,i}(O)&=f_i\min\{e_i,\max(0,d_i-(j-1)e_i)\},\\
+ d_i&=f_i^{-1}\sum_{j\ge1}t_{j,i}(O).
+\end{aligned}}
+\(f_i\) 由剩余域维数给出，\(e_i\) 是特殊纤维该支极大理想的幂零指数。于是
+\focus{ W_{\rm ram}:=\sum_i f_i(d_i-e_i+1)=
+ \epsilon(O)+\sum_{j\ge2}t_j(O).}
+在最大非分歧子扩张上，均匀化参数的 Eisenstein 多项式导数生成差理想。首项赋值为 \(e_i-1+v_i(e_i)\)，其余项赋值至少 \(e_i\)。故 \(d_i\ge e_i-1\)，等号恰在驯分歧时成立。上式全为零恰当所有分支均驯。
+\foot{这里将非分歧也包括在驯分歧内。原整阶的 \(\epsilon\) 和高阶迹秩可以包含非正规性的影响，不可直接拿来计野分歧。}
+
+\head{13　 /　 统一公式}{对角层长的七项非负分解}
+令 \(R\) 完备，剩余域完美，\(A\) 有限自由且泛可分。依次使用第 7、12、13 页，得
+\focus{\begin{aligned}
+ \ell_R(I^n/I^{n+1})&=T+W_{\rm ram}+C+G+E_H+E_J+E_{>1},\\
+ \Delta_O&=T+W_{\rm ram},\qquad \Delta=\Delta_O+C+G
+ \qquad(n\ge N).
+\end{aligned}}
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}lll@{}}
+\hline
+\textbf{量} & \textbf{独立读法} & \textbf{为零的条件}\\\hline
+\(T\) & \(\sum_i f_i(e_i-1)\) & 无分歧\\
+\(W_{\rm ram}\) & \(\epsilon(O)+\sum_{j\ge2}t_j(O)\) & 全部驯分歧\\
+\(C\) & \(\ell_R(O/\fr)\) & \(A=O\)\\
+\(G\) & \(\ell_R(A^\#/wA)\) & 典范模可逆\\
+\(E_H\) & \(\sum_{x,i}h_{x,i}(h_{x,i}-1)\) & 各块切维至多一\\
+\(E_J\) & 第 6 页的非负秩差之和 & 各块 \(b_x=a_x\)\\
+\(E_{>1}\) & \(\sum_{j\ge2}w_j\) & \(\pi W=0\)\\\hline
+\end{tabular}
+\end{center}
+\(T\) 在野分歧支上也贡献 \(f_i(e_i-1)\)。\(G\) 衡量典范模是否由一个元素生成，通常不等于第 11 页迹理想的余长。
+
+\sub{保留嵌入标号时，行和也有解释}
+仍取通用 \(S=R'[\theta]\) 与 \(u=g'(\theta)\)，相应扩张各格。令 \(\fr_{S,O}=(S:O)\)。与第 10 页同理，\(\fr_{S,O}=uO^\#\)。对来自第 \(i\) 支的任一嵌入 \(\sigma\)，导数的乘积表达式给出
+\focus{ e_i\sum_{\tau\ne\sigma}\beta_{\sigma\tau}
+       =v_i(u)=d_i+v_i(\fr_{S,O}).}
+各支分别有 \(e_i f_i\) 行。求和后再减去 \(C\) 可得
+\focus{\sum_i f_i\big[v_i(\fr_{S,O})-v_i(\fr)\big]=
+       G+E_H+E_J+E_{>1}.}
+左边每支均非负，因 \(S\subseteq A\)。右边三项随特殊纤维及提升行为变化，\(G\) 对应原整阶的局部对偶。
+\foot{导子和差理想的指数依照各支均匀化参数归一化。接触阶 \(\beta\) 则以基环均匀化参数归一化，两者之间必须乘 \(e_i\)。}
+
+\head{14　 /　 分歧的层次}{一个交换子的特征多项式读出分歧群阶}
+设 \(L/K\) 是有限 Galois 局部域扩张，本页对其整数环 \(O\) 作计算。令 \(d=[L:K]\)，\(e=v_L(\pi)\)，\(G_{\rm gal}=\op{Gal}(L/K)\)。在 \(P\) 上计算通用 \(C_{\theta}\) 的特征多项式
+\[
+ F(Z)=\det(Z-C_{\theta})=\prod_{\sigma\ne\tau}
+ (Z-(\sigma\theta-\tau\theta)).
+\]
+用基环赋值取 Newton 下凸多边形，各段斜率取负，并按横向长度重复，得到接触阶的多重集 \(\mathcal B\)。这是因为根按赋值升序排列后，前 \(r\) 个根的赋值和给出相应系数赋值的下界。在严格跳跃处，最低赋值项唯一，故达到下界。各跳跃处之间连线即得凸包。
+
+\sub{从无标号的斜率到有序分层}
+定义下编号分歧群 \(G_j\) 为对所有 \(a\in O\) 满足 \(v_L(\rho a-a)\ge j+1\) 的自同构 \(\rho\)。每个 \(\rho\ne1\) 恰有 \(d\) 种表示 \(\sigma^{-1}\tau\)。由于赋值不变，且通用元同时实现所有最小接触阶，得到
+\focus{ |G_j|=1+\frac1d\#\{\beta\in\mathcal B:e\beta\ge j+1\}
+                     \quad(j\ge0).}
+将整数阈值逐个求和，由 \(v_R(\disc O)=f\,v_L(\Dif_O)=\sum\beta\) 和 \(|G_0|=e\) 得
+\focus{ v_L(\Dif_O)=\sum_{j\ge0}(|G_j|-1),\qquad
+ \frac{W_{\rm ram}}{f}=\sum_{j\ge1}(|G_j|-1).}
+
+\sub{四次例子}
+取 \(L=\Q_2(\zeta_8)\)。\(\zeta_8-1\) 满足四次 Eisenstein 多项式，故 \(d=e=4\)。相对固定嵌入，另三根之差的 \(v_L\) 值为 \(2,2,4\)，因为相差的单位根比值为 \(\pm i,-1\)。从而
+\[
+ |G_0|=4,\quad |G_1|=4,\quad |G_2|=|G_3|=2,\quad |G_4|=1 .
+\]
+差指数为 \(3+3+1+1=8\)，其中 \(5\) 来自野分歧。直接由 \(4\zeta_8^3\) 也得指数 \(8\)。
+\foot{这里恢复群的阶与跳跃位置。只给斜率，一般不能指定群乘法或每个元素的标号。非 Galois 情形不使用上述群阶式。}
+
+\head{15　 /　 全局拼合}{把局部的两列秩写成整数多项式的内容}
+令 \(A\) 为有限自由 \(\Z\) 整阶，泛纤维有限可分。用一套以 \(1\) 开头的整基，写 \(\theta=\sum T_i b_i\)。令 \(m=\binom d2\)。对 \(0\le l\le m\)，令 \(g_l\) 为 \(\psi_{\theta}\) 的全部 \(2l\) 阶主子矩阵 Pfaffian 多项式的全部整数系数的正最大公因数。约定 \(g_0=1\)，置 \(u_l=g_l/g_{l-1}\)。
+
+\sub{所有素点的高阶贡献}
+在素点 \(p\)，设交替型的二阶块按指数 \(\alpha_{p,1}\le\cdots\le\alpha_{p,m}\) 排列。每个指数代表两个 Smith 因子。由交替型的子 Pfaffian 在合同变换下按相应子式线性变换，双向包含给出生成理想不变。该变换律可由特征零上的外幂展开得到，再以整系数恒等式下降。对标准二阶块直接计算，得
+\focus{ v_p(g_l)=\sum_{r\le l}\alpha_{p,r},\quad
+ v_p(u_l)=\alpha_{p,l},\quad w_j(p)=2\#\{l:p^j\mid u_l\}.}
+因此 \(u_l\) 均为正整数，且 \(u_l\mid u_{l+1}\)。写 \(\rad u=\prod_{p\mid u}p\)，则对 \(n\ge N\)
+\focus{\begin{aligned}
+ \#(I^n/I^{n+1})
+   &=|\disc A|\,g_m^2\\
+   &=|\disc A|\prod_p p^{E_H(p)+E_J(p)}
+               \left(\prod_{l=1}^m\frac{u_l}{\rad u_l}\right)^2 .
+\end{aligned}}
+由 \(w_1(p)=E_H(p)+E_J(p)\) 与 \(\sum_{j\ge2}w_j(p)=2\sum_l(\alpha_{p,l}-1)_+\) 即得。这里 \(g_m\) 是通用幂基行列式的内容，无需寻找一个同时在所有素点最优的整元素。
+
+\sub{带符号的判别式}
+局部长度只给绝对值。保留算子的行列式多项式，可直接恢复符号。令 \(D(\theta)=\det_A(1,\theta,\ldots,\theta^{d-1})\)。由有序差的乘积及幂基换基，
+\focus{ (-1)^m\det C_{\theta}=\disc(\ch_{m_{\theta}})
+               =\disc(A)\,D(\theta)^2 .}
+\(\ch_{m_{\theta}}\) 为乘法矩阵的特征多项式。两边先在分裂域验证，再回到 \(\Z[T]\)。因 \(D\) 非零，右端商是整常数。
+\foot{各局部差理想在整格内由第 10 页求得，再取局部条件的交即可拼回全局。绝对判别式本身不指定每支的理想。}
+
+
+\head{16　 /　 单个局部域中的例族}{构造七项都能出现的整阶}
+固定 \(d\ge5,\ a\ge1\)。在 \(R=\Z_2\) 上令 \(\varpi^d=2\)。由 Eisenstein 判据得到全分歧扩张，\(O=\Z_2[\varpi]\)。这里也可直接看出整闭性，因为各项 \(c_j\varpi^j\) 的赋值模 \(d\) 互异，所以总和整当且仅当每个 \(c_j\in\Z_2\)。
+\focus{\begin{aligned}
+ s_0&=0,\qquad s_j=ad+j+ad\,\mathbf{1}_{j=3}\quad(1\le j<d),\\
+ A&=\bigoplus_{j=0}^{d-1}R\,b_j,\qquad b_j=\varpi^{s_j}.
+\end{aligned}}
+对 \(r\equiv i+j\bmod d,\ 0\le r<d\)，有
+\[
+ b_i b_j=2^{(s_i+s_j-s_r)/d}b_r .
+\]
+若 \(i,j>0\)，指数为非负整数，只有 \(\{i,j\}=\{1,2\}\) 时为零。确实，目标剩余类不是 \(3\) 时至少多出 \(ad\)，目标为 \(3\) 时还需两下标之和恰为 \(3\) 才能相等。由此 \(A\) 为整阶，特殊纤维根基内唯一非零的基乘积为 \(\bar b_1\bar b_2=\bar b_3\) 及其交换式。
+
+\sub{第一层已经分出两种贡献}
+根基维数 \(d-1\)，平方维数一，三次幂零。特征二使每个根基元素的平方为零，乘以通用根基元素 \(z\) 把 \(1\) 送到 \(z\)，把根基映到 \(\bar b_3\) 的直线。因此 \(N^2=0\)，\(\rk N=2\)，且
+\focus{\begin{aligned}
+ h&=(1,d-2,1),\qquad b=(d-2,2),\\
+ E_H&=(d-2)(d-3),\qquad E_J=2 .
+\end{aligned}}
+
+\sub{正规化和迹给出另外三个总量}
+在 \(O\) 的幂基里，\(A\) 有 \(d-2\) 个方向乘 \(2^a\)，另一个方向乘 \(2^{2a}\)。由 \(d\varpi^{d-1}\) 生成正规化的差理想，得
+\focus{\delta=ad,\qquad d_O=d-1+d\,v_2(d),\qquad
+             \Delta=d_O+2ad.}
+这里 \(d_O\) 是此唯一分支的差指数。其剩余次数为一，故 \(d_O=\Delta_O\)。
+\foot{例族可从单个有理范数高度得到有理乘法，指定整格后在素点 2 研究。全分歧扩张无需 Galois 假设。}
+
+\head{17　 /　 例族的闭式}{导子、差理想和高阶秩余量}
+对任意两嵌入，所有非常数 \(b_j\) 的嵌入差都被 \(2^a(\sigma\varpi-\tau\varpi)\) 整除。取 \(b_1=2^a\varpi\) 时恰取到该值。故此处可以用一个具体元同时实现全部最小接触阶。相对 \(O\)，每个有序对增加 \(a\)，于是
+\focus{\begin{aligned}
+ \gamma&=d_O+ad(d-1),\qquad 2c_v=ad(d-3),\\
+ E_{>1}&=(a-1)d(d-3)+2(d-4).
+\end{aligned}}
+第二行由 \(2c_v-E_H-E_J\) 展开。第 19 页用同余矩阵直接再算六次情形。
+
+\sub{导子和典范模}
+令 \(\cH=\bigcup_{j=0}^{d-1}(s_j+d\Z_{\ge0})\) 为 \(A\) 的非零元素赋值集合。其最大缺口是 \(s_3-d\)。因为沿每一剩余类的系数可独立选取，导子恰为从下一指数开始的整个 \(O\) 理想。由此
+\focus{ C=v_L(\fr)=(2a-1)d+4,\qquad
+        G=2ad-C=d-4 .}
+\(\Tr(\varpi^{s_i-s_j})=d\,{\bf1}_{i=j}\) 给出迹对偶基，故
+\[
+ A^\#=\bigoplus_{j=0}^{d-1}R\cdot\frac1{d\varpi^{s_j}},\qquad
+ v_L(\Dif_A O)=d\,v_2(d)+\min\{s:s-s_j\in\cH\ \forall j\}.
+\]
+这里 \(L=\Q_2(\varpi)\)，\(v_L(\varpi)=1\)。最小值至少为 \(s_3\)，而 \(s_3-s_4=ad-1\notin\cH\)。又因 \(s-s_3\in\cH\) 且最小正值为 \(d\)，必须有 \(s\ge s_3+d\)。这个值可行，减去 \(s_1,s_2\) 后落在类 \(2,1\)，减去 \(s_j\ (j\ge4)\) 后落在类 \(d+3-j\ge4\)，且均达到对应下界。故
+\focus{ v_L(\Dif_A O)=d\,v_2(d)+(2a+1)d+3,\qquad
+ v_L(\tfr O)=d .}
+后一式也可把前式加上 \(v_L(A^\#O)=-d\,v_2(d)-s_3\) 得到。减去导子和迹理想的指数，正好回到 \(d_O\)。
+\foot{当 \(d\ge6\) 为偶数时，七项同时为正。\(G=d-4\) 与 \(v_L(\tfr O)=d\) 显示不能混用长度修正与理想修正。}
+
+\head{18　 /　 六次实例}{同一个整阶，三条计算路径}
+令 \(d=6,a=1\)，\(\varpi^6=2\)。有理高度可取 \(f(x)=\frac16\log|\Nrm_{\Q(\varpi)/\Q}(x)|\)，在 \(1\) 处归一化。其矩泛函为 \(\Tr/6\)，由迹非退化恢复原有理乘法。指定整格并在 \(2\) 处完备化为
+\[
+ A=\Z_2\langle 1,\varpi^7,\varpi^8,\varpi^{15},\varpi^{10},\varpi^{11}\rangle .
+\]
+\focus{41=\underbrace{5+6}_{\Delta_O=11}
+ +\underbrace{10+2}_{2\delta=12}
+ +\underbrace{12+2+4}_{2c_v=18}.}
+
+\begingroup
+\definecolor{skyblue}{HTML}{487B9B}
+\definecolor{sand}{HTML}{935F22}
+\definecolor{gold}{HTML}{B77D30}
+\definecolor{midsea}{HTML}{27888A}
+\definecolor{lagoon}{HTML}{0B525C}
+\newcommand{\seg}[3]{\begingroup\setlength{\fboxsep}{0pt}\colorbox{#1}{\makebox[#2pt]{\color{white}\bfseries\rule[-6pt]{0pt}{21pt}#3}}\endgroup}
+\begin{center}\small
+\seg{navy}{55}{5}\seg{skyblue}{66}{6}\seg{sand}{110}{10}\seg{gold}{22}{2}\seg{sea}{132}{12}\seg{midsea}{22}{2}\seg{lagoon}{44}{4}\\[3pt]
+\makebox[121pt]{\color{navy}正规化分歧}\makebox[132pt]{\color{sand}整阶缺陷}\makebox[198pt]{\color{sea}Hilbert、Jordan 与高阶提升}
+\end{center}
+\endgroup
+
+\key{路径一　对角幂} 在 \(36\) 维整格内，取 \(D_j=m_{b_j}\otimes1-1\otimes m_{b_j}\)。从单位格开始反复取 \(\sum_jD_j I^n\) 的列 Hermite 基，再读相邻满秩子格的指数。直接计算得
+\[
+\begin{array}{c|ccccc}
+ n&1&2&3&4&5\text{ 至 }15\\ \hline
+ \ell(I^n/I^{n+1})&28&39&41&41&41\\
+ \ell(I^{n+1}/(\delta\theta)I^n)&13&2&0&0&0
+\end{array}
+\]
+由第 4 页，首次达到 \(41\) 后永远稳定。本例在第三层已达到统一界保证的值。
+
+\key{路径二　两张矩阵} 迹矩阵 Smith 指数是 \(1,4,4,4,4,6\)，和为 \(23\)。取 \(\theta=\varpi^7\)，交替矩阵正指数是十个 \(1\) 与四个 \(2\)，故 \(w_1=14,w_2=4\)。此处通用元也有相同指数。因为通用各阶子式最小赋值不大于此特化值，总赋值相等，故最大指数至多二，且 \(w_1\) 已由第 17 页确定。
+
+\key{路径三　差理想} 整阶差理想扩张后指数为 \(27\)，导子指数为 \(10\)，迹理想指数为 \(6\)。故真实差理想为
+\focus{\Dif_O=(\varpi^{27-10-6})=(\varpi^{11}),\qquad W_{\rm ram}=11-5=6.}
+\foot{例中 \(41\)、\(23\)、\(11\)、\(6\) 分别表示稳定长度、原判别式指数、正规化差指数和野分歧贡献。它们不可互换。}
+
+
+\head{19　 /　 两组对照}{高阶提升与野分歧可以完全分开}
+\sub{四个分裂点，两个额外项同时非零}
+取 \(A=\Z_2[x,y]/(x^2-4,y^2-16)\)。正规化为 \(\Z_2^4\)，没有分歧。四个点是 \((\pm2,\pm4)\)。每个点与另三个点的最小接触阶是 \(2,2,3\)，取 \(\theta=x+y\) 同时达到。因此 \(\gamma=28\)。迹矩阵在基 \(1,x,y,xy\) 中对角，正指数为 \(2,4,6,8\)。根基平方是一维，通用根基元素平方为零且乘法秩二，所以 \(h=(1,2,1),\ b=(2,2)\)。计算得到
+\focus{ 28=\underbrace{20}_{\Delta}
+          +\underbrace{2}_{E_H}+\underbrace{2}_{E_J}
+          +\underbrace{4}_{E_{>1}},\qquad W_{\rm ram}=0.}
+此时 \(\psi_{\theta}\) 的正 Smith 指数为 \(1,1,3,3\)，复合矩阵 \(C_{\theta}\) 的正指数为 \(1,1,1,3,4,4,6,8\)。第 8 页连接映射的像在精度 \(2,3\) 各长一，其他精度为零。这个例子可以检验有限精度的修正项。
+
+\sub{保持总长和判别式，改变两种修正的比例}
+取 \(R=\mathbb F_4[[t]]\)，\(\lambda\in\mathbb F_4\setminus\mathbb F_2\)，\(P_0=t^a,\ a\ge1\)。令
+\[
+ A_{\eta}=R[u,v]/(u^2-P_0u,\ v^2-\eta uv-\lambda P_0 v),\qquad \eta=0,1 .
+\]
+四个点为 \((0,0),(0,\lambda P_0),(P_0,0),(P_0,(\lambda+\eta)P_0)\)。两两接触阶都是 \(a\)，基 \(1,u,v,uv\) 的取值矩阵行列式为单位乘 \(P_0^4\)。故 \(\Delta=8a,\gamma=12a\)。两种特殊纤维均有 \(h=(1,2,1)\)，但 \(v^2=\eta uv\) 改变了通用乘法的二次秩。
+\[
+\begin{array}{c|c|ccc|c}
+ \eta&b&E_H&E_J&E_{>1}&\gamma-\Delta\\ \hline
+ 0&(2,2)&2&2&4a-4&4a\\
+ 1&(2,1,1)&2&0&4a-2&4a
+\end{array}
+\]
+尤其 \(a=1\) 时，原来两单位的 Jordan 项全部移入高阶提升项。只看 \(\gamma,\Delta,h\) 无法区分这两种情形。
+\foot{正特征例子在有限扩域选取同时满足所需条件的方向。脚本直接对截断系数矩阵求秩，并独立计算各对角层。}
+
+\head{20　 /　 可识别性的边界}{所有对角主部的指数相同，分歧仍可不同}
+考虑 \(R=\Z_2\) 上的两个二次整阶
+\[
+ A_1=R[i],\quad i^2=-1,\qquad
+ A_2=R[t]/(t(t-2)).
+\]
+二者都是一元整阶，特殊纤维均为对偶数环。第一套是全分歧二次域的整数环，因为 \(i-1\) 满足 Eisenstein 多项式。第二套是两个分裂点，取值嵌入 \(R^2\) 的像为两坐标模 \(2\) 相等的元组。
+
+\sub{所有阶的相同读数}
+对任意二次首一 \(g\)，写 \(A=R[x]/g\)，以 \(z\) 为第二槽减第一槽，则
+\[
+ B=A[z]/(z^2+g'(x)z),\quad I=Az,\quad
+ I/I^{n+1}\simeq A/g'(x)^n A.
+\]
+在两例中 \(g'(x)\) 都是二乘单位。故对所有 \(n\ge1\)，
+\focus{ I/I^{n+1}\simeq (R/2^n)^2\quad\text{作为 \(R\) 模},\qquad
+ \ell_R(I^n/I^{n+1})=2 .}
+迹矩阵在第一例为 \(\diag(2,-2)\)，第二例为 \(\left(\begin{smallmatrix}2&2\\2&4\end{smallmatrix}\right)\)，Smith 指数同为 \(1,1\)。两例 \(h=b=(1,1)\)，通用 \(W=0\)，两个有序接触阶都等于一。尽管这些读数全部相同，实质分解为
+\[
+\begin{array}{c|cccccc}
+ &\gamma&\Delta&\delta&\Delta_O&T&W_{\rm ram}\\ \hline
+ A_1&2&2&0&2&1&1\\
+ A_2&2&2&1&0&0&0
+\end{array}
+\]
+因此判断分歧需要知道哪些方向能组成环，或者额外知道正规化信息。若已知输入为正规局部 Galois 整数环，下一页说明有限层的数值本身可以做到什么。
+
+\sub{带标号的混合例子}
+设 \(O=\Z_2[\sqrt2]\times\Z_2\)，\(A=\Z_2\cdot1+2O\)。按乘法求理想商得 \(\fr=\tfr=2O,\ \Dif_A=4\Dif_O\)。在两支分别计算，
+\focus{(7,2)-(2,1)-(2,1)=(3,0).}
+虽然 \(\Delta=7,\gamma=9\) 只给总量，保留同余核的向量后可单独确定第一支的差指数。
+\foot{反例比较的是数值读数，未宣称两个主部环带乘法同构。第 10 页的恢复程序利用了乘法关系。}
+
+\head{21　 /　 有限阶恢复}{固定一个对角阶数，直接读取全部群阶}
+在第 15 页的局部 Galois 情形，取 \(B=O\otimes_R O\)，第一槽给 \(O\) 模结构，\(\varpi\) 为 \(O\) 的均匀化参数。写 \(D=v_L(\Dif_O)\)，并令
+\[
+ \mathcal L(n,r)=\ell_O\big(B/(I^{n+1}+\varpi^r B)\big),\quad
+ n=2D+1,\quad r_j=n(j+1)-D .
+\]
+\begin{theorem}[只用相邻精度]
+对每个 \(j\ge0\)，有
+\end{theorem}
+\focus{ |G_j|=\mathcal L(n,r_j)-\mathcal L(n,r_j-1).}
+这里可先由第 13 页的迹秩得到 \(D\)。只需 \(j\le D\)，其后各群均平凡。给出的 \(n\) 是充分上界。
+
+\key{证明} 在 \(B\to\prod_{\rho\in G_{\rm gal}}O\) 的嵌入 \(a\otimes b\mapsto(a\rho b)_{\rho}\) 下，像包含 \(\varpi^D O^d\)。事实上，取 \(O\) 的一套 \(R\) 基及其迹对偶基，后者落在 \(\varpi^{-D}O\)，对应嵌入矩阵互为逆转置。故乘 \(\varpi^D\) 后每个坐标都可单独分离。
+
+对 \(\rho\ne1\) 置 \(i_{\rho}=\min_{b\in O}v_L(b-\rho b)\)，将这些数按升序排为 \(i_l\)。令
+\[
+ V=\bigoplus_{\rho\ne1}\varpi^{i_{\rho}}O,\qquad T=\diag(\varpi^{i_{\rho}}).
+\]
+对每个坐标取达到最小值的差分，再乘以上述分离元，得
+\[
+ \varpi^D V\subseteq I\subseteq V,\qquad
+ \varpi^D T^n V\subseteq I^{n+1}\subseteq T^n V.
+\]
+设 \(a_l\) 为 \(I/I^{n+1}\) 的升序 Smith 指数，补零至 \(d-1\) 项。若 \(c_l\) 为 \(V/I^{n+1}\) 的指数，第二组夹逼给 \(ni_l\le c_l\le ni_l+D\)。第一组给 \(a_l\le c_l\le a_l+D\)，因为 \(I/I^{n+1}\) 介于该商与其 \(\varpi^D\) 倍之间。所用单调性可在每一幂次的像上比较 socle 维数。因此
+\focus{ |a_l-ni_l|\le D,\qquad a_l\ge r_j\iff i_l\ge j+1.}
+最后 \(B=O\oplus I\) 作为左模分裂，长度的一次差等于 \(1+\#\{l:a_l\ge r_j\}\)。代入下编号群的定义即得。\hfill\qedsymbol
+
+\sub{不预先给出差指数}
+对 \(O\) 而言，几何特殊纤维由一元截断环组成，故第 7 页给出 \(\gamma=\Delta_O=fD\)。左槽 \(O\) 长度乘 \(f\) 即为 \(R\) 长度。因此直接取
+\focus{D=\ell_O(I^N/I^{N+1}),\qquad N=\max(1,\tbinom d2-1).}
+例如 \(\Q_2(\zeta_8)\) 中，\(D=8\)，取 \(n=17\)，依次在 \(r=9,26,43,60,77\) 处作差得到 \(4,4,2,2,1\)，与第 15 页的 Newton 多边形相符。
+\foot{此处的精度按左槽 \(\varpi\) 计，长度也按 \(O\) 计。基环的 \(\pi\) 不能直接替换它。\(D=0\) 时同样适用，所有群阶为一。}
+
+\head{22　 /　 复核与范围}{如何使用这组公式}
+\sub{最少需要保留什么}
+\key{第一层} 有整乘法表就能构造第 2 页的一对映射。第 3 页的 Pfaffian 恒等式对任意交换基环的自由模成立。第 5–6、8 页的有限精度与几何分解不要求泛可分。第 9 页的局部自扩张解释只要求选出的方向在泛纤维生成整个代数。
+
+\key{第二层} 要把长度解释为判别式赋值并使用迹对偶格，取有限自由、泛可分整阶。第 4、7、10–12 页不要求 \(R\) 完备、剩余域完美、整阶正规或 Gorenstein，也不要求能在原基环中找到幂基。若秩为一，正阶对角理想为零，相应长度都为零。
+
+\key{第三层} 第 13–15 页用完备且剩余域完美的经典局部框架解释分歧。第 15、22 页的分歧群公式再要求单个 Galois 域的整数环。若输入只给有理高度，整闭包是规范对象，但任选的非极大整阶需要额外的整格信息。
+
+\sub{精确算例核验}
+随附 \texttt{Diagonal-Splitting-Checks.py} 用 Python 和 SymPy 运行。脚本包括通用小矩阵的 Pfaffian、整数格的 Smith 与 Hermite 计算、迹对偶、对角零化子、正特征截断矩阵、局部群阶等检查。六次例子直接计算前十五层。算例用于检查推导与实现，不承担一般证明。
+
+\sub{经典基础与参照}
+{\small
+\textbf{[1]}　\textsf{Artinian algebras and Jordan type}，arXiv 1802.07383。有关 Hilbert 函数、Jordan 类型和主序的背景。\par
+\textbf{[2]}　The Stacks Project，第 49 章，标签 0BVK、0BW0、0BTC。Noether 差理想、Dedekind 差理想及相对对偶模。\par
+\textbf{[3]}　MIT 18.785，2019 年秋季第 12 讲，第 12.5 节，命题 12.25 与定理 12.26。差理想的导数公式与驯分歧判据。\par
+\textbf{[4]}　\textsf{Local Fields}，Michaelmas 2022 课程笔记，Berkeley 托管的 LF\_Notes.pdf。下编号分歧群和差理想。\par}
+\foot{本稿区分经典基础、这里给出的推导和算例检验。未进行优先权检索，也未将原始四条猜想整体作为证明前提。}
+
+
+\end{document}
