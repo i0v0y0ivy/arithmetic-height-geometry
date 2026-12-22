@@ -1,6 +1,6 @@
-# Arithmetic Height Geometry · 240 questions / 数学问题索引
+# Arithmetic Height Geometry · 246 questions / 数学问题索引
 
-Michael Li · v1.2.0 · CC BY 4.0 · AI-assisted draft. Verify all assumptions and proofs in the original source. 核对原稿中的假设和证明后再使用。
+Michael Li · v1.2.0 (Q001–Q240) + GitHub supplement 2026-12-22 (Q241–Q246) · CC BY 4.0 · AI-assisted draft. Verify all assumptions and proofs in the original source. 核对原稿中的假设和证明后再使用。
 
 ## Q001 · Can a tagged spectral height recover the nilpotent part of an algebra?
 
@@ -2401,3 +2401,79 @@ At a known level j on the r = 3 branch, assume at most 2ʲ noncertain events, ea
 在 r = 3 的已知第 j 层，若非恒真事件至多 2ʲ 条且比例为正有理数，精确代数读数 ρ 唯一确定这些比例的多重集。标签顺序丢失，恒真事件数需由已知总数补出。2ʲ 是可保证的条数，最优性未证。
 
 [PI-04 · p. 14](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/archive/PI-04/PiDuality.pdf#page=14) · [JSON](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/api/v1/questions/Q240) · [Cite](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/questions/Q240)
+
+## GitHub supplement · 三阶等值与标记加法
+
+[Bilingual guide · 双语导读](archive/Recognition-and-Lift.md) · [JSON Lines](questions.jsonl)
+
+<a id="q241"></a>
+
+## Q241 · Can a ternary equality table identify an order?
+
+For rank at least two, the criterion on pp. 2–3 requires jointly separating equivalence partitions, a unique zero label, transitivity of the prescribed translation group and finite separation width at least two. The movable-operator orbit, infinite cyclic quotient and trace-zero calibration use the same candidate unit. These conditions are necessary and sufficient for an ordinary-trace order. The full table determines marked addition and the order up to isomorphism.
+
+### 仅凭三阶等值表能否识别整序？
+
+秩至少为二时，原稿第 2–3 页给出普通迹整序的充要判据。须有联合分离的等价分划、唯一零标签、指定平移群的传递性、有限且至少为二的分离宽度，以及同一候选单位上的移动轨道、无限循环商和迹零校准。由此唯一确定标记加法，并在同构意义下恢复整序。
+
+[AHG-R11 · pp. 2–8](archive/AHG-Recognition.pdf#page=2) · [TeX](archive/AHG-Recognition.tex) · [Python](archive/AHG-Recognition.py) · [JSONL](questions.jsonl#L241)
+
+<a id="q242"></a>
+
+## Q242 · How many extra integral functionals separate tensor powers with ordinary trace?
+
+For a unital order A in a product of number fields, allow arbitrary multiplicative backgrounds for each reading. The minimum number of extra integral functionals separating residues at every prime power on the n-fold integral tensor power is c_n=c_1^n. Take c_1 as the maximum socle dimension over the corresponding residue field among nonfield local factors of A/pA for all primes. The empty maximum is zero.
+
+### 普通迹下，张量幂最少需要补充多少个整线性泛函？
+
+对数域直积中的含幺整序 A，允许每条读数乘任意背景。使 n 重整数张量幂在全部素数幂下可分离的最少新增泛函数量为 c_n=c_1^n。c_1 是各 A/pA 的非域局部因子的底层在其剩余域上的最大维数，空集取零。
+
+[AHG-R11 · pp. 11–12](archive/AHG-Recognition.pdf#page=11) · [TeX](archive/AHG-Recognition.tex) · [Python](archive/AHG-Recognition.py) · [JSONL](questions.jsonl#L242)
+
+<a id="q243"></a>
+
+## Q243 · Can identical trace matrices yield exponentially different recovery costs?
+
+Yes. Take θ^d=2, d≥3, p prime and m≥1. The orders A=ℤ[p^(2m)θ] and B=ℤ+p^(dm)ℤ[θ] have identical trace matrices in the specified bases. All arities agree modulo p^s for s=v_p(2d)+2dm. Yet c_n(A)=1 and c_n(B)=(d−1)^n. At d=4, p=2, m=1 they agree modulo 2048 and ternary tests modulo 4096 distinguish them.
+
+### 相同迹矩阵能否对应指数分离的恢复成本？
+
+可以。θ^d=2，d≥3，p 为素数，m≥1。A=ℤ[p^(2m)θ] 和 B=ℤ+p^(dm)ℤ[θ] 按指定基具有相同迹矩阵。所有阶的迹模 p^s 相同，其中 s=v_p(2d)+2dm，但 c_n(A)=1，c_n(B)=(d−1)^n。四维例模 2048 相同，模 4096 的三阶判零可分辨。
+
+[AHG-R11 · pp. 17–18](archive/AHG-Recognition.pdf#page=17) · [TeX](archive/AHG-Recognition.tex) · [Python](archive/AHG-Recognition.py) · [JSONL](questions.jsonl#L243)
+
+<a id="q244"></a>
+
+## Q244 · What depth of ternary divisibility tests detects zero products modulo p?
+
+In an established ordinary-trace order put t_z=min_{u,w} v_p Tr(uwz). Then xy∈pA iff v_p Tr(xyz)>t_z for every effective background z. Depth s_p+1 suffices, where s_p is the largest p-adic Smith valuation of the trace matrix. Finite samples must also cover the required normalized directions.
+
+### 三阶判零需要多深才能识别模 p 零乘积？
+
+对确认的普通迹整序，令 t_z=min_{u,w} v_p Tr(uwz)。则 xy∈pA 当且仅当每个有效背景 z 都满足 v_p Tr(xyz)>t_z。设 s_p 为迹矩阵最大 Smith 因子的 p 进赋值，深度 s_p+1 足够。有限样本还须覆盖所需的归一化方向。
+
+[AHG-R11 · pp. 13–15](archive/AHG-Recognition.pdf#page=13) · [TeX](archive/AHG-Recognition.tex) · [Python](archive/AHG-Recognition.py) · [JSONL](questions.jsonl#L244)
+
+<a id="q245"></a>
+
+## Q245 · Do signed repetition and all prime-power divisibility tests determine marked addition?
+
+For an ordinary-trace order of rank at least two and fixed arity r≥2, the data determine absolute readings and rank. Independent sign flips on rational lines remain. Two choices induce the same addition precisely when they differ by a global sign.
+
+### 有符号重复和全部素数幂判零能否确定标记加法？
+
+在秩至少二、固定阶数 r≥2 的普通迹整序中，它们确定绝对值表及秩。各有理方向仍能独立翻号。两种定向给出同一加法当且仅当相差一个整体符号。
+
+[AHG-R12 · pp. 7–9](archive/AHG-Lift.pdf#page=7) · [TeX](archive/AHG-Lift.tex) · [Python](archive/AHG-Lift.py) · [JSONL](questions.jsonl#L245)
+
+<a id="q246"></a>
+
+## Q246 · Which fixed moduli restore addition on the original labels?
+
+Under Q245, also compare readings modulo M≥2 with identical backgrounds. Let D=exp(A^∨/A) be the exponent of the ordinary-trace dual quotient. Marked addition is unique iff M does not divide 2D. For ℤ[√2], D=4. Moduli 3 and 16 suffice, while 8 does not.
+
+### 哪个固定模数能恢复原标签上的加法？
+
+在 Q245 的资料上增加固定模数 M≥2 的同背景等值比较。设 D=exp(A^∨/A) 为普通迹对偶格商的指数。标记加法唯一当且仅当 M 不整除 2D。对 ℤ[√2]，D=4，模 3、16 足够，模 8 不足。
+
+[AHG-R12 · pp. 11–13](archive/AHG-Lift.pdf#page=11) · [TeX](archive/AHG-Lift.tex) · [Python](archive/AHG-Lift.py) · [JSONL](questions.jsonl#L246)

@@ -6,7 +6,15 @@ Read ten theorem statements, proofs and scope notes in Chinese and English. Run 
 
 本包收录十条定理的中英文陈述、证明与适用范围。安装后，可离线复算有限示例及六组圆周率级数。需要检索公开资料时，可调用只读网络接口。
 
-[English preprint (PDF) · 英文预印本](preprint/main.pdf) · [LaTeX](preprint/main.tex) · [Manuscripts · 19 篇原稿](archive/) · [MCP Registry · 官方目录](https://registry.modelcontextprotocol.io/v0.1/servers?search=arithmetic-height) · [Recorded example · 调用实录](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/discovery/AHG-MCP-demo.mp4)
+[English preprint (PDF) · 英文预印本](preprint/main.pdf) · [LaTeX](preprint/main.tex) · [Manuscripts · 21 篇原稿](archive/) · [MCP Registry · 官方目录](https://registry.modelcontextprotocol.io/v0.1/servers?search=arithmetic-height) · [Recorded example · 调用实录](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/discovery/AHG-MCP-demo.mp4)
+
+## Trace equality and tensor recovery · 迹等值与张量恢复
+
+[AHG-R11 and AHG-R12 · 双语导读 · Bilingual guide](archive/Recognition-and-Lift.md) · [AHG-R11 PDF](archive/AHG-Recognition.pdf) · [AHG-R12 PDF](archive/AHG-Lift.pdf) · [Q241–Q246](questions.md#q241)
+
+When can a complete ternary equality table determine an order? How many extra functionals separate its tensor powers? Which modular comparisons restore addition on the original labels? The two manuscripts give criteria, proofs and examples with standalone Python checks.
+
+两篇研究稿给出普通迹整序的识别判据、张量恢复成本的精确乘法律，以及固定模数恢复加法的充要条件。新增双语问答及源文件仅在 GitHub 仓库增补，原软件版本及线上接口保持不变。
 
 ## Optimal orderings of two-state matrix products · 二状态矩阵乘积的最优顺序
 
@@ -35,7 +43,7 @@ Six distinct interior readings require six power sums in the single-layer model.
 | Resource · 资料 | In this repository · 本地文件 | Online · 线上入口 |
 |---|---|---|
 | Ten theorems · 十条定理 | [Bilingual TeX · 双语原文](src/ahg/chapters/) · [JSON](src/ahg/theorems.json) | [English preprint · 英文预印本](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-Michael-Li-EN.pdf) · [AHG-10 research archive · 研究包](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-10-Research.zip) |
-| 240 bilingual questions · 240 道双语问答 | [Markdown](questions.md) · [JSON Lines](questions.jsonl) | [Browse · 浏览](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/questions) · [Search API · 检索接口](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/api/v1/questions) |
+| 246 bilingual questions · 246 道双语问答 | [Markdown](questions.md) · [JSON Lines](questions.jsonl) | [Q001–Q240 · Browse · 浏览](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/questions) · [Search API · 检索接口](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/api/v1/questions) |
 | Papers · 论文 | [Main monograph · 主稿](archive/Arithmetic-Height-Geometry.pdf) · [Sequel · 续篇](archive/Height-Reconstruction.pdf) · [π](archive/Pi-General.pdf) | [Papers · 论文目录](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/papers) · [Paper archive · 论文包 v1.1.0](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-Papers-v1.1.0.zip) |
 | Program access · 调用方式 | [Python](src/ahg/) · [MCP metadata · 服务描述](server.json) | [OpenAPI](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/openapi.json) · [MCP endpoint · 服务端点](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/api/mcp) |
 
@@ -91,7 +99,7 @@ The six model keys are `X`, `XY`, `cubic`, `X(X-1)`, `X^2+1` and `X(X-8)`. The `
 
 ## Trace a question to its source · 从问题追溯原文
 
-The repository includes a v1.2.0 snapshot of Q001–Q240. Each line of [questions.jsonl](questions.jsonl) holds a question, its answer, source ID and citation. The source link points to the relevant proof or paper page. You can search locally without a network connection.
+The repository includes a v1.2.0 snapshot of Q001–Q240 and the GitHub supplement Q241–Q246. For these six records use repository links and the local JSONL file. The hosted API and software release are unchanged. Each line of [questions.jsonl](questions.jsonl) holds a question, its answer, source ID and citation. The source link points to the relevant proof or paper page. You can search locally without a network connection.
 
 仓库中的问答快照独立于已安装的 Python 包。下例从项目根目录读取文件，检索含“第二秩”的问题，输出双语题目、答案和对应原文链接。引用时请核对原文中的条件。
 
