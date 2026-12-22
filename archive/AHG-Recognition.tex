@@ -1,0 +1,493 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{amsmath,amssymb,fontspec,xcolor,fancyhdr,geometry,booktabs}
+\geometry{top=25mm,bottom=23mm,left=21.5mm,right=21.5mm,headheight=25pt,headsep=7.5mm,footskip=12mm}
+\setmainfont{Noto Serif CJK SC}[BoldFont=Noto Serif CJK SC Bold]
+\setsansfont{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC Bold]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.75pt
+\emergencystretch=3em
+\definecolor{ink}{HTML}{142C42}
+\definecolor{sea}{HTML}{006660}
+\definecolor{dim}{HTML}{486176}
+\definecolor{wash}{HTML}{ECF7F4}
+\definecolor{rulecol}{HTML}{B7CFCF}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\bfseries 算术高度几何\quad /\quad 研究札记}
+\fancyhead[R]{\sffamily\small\color{dim}Michael Li\quad ·\quad 2026.12.22}
+\fancyfoot[L]{\sffamily\footnotesize\color{dim}从三阶等值到整序、恢复成本与高度\qquad 研究推导稿}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage\quad /\quad 18}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 0.5pt minus 1pt}
+\renewcommand{\baselinestretch}{1.235}
+\newcommand{\topic}[2]{{\sffamily\bfseries\color{sea}\small #1\par}\vspace{1.5mm}{\sffamily\bfseries\fontsize{21}{26}\selectfont\color{ink}#2\par}\vspace{2.3mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\color{sea}\large #1}\par\nopagebreak}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{wash}{\makebox[\dimexpr\linewidth-2\fboxsep\relax]{\color{sea}$\displaystyle #1$}}\endgroup\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\tor}{\operatorname{tors}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\K}{\mathcal K}
+\newcommand{\boldword}[1]{{\sffamily\bfseries\color{ink}#1}}
+\begin{document}
+\color{ink}\raggedbottom
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\ca}{\mathcal{A}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\PP}{\mathcal{P}}
+
+\newcommand{\ZZ}{\Z_p}
+\newcommand{\QQ}{\Q_p}
+\newcommand{\vp}{v_p}
+\newcommand{\Prob}{\mathop{\rm Pr}}
+\newcommand{\Trm}{\mathcal{T}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ordr}{\mathcal R}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\mat}{\operatorname{Mat}}
+\newcommand{\SpanQ}{\operatorname{span}_{\Q}}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\lv}{\ell}
+\newcommand{\vct}{\mathbf{v}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Soc}{\operatorname{Soc}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\fr}{\mathfrak m}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\tauc}{\tau}
+\topic{01\quad 算术高度几何 · 统一重构}{从三阶等值到整序、恢复成本与高度}
+\boldword{问题}\quad 起点是一批标签 $X$ 和一张真假表 $E(a,b;y,z)$。固定 $y,z$，只问把 $a$ 和 $b$ 分别放在第一个位置时，两次结果是否相同。下文称为三阶等值，阶数按一次实验的输入位置数计算。不提供输出值、加法、重复、标量、单位、格基或乘法。能否判断存在一套算术结构，使
+\key{E(a,b;y,z)=1\quad\Longleftrightarrow\quad
+          \Tr(ayz)=\Tr(byz)\ ?}
+本文目标是秩至少为二的交换含幺整序，即若干数域直积中的含幺满格子环。$\Tr$ 始终指该环上乘法算子的普通迹。允许直积，单个数域另有判据。
+
+\sub{一张表的存在性判据}
+第 2 至 7 页给出充要条件。由保持每个分划的置换认出平移。一个离散商及有限分离秩使平移群自动成为有限自由整数格。观察移位算子及其一次平移就能推出交换性。指定候选单位后，标签乘法来自算子复合。最后仅检查一个分划的零类是否与相应的迹零算子一致，就能校准全部普通迹。第 8 页说明为何此步不能省略。
+
+\sub{同一个模型的两个可复算量}
+设已得到秩 $b$ 的整序 $A$。在 $A^{\otimes n}$ 上，已有普通迹读数，允许每条读数与任意背景相乘。记 $c_n$ 为使所有模素数幂的读数完全分离，最少还须增加的整线性泛函数量。令 $H_n$ 为迹配对的整数像指数。则
+\key{c_n=c_1^n,\qquad H_n=H_1^{\,n b^{n-1}},\qquad H_1=|\disc A|.}
+前者由最难分开的局部部分决定，后者累积全部素数的损失。第 9 至 16 页给出推导、仅用分层判零读取它们的方法及区分二者的例族。
+
+\sub{范围}
+判据不假设已有模型，但涉及对全体标签和置换的条件。它没有给出任意无限真假表上的有限时间判定算法。等值和判零在本文有不同作用。确认存在性时用等值，模型成立后，若只想读取若干不变量，三阶素数幂判零就够了。
+\newpage
+\topic{02\quad 判据的第一部分}{先让置换给出加法}
+记 $E_{y,z}(a,b)=E(a,b;y,z)$。要求每个 $E_{y,z}$ 都是等价关系，全部分划共同分离标签，即任何不同标签至少被一张分划区分。要求有唯一 $o$ 使每个 $E_{o,z}$ 都恒真。定义
+\[
+ G=\{g\in\operatorname{Sym}(X):E_{y,z}(ga,gb)=E_{y,z}(a,b)
+                  \ \text{对所有输入成立}\}.
+\]
+这里不移动 $y,z$ 的名字。以 $G$ 中平方不等于恒等的置换生成子群 $G_*$，取其中心
+\key{G_*=\langle g\in G:g^2\ne1\rangle,\qquad \TT=Z(G_*).}
+\boldword{平移条件}\quad 要求 $\TT$ 在 $X$ 上传递。因 $\TT$ 是交换的置换群，固定某一点的元素会固定全部点，故它的作用自动简单传递。于是每个 $x$ 唯一对应一个 $t_x\in\TT$，满足 $t_xo=x$。定义
+\key{x+y:=t_x(y),\qquad -x:=t_x^{-1}(o).}
+因为 $t_{x+y}=t_xt_y$，结合律、交换律、零及逆元都从置换群传来。每个分划对平移不变，故是其零类的陪集分划。至此还不知道这个交换群是否有限生成或无挠。
+
+\sub{只用真假表表示的宽度}
+记 $b_E$ 为下述图样能达到的最大阶数，允许无穷。
+\[
+ \exists\, a_i,b_i,y_j,z_j,\qquad
+ E(a_i,b_i;y_j,z_j)=1\iff i\ne j,\qquad 1\le i,j\le d .
+\]
+\boldword{有限性条件}\quad 要求 $2\le b_E<\infty$。第 4 页证明它将恰好等于格秩。此处不预设有理线性结构，$d$ 只是在表中询问多少对标签和多少组背景。
+
+\sub{为什么取这个置换群}
+在真正整序中，每个比较分划是平行超平面的分划。保持每一组平行超平面的置换有平移和整体反号两种自由度。反号加平移的平方为恒等。去掉这些元素，留下真正的平移群。第 7 页证明这段说明，包括秩限制。
+\sub{读图样的限制}
+这里的 $b_E$ 是等值分划的宽度，不能由有限样本只见到一个 $d$ 阶图样就断言没有更大的图样。
+\newpage
+\topic{03\quad 判据的第二部分}{只用移动、一个离散商和一个零类}
+记 $L$ 为第 2 页已构造的交换群。称 $D:L\to L$ 可移动，如果它可加，并且对所有标签有
+\[
+ E(Da,Db;y,z)=E(a,b;Dy,z)=E(a,b;y,Dz).
+\]
+可加性也可以写成 $Do=o$ 及 $Dt_x=t_{Dx}D$。记 $I$ 为恒等映射，取
+\key{\MM=\{D\in\End L:D\text{ 与 }D+I\text{ 都可移动}\}.}
+此处尚未要求 $\MM$ 对相加或复合封闭，更不预设其交换。以下两项须由同一个标签 $e$ 满足。
+
+\sub{轨道与离散性}
+要求 $\MM e=X$。还要求 $\TT$ 在商集 $X/E_{e,e}$ 上诱导的置换群为无限循环群。由于是传递的交换群作用，商集由这个群简单传递地作用。用 $o$ 的类为零，以任一生成置换的迭代编号，得到一个满射
+\[
+ q:L\longrightarrow\Z,\qquad
+ E(a,b;e,e)=1\iff q(a)=q(b).
+\]
+$q$ 可加，选另一个生成元只会整体变号。不要求其他分划也满足这个离散条件。
+
+\sub{普通迹的校准}
+前面各条件会迫使 $L$ 为有限自由格。令 $R=\End_\Z L$，记
+\[
+ [R,R]_{\rm add}=\Span_{\Z}\{UV-VU:U,V\in R\}.
+\]
+这是由交换子生成的加法子群。要求在同一个 $e$ 上有
+\key{ E(De,o;e,e)=1\quad\Longleftrightarrow\quad
+               D\in[R,R]_{\rm add}\qquad(D\in\MM).}
+这里取全部格自同态的交换子，不能只取 $\MM$ 的交换子。后者将全部为零。
+
+\sub{识别定理}
+第 2 至 3 页的条件合在一起，当且仅当原始关系存在第 1 页的普通迹整序实现。此时标记加法唯一，乘法由 $x\star y=D_xy$ 给出，其中 $D_xe=x$。可行的 $e$ 可能不唯一，但得到的抽象整序相同。以下四页给出证明。
+\newpage
+\topic{04\quad 证明一}{有限自由格与有理满秩如何产生}
+对每个 $y,z$，利用轨道条件，任选 $U,V\in\MM$ 使 $Ue=y,Ve=z$。按两个位置依次移动，有
+\[
+ \begin{aligned}
+ E(a,b;y,z)&=E(Ua,Ub;e,Ve)\\
+           &=E(VUa,VUb;e,e).
+ \end{aligned}
+\]
+因此令 $\lambda_{y,z}=qVU$ 就得到该分划的整数坐标。选择可能不唯一，但其核已经完全确定。全部 $\lambda_{y,z}$ 共同分离 $L$。特别地，$L$ 嵌入一族 $\Z$ 的直积，已经无挠。
+
+\sub{对角图样精确计量有理维数}
+在 $\Hom(L,\Q)$ 内记这族坐标的有理张成维数为 $d_0$。任一第 2 页的 $d$ 阶图样使
+\[
+ \big(\lambda_{y_j,z_j}(a_i-b_i)\big)_{i,j}
+\]
+为对角元非零的对角矩阵，所以 $d\le d_0$。
+
+反过来选取任意 $d$ 个独立坐标，组成映射 $\Phi:L\to\Z^d$。其像在 $\Q^d$ 上张满，否则有非零有理行向量同时消去像，违背独立。取 $d$ 个像向量构成可逆整数矩阵，乘其伴随矩阵即得坐标轴上非零的整倍数。这些仍在像中，取原像作为 $a_i$，以 $o$ 作 $b_i$，便有 $d$ 阶图样。故
+\key{b_E=\dim_\Q\SpanQ\{\lambda_{y,z}\}.}
+
+\sub{有限生成与满秩均为结论}
+取 $b=b_E$ 个独立坐标。它们张满全部坐标，故对应的 $\Phi$ 单射。另一方面上段的伴随矩阵论证给出某个正整数 $h$，使
+\key{ h\Z^b\subseteq\Phi(L)\subseteq\Z^b. }
+所以 $L$ 是秩 $b$ 的有限自由整数群。其有理化 $V=L\otimes_\Z\Q$ 的对偶恰由这些读数张满。没有把有限生成或有理满秩放进输入。所用的离散性只出现在 $E_{e,e}$ 这一个分划上。
+
+这些结论也表明 $V$ 是由刚得到的整数群清分母产生的有理空间。这里没有从一个任意无结构集合无条件地产生标量域。
+\newpage
+\topic{05\quad 证明二}{一次平移为什么能迫使所有算子交换}
+取任意可移动的 $U,V$。把一对输入依次从第一个位置移到第二、第三个位置，再按另一顺序移回，就有
+\[
+ \begin{aligned}
+ E(UVa,UVb;y,z)&=E(Va,Vb;Uy,z)\\
+ &=E(a,b;Uy,Vz)\\
+ &=E(Ua,Ub;y,Vz)=E(VUa,VUb;y,z).
+ \end{aligned}
+\]
+故对第 4 页的任一坐标 $\lambda$，$\lambda UV$ 与 $\lambda VU$ 在 $L$ 上同核，清分母后在 $V_{\Q}=L\otimes\Q$ 上也同核。这里 $V$ 作为算子使用，$V_{\Q}$ 表示向量空间。
+
+\sub{只需要同核，不要求两个数值相等}
+现在令 $U,V\in\MM$。把它们分别替换为 $U+iI,V+jI$，其中 $i,j\in\{0,1\}$。记
+\[
+ f_{ij}=\lambda(U+iI)(V+jI),\qquad
+ g_{ij}=\lambda(V+jI)(U+iI).
+\]
+每对同核，且四个差全都等于 $h=\lambda(UV-VU)$。假设 $h\ne0$，则每一对都非零，且因同核而成比例。因此 $f_{ij},g_{ij}$ 全在同一条有理直线 $\Q h$ 上。取差得
+\[
+ \lambda U=f_{01}-f_{00},\quad \lambda V=f_{10}-f_{00},\quad
+ \lambda=f_{11}-f_{10}-f_{01}+f_{00}.
+\]
+三者均在 $\Q h$ 上。$\lambda\ne0$，所以 $\lambda U=\alpha\lambda,\lambda V=\beta\lambda$。从而 $\lambda UV=\alpha\beta\lambda=\lambda VU$，与 $h\ne0$ 矛盾。于是每个坐标都有 $h=0$。由共同分离，
+\key{UV=VU\qquad(\forall U,V\in\MM).}
+
+\sub{省掉了什么假设}
+这里不用预先假定有数值张量，也没有要求同一判零轮廓只能对应一条有理方向。即使一些单独的分划恒真，其坐标为零也不影响证明。关键在于四个同核比较的差恰为同一个泛函。所用的其他坐标均来自第 4 页的单一离散商。
+\newpage
+\topic{06\quad 证明三}{复合自动给出乘法，零类决定普通迹}
+若 $S\in R$ 与全部 $\MM$ 交换且 $Se=o$，对任何 $x=De$ 有 $Sx=DSe=o$，故 $S=0$。由第 5 页和轨道条件，每个 $x$ 存在唯一 $D_x\in\MM$ 使 $D_xe=x$。任何与全部 $\MM$ 交换的 $S$ 都必须等于 $D_{Se}$。这说明 $\MM$ 正是自己的中心化子，自动含恒等、对加法和复合封闭。
+\key{D_e=I,\qquad D_{x+y}=D_x+D_y,\qquad D_{D_xy}=D_xD_y.}
+定义 $x\star y=D_xy$。因 $D_xD_y=D_yD_x$，在 $e$ 上取值就得交换律。上式再给出结合律和分配律。$e$ 是单位。至此没有逐项假设任何一条乘法公理。
+
+\sub{为什么只需一个零类}
+选整数基，$R=M_b(\Z)$。每个交换子迹为零。反向，非对角矩阵单位和对角差可写成
+\[
+ E_{ij}=[E_{ii},E_{ij}],\qquad
+ E_{ii}-E_{jj}=[E_{ij},E_{ji}]\qquad(i\ne j).
+\]
+它们整线性张成所有迹零矩阵，故 $[R,R]_{\rm add}=\ker\tr$。第 3 页的校准条件于是给出 $q(x)=0\iff\tr D_x=0$。把两个背景移入首位，立刻得到
+\[
+ \begin{aligned}
+ E(a,b;y,z)=1
+ &\iff q\big(D_zD_y(a-b)\big)=0\\
+ &\iff \tr(D_zD_yD_a)=\tr(D_zD_yD_b).
+ \end{aligned}
+\]
+这正是完整普通三重迹的等值比较。由于 $q$ 满射，实际还有 $\tr D_x=cq(x)$，其中 $c=b/q(e)$ 是非零整数，换生成方向只使 $c,q$ 同时反号。
+
+\sub{从环到数域直积}
+若有理化有非零幂零元，清分母可取格中非零幂零元 $x$。所有 $D_xD_yD_z$ 都幂零，故 $x$ 与 $o$ 在全部分划下不可区分，矛盾。有限维约化交换有理代数是数域直积 [3]，所得格是整序。若对任意非零 $x,y$ 均有某个 $z$ 使 $E(x,o;y,z)$ 为假，则没有非零零因子，恰为单个数域。
+\sub{从完整等值恢复全部判零}
+任取一组恢复出的乘法矩阵，任意阶、任意深度的测试立刻成为 $p^k\mid\tr(D_{x_1}\cdots D_{x_r})$。第 7 页将说明可能的单位变换。对于三阶而言，所恢复读数的绝对值与单位的选择无关。
+\newpage
+\topic{07\quad 证明四}{任何真实模型都通过，单位的歧义可列尽}
+现设有真实普通迹整序。迹配对非退化，令余槽之一为单位可见零标签唯一且分划共同分离。所有有理线性泛函经清分母都能取为 $x\mapsto\Tr(xyz)$，故第 4 页的对角图样最大阶正好是格秩。
+
+若 $g\in G$，任意杀死 $x-y$ 的有理泛函都杀死 $g(x)-g(y)$，故后者落在 $\Q\cdot(x-y)$ 内。令 $f(x)=g(x)-g(0)$，则 $f(x)=a_x x$。取独立的 $x,y$ 比较 $f(x)-f(y)$ 的系数，得 $a_x=a_y$。对共线非零向量可引入独立的第三个向量。因此 $g(x)=ax+t$。它是整格双射，故 $a=\pm1$。这些置换确实都可行。反号加平移的平方为恒等，非零平移的平方不为恒等，所以 $\TT$ 恰为平移群。
+
+\sub{取真实单位 $e$}
+所有乘法算子及其加恒等后的算子均可移动，故 $\MM e=X$。每个 $\MM$ 中的算子实际上都是乘法算子。若 $F$ 可移动，代入单位并让 $z$ 任取，得到
+\[
+ \Tr((Fx)z)=0\quad\Longleftrightarrow\quad
+ \Tr((x\cdot Fe)z)=0 .
+\]
+故 $Fx$ 与 $x\cdot Fe$ 同时为零或张成同一有理直线。两个线性映射在每点均如此时必成固定比例。因为它们同核，在公共像上得到逐向量保方向的线性映射，比较基及两两和即可。一维像也成立。代入 $x=e$ 确定比例为一，零映射另计。于是 $\MM$ 恰是全部乘法算子。$E_{e,e}$ 是非零整数迹的等值关系，其平移像为无限循环群，校准条件也成立。\hfill$\square$
+
+\sub{其他可行的单位}
+在这一实现中另取 $u$，使 $\MM u=X$ 等价于 $u$ 是整序的可逆元。新乘法为 $xy/u$，对应普通三重迹为 $\Tr(u^{-3}xyz)$。它与原比较相同，当且仅当 $u^{-3}$ 是非零有理标量。必要性由令两余槽为旧单位并用非退化性得到。整序中的有理可逆标量只有 $\pm1$，故全部选择为 $u^3=\pm1$。抽象整序仍是 $\MM$。
+\sub{单位未固定时为何还能算判别式}
+若 $u^3=\pm1$，三阶普通迹只差整体正负。两套环由 $x\mapsto x/u$ 整同构，迹矩阵经整可逆变基相合，绝对判别式与补充成本也都相同。其他阶的带标签判零却未必相同，若要把所有阶的标记统一到整体正负，可再给相容的二阶比较。
+\newpage
+\topic{08\quad 两条边界}{分离、有限秩和复合还缺什么}
+\sub{加权读数能伪装成普通迹吗}
+在 $L=\Z^2$ 上逐坐标相乘，取 $\lambda(x)=x_1+2x_2$，用 $\lambda(ayz)=\lambda(byz)$ 定义原始关系。配对 $\lambda(xy)$ 非退化，与第 7 页相同的论证说明平移群、有限秩、轨道、移动与离散条件都通过。可移动算子恰为所有对角整数矩阵。
+
+任何满足轨道条件的 $e$ 都为 $(s,t)$，$s,t\in\{\pm1\}$。此时
+\[
+ E(x,o;e,e)=1\iff x_1+2x_2=0,\qquad
+ \tr D_x=sx_1+tx_2 .
+\]
+取 $x=(2,-1)$，前者为零而 $2s-t\ne0$。因已排除全部可能的单位，此表没有任何普通迹实现。它实际给出的是一个带权读数的合法结合环。
+
+\sub{有理秩有限并不保证有整格}
+取 $\Q^2$ 逐坐标相乘及两个坐标求和的通常迹。所有有理泛函可用作切片，等值分划的宽度为二，移动和非退化性都成立。每个非零切片的值群却是 $(\Q,+)$，不可能为无限循环群。其置换群含有所有非零有理伸缩，故也不能照搬整格的平移提取。这个例子说明仅靠有限秩与对称性无法保证整数离散性。
+
+\sub{已给二阶表时，如何缩小单位候选}
+若还保留 $E_2$，可筛选满足 $E(a,b;y,e)=E_2(a,b;y)$ 对全部输入成立的 $e$。在真实模型中，上式要求 $ey$ 与 $y$ 同时为零或张成相同直线，因此 $e$ 是真实单位的非零整数倍。加入零后是一条循环子群，两端本原生成元就是正负单位。只有三阶表时不能假定这项筛选已经给出。
+
+\sub{判据的计算边界}
+在给定格和候选 $e$ 以后，校准只需在一组基上验证 $bq(x)=q(e)\tr D_x$ 且 $q(e)\ne0$。在完全抽象的输入上，构造整个置换群、确认全体移动关系仍可能是无限问题。
+\newpage
+\topic{09\quad 去掉有限自由与满秩预设}{只从不可区分类数读出有理秩}
+以下给出另一种入口，适用于不止普通迹的复合观测。取任意交换含幺的形式实验环 $P$，例如任意多个标记的整系数多项式环。假设有非空的整数可加读数族 $\Lambda$，对所有背景 $z$ 比较 $\lambda(xz)$，不预设有限维。若从第 6 页接入，就用已恢复的环与普通迹。
+
+\[
+ I=\{x:\lambda(xz)=0\quad(\forall\lambda,z)\},\qquad A=P/I .
+\]
+因背景可再复合，$I$ 是理想。假定 $A\ne0$。写 $N(M)$ 为把所有读数模 $M$ 后不可区分类的个数，允许无穷。则
+\key{\dim_\Q(A\otimes\Q)
+       =\lim_{M\to\infty}\frac{\log N(M)}{\log M}.}
+无限维统一记 $+\infty$。此处数值的整数尺度已给定或已从普通迹恢复。单独的精确零表不一定决定一般读数的整数尺度。
+
+\sub{证明}
+所有读数行把 $A$ 嵌入整数直积，故无挠。任取 $d$ 个有理独立元素，可从背景与通道中选 $d$ 个坐标构成行列式 $\Delta\ne0$ 的整数矩阵。这个矩阵在模 $M$ 下的像有至少 $M^d/|\Delta|$ 个元素，因为其整像指数为 $|\Delta|$，降模后指数只能减小。于是极限下界至少为任意这样的 $d$。
+
+若维数为有限 $b$，取 $d=b$，同一投影已在 $A$ 上单射。故 $A$ 为 $\Z^b$ 的满秩子群，自动有限自由，且背景泛函的有理张成满秩。模 $M$ 的读数经 $A/MA$ 分解，故 $N(M)\le M^b$，得证。\hfill$\square$
+
+\sub{从余数确认整数尺度}
+若某一读数最初给的是整除共尾链 $M_i\mid M_{i+1}$ 上的相容剩余类，$M_i\to\infty$，它来自整数当且仅当居中代表有界。有界时，足够远处任意两个代表之差都小于较早模数且被它整除，故最终相等。若给出的只是同余分划而没有数值标记，不能直接使用这个补充论证。
+\newpage
+\topic{10\quad 第一类高度}{全部丢失的整数信息如何随张量重复增长}
+沿用第 9 页的有限秩情形。令 $D=A^\vee=\Hom_\Z(A,\Z)$，令 $J\subseteq D$ 为所有背景读数生成的子模。其作用为 $(z\lambda)(x)=\lambda(xz)$。$J$ 满秩，所以 $D/J$ 有限，即使原始读数有无穷多条。设 $J\hookrightarrow D$ 的 Smith 因子为 $d_1\mid\cdots\mid d_b$，全取正值。
+
+\sub{从不可区分计数到整数像指数}
+在适当的两组基下，读数等价于 $x_i\mapsto d_i x_i$。允许取整线性组合不改变不可区分关系。逐坐标计数得
+\[
+ N(M)=\prod_{i=1}^b\frac{M}{\gcd(M,d_i)},\qquad
+ H=[D:J]=\prod_i d_i .
+\]
+所以
+\key{H=\sup_{M\ge2}\frac{M^b}{N(M)}.}
+取任一 $d_b$ 的正倍数且至少为二即可达到。若只给普通迹 $\tau$，则 $J=A\tau$，基矩阵是迹配对矩阵，故 $H=|\disc A|$。这是整序判别式，除非已验证最大性，不自动等于数域判别式。
+
+\sub{精确张量律}
+把 $A$ 在 $\Z$ 上张量 $n$ 份。各份初始读数独立选取，已有读数为全部相应纯张量，背景可在整个张量代数中变化。对偶为 $D^{\otimes n}$，其读数子模为 $J^{\otimes n}$ 的像。对角化后每个对角项为 $d_{i_1}\cdots d_{i_n}$。每个因子在每个位置出现 $b^{n-1}$ 次，故
+\key{ H_n=H^{\,n b^{n-1}},\qquad
+ \frac{\log H_n}{n b^n}=\frac{\log H}{b}. }
+这些对角项未必已按整除排序，求指数与单个素数的赋值分布不需要排序。普通迹在张量积上等于各份普通迹的张量积，因为纯张量的左乘矩阵是各份矩阵的 Kronecker 积。
+
+\sub{一项尺度限制}
+若一般读数只知道精确零类，全部读数同乘 $m>1$ 不改变零类，却使 $H$ 乘以 $m^b$。普通迹模型由第 6 页的算子校准取回尺度，避免这一歧义。
+\newpage
+\topic{11\quad 第二类量 · 最少补充成本}{最少读数等于最大局部障碍}
+为使全部模 $p^k$ 读数完全分离，允许增添 $c$ 条固定的整线性泛函，每一条均可与任意背景相乘。张量情形允许跨因子的联合泛函。成本不计一条泛函使用多少次，也不计位长。
+
+令 $R_p=A/pA$，$K_p$ 为原有背景读数在模 $p$ 下的共同核。$K_p$ 是理想。对每个 $R_p$ 的极大理想 $\fr$，置 $k_{\fr}=R_p/\fr$，$\Ann(\fr)=\{x:x\fr=0\}$。则
+\key{c_1=\max_{p,\fr}\dim_{k_\fr}\big(K_p\cap\Ann(\fr)\big).}
+这是前稿《判零、观测与最少补充读数》的局部生成数公式 [2]。第 9 页已给出其所需的有限性与满秩性。
+
+\sub{为什么上下界相同}
+补充后的读数模为 $J'$。若 $J'=D$，全部精度都能分离。反向，只要每个模 $p$ 的核都为零，就有 $J'+pD=D$。有限群 $D/J'$ 非零时，总有一个素数使其模 $p$ 商非零，矛盾。因此问题恰是用最少的 $A$ 模生成元生成 $D/J$。
+
+有限模 $C=D/J$ 的作用通过有限环 $A/\Ann_A C$。若 $C\ne0$，将有限交换环分解为局部 Artin 环的直积。每个分量的最少生成数，依 Nakayama 引理 [3]，是 $C/\fr C$ 对剩余域的维数，此处将 $\fr$ 沿 $A\to R_p$ 拉回。把较短的生成元表补零，按直积分量同时选取并提升回 $D$，故全局只取最大值。若 $C=0$，答案为零。
+
+在 $R_p$ 与 $D/pD$ 的完美配对下，$J$ 的像的正交补为 $K_p$，$\fr(D/pD)$ 的正交补为 $\Ann(\fr)$。取交即得 $C/\fr C$ 的 $\F_p$ 对偶，除以 $[k_\fr:\F_p]$ 得框内公式。只有 $p\mid H$ 可能贡献非零项。
+
+\sub{与指数的区别}
+$H$ 记录整个有限群的阶。这里问的是允许使用任意背景后，至少要加几条读数才能生成全部缺失的泛函。有限群的阶通常不决定这个生成数。
+\sub{全局只取哪些素数}
+若已有普通迹，算出一组整数基的迹矩阵后，只要考察其行列式的素因子即可。若完全从分层表定义第 14 页的极值，可以对所有素数取最大值，但这一定义本身不提供未知坏素数的有限清单。
+\newpage
+\topic{12\quad 普通迹的精确成本律}{为什么普通迹的补充成本恰为整数次幂}
+从本页开始，初始读数只取普通迹。将 $R_p$ 分解为有限局部代数 $R_i$ 的直积。写 $\fr_i$ 为局部极大理想，$k_i=R_i/\fr_i$，定义
+\[
+ S_i=\Soc(R_i)=\{x\in R_i:\fr_i x=0\},\qquad
+ d_i'=\dim_{k_i} S_i .
+\]
+这里的 $d_i'$ 与第 10 页整矩阵的 Smith 因子不同。
+
+\sub{局部只有两种情况}
+模 $p$ 的普通迹是 $R_p$ 正则表示的迹，各局部因子相加。若 $R_i$ 是域，它是有限可分扩张，迹配对非退化，所以 $d_i'=1$ 且没有缺失。若 $R_i$ 不是域，则 $S_i\subseteq\fr_i$，否则有一个可逆元杀死非零理想 $\fr_i$。因 $\fr_i$ 幂零，$S_i$ 中元素与任何背景的积均幂零，普通迹为零。于是 $S_i$ 整个落在 $K_p$ 中。故
+\key{c_1=\max_{p,\ i:\ R_i\text{ 不是域}} d_i',\qquad
+             \max\varnothing=0.}
+
+\sub{张量积的纤维}
+令 $D_i$ 表示 $D/pD$ 在 $R_i$ 上的分量。$D_i/\fr_iD_i$ 的维数为 $d_i'$。初始背景读数在此空间的像维数 $u_i$，由上段及对偶性恰为域时 $1$、非域时 $0$。
+
+任取 $A^{\otimes n}$ 的极大理想，其有限剩余域 $E$ 将各份映到同一素数上的剩余域 $k_{i_j}\subset E$。对偶的对应纤维是各个 $(D_{i_j}/\fr_{i_j}D_{i_j})\otimes_{k_{i_j}}E$ 的张量积。故缺失维数为
+\[
+ \prod_j d'_{i_j}-\prod_j u_{i_j}.
+\]
+若全为域则为零。否则该值为第一项，且至多 $c_1^n$。若 $c_1>0$，把同一个达到最大值的非域分量取 $n$ 次，映到同一剩余域，便达到上界。故对每个 $n\ge1$，
+\key{c_n=c_1^n,\qquad \lim_{n\to\infty}\frac{\log(1+c_n)}n
+      =\log\max(1,c_1).}
+这项简化利用普通迹的两种局部行为，对任意加权读数不能直接照用。
+\newpage
+\topic{13\quad 回到最原始的判零}{不用标签加法，直接辨认模素数乘积为零}
+本页起专门讨论已经确认来自整序普通迹的判零表。可以暂时忘掉加法、坐标、单位与等值比较。记
+\[
+ v(x,y,z)=v_p\Tr(xyz),\qquad v_p(0)=\infty,
+\]
+这个数只由 $p^k$ 判零的最大通过深度给出。定义
+\[
+ t_z=\min_{u,w}v(u,w,z),\qquad t_{y,z}=\min_u v(u,y,z).
+\]
+忽略最小值为无穷的背景。下式只含读数间的比较。
+\key{ x\perp_p y\quad\Longleftrightarrow\quad
+       v(x,y,z)>t_z\ \text{对每个有效 }z. }
+\boldword{结论}\quad $x\perp_p y$ 恰等价于 $xy\in pA$。而全部 $[v(x,y,z)>t_{y,z}]$ 作为关于 $x$ 的判据，遍历 $A/pA$ 上的所有线性超平面。
+
+\sub{归一化的证明与有限深度}
+设 $B$ 为普通迹配对矩阵，$s_p$ 为其最大 Smith 赋值。因为余槽允许填真实单位，$t_z$ 恰为 $Bz$ 的坐标最小赋值。故 $\Tr(\,\cdot\, z)/p^{t_z}$ 在模 $p$ 下是非零泛函。所有这样的泛函能分离模 $p$ 的点。事实上，对任何在 $p$ 处本原的整列 $a$，$p^{s_p}B^{-1}a$ 在 $p$ 处整。乘以一个与 $p$ 互素的正整数 $m$ 清去其他分母，便有
+\[
+ Bz=m p^{s_p}a,\qquad t_z=s_p .
+\]
+故模 $p$ 下的每条泛函方向均能取得，且可取 $t_z\le s_p$。对 $xy$ 应用此结论即得乘积判零。令 $y$ 为单位就保证第二种测试也覆盖全部超平面，任意余槽组则对应乘积 $yz$。
+
+\sub{有限层怎样用}
+若只给深度 $N\ge s_p+1$，把所有赋值截在 $N$，跳过最小值已到 $N$ 的背景。上面的代表仍全在范围内，因此判据仍然精确。这里 $s_p$ 可由前面恢复的整序求出，截断表本身未必能证明已达到门槛。
+\newpage
+\topic{14\quad 只用标签和真假}{最大障碍可以不枚举全部子空间}
+固定 $p$，以第 13 页全部归一化超平面测试的真假串给标签分类。模 $p$ 余数相差非零标量时轮廓相同。两个非零方向不同则有超平面只含其一。全真轮廓正是模 $p$ 的零类。
+
+若一组标签 $S$ 对应一个含零的线性子空间的全部原像，用 $\#\mathrm{prof}(S)$ 表示其中不同的轮廓数，置
+\key{ C(S)=1+(p-1)\big(\#\mathrm{prof}(S)-1\big). }
+这正是该子空间的元素数。零类只计一个，每个非零方向恰含 $p-1$ 个非零向量。以下集合全由真假表定义，不用求和或生成子空间。
+\[
+ \begin{aligned}
+ K&=\{x:\forall y,z,\ v(x,y,z)\ge1\},\\
+ B_x&=\{w:x\perp_p w\},\\
+ U_x&=\{u\in K:\forall w\in B_x,\ u\perp_p w\}.
+ \end{aligned}
+\]
+三者分别是 $K_p$、$\Ann(\bar x)$ 和 $K_p\cap\Ann(\Ann(\bar x))$ 的原像。记 $\bar x\ne0$ 表示轮廓不全真。则
+\key{ c_1=\max_{\substack{p,\ x\in K\\\bar x\ne0}}
+         \frac{\log C(U_x)}{\log\big(C(X)/C(B_x)\big)} . }
+若没有可选项，取零。这里需要比较的是单个标签的湮灭集合，不必在全部线性子空间中寻找极值。
+
+\sub{下界与达到}
+若 $c_1$ 条新增泛函能完全分离，则在 $U_x$ 所对应的模 $p$ 空间上，它们的背景读数给出至 $(R_p/\Ann(\bar x))^*$ 的 $c_1$ 份直和的单射。因为所有这些读数在 $\Ann(\bar x)$ 上为零。比较维数可知每个比值都不超过 $c_1$。
+
+反向，取第 12 页达到最大值的非域局部因子，令 $\bar x$ 只在该分量取一个非零 $S_i$ 元素。它的湮灭理想恰为对应极大理想，$U_x$ 对应整个 $S_i$。分母为 $\log|k_i|$，分子为 $d_i'\log|k_i|$，故达到 $c_1$。\hfill$\square$
+\sub{给定秩时的统一上界}
+每个坏分量的底层在非零极大理想中，故 $c_1\le b-1$。它也是某个 $K_p$ 的子空间，因而 $c_1\le\max_p\log_p|K_p|$。第 17 页的 $B$ 类整序达到第一个上界。
+\newpage
+\topic{15\quad 更深的不可区分类}{从无坐标判零恢复判别式的全部局部信息}
+仍只用三阶分层判零。对每个 $k\ge1$，给标签 $x$ 记录以下完整轮廓，取 $j=1,\ldots,k$ 和所有 $t_{y,z}<\infty$ 的背景。
+\[
+ P_k(x)=\big([v(x,y,z)\ge t_{y,z}+j]\big)_{y,z,j}.
+\]
+本页的 $P_k$ 与第 14 页 $P_1$ 的信息一致。对每个轮廓 $\rho$，记 $a(\rho)$ 为前面连续全真的层数，至多为 $k$。
+
+\sub{一张轮廓代表多少个余数}
+模 $p^k$ 后，完全相同的轮廓恰对应被一个单位标量相乘所联系的向量。一个轮廓代表的向量数是
+\key{ \varphi(p^{\,k-a(\rho)}),\qquad \varphi(1)=1.}
+证明如下。第 13 页清分母的构造实现了全部本原整泛函至 $p$ 进单位倍。因此 $a(\rho)$ 为坐标的最小赋值截在 $k$。若 $a=k$ 则向量为零。否则以整可逆模变换把一个代表化为 $p^a e_1$，可用本原坐标消元实现。其余各坐标泛函都在第 $k$ 层为真。故同一轮廓中的向量只能是 $p^a u e_1$，$u$ 模 $p^{k-a}$ 可逆。反向，乘单位不改变任何测试。这给出公式。
+
+\sub{累计不可见向量}
+令 $S_k=\{x:\forall y,z,\ v(x,y,z)\ge k\}$，对其不同轮廓按上式加权。若 $s_1,\ldots,s_b$ 是迹矩阵的局部 Smith 赋值，则
+\key{Q_k:=\log_p\!\sum_{\rho\in P_k(S_k)}\varphi(p^{k-a(\rho)})
+            =\sum_i\min(k,s_i).}
+因为 $S_k$ 正是迹矩阵模 $p^k$ 的核的原像，逐对角元计数即可。对全部标签加权得 $p^{kb}$，可读出 $b$。取 $Q_0=0$，则 $Q_k-Q_{k-1}$ 是 $s_i\ge k$ 的个数。最终稳定值为 $v_p(|\disc A|)$。
+
+若已知 $s_p=\max_i s_i$，深度 $k+s_p$ 足以取回第 $k$ 层轮廓，只保留 $t_{y,z}\le s_p$ 的背景即可。公式计算有限个不同轮廓，但未给出从任意无限枚举中确认轮廓已齐的停止规则。
+\newpage
+\topic{16\quad 重复产生的算术高度}{读数类数量的增长曲线在哪里转折}
+回到第 10 页的一般整读数。令 $N_n(p^k)$ 为 $n$ 份张量的模 $p^k$ 不可区分类数。$k=0$ 时取一。设 $\nu_i=v_p(d_i)$，$\mu_p=b^{-1}\sum_i\nu_i$，$\sigma_p^2=b^{-1}\sum_i(\nu_i-\mu_p)^2$。对 $t\ge0$ 定义
+\[
+ F_{n,p}(t)=\frac{\log_p N_n(p^{\lfloor nt\rfloor})}{n b^n}.
+\]
+则有对整个 $t$ 区间同时成立的定量估计
+\key{\sup_{t\ge0}|F_{n,p}(t)-(t-\mu_p)_+|
+                 \le \frac1n+\frac{\sigma_p}{\sqrt n}.}
+\boldword{证明}\quad 随机变量 $Y$ 以相等概率从带重数的 $\nu_1,\ldots,\nu_b$ 抽取一个。第 10 页的张量对角项按位置独立选择，故以 $Y_1,\ldots,Y_n$ 表示独立副本，有精确等式
+\[
+ F_{n,p}(t)=\mathbb E\!\left[
+ \left(\frac{\lfloor nt\rfloor}n-\frac{Y_1+\cdots+Y_n}n\right)_+
+ \right].
+\]
+正部函数是 $1$-Lipschitz 的。取整损失小于 $1/n$，样本均值与 $\mu_p$ 的平均绝对偏差不超过其标准差 $\sigma_p/\sqrt n$，结论成立。\hfill$\square$
+
+\sub{全局公式}
+令 $h_p$ 为极限曲线开始为正的横坐标下确界。$h_p=\mu_p=v_p(H)/b$，因此
+\key{ \sum_p h_p\log p=\frac{\log H}b
+                   =\frac{\log H_n}{n b^n}. }
+若初始读数为普通迹，右边就是整序根判别式的自然对数。对每个固定 $t$ 也能作等价解释。若每一份平均只增加 $t$ 层，归一化可见信息在 $t\le h_p$ 时趋零，超过后呈斜率为一的线性增长。
+
+与之并列的 $\log\max(1,c_1)$ 反映最少新增泛函条数的指数增长。两种极限从同一批实验出发，却不一定互相决定。下一页给出整序例族。
+\newpage
+\topic{17\quad 尖锐例族}{在临界深度之前，所有阶的模读数仍相同}
+将前稿 [2] 的例族推广到任意素数 $p$ 和任意整数 $m\ge1$。令 $d\ge3$，$\theta^d=2$，$K=\Q(\theta)$。由 Eisenstein 判据次数为 $d$。取两个整序及有序基
+\[
+ \begin{aligned}
+ A&=\Z[p^{2m}\theta],& a_0&=1,\quad a_i=p^{2mi}\theta^i,\\
+ B&=\Z+p^{dm}\Z[\theta],& b_0&=1,\quad b_i=p^{dm}\theta^i
+                      \quad(1\le i<d).
+ \end{aligned}
+\]
+按基下标配对。两张普通迹矩阵均为常数位置 $d$，非常数块反对角元 $2d p^{2dm}$，其他位置为零。故两者在所有素数的 Smith 数据相同，在 $p$ 处最大赋值为 $s=v_p(2d)+2dm$。
+
+\sub{任意阶的相同读数}
+考察任意个基向量之积。除全为单位外，有非零迹只可能在下标总和为 $jd$、$j\ge1$ 时，这时 $\Tr(\theta^{jd})=d\,2^j$。在 $A$ 中还有系数 $p^{2mjd}$，在 $B$ 中至少出现两个非常数基向量，系数也被 $p^{2dm}$ 整除。因此直到模 $p^s$，所有阶的数值都只剩常数坐标的乘积乘 $d$，由多线性对任意输入成立。
+
+\sub{成本在下一层分开}
+$A/pA=\F_p[t]/(t^d)$ 的底层维数为一。$B/pB$ 中所有非常数基向量的乘积均为零，极大理想为 $d-1$ 维，等于整个底层。在其他素数处两者均为单生成整序，模素数后分解为 $\F_q[t]/(f^j)$ 型局部因子，$f$ 不可约，每个非域因子的底层由 $f^{j-1}$ 生成，维数为一。故
+\key{ c_n(A)=1,\qquad c_n(B)=(d-1)^n. }
+两者 $H_n$ 及第 16 页的全部曲线都相同。即使在 $p$ 处得到所有阶的模 $p^s$ 数值，也不能分辨这两种成本。第 13 至 14 页说明深度 $s+1$ 的三阶判零足以区分。因 $m$ 任意大，这个统一深度上界不能普遍减少一层。下界针对仅使用该素数资料的情形。
+\sub{四维具体数值}
+取 $d=4,p=2,m=1$，则 $s=11$。两个整序的所有阶数值在模 $2048$ 下相同，普通迹的核在模 $2$ 下也同为整个 16 元空间。模 $4096$ 的三阶判零就能把它们分开。三份并列时，前者只需新增一条读数，后者恰需 $27$ 条。
+\newpage
+\topic{18\quad 精确算例与文献}{程序复查了哪些推导}
+运行 \texttt{python3 AHG-Recognition.py}，需要 Python 3.10 或以上，仅用标准库。程序不把有限样本当成无限表的存在性证明。
+
+\sub{仅从比较求候选算子}
+给出已恢复的整基，以候选 $e$ 为首元。选择 $b$ 个背景 $z_i$，使分划 $E_{e,z_i}$ 给出的坐标 $\lambda_i$ 独立，且均可在 $e$ 处归一为 $1$。真实模型中只需避开有限个真子空间即可选择。对其余每个基元 $x$，取 $\delta_i\in\{0,1\}$ 使 $\lambda_i(x)+\delta_i\ne0$。将 $E_{x+\delta_i e,z_i}$ 的坐标 $\mu_i$ 也归一到 $\mu_i(e)=1$。则
+\key{\lambda_i(D_x a)=(\lambda_i(x)+\delta_i)\mu_i(a)-\delta_i\lambda_i(a).}
+因为 $\lambda_i((D_x+\delta_i I)a)$ 与 $\mu_i(a)$ 同核，在 $e$ 处代入即得比例。比值 $m/n$ 可由比较 $na$ 与 $me$ 识别。\texttt{candidate\_operators} 由此恢复 $\Z[\sqrt2]$ 的左乘矩阵，并核出第 8 页的四个候选单位全都不通过校准。程序中给定了比值搜索上界。
+
+\sub{分层判零与代价}
+第 17 页取 $m=1$。下表 $N=s+1$。程序用模 $p$ 全部向量代表和一组清分母的对偶背景，打乱标签。恢复函数只接收标签、深度、素数及真假回调，可另给秩作结果检查。表列实测的局部障碍。
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$p$ & $d$ & $N$ & 标签数 & 超平面数 & $c_1(A)$ & $c_1(B)$\\
+\midrule
+2 & 3 & 8 & 12 & 7 & 1 & 2\\
+2 & 4 & 12 & 24 & 15 & 1 & 3\\
+3 & 3 & 8 & 45 & 13 & 1 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+\texttt{direct\_bottom} 另在实际张量基上堆叠各位置极大理想生成元的乘法矩阵，直接算共同核维数。四维例前三次分别得到 $1,1,1$ 与 $3,9,27$。由第 12 页，这些维数在此处恰是最少新增条数。\par
+\texttt{weighted\_count} 对 $\Z[\sqrt2]$ 在 $p=2$ 的前四层读出核大小 $4,8,8,8$，与直接枚举一致。\texttt{tensor\_counts} 对照多重卷积与小次数枚举。
+
+{\small
+[1] Michael Li，\texttt{AHG-Lift} 第 2 至 6 页，\texttt{AHG-Origin} 第 2 至 3、16 至 18 页。\par
+[2] Michael Li，\texttt{AHG-Observation} 第 1 至 5 页。局部生成数、一般张量成本以及 $p=2,m=1$ 的例族来自该稿。\par
+[3] The Stacks Project，Tags 0BJF（迹配对与有限可分代数），00DV（Nakayama 引理）。\par}
+{\small\color{dim}研究推导稿。未作优先权认定，尚未经独立同行评审。}
+\end{document}
