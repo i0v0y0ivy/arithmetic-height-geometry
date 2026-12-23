@@ -2477,3 +2477,79 @@ Under Q245, also compare readings modulo M≥2 with identical backgrounds. Let D
 在 Q245 的资料上增加固定模数 M≥2 的同背景等值比较。设 D=exp(A^∨/A) 为普通迹对偶格商的指数。标记加法唯一当且仅当 M 不整除 2D。对 ℤ[√2]，D=4，模 3、16 足够，模 8 不足。
 
 [AHG-R12 · pp. 11–13](archive/AHG-Lift.pdf#page=11) · [TeX](archive/AHG-Lift.tex) · [Python](archive/AHG-Lift.py) · [JSONL](questions.jsonl#L246)
+
+## GitHub supplement · Trace heights and the fourth tensor power · 迹高度与四次张量幂
+
+[Bilingual guide · 双语导读](archive/AHG-Identities.md) · [JSON Lines](questions.jsonl)
+
+<a id="q247"></a>
+
+## Q247 · What can a single rational function of height increments recover?
+
+Let O be a finite product of maximal rings of integers of finite extensions of Q_p. Sample x uniformly in O/p^N O. Let w_j(x) be the base-p logarithm of the image size of y↦(z↦Tr(xyz) mod p^j). Put Δ_N=w_N−w_{N−1} and R_N(t)=E[Δ_N(t/p)^{w_N}]/E[(t/p)^{w_N}]. The exact rational function determines the joint probability distribution of the two adjacent layers. Pairwise coprime denominators and second differences of numerator coefficients recover visible triples (L_i,f_i,h_i), where L_i=max(Ne_i−d_i,0)>0 and h_i=min(e_i,L_i).
+
+### 一个高度增量有理函数可以恢复什么？
+
+令 O 为有限个 Q_p 扩域的最大整环直积，均匀取 x∈O/p^N O。w_j(x) 为 y↦(z↦Tr(xyz) mod p^j) 的像大小的 p 底对数。设 Δ_N=w_N−w_{N−1}，R_N(t)=E[Δ_N(t/p)^{w_N}]/E[(t/p)^{w_N}]。精确有理函数 R_N 唯一确定相邻两层的联合概率分布。利用分母两两互素及分子系数的二阶差分恢复可见三元组 (L_i,f_i,h_i)，其中 L_i=max(Ne_i−d_i,0)>0，h_i=min(e_i,L_i)。
+
+[AHG-R13 · pp. 2–4](archive/AHG-Identities.pdf#page=2) · [TeX](archive/AHG-Identities.tex) · [Python](archive/AHG-Identities.py) · [JSONL](questions.jsonl#L247)
+
+<a id="q248"></a>
+
+## Q248 · When do height increments recover all local parameters?
+
+In the Q247 model with known total rank b=∑e_i f_i, R_N(+∞)=b iff N≥1+max_i⌈d_i/e_i⌉. At that depth e_i=h_i and d_i=Nh_i−L_i recover the multiset of (e_i,f_i,d_i). For the maximal order of a number field K, log|Disc(K)|=∑_p log(p)∑_{N≥1}(b−R_{p,N}(+∞)). This sum is a layered expression of the classical discriminant, equivalent to the Smith valuation calculation in AHG-R11 p. 15. The parameter multiset does not determine the local fields up to isomorphism.
+
+### 何时能从高度增量恢复全部局部参数？
+
+在 Q247 模型且已知总秩 b=∑e_i f_i 时，R_N(+∞)=b 当且仅当 N≥1+max_i⌈d_i/e_i⌉。此时 e_i=h_i、d_i=Nh_i−L_i，得到 (e_i,f_i,d_i) 多重集。对数域 K 的最大整环，log|Disc(K)|=∑_p log(p)∑_{N≥1}(b−R_{p,N}(+∞))。该求和式是经典判别式的分层表达，与 AHG-R11 第15页的 Smith 赋值计算等价。参数多重集不确定局部域的同构类。
+
+[AHG-R13 · p. 4](archive/AHG-Identities.pdf#page=4) · [TeX](archive/AHG-Identities.tex) · [Python](archive/AHG-Identities.py) · [JSONL](questions.jsonl#L248)
+
+<a id="q249"></a>
+
+## Q249 · Can separate histograms at finitely many depths replace paired observations?
+
+In general, no. For p=2, b=5 and N=2, the multisets A={(4,1,4),(1,1,0)} and B={(3,1,2),(2,1,2)} have identical marginal histograms at both layers. Among 1024 inputs per model, (w_2,w_1)=(2,1) occurs 32 times and zero times respectively. If total rank may grow with the depth set, distinct models can agree on separate histograms at any prescribed finite set of depths. This does not preclude recovery at sufficient depth when rank is fixed.
+
+### 独立统计有限多个深度能否替代跨层联合读数？
+
+一般不能。p=2、b=5、N=2 时，参数多重集 A={(4,1,4),(1,1,0)} 与 B={(3,1,2),(2,1,2)} 的两张边缘频数完全相同，而在各 1024 个输入中，(w_2,w_1)=(2,1) 的次数分别为 32、0。允许总秩随深度集合增长时，任意预选有限多个深度也有同时具有相同边缘频数的不同模型。这不排除固定秩下充分深度的反演。
+
+[AHG-R13 · p. 5](archive/AHG-Identities.pdf#page=5) · [TeX](archive/AHG-Identities.tex) · [Python](archive/AHG-Identities.py) · [JSONL](questions.jsonl#L249)
+
+<a id="q250"></a>
+
+## Q250 · When can uniform inversion from one histogram fail as depth increases?
+
+For every prime p≥7, fix total rank b=7p−1 in the product-of-maximal-local-orders model of Q247. Given only the complete histogram at depth N, the depths guaranteeing unique recovery of the (e,f,d) parameter multiset for every such model are exactly {2p+1}∪{N≥3p+1}. For p=7, b=48, depth 15 suffices, each depth 16–21 has a counterexample, and every depth from 22 suffices. This is a single-layer assertion. Retaining the previous data preserves already obtained information.
+
+### 何时单层频数的统一反演保证会随深度失效？
+
+对任意素数 p≥7，在 Q247 的局部最大整环直积模型中固定 b=7p−1。只保留深度 N 的完整频数时，对该秩所有模型保证唯一恢复 (e,f,d) 参数多重集的深度集合恰为 {2p+1}∪{N≥3p+1}。例如 p=7、b=48 时，第15层足够，第16至21层各有反例，第22层起均足够。结论只适用于当前层单独给出，保留历史数据时不会丢失已知信息。
+
+[AHG-R13 · pp. 6–7](archive/AHG-Identities.pdf#page=6) · [TeX](archive/AHG-Identities.tex) · [Python](archive/AHG-Identities.py) · [JSONL](questions.jsonl#L250)
+
+<a id="q251"></a>
+
+## Q251 · What is the minimum index of a normalized integral unimodular sublattice in the fourth tensor power?
+
+Let L be a free integral lattice of rank b≥1, G its nonsingular symmetric integral Gram matrix, d its largest Smith invariant and D=|det G|. Among full-rank sublattices M of L^{⊗4} for which dividing the restricted form by a common positive integer gives an integral unimodular form, the minimum index is I_4(G)=(d^b/D)^{2b³}, attained with normalization scalar d⁴. Smith invariants and determinants give the lower bound, achieved using local orthogonal blocks, cyclic groups of four blocks and the Chinese remainder theorem. M need not be closed under multiplication.
+
+### 四次张量幂的最小归一化整幺模子格指数是多少？
+
+设 L 是秩 b≥1 的自由整数格，G 是非退化整对称配对矩阵，d 为最大 Smith 因子，D=|det G|。在 L^{⊗4} 的满秩子格 M 中要求受限配对除以某个共同正整数后整且幺模，最小指数 I_4(G)=(d^b/D)^{2b³}，可取归一化标量 d⁴。证明以 Smith 因子及行列式给出下界，用局部正交块、四元循环及中国剩余定理实现下界。M 无须对乘法封闭。
+
+[AHG-R13 · pp. 8–9](archive/AHG-Identities.pdf#page=8) · [TeX](archive/AHG-Identities.tex) · [Python](archive/AHG-Identities.py) · [JSONL](questions.jsonl#L251)
+
+<a id="q252"></a>
+
+## Q252 · Why is four the least universally sufficient tensor power?
+
+Under Q251, G=diag(1,3) excludes tensor powers one and two, and G=diag(1,1,3) excludes power three. The finite discriminant pairings at 3 obstruct the required self-dual subgroup. The construction for power four holds for every nonsingular symmetric integral form. For G=diag(1,3) the fourth-power example uses scale 81 and index 3¹⁶=43046721, with normalized determinant 1. Finite computations test examples; the universal assertion rests on the manuscript proof.
+
+### 为什么四次是最小的统一张量次数？
+
+在 Q251 的条件下，取 G=diag(1,3) 可排除一次与二次张量幂，取 G=diag(1,1,3) 可排除三次。模三的有限判别式配对不存在所需的自对偶子群，而四次的构造对全部非退化整对称配对成立。G=diag(1,3) 的四次算例采用共同标量81、指数3¹⁶=43046721，归一化后行列式为1。有限计算核验算例，普适结论依赖原稿证明。
+
+[AHG-R13 · pp. 9–10](archive/AHG-Identities.pdf#page=9) · [TeX](archive/AHG-Identities.tex) · [Python](archive/AHG-Identities.py) · [JSONL](questions.jsonl#L252)
