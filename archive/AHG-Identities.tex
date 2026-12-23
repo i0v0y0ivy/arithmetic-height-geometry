@@ -1,0 +1,256 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,fontspec,geometry,fancyhdr,xcolor,booktabs}
+\geometry{left=22mm,right=22mm,top=24mm,bottom=23mm,headheight=18pt,headsep=7mm,footskip=12mm}
+\setmainfont{Noto Serif CJK SC}[BoldFont=Noto Serif CJK SC Bold]
+\setsansfont{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC Bold]
+\XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus 0.6pt
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\linespread{1.28}
+\definecolor{ink}{HTML}{192F46}\definecolor{teal}{HTML}{006D68}\definecolor{dim}{HTML}{4D6275}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries 算术高度几何\quad /\quad 统一重构}
+\fancyhead[R]{\small\sffamily\color{dim}Michael Li\qquad 2026.12.22}
+\fancyfoot[L]{\small\sffamily\color{dim}迹配对与张量幂\quad ·\quad 研究推导稿}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage\quad /\quad \pageref{last}}
+\newcommand{\topic}[2]{{\small\sffamily\bfseries\color{teal}#1\par}\vspace{1mm}{\sffamily\bfseries\fontsize{20}{25}\selectfont\color{ink}#2\par}\smallskip}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{teal}#1}\par\nopagebreak}
+\newcommand{\key}[1]{\[\color{teal}\boxed{\displaystyle #1}\]}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\M}{\mathcal M}\newcommand{\T}{\mathcal T}
+\DeclareMathOperator{\End}{End}\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\rank}{rank}\DeclareMathOperator{\lcm}{lcm}\DeclareMathOperator{\ord}{ord}
+\newcommand{\ddir}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\G}{\mathcal G}
+\emergencystretch=2em
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\im}{im}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cov}{\mathsf C}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\mm}{m^\circ}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ik}{\mathcal I}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\spa}{\operatorname{span}_{\Q}}
+\newcommand{\Zp}{\mathbb Z_{(p)}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\mov}{\mathcal M}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\expt}{\operatorname{exp}}
+\newcommand{\Span}{\operatorname{span}}
+\begin{document}
+\raggedbottom\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\OOO}{\mathcal O}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\vv}{\mathfrak d}
+\newcommand{\sig}{\mathcal S}
+\topic{01\quad 算术高度几何 · 三条研究方向}{哪些算术信息可以压缩，哪些会丢失？}
+设 $x$ 遍历局部最大整环之积模 $p^N$ 的元素。以 $w_j(x)$ 表示迹配对 $(y,z)\mapsto\tr(xyz)$ 在第 $j$ 层的像大小的以 $p$ 为底的对数。前稿《从张量损失到局部算术重构》使用同一输入的两层联合频数。本稿证明可以再压缩。
+\sub{一\quad 一个有理函数保留两层联合分布}
+设 $\Delta_N=w_N-w_{N-1}$。取均匀平均，对正有理数 $z$ 定义
+\key{R_N(z)=\frac{\Ee[\Delta_N(z/p)^{w_N}]}{\Ee[(z/p)^{w_N}]}.}
+只要按 $w_N$ 分组，保留每组人数与增量总和，就能写出这个函数。反向，仅由函数即可恢复两层的联合概率分布。在已知总秩、达到可检验的深度时，还能恢复每个分量的分歧指数、剩余次数和不同理想指数，含重复次数。第 2 至 5 页给出闭式反演与反例。
+\sub{二\quad 单独看最新一层，精度提高可能反复失效}
+固定素数 $p\ge7$，总秩 $b=7p-1$。若每次只给当前层 $w_N$ 的完整频数，能对所有这些模型唯一恢复参数多重集的深度恰为
+\key{\mathcal I_{p,\,7p-1}=\{2p+1\}\ \cup\ \{N\ge3p+1\}.}
+中间连续 $p-1$ 层均失去统一保证。第 6 至 7 页证明。保留历史频数时不会产生这种信息丢失。
+\sub{三\quad 四次张量幂的最小整格指数}
+对秩 $b$ 的非退化整对称配对 $G$，记 $d$ 为最大 Smith 因子，$D=|\det G|$。在四次张量幂中找满秩子格，使受限配对除以某个正整数后整且幺模，最小指数恰为
+\key{\left(d^b/D\right)^{2b^3}.}
+第 8 至 9 页给出构造与最优性。三条结论均为本稿推导，未作首创性认定。
+\newpage
+\topic{02\quad 第一条等式 · 模型}{每个局部分量怎样贡献一个分式}
+令 $A=\prod_i K_i$，$K_i$ 是 $\Q_p$ 的有限扩张，$\OO=\prod_i\OO_i$ 为最大整环之积。记分歧指数为 $e_i$、剩余次数为 $f_i$、不同理想指数为 $d_i$，即迹对偶为 $\pi_i^{-d_i}\OO_i$。取 $v_i(\pi_i)=1$，$v_i(p)=e_i$，$b=\sum_i e_i f_i$。固定 $N\ge1$，均匀取 $x\in\OO/p^N\OO$。对 $0\le j\le N$ 定义
+\[
+ w_j(x)=\log_p|\im(y\mapsto [z\mapsto\tr_{A/\Q_p}(xyz)\bmod p^j])|.
+\]
+$y,z$ 均遍历整环，像中每项是一整个线性泛函，$w_0=0$。这不是标量 $\tr(x)$ 的赋值。可只问差值在全部背景下是否判零来数不同泛函。
+\sub{剪去看不见的部分}
+由迹对偶，核的第 $i$ 个分量要求 $v_i(y_i)\ge (je_i-d_i-v_i(x_i))_+$。每多要求一层，指数乘 $p^{f_i}$。因此
+\[
+ w_j=\sum_i f_i(je_i-d_i-v_i(x_i))_+,\qquad
+ L_i=(Ne_i-d_i)_+,\quad h_i=\min(e_i,L_i).
+\]
+$L_i=0$ 的项在这两层同时消失。对可见项暂省略下标。令 $r=(L-v_i(x_i))_+$，$c_f=1-p^{-f}$。当 $r=0$ 时概率为 $p^{-fL}$，当 $1\le r\le L$ 时概率为 $c_f p^{-f(L-r)}$。该项对 $(w_N,\Delta_N)$ 的贡献为 $(fr,f\min(r,h))$。
+\sub{独立乘积的精确分解}
+置 $B_{L,f}(Y)=1+c_f\sum_{j=1}^L Y^j$，$D_{L,f}(z)=B_{L,f}(z^f)$。上面的概率乘以 $(z/p)^{fr}$ 后只留下公共因子 $p^{-fL}$ 和简单的多项式。由于各分量独立，加权后仍独立，从而
+\key{R_N(z)=\sum_{i:L_i>0}
+ \frac{f_i c_{f_i}\displaystyle\sum_{j=1}^{L_i}\min(j,h_i)z^{f_i j}}
+ {D_{L_i,f_i}(z)}.}
+右边在正实数上没有极点。下两页证明，各分量重合、相互叠加时仍能精确逆推。
+\newpage
+\topic{03\quad 反演的关键}{不同分母为什么不会相互抵消}
+以下 $p$ 固定，$L,f$ 是正整数。两条引理只涉及有理系数多项式。
+\sub{引理一\quad $B_{L,f}(Y)$ 在有理数上不可约}
+将倒序多项式乘 $p^f$，得本原整系数式
+\[
+ A(U)=p^f U^L+(p^f-1)\sum_{k=0}^{L-1} U^k .
+\]
+若 $A(u)=0$，乘以 $u-1$ 得 $u^L(p^f u-1)=p^f-1$。当 $|u|\ge1$ 时，左边绝对值至少为 $p^f-1$，等号只能在 $u=1$ 处成立，但 $A(1)>0$。故所有根都严格落在单位圆内。
+
+若 $A$ 可分解为两个正次数整系数多项式，它们的常数项均非零。每个因子的首项系数绝对值严格大于常数项绝对值，故都大于一。两首项系数之积为 $p^f$，因此都被 $p$ 整除。这将使乘积的次高项系数也被 $p$ 整除，与 $p^f-1$ 矛盾。由 Gauss 引理及倒序得证。
+\sub{引理二\quad 不同 $(L,f)$ 的 $D_{L,f}$ 两两互素}
+若 $\alpha$ 同时为 $D_{L,f},D_{M,g}$ 的根，令 $n=[\Q(\alpha):\Q]$。由引理一，$\alpha^f$ 的最小多项式为 $B_{L,f}$ 的首一化，常数项为 $1/c_f$。对其全部共轭取积，利用范数传递性得
+\[
+ |N_{\Q(\alpha)/\Q}(\alpha)|=c_f^{-n/(fL)}=c_g^{-n/(gM)}.
+\]
+故 $c_f^{gM}=c_g^{fL}$。取 $p$ 进赋值给出 $fgM=gfL$，所以 $M=L$。函数 $f\mapsto(1-p^{-f})^{1/f}$ 对正整数严格递增，故 $f=g$。证明不需要 $D_{L,f}$ 自身不可约。
+\sub{约分不会漏掉某组}
+合并同一 $(L,f)$ 的分子，记作 $C_{L,f}(Y)$，其中 $Y=z^f$。出现的组有 $C_{L,f}\ne0$，常数项为零且次数至多 $L$。故与不可约的 $B_{L,f}$ 互素。把 Bézout 等式中 $Y$ 换为 $z^f$，仍互素。各组分母又两两互素，所以总和的既约分母恰含每种出现的 $D_{L,f}$ 一次。
+\newpage
+\topic{04\quad 从函数反向读回参数}{求余、补回常数、做二阶差分}
+将 $R_N=P/Q$ 写成既约式，规范到 $Q(0)=1$。若 $R_N=0$ 取 $Q=1$。由上页，试除所有 $Lf\le\deg Q$ 的 $D_{L,f}$ 可列出出现的组。对每组写 $D=D_{L,f}$，以下求逆和求余均在 $\Q[z]$ 上进行。
+\key{\begin{aligned}
+ U&=\big[P\,(Q/D)^{-1}\big]\bmod D,\\
+ C_{L,f}(z^f)&=U(z)-U(0)D(z),\\
+ a_j&=\frac{[z^{fj}]C_{L,f}(z^f)}{f(1-p^{-f})}\quad(1\le j\le L),\\
+ m_{L,f,h}&=2a_h-a_{h-1}-a_{h+1},\quad a_0=0,\ a_{L+1}=a_L .
+\end{aligned}}
+这里 $m_{L,f,h}$ 是可见三元组 $(L,f,h)$ 的出现次数。第一行将其余组消去。分子次数至多为 $\deg D$，且在零点取值为零，第二行即为唯一提升。由第 2 页，$a_j=\sum_h m_{L,f,h}\min(j,h)$，一次差分给出 $h\ge j$ 的个数，二次差分给出恰好等于 $h$ 的个数。
+\sub{保留了哪些信息}
+第 2 页的概率律从这些三元组恢复联合分布，反向由分布显然可以计算 $R_N$。因此两者等价，即使深度不足也成立。已知 $b$ 时，判断所有分量是否可完整恢复的统一充分条件为
+\key{R_N(+\infty)=\sum_i f_i h_i=b
+ \iff N\ge 1+\max_i\lceil d_i/e_i\rceil .}
+通过时 $e_i=h_i$，$d_i=Nh_i-L_i$。门槛以下不能照此直接替换。设 $D_N=\sum_i f_i(Ne_i-d_i)_+$，则 $R_N(+\infty)=D_N-D_{N-1}$。望远镜求和得到
+\key{\sum_{N\ge1}\bigl(b-R_N(+\infty)\bigr)
+ =\sum_i f_i d_i=v_p(\disc\OO).}
+最后一项表示局部判别式理想的指数。和只有有限个非零项。已知 $b$ 时，$P,Q$ 次数至多 $Nb$。任取 $2Nb$ 个不同的正有理点，连同已知的 $R_N(0)=0$，交叉相乘后由多项式根数界唯一确定有理函数。这不包含获得精确平均值的代价。
+\sub{接回全局算术高度}
+对秩 $b$ 的数域 $K$，取 $\OO_K\otimes\Z_p$ 定义 $R_{p,N}$。由判别式的局部化，
+\key{\ln|\disc K|=\sum_p\sum_{N\ge1}
+       (b-R_{p,N}(+\infty))\ln p.}
+这是局部公式的直接推论。只有有限个分歧素数贡献非零项。
+\newpage
+\topic{05\quad 数据边界}{分开保存多少层，能否替代配对？}
+\sub{单层究竟记住什么}
+固定 $p,N,b$。从第 2 页的单分量概率直接得到
+\key{\frac{\Ee[(z/p)^{w_N}]}{\Prob(w_N=0)}
+          =\prod_{i:L_i>0} D_{L_i,f_i}(z).}
+由互素性，频数唯一给出可见 $(L_i,f_i)$ 的多重集，反向也成立，因为 $\Prob(w_N=0)=p^{-\sum_i f_iL_i}$。若第 $N$ 层仅给 $w_N$ 的频数，便失去了 $h_i$ 的配对。
+\sub{秩五的直接对照}
+取 $p=2,N=2$，以 $(e,f,d)$ 列出两组局部域数据
+\[
+ A:\ (4,1,4),(1,1,0),\qquad B:\ (3,1,2),(2,1,2).
+\]
+全分歧度为 $2,4$ 的分量用 $X^e+2X+2$ 实现，三次分量用 $X^3-2$。第 2 层可见长度均为 $4,2$，第 1 层都只见长度 $1$，各分量 $f=1$。但在 $2^{10}=1024$ 个输入中，$(w_2,w_1)=(2,1)$ 分别出现 $32$ 次和 $0$ 次。前一组必须四次分量读零、一次分量取单位，概率为 $2^{-4}/2$。后一组 $w_1=1$ 迫使三次分量取单位，从而 $w_2\ge4$。
+\sub{任意预选有限层都可能同时失效}
+固定任意素数 $p$。把要看的不小于二的深度列为 $n_1,\ldots,n_k$，不足两项就增补。取 $p$ 的倍数 $E>1+p\sum_i(n_i-1)$。对每个子集 $S\subseteq\{1,\ldots,k\}$ 置
+\[
+ e_S=E+p|S|,\quad j_S=1+p\sum_{i\in S}(n_i-1),\quad
+ d_S=e_S-1+j_S,\quad f_S=1 .
+\]
+因 $1\le j_S<e_S$ 且 $p\nmid j_S$，由第 6 页的导数计算，$X^{e_S}+pX^{j_S}+p$ 实现此分量。分别取偶数大小、奇数大小的子集所对应的直积，总秩相同，因为各指标出现在两侧的次数相同。翻转第 $i$ 个指标保持 $n_i e_S-d_S$ 不变，故每个预选层的频数相同。第一层全为零。最小的 $e_S=E$ 仅在偶数组出现，故参数不同。所有 $e_S\le d_S<2e_S$，于是 $R_3$ 已能区分两组。这里允许总秩随预选层集合增大。
+\newpage
+\topic{06\quad 第二条等式 · 可逆深度集合}{只给一层，哪几层可以统一反演？}
+固定素数 $p\ge7$，总秩 $b=7p-1$。$\mathcal I_{p,b}$ 指对该总秩的所有局部最大整环之积，单层完整频数可以唯一确定 $(e,f,d)$ 多重集的所有深度 $N\ge1$。只比较上述参数，不要求确定局部域的同构类。
+\sub{每个分量可能取哪些长度}
+令 $m=N-1$，$j=d-e+1$。因 $e\le b<p^2$，局部域的不同理想指数给出以下全部可能性
+\key{L=(1+me-j)_+,\qquad
+ j\in\begin{cases}
+ \{0\},&p\nmid e,\\
+ \{a:1\le a<e,\ p\nmid a\}\cup\{e\},&p\mid e .
+ \end{cases}}
+简证如下。在剩余次数为 $f$ 的非分歧基域上，取全分歧扩张的均匀元 $\pi$。其首一最小多项式 $F=X^e+\sum_{i<e}a_iX^i$ 为 Eisenstein 式，$d=v_\pi(F'(\pi))$。这是局部域的标准不同理想公式，亦可对照 Ore 条件。导数首项的赋值为 $e-1+e v_p(e)$，其余非零项为 $i-1+e(v_p(i)+v_p(a_i))$。各项模 $e$ 不同，最小值不会抵消。因 $v_p(a_i)\ge1$，得上表。$X^e-p$ 实现首项主导的情形，$X^e+pX^a+p$ 实现其余列出的 $a$。
+\sub{证明 $m=2p,3p$ 时唯一}
+写 $m=cp$，$c=2,3$。所有 $L>0$。若同一 $(L,f)$ 可来自 $e>e'$，则
+\[
+ m(e-e')=j-j'\le e\le7p-1 .
+\]
+故 $e$ 是 $p$ 的倍数，$1\le k=e-e'\le3<p$，所以 $p\nmid e'$ 且 $j'=0$。$j=mk$ 是正的 $p$ 倍数，只能 $j=e$。于是每个有歧义的条目恰有两个可能来源
+\[
+               e=mk,\qquad e'=(m-1)k .
+\]
+该条目的 $L=1+m(m-1)k$ 唯一给出 $k$。选择大者时总秩比小者多 $kf$。下页用总秩来消除这一歧义。
+\newpage
+\topic{07\quad 第二条等式 · 证明完结}{可逆一次，随后连续失效，再永久恢复}
+\sub{两个临界深度及其后的精度}
+给每个有歧义的条目记权重 $kf$，含重复。无论选大选小，每项至少消耗 $(m-1)kf$ 维。因此
+\[
+ \sum_{\text{有歧义条目}} kf\le\left\lfloor\frac{7p-1}{m-1}\right\rfloor
+ =\begin{cases}3&m=2p,\\2&m=3p.\end{cases}
+\]
+总秩给出选择大者的权重之和。当所有正整数权重之和至多三时，能产生相同和的不同选择只能交换权重为一的条目。每个这样的条目有 $k=f=1$，所以它们完全相同，参数多重集唯一。
+
+若 $m>3p$，上述等式 $m(e-e')=j-j'$ 表明较大者 $e\ge4p$，且差至多二。每个有歧义的条目至少消耗 $4p-2$ 维。因 $2(4p-2)>7p-1$，最多只有一项有歧义，由总秩确定。
+\sub{其余各层的反例}
+以下用 $(e,f,j)$ 记分量，第三坐标改为 $j=d-e+1$。
+
+若 $1\le m<3p$ 且 $p\nmid m$，比较
+\[
+  (3p,1,m),(4p-1,1,0)\qquad\text{和}\qquad
+  (3p-1,1,0),(4p,1,m).
+\]
+左右总秩相同，$(L,f)$ 逐项吻合，参数却不同。若 $m=p$，比较
+\[
+  2\times(p,1,p),\ (p-1,2,0)\qquad\text{和}\qquad
+  2\times(p-1,1,0),\ (p,2,p).
+\]
+三项长度均为 $1+p(p-1)$。两侧各补 $3p+1$ 份 $\Q_p$ 即达到总秩。若 $m=0$，$(p,1,1)$ 与 $(p,1,2)$ 的长度都是零，两侧补足相同的 $\Q_p$ 即可。每个分量都可由上页的多项式实现。这穷尽全部深度，故
+\key{\mathcal I_{p,\,7p-1}=\{2p+1\}\cup\{3p+1,3p+2,\ldots\}.}
+例如 $p=7$，秩为 $48$。第 15 层足够，第 16 至 21 层各有反例，第 22 层起始终足够。反例可随深度改变，结论只针对最新一层单独给出的情形。
+\newpage
+\topic{08\quad 第三条等式 · 张量幂}{四份整配对可以同时消去全部局部缺陷}
+设 $L$ 为秩 $b\ge1$ 的自由整格，$G$ 为非退化对称整配对的矩阵，$G_n=G^{\otimes n}$。对满秩子格 $M\subseteq L^{\otimes n}$ 取基矩阵 $P$。要求存在正整数 $c$ 和整系数幺模矩阵 $U$ 使 $P^{\mathsf T}G_nP=cU$，即除以 $c$ 后在每个素数上都满秩。记这类 $M$ 的最小指数为 $I_n(G)$，无解时取无穷。
+\sub{下界只需取逆与行列式}
+写 $D=|\det G|$，$d$ 为 $G$ 的最大 Smith 因子。因 $cG_n^{-1}=PU^{-1}P^{\mathsf T}$ 整，而 $G_n$ 的最大 Smith 因子为 $d^n$，故 $d^n\mid c$。后者由 Smith 对角矩阵取张量幂直接得到。行列式给出
+\[
+ [L^{\otimes n}:M]^2 D^{\,n b^{n-1}}=c^{b^n}.
+\]
+故只需在 $n=4$ 时构造 $c=d^4$ 的解。
+\sub{每个素数上的构造}
+在 $\Z_p$ 上把 $G$ 正交分成 $p^a U_a$，$U_a$ 幺模。每次取最小赋值 $a$。提出 $p^a$ 后若对角有单位，分出一维。否则取含非对角单位的二阶主块，行列式为单位，分出两维。通过该块的逆消去交叉项，归纳即可。最大 $a=v_p(d)$。
+
+令 $t=4v_p(d)$。四次张量幂的块由四个原块标记，指数 $s$ 是四个 $a$ 之和。$s$ 偶时把基乘 $p^{(t-s)/2}$。$s$ 奇时把基乘 $p^{(t-1-s)/2}$。奇数和的标记在循环移位下轨道长必为四，因为周期一、二都会使和为偶数。故每个奇数轨道给出四个等距的 $p^{t-1}C$。
+
+取 $r^2+u^2=-1\bmod p$。奇素数时平方集及其负平移集均有 $(p+1)/2$ 个元素，故有交，$p=2$ 时直接取 $1,0$。在四个块模 $p$ 的直和中取
+\[
+                  (x,y,rx+uy,-ux+ry).
+\]
+此子空间维数为总维数的一半，两两配对为零，这是因为交叉项相消，余项的因子为 $1+r^2+u^2$。取其全原像后，配对都被 $p^t$ 整除。若 $C$ 的秩为 $k$，指数为 $p^{2k}$，行列式赋值增加 $4k$。故除以 $p^t$ 后恰好幺模。
+\newpage
+\topic{09\quad 最小指数与必要次数}{为什么四次是最小的统一保证}
+仅 $p\mid d$ 需要改变原格。每个局部子格包含足够深的 $p$ 幂倍格，可写成有限个同余条件。以中国剩余定理合并各处条件，得到满秩整数子格，在各处的局部化完成后恰给所选子格。故其配对除以 $d^4$ 后处处整且行列式处处是单位。由第 8 页的下界，
+\key{I_4(G)=\min_M [L^{\otimes4}:M]
+             =\left(\frac{d^b}{D}\right)^{2b^3}.}
+最优性只允许取满秩子格和一个共同标量。新格无须对环乘法封闭。
+\sub{前三次为什么各有反例}
+在素数 $3$ 处取对角配对 $\operatorname{diag}(3^{a_i})$。若能实现 $cU$，令 $t=v_3(c)\ge\max a_i$，则有限群
+\[
+     A=\bigoplus_i\Z/3^{t-a_i}\Z,\qquad
+     \langle x,y\rangle=\sum_i x_i y_i/3^{t-a_i}\pmod{\Z}
+\]
+有一个等于自身正交补的子群。确实，在原局部格上将配对除以 $3^t$，其整对偶格为 $K=\bigoplus_i3^{t-a_i}\Z_3$。新子格自对偶，因而包含 $K$，模 $K$ 即给出所求子群。
+
+令 $k_i=t-a_i$，取各坐标中 $3^{\lceil k_i/2\rceil}$ 的倍数组成 $S$。有 $S\subseteq S^\perp$。若 $H=H^\perp$，则 $((H\cap S^\perp)+S)/S$ 在 $S^\perp/S$ 内仍自对偶，因完美有限配对下交的正交补为两正交补之和。后一个商正是每个奇数 $k_i$ 贡献一维的模三点积空间。若维数为奇数，或为 $2\bmod4$，则不可能有自对偶子空间。前者由维数，后者因半维为奇数，取自对偶子空间的基再补基，行列式必须为负平方，但模三点积行列式为一。
+
+取 $G=\operatorname{diag}(1,3)$，一次幂的奇数 $k_i$ 个数恒为一，二次幂恒为二。再取 $G=\operatorname{diag}(1,1,3)$，三次幂的指数 $0,1,2,3$ 重数分别为 $8,12,6,1$。按 $t$ 的奇偶性，奇数 $k_i$ 有 $14$ 或 $13$ 个。故 $1,2,3$ 均非统一可行的次数。四次是适用于所有非退化整对称配对的最小固定次数。
+\newpage
+\topic{10\quad 研究记录}{如何复算与如何判断新意}
+\sub{三个可单独检验的问题}
+第一，给相邻两层数据做压缩。程序以精确分数构造联合概率表，先按 $w_N$ 分组，仅从一元有理函数回推可见参数，再独立生成联合概率表逐项比较。低于门槛的结果只给出截断后的参数。第 5 页的秩五例还从两个商环逐一计算像大小，直接比较 $1024$ 个输入。
+
+第二，给单层数据找反例。程序对小素数、给定总秩下的全部允许参数多重集做计数核查，并对 $b=7p-1$ 的若干素数核查歧义条目的权重和与反例。例如 $p=2,b=9$ 时枚举 $426$ 个参数多重集，前八层的同频数无序对数依次为 $13037,739,83,7,0,1,1,0$。对较大总秩只检验分量等式与总秩，不枚举所有局部域。单层反演的非单调性与包含全部历史的观测相容。
+
+第三，给整配对选取子格。程序在 $G=\operatorname{diag}(1,3)$ 上构造四次幂的整数基矩阵，验证所得指数为 $3^{16}$，配对除以 $81$ 后行列式为一。这里的指数并非原观测程序运行的位复杂度。
+\sub{与已有材料的关系}
+[1] Michael Li，《从张量损失到局部算术重构》，第 4 至 8 页。前稿从相邻两层联合计数恢复分量。本稿用增量的分组一阶矩和一元分式反演。
+
+[2] Michael Li，《从判零增长恢复维数》，第 8 页，及《从判零到乘法》，第 10 至 12 页。这里把归一化后模素数满秩与子格指数放在一起考虑。
+
+[3] A. V. Sutherland, MIT 18.785, Lecture 12, {The different and the discriminant}, 2019。第 2、6 页使用经典迹对偶和不同理想公式。
+
+[4] S. Pauli and B. Sinclair, {Enumerating extensions of $(\pi)$-adic fields with given invariants}, Proposition 2.1，Ore 条件。第 6 页在 $e<p^2$ 的范围直接计算可行指数。
+
+[5] T. Rossmann, {The average size of the kernel of a matrix and orbits of linear groups}, arXiv:1704.02668。矩阵核的平均计数是相关研究背景。
+
+本文为 Michael Li 的算术高度几何研究推导稿，经 AI 辅助。证明与有限复算分列，未经同行评议。本文没有断言上述等式在全部既有文献中从未出现。\label{last}
+\end{document}

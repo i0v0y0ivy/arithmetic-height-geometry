@@ -2,6 +2,8 @@
 
 Michael Li · 2026 · CC BY 4.0 · AI-assisted research drafts, not peer reviewed. 研究稿经 AI 辅助整理，尚未经过同行评审。
 
+[Trace heights, lossless recovery and the fourth tensor power · 迹高度、无损恢复与四次张量幂](AHG-Identities.md) — AHG-R13. Chinese proof manuscript, bilingual guide and exact Python checks. 中文证明稿、双语导读与精确复算程序。
+
 [Trace equality, tensor recovery and modular comparisons · 迹等值、张量恢复与模比较](Recognition-and-Lift.md) — AHG-R11 and AHG-R12. Chinese manuscripts, bilingual guide and reproducible examples. 中文原稿、双语导读与复算程序。
 
 [Two-state matrix products · 二状态矩阵乘积的最优顺序](Two-State-Orders/) — AHG-R10. Exact recovery and two counts of optimal orders from sparse observations. 中英文预印本、两种最优顺序计数、完整证明与复算记录。
@@ -26,6 +28,7 @@ Michael Li · 2026 · CC BY 4.0 · AI-assisted research drafts, not peer reviewe
 | AHG-R10 | [二状态矩阵乘积的最优顺序与稀疏布尔观测](Two-State-Orders/Two-State-Orders-ZH.pdf) · [Optimal orderings of two-state matrix products from sparse Boolean evaluations](Two-State-Orders/Two-State-Orders-EN.pdf) | 中文 8 · EN 9 | [TeX · Python · BibTeX](Two-State-Orders/) |
 | AHG-R11 | [从三阶等值到整序、恢复成本与高度 · From Ternary Equality to Orders, Recovery Cost and Height](AHG-Recognition.pdf) | 18 | [TeX](AHG-Recognition.tex) · [Python](AHG-Recognition.py) |
 | AHG-R12 | [一个等值关系能恢复多少算术结构 · How Much Arithmetic Structure Can One Equality Relation Recover?](AHG-Lift.pdf) | 18 | [TeX](AHG-Lift.tex) · [Python](AHG-Lift.py) |
+| AHG-R13 | [哪些算术信息可以压缩，哪些会丢失？ · Which arithmetic information can be compressed, and which is lost?](AHG-Identities.pdf) | 10 | [TeX](AHG-Identities.tex) · [Python](AHG-Identities.py) |
 | PI-00 | [整除极值与模形式 · Divisibility Extrema and Modular Forms](Modular-Identities.pdf) | 7 | [TeX](Modular-Identities.tex) |
 | PI-01 | [从三次式判零到圆周率 · From a Cubic Zero Test to π](Pi23.pdf) | 9 | [TeX](Pi23.tex) |
 | PI-02 | [从整除关系到圆周率 · From Divisibility to π](Pi-General.pdf) | 11 | [TeX](Pi-General.tex) |
@@ -34,7 +37,7 @@ Michael Li · 2026 · CC BY 4.0 · AI-assisted research drafts, not peer reviewe
 | PI-05 | [五次模方程与一个圆周率级数 · A Quintic Modular Equation and a Series for Reciprocal π](Pi-Quintic.pdf) | 5 | [TeX](Pi-Quintic.tex) · [Python](Pi-Pairing.py) |
 | PI-06 | [从原始配对到任意整数层的模方程 · From Pairings to Modular Equations at Every Positive Integer Level](Pi-Pairing.pdf) | 11 | [TeX](Pi-Pairing.tex) · [Python](Pi-Pairing.py) |
 
-Use the table above for additions since the v1.1.0 snapshot, including AHG-R08–AHG-R12, PI-05 and PI-06. 下方压缩包为 v1.1.0 快照，新增研究稿与复算程序请用上表链接。
+Use the table above for additions since the v1.1.0 snapshot, including AHG-R08–AHG-R13, PI-05 and PI-06. 下方压缩包为 v1.1.0 快照，新增研究稿与复算程序请用上表链接。
 
 [Earlier archive with page text, scripts and indexes · 含分页检索文本、脚本和索引的早期研究包](https://arithmetic-height-geometry.tendersundae16.chatgpt.site/downloads/AHG-Papers-v1.1.0.zip)
 
